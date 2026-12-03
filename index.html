@@ -41,110 +41,119 @@
     </div>
   </div>
 
-  <!-- HERO SECTION WITH TRUE EMBEDDED DIAMOND PLATE SVG BACKGROUND -->
-  <div style="position:relative; background-color:#0D1015; border-bottom:1px solid #2B3342; overflow:hidden;">
-    
-    <!-- Full-Bleed Stamped Black Diamond Plate SVG Layer -->
-    <svg style="position:absolute; top:0; left:0; width:100%; height:100%; z-index:0; pointer-events:none;" xmlns="http://w3.org">
-      <defs>
-        <linearGradient id="metalLug" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#6B7280" stop-opacity="0.75"/>
-          <stop offset="50%" stop-color="#374151" stop-opacity="0.65"/>
-          <stop offset="100%" stop-color="#090B0E" stop-opacity="0.95"/>
-        </linearGradient>
-        <pattern id="diamondPlate" width="56" height="56" patternUnits="userSpaceOnUse">
-          <rect width="56" height="56" fill="#0D1015"/>
-          <!-- Top-Left Lug (45 deg) -->
-          <ellipse cx="14" cy="14" rx="9" ry="2.8" transform="rotate(45 14 14)" fill="url(#metalLug)" stroke="#4B5563" stroke-width="0.6"/>
-          <!-- Top-Right Lug (-45 deg) -->
-          <ellipse cx="42" cy="14" rx="9" ry="2.8" transform="rotate(-45 42 14)" fill="url(#metalLug)" stroke="#4B5563" stroke-width="0.6"/>
-          <!-- Bottom-Left Lug (-45 deg) -->
-          <ellipse cx="14" cy="42" rx="9" ry="2.8" transform="rotate(-45 14 42)" fill="url(#metalLug)" stroke="#4B5563" stroke-width="0.6"/>
-          <!-- Bottom-Right Lug (45 deg) -->
-          <ellipse cx="42" cy="42" rx="9" ry="2.8" transform="rotate(45 42 42)" fill="url(#metalLug)" stroke="#4B5563" stroke-width="0.6"/>
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#diamondPlate)"/>
-    </svg>
-
-    <!-- Hero Content Layer -->
-    <div style="position:relative; z-index:1; padding:68px 24px; background:radial-gradient(circle at 25% 50%, rgba(13,16,21,0.55) 0%, rgba(11,13,16,0.82) 100%);">
-      <div style="max-width:1160px; margin:0 auto; display:flex; flex-wrap:wrap; gap:40px; align-items:center; justify-content:space-between;">
-        
-        <!-- Left Hero Copy -->
-        <div style="flex:1 1 520px;">
-          <div style="display:inline-block; background-color:#151921; border:1px solid #4B5563; color:#F59E0B; font-size:12px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; padding:6px 12px; border-radius:4px; margin-bottom:20px;">
-            &#9679; Built for Manufacturing &amp; Plant Floors
-          </div>
-
-          <h1 style="margin:0 0 20px 0; font-size:44px; line-height:1.15; font-weight:800; color:#FFFFFF; text-shadow:0 2px 10px rgba(0,0,0,0.85);">
-            Keep Production Moving. <span style="color:#F59E0B;">Cut Machine Downtime</span> in Half.
-          </h1>
-
-          <p style="margin:0 0 28px 0; font-size:18px; color:#E5E7EB; max-width:560px; text-shadow:0 1px 6px rgba(0,0,0,0.9);">
-            DrivOps is the fast, mobile-first maintenance platform built for production machine repairs, runtime PM schedules, and MRO spare parts—without bloated ERP headaches.
-          </p>
-
-          <div style="display:flex; flex-wrap:wrap; gap:14px; margin-bottom:16px;">
-            <a href="#demo" style="background-color:#F59E0B; color:#0B0D10; font-weight:800; font-size:16px; padding:14px 26px; border-radius:6px; text-decoration:none; box-shadow:0 4px 14px rgba(245,158,11,0.35);">
-              Schedule a 15-Minute Demo
-            </a>
-            <a href="#shop-floor" style="background-color:#151921; color:#FFFFFF; border:1px solid #4B5563; font-weight:700; font-size:16px; padding:14px 26px; border-radius:6px; text-decoration:none;">
-              See How QR Dispatch Works
-            </a>
-          </div>
-
-          <p style="margin:0; font-size:13px; color:#D1D5DB;">
-            Deploys in days &bull; Works offline in plant dead zones &bull; Unlimited operator QR scans
-          </p>
+  <!-- HERO SECTION WITH YOUR DIAMOND PLATE IMAGE -->
+  <div style="background-image:linear-gradient(rgba(11, 13, 16, 0.58), rgba(11, 13, 16, 0.85)), url('diamond-plate.jpg'); background-size:cover; background-position:center; background-repeat:no-repeat; border-bottom:1px solid #2B3342; padding:72px 24px;">
+    <div style="max-width:1160px; margin:0 auto; display:flex; flex-wrap:wrap; gap:40px; align-items:center; justify-content:space-between;">
+      
+      <!-- Left Hero Copy -->
+      <div style="flex:1 1 520px;">
+        <div style="display:inline-block; background-color:rgba(21, 25, 33, 0.9); border:1px solid #4B5563; color:#F59E0B; font-size:12px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; padding:6px 12px; border-radius:4px; margin-bottom:20px;">
+          &#9679; Built for Manufacturing &amp; Plant Floors
         </div>
 
-        <!-- Right Live Production Line UI Card -->
-        <div style="flex:1 1 420px; background-color:#151921; border:1px solid #374151; border-radius:12px; overflow:hidden; box-shadow:0 20px 45px rgba(0,0,0,0.85);">
-          
-          <!-- Window Top Bar -->
-          <div style="background-color:#080A0D; padding:12px 16px; border-bottom:1px solid #2B3342; display:flex; justify-content:space-between; align-items:center; font-family:monospace; font-size:12px; color:#9CA3AF;">
-            <span>&#128308; &#128993; &#128994; &nbsp; PLANT-02 // LINE B DISPATCH</span>
-            <span style="color:#10B981; background-color:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.4); padding:2px 8px; border-radius:4px; font-weight:700;">LIVE SYNC</span>
+        <h1 style="margin:0 0 20px 0; font-size:44px; line-height:1.15; font-weight:800; color:#FFFFFF; text-shadow:0 2px 12px rgba(0,0,0,0.9);">
+          Keep Production Moving. <span style="color:#F59E0B;">Cut Machine Downtime</span> in Half.
+        </h1>
+
+        <p style="margin:0 0 28px 0; font-size:18px; color:#E5E7EB; max-width:560px; text-shadow:0 1px 8px rgba(0,0,0,0.95);">
+          DrivOps is the fast, mobile-first maintenance platform built for production machine repairs, runtime PM schedules, and MRO spare parts—without bloated ERP headaches.
+        </p>
+
+        <div style="display:flex; flex-wrap:wrap; gap:14px; margin-bottom:16px;">
+          <a href="#demo" style="background-color:#F59E0B; color:#0B0D10; font-weight:800; font-size:16px; padding:14px 26px; border-radius:6px; text-decoration:none; box-shadow:0 4px 14px rgba(245,158,11,0.35);">
+            Schedule a 15-Minute Demo
+          </a>
+          <a href="#shop-floor" style="background-color:rgba(21, 25, 33, 0.92); color:#FFFFFF; border:1px solid #4B5563; font-weight:700; font-size:16px; padding:14px 26px; border-radius:6px; text-decoration:none;">
+            See How QR Dispatch Works
+          </a>
+        </div>
+
+        <p style="margin:0; font-size:13px; color:#D1D5DB; text-shadow:0 1px 4px rgba(0,0,0,0.9);">
+          Deploys in days &bull; Works offline in plant dead zones &bull; Unlimited operator QR scans
+        </p>
+      </div>
+
+      <!-- Right Live Production Line UI Card -->
+      <div style="flex:1 1 420px; background-color:#151921; border:1px solid #374151; border-radius:12px; overflow:hidden; box-shadow:0 20px 45px rgba(0,0,0,0.85);">
+        
+        <!-- Window Top Bar -->
+        <div style="background-color:#080A0D; padding:12px 16px; border-bottom:1px solid #2B3342; display:flex; justify-content:space-between; align-items:center; font-family:monospace; font-size:12px; color:#9CA3AF;">
+          <span>&#128308; &#128993; &#128994; &nbsp; PLANT-02 // LINE B DISPATCH</span>
+          <span style="color:#10B981; background-color:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.4); padding:2px 8px; border-radius:4px; font-weight:700;">LIVE SYNC</span>
+        </div>
+
+        <div style="padding:20px;">
+          <!-- Priority 1 Breakdown Alert -->
+          <div style="background-color:#2A1215; border:1px solid #EF4444; border-radius:8px; padding:16px; margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:800; color:#F87171; text-transform:uppercase; margin-bottom:6px;">
+              <span>&#9888; Line Stop &bull; Priority 1</span>
+              <span>WO #4819</span>
+            </div>
+            <div style="font-size:16px; font-weight:700; color:#FFFFFF; margin-bottom:4px;">
+              CNC Milling Center #04 — Spindle Fault
+            </div>
+            <div style="font-size:12px; color:#D1D5DB; margin-bottom:12px;">
+              Flagged via QR Scan by Operator M. Vance &bull; 2m ago
+            </div>
+            <div style="border-top:1px solid rgba(239,68,68,0.3); padding-top:10px; display:flex; justify-content:space-between; font-size:12px;">
+              <span style="color:#D1D5DB;">Tech: <strong style="color:#FFFFFF;">J. Kowalski</strong></span>
+              <span style="color:#F59E0B; font-weight:700;">Reserved: Bearing #6208</span>
+            </div>
           </div>
 
-          <div style="padding:20px;">
-            <!-- Priority 1 Breakdown Alert -->
-            <div style="background-color:#2A1215; border:1px solid #EF4444; border-radius:8px; padding:16px; margin-bottom:14px;">
-              <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:800; color:#F87171; text-transform:uppercase; margin-bottom:6px;">
-                <span>&#9888; Line Stop &bull; Priority 1</span>
-                <span>WO #4819</span>
-              </div>
-              <div style="font-size:16px; font-weight:700; color:#FFFFFF; margin-bottom:4px;">
-                CNC Milling Center #04 — Spindle Fault
-              </div>
-              <div style="font-size:12px; color:#D1D5DB; margin-bottom:12px;">
-                Flagged via QR Scan by Operator M. Vance &bull; 2m ago
-              </div>
-              <div style="border-top:1px solid rgba(239,68,68,0.3); padding-top:10px; display:flex; justify-content:space-between; font-size:12px;">
-                <span style="color:#D1D5DB;">Tech: <strong style="color:#FFFFFF;">J. Kowalski</strong></span>
-                <span style="color:#F59E0B; font-weight:700;">Reserved: Bearing #6208</span>
-              </div>
+          <!-- Running Machine 1 -->
+          <div style="background-color:#0B0D10; border:1px solid #2B3342; border-radius:8px; padding:12px 14px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-size:14px; font-weight:700; color:#FFFFFF;">Hydraulic Press #02</div>
+              <div style="font-size:12px; color:#9CA3AF;">Next PM in 142 runtime hrs</div>
             </div>
+            <span style="font-size:11px; font-weight:800; color:#10B981; background-color:rgba(16,185,129,0.15); padding:4px 10px; border-radius:4px;">RUNNING</span>
+          </div>
 
-            <!-- Running Machine 1 -->
-            <div style="background-color:#0B0D10; border:1px solid #2B3342; border-radius:8px; padding:12px 14px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
-              <div>
-                <div style="font-size:14px; font-weight:700; color:#FFFFFF;">Hydraulic Press #02</div>
-                <div style="font-size:12px; color:#9CA3AF;">Next PM in 142 runtime hrs</div>
-              </div>
-              <span style="font-size:11px; font-weight:800; color:#10B981; background-color:rgba(16,185,129,0.15); padding:4px 10px; border-radius:4px;">RUNNING</span>
+          <!-- Running Machine 2 -->
+          <div style="background-color:#0B0D10; border:1px solid #2B3342; border-radius:8px; padding:12px 14px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-size:14px; font-weight:700; color:#FFFFFF;">Packaging Conveyor Line B</div>
+              <div style="font-size:12px; color:#9CA3AF;">Photo-eye sensor replaced &bull; Shift 1</div>
             </div>
+            <span style="font-size:11px; font-weight:800; color:#10B981; background-color:rgba(16,185,129,0.15); padding:4px 10px; border-radius:4px;">RUNNING</span>
+          </div>
 
-            <!-- Running Machine 2 -->
-            <div style="background-color:#0B0D10; border:1px solid #2B3342; border-radius:8px; padding:12px 14px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
-              <div>
-                <div style="font-size:14px; font-weight:700; color:#FFFFFF;">Packaging Conveyor Line B</div>
-                <div style="font-size:12px; color:#9CA3AF;">Photo-eye sensor replaced &bull; Shift 1</div>
-              </div>
-              <span style="font-size:11px; font-weight:800; color:#10B981; background-color:rgba(16,185,129,0.15); padding:4px 10px; border-radius:4px;">RUNNING</span>
+          <!-- PM Active Machine -->
+          <div style="background-color:#0B0D10; border:1px solid #2B3342; border-radius:8px; padding:12px 14px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-size:14px; font-weight:700; color:#FFFFFF;">Injection Molder #07</div>
+              <div style="font-size:12px; color:#F59E0B;">LOTO Checklist Verified &bull; Scheduled PM</div>
             </div>
+            <span style="font-size:11px; font-weight:800; color:#F59E0B; background-color:rgba(245,158,11,0.15); padding:4px 10px; border-radius:4px;">PM ACTIVE</span>
+          </div>
+        </div>
+      </div>
 
-            <!-- PM Active Machine -->
-            <div style="background-color:#0B0D10; border:1px solid #2B3342; border-radius:8px; padding:12px 14px; display:flex; justify-content:space-between; align-items:center;">
-              <div>
+    </div>
+  </div>
+
+  <!-- METRICS BAR -->
+  <div id="metrics" style="background-color:#151921; border-bottom:1px solid #2B3342; padding:40px 24px;">
+    <div style="max-width:1160px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-around; gap:24px; text-align:center;">
+      <div>
+        <div style="font-size:34px; font-weight:800; color:#F59E0B;">38% Faster</div>
+        <div style="font-size:14px; color:#D1D5DB;">Average reduction in Mean Time to Repair (MTTR)</div>
+      </div>
+      <div>
+        <div style="font-size:34px; font-weight:800; color:#FFFFFF;">&lt; 30 Seconds</div>
+        <div style="font-size:14px; color:#D1D5DB;">From operator machine QR scan to tech dispatch</div>
+      </div>
+      <div>
+        <div style="font-size:34px; font-weight:800; color:#F59E0B;">99.4%</div>
+        <div style="font-size:14px; color:#D1D5DB;">Critical spare parts accuracy across MRO cribs</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6 CORE MODULES -->
+  <div id="modules" style="padding:72px 24px; max-width:1160px; margin:0 auto;">
+    <div style="font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:1.5px; color:#F59E0B; margin-bottom:8px;">
+      Core Platform Modules
+    </div>
+    <h2 style="margin:0 0 12px 0; font-size:34px; font-weight:800; color:#FFFFFF;">
