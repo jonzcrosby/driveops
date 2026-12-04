@@ -43,7 +43,7 @@
     .icon-dock {
       flex: 0 0 auto;
       background-color: #0B0D10;
-      padding: 22px 24px 28px 24px;
+      padding: 24px 24px 30px 24px;
     }
 
     .icon-grid {
@@ -65,6 +65,69 @@
       .icon-grid {
         grid-template-columns: repeat(2, 1fr);
       }
+    }
+
+    /* Revolving Tile Classes */
+    .flip-tile {
+      perspective: 1000px;
+      height: 115px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s;
+      transform-style: preserve-3d;
+    }
+
+    .flip-tile:hover .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front,
+    .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    .tile-icon {
+      margin-bottom: 8px;
+    }
+
+    .tile-label {
+      font-size: 14px;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: 0.4px;
+    }
+
+    .tile-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: #9CA3AF;
+      margin-bottom: 8px;
+    }
+
+    .tile-btn {
+      background-color: #F59E0B;
+      color: #0B0D10;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 6px;
     }
 
     .active-icon {
@@ -143,39 +206,43 @@
       <div class="icon-grid">
 
         <!-- ITEM 1: RAPID DISPATCH -->
-        <div id="tile-0" style="perspective:1000px; height:115px; cursor:pointer;" onmouseenter="this.firstElementChild.style.transform='rotateY(180deg)'" onmouseleave="this.firstElementChild.style.transform='rotateY(0deg)'" onclick="loadModule('Rapid Dispatch â€” Work Orders & QR', 'https://sharepoint.com', 0)">
-          <div style="position:relative; width:100%; height:100%; transition:transform 0.55s; transform-style:preserve-3d;">
-            <div style="position:absolute; inset:0; backface-visibility:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
-              <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:8px;">
+        <div id="tile-0" class="flip-tile" onclick="loadModule('Rapid Dispatch â€” Work Orders & QR', 'https://sharepoint.com', 0)">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <svg class="tile-icon" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
               </svg>
-              <span style="font-size:14px; font-weight:800; color:#FFFFFF; letter-spacing:0.4px;">Rapid Dispatch</span>
+              <span class="tile-label">Rapid Dispatch</span>
             </div>
-            <div style="position:absolute; inset:0; backface-visibility:hidden; transform:rotateY(180deg); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
-              <span style="font-size:11px; font-weight:600; color:#9CA3AF; margin-bottom:8px;">Work Orders &amp; QR</span>
-              <span style="background-color:#F59E0B; color:#0B0D10; font-size:12px; font-weight:800; padding:7px 14px; border-radius:6px;">Open List &rarr;</span>
+            <div class="flip-back">
+              <span class="tile-sub">Work Orders &amp; QR</span>
+              <span class="tile-btn">Open List &rarr;</span>
             </div>
           </div>
         </div>
 
         <!-- ITEM 2: ASSET TREE -->
-        <div id="tile-1" style="perspective:1000px; height:115px; cursor:pointer;" onmouseenter="this.firstElementChild.style.transform='rotateY(180deg)'" onmouseleave="this.firstElementChild.style.transform='rotateY(0deg)'" onclick="loadModule('Asset Tree â€” Machines & Manuals', 'https://sharepoint.com', 1)">
-          <div style="position:relative; width:100%; height:100%; transition:transform 0.55s; transform-style:preserve-3d;">
-            <div style="position:absolute; inset:0; backface-visibility:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
-              <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:8px;">
+        <div id="tile-1" class="flip-tile" onclick="loadModule('Asset Tree â€” Machines & Manuals', 'https://sharepoint.com', 1)">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <svg class="tile-icon" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="3" width="7" height="7"></rect>
                 <rect x="14" y="3" width="7" height="7"></rect>
                 <rect x="14" y="14" width="7" height="7"></rect>
                 <rect x="3" y="14" width="7" height="7"></rect>
               </svg>
-              <span style="font-size:14px; font-weight:800; color:#FFFFFF; letter-spacing:0.4px;">Asset Tree</span>
+              <span class="tile-label">Asset Tree</span>
             </div>
-            <div style="position:absolute; inset:0; backface-visibility:hidden; transform:rotateY(180deg); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
-              <span style="font-size:11px; font-weight:600; color:#9CA3AF; margin-bottom:8px;">Machines &amp; Manuals</span>
-              <span style="background-color:#F59E0B; color:#0B0D10; font-size:12px; font-weight:800; padding:7px 14px; border-radius:6px;">Open Assets &rarr;</span>
+            <div class="flip-back">
+              <span class="tile-sub">Machines &amp; Manuals</span>
+              <span class="tile-btn">Open Assets &rarr;</span>
             </div>
           </div>
         </div>
 
         <!-- ITEM 3: METER PMS -->
+        <div id="tile-2" class="flip-tile" onclick="loadModule('Meter PMs â€” Runtime Schedules', 'https://sharepoint.com', 2)">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <svg class="tile-icon" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 
