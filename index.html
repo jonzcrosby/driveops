@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -106,6 +106,22 @@
       border-radius: 6px;
     }
   </style>
+  <script>
+    function openFrame(e, title, url) {
+      if (window.location.hostname.indexOf('sharepoint.com') === -1) {
+        e.preventDefault();
+        window.open(url, '_blank');
+        return;
+      }
+      document.getElementById('frameTitle').textContent = title;
+      document.getElementById('popoutLink').href = url;
+      document.getElementById('frameBox').style.display = 'flex';
+    }
+    function closeFrame() {
+      document.getElementById('frameBox').style.display = 'none';
+      document.getElementById('middleFrame').src = 'about:blank';
+    }
+  </script>
 </head>
 <body>
   <div class="app-shell">
@@ -121,11 +137,11 @@
           </svg>
           <span style="font-size:22px; font-weight:800; letter-spacing:1.5px; color:#FFFFFF;">DRIV<span style="color:#F59E0B;">OPS</span></span>
         </a>
-        <a href="https://parkercorp.sharepoint.com/sites/FSCOtsegoMaintenance_b4c567/SitePages/Home.aspx" target="middleFrame" onclick="openFrame('Otsego Maintenance Home', this.href)" style="font-size:14px; font-weight:600; color:#FFFFFF; text-decoration:none;">About</a>
+        <a href="https://sharepoint.com" target="middleFrame" onclick="openFrame(event, 'Otsego Maintenance Home', this.href)" style="font-size:14px; font-weight:600; color:#FFFFFF; text-decoration:none;">About</a>
       </div>
     </div>
 
-    <!-- 2. MIDDLE DIAMOND-PLATE SCREEN WITH EMBEDDED SHAREPOINT FRAME -->
+    <!-- 2. MIDDLE DIAMOND-PLATE SCREEN -->
     <div class="diamond-stage">
       <div id="frameBox" class="frame-box">
         <div class="frame-bar">
@@ -139,11 +155,11 @@
       </div>
     </div>
 
-    <!-- 3. LOWER DARK STRIP WITH ALL 6 PURE-HTML REVOLVING ICONS -->
+    <!-- 3. LOWER DARK STRIP WITH ALL 6 REVOLVING ICONS -->
     <div class="icon-dock">
       <div class="icon-grid">
 
-        <a class="tile" target="middleFrame" onclick="openFrame('Rapid Dispatch â€” Work Orders', this.href)" href="https://parkercorp.sharepoint.com/sites/FSCOtsegoMaintenance_b4c567/SitePages/Home.aspx">
+        <a class="tile" target="middleFrame" onclick="openFrame(event, 'Rapid Dispatch â€” Work Orders', this.href)" href="https://sharepoint.com">
           <div class="inner">
             <div class="front">
               <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
@@ -156,7 +172,7 @@
           </div>
         </a>
 
-        <a class="tile" target="middleFrame" onclick="openFrame('Asset Tree â€” Machines & Manuals', this.href)" href="https://parkercorp.sharepoint.com/sites/FSCOtsegoMaintenance_b4c567/SitePages/Home.aspx">
+        <a class="tile" target="middleFrame" onclick="openFrame(event, 'Asset Tree â€” Machines & Manuals', this.href)" href="https://sharepoint.com">
           <div class="inner">
             <div class="front">
               <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
@@ -169,7 +185,7 @@
           </div>
         </a>
 
-        <a class="tile" target="middleFrame" onclick="openFrame('Meter PMs â€” Runtime Schedules', this.href)" href="https://parkercorp.sharepoint.com/sites/FSCOtsegoMaintenance_b4c567/SitePages/Home.aspx">
+        <a class="tile" target="middleFrame" onclick="openFrame(event, 'Meter PMs â€” Runtime Schedules', this.href)" href="https://sharepoint.com">
           <div class="inner">
             <div class="front">
               <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -182,7 +198,7 @@
           </div>
         </a>
 
-        <a class="tile" target="middleFrame" onclick="openFrame('MRO Parts â€” Spare Parts Crib', this.href)" href="https://parkercorp.sharepoint.com/sites/FSCOtsegoMaintenance_b4c567/SitePages/Home.aspx">
+        <a class="tile" target="middleFrame" onclick="openFrame(event, 'MRO Parts â€” Spare Parts Crib', this.href)" href="https://sharepoint.com">
           <div class="inner">
             <div class="front">
               <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
@@ -195,7 +211,7 @@
           </div>
         </a>
 
-        <a class="tile" target="middleFrame" onclick="openFrame('Safety & LOTO â€” Lockout Procedures', this.href)" href="https://parkercorp.sharepoint.com/sites/FSCOtsegoMaintenance_b4c567/SitePages/Home.aspx">
+        <a class="tile" target="middleFrame" onclick="openFrame(event, 'Safety & LOTO â€” Lockout Procedures', this.href)" href="https://sharepoint.com">
           <div class="inner">
             <div class="front">
               <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
@@ -208,11 +224,4 @@
           </div>
         </a>
 
-        <a class="tile" target="middleFrame" onclick="openFrame('Otsego Maintenance Home & KPIs', this.href)" href="https://parkercorp.sharepoint.com/sites/FSCOtsegoMaintenance_b4c567/SitePages/Home.aspx">
-          <div class="inner">
-            <div class="front">
-              <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-              <span class="lbl">Uptime KPIs</span>
-            </div>
-            <div class="back">
-              <span class="sub">Site Home &amp; Logs</span>
+
