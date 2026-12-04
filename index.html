@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -13,7 +13,6 @@
       background-color: #0B0D10;
       color: #F3F4F6;
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      overflow-x: hidden;
     }
     .app-shell {
       display: flex;
@@ -45,20 +44,25 @@
       display: grid;
       grid-template-columns: repeat(6, 1fr);
       gap: 16px;
-      align-items: center;
     }
     @media (max-width: 960px) { .icon-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 540px) { .icon-grid { grid-template-columns: repeat(2, 1fr); } }
-    .flip-tile { perspective: 1000px; height: 115px; cursor: pointer; }
-    .flip-inner {
+    .tile {
+      display: block;
+      text-decoration: none;
+      perspective: 1000px;
+      height: 115px;
+      cursor: pointer;
+    }
+    .inner {
       position: relative;
       width: 100%;
       height: 100%;
       transition: transform 0.55s;
       transform-style: preserve-3d;
     }
-    .flip-tile:hover .flip-inner { transform: rotateY(180deg); }
-    .flip-front, .flip-back {
+    .tile:hover .inner { transform: rotateY(180deg); }
+    .front, .back {
       position: absolute;
       inset: 0;
       backface-visibility: hidden;
@@ -69,11 +73,10 @@
       justify-content: center;
       text-align: center;
     }
-    .flip-back { transform: rotateY(180deg); }
-    .tile-icon { margin-bottom: 8px; }
-    .tile-label { font-size: 14px; font-weight: 800; color: #FFFFFF; letter-spacing: 0.4px; }
-    .tile-sub { font-size: 11px; font-weight: 600; color: #9CA3AF; margin-bottom: 8px; }
-    .tile-btn {
+    .back { transform: rotateY(180deg); }
+    .lbl { font-size: 14px; font-weight: 800; color: #FFFFFF; margin-top: 8px; }
+    .sub { font-size: 11px; font-weight: 600; color: #9CA3AF; margin-bottom: 8px; }
+    .btn {
       background-color: #F59E0B;
       color: #0B0D10;
       font-size: 12px;
@@ -81,122 +84,114 @@
       padding: 7px 14px;
       border-radius: 6px;
     }
-    .active-icon { outline: 2px solid #F59E0B; outline-offset: 6px; border-radius: 10px; }
   </style>
 </head>
 <body>
-
   <div class="app-shell">
 
-    <!-- 1. TOP NAVIGATION BAR -->
+    <!-- 1. TOP NAV -->
     <div style="background-color:#0B0D10; border-bottom:1px solid #2B3342; padding:14px 24px;">
       <div style="max-width:1220px; margin:0 auto; display:flex; align-items:center; justify-content:space-between;">
-        <a href="javascript:void(0)" onclick="closeModuleView()" style="display:flex; align-items:center; gap:12px; text-decoration:none;">
+        <a href="index.html" style="display:flex; align-items:center; gap:12px; text-decoration:none;">
           <svg width="40" height="40" viewBox="0 0 64 64">
             <polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="#181D26" stroke="#F59E0B" stroke-width="3.5"/>
-            <ellipse cx="22" cy="22" rx="5" ry="1.8" transform="rotate(45 22 22)" fill="#9CA3AF"/>
-            <ellipse cx="42" cy="22" rx="5" ry="1.8" transform="rotate(-45 42 22)" fill="#9CA3AF"/>
-            <ellipse cx="22" cy="42" rx="5" ry="1.8" transform="rotate(-45 22 42)" fill="#9CA3AF"/>
-            <ellipse cx="42" cy="42" rx="5" ry="1.8" transform="rotate(45 42 42)" fill="#9CA3AF"/>
             <circle cx="32" cy="32" r="10" fill="#0B0D10" stroke="#FFFFFF" stroke-width="3"/>
             <path d="M32 15 V21 M32 43 V49 M15 32 H21 M43 32 H49" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
           </svg>
-          <span style="font-size:22px; font-weight:800; letter-spacing:1.5px; color:#FFFFFF;">
-            DRIV<span style="color:#F59E0B;">OPS</span>
-          </span>
+          <span style="font-size:22px; font-weight:800; letter-spacing:1.5px; color:#FFFFFF;">DRIV<span style="color:#F59E0B;">OPS</span></span>
         </a>
-        <a href="javascript:void(0)" onclick="openAboutOverlay()" style="font-size:14px; font-weight:600; color:#FFFFFF; text-decoration:none;">About</a>
+        <a href="https://sharepoint.com" style="font-size:14px; font-weight:600; color:#FFFFFF; text-decoration:none;">About</a>
       </div>
     </div>
 
     <!-- 2. MIDDLE DIAMOND-PLATE SCREEN -->
-    <div class="diamond-stage">
-      <div id="frameWrapper" style="display:none; flex:1 1 auto; flex-direction:column; margin:18px auto; width:calc(100% - 48px); max-width:1220px; background-color:#151921; border:1px solid #374151; border-radius:10px; overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,0.85);">
-        <div style="background-color:#080A0D; padding:10px 16px; border-bottom:1px solid #2B3342; display:flex; align-items:center; justify-content:space-between;">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <span style="display:inline-block; width:9px; height:9px; border-radius:50%; background-color:#F59E0B;"></span>
-            <strong id="frameTitle" style="font-size:14px; color:#FFFFFF; letter-spacing:0.5px;">Module View</strong>
-          </div>
-          <div style="display:flex; align-items:center; gap:12px;">
-            <a id="externalOpenBtn" href="#" target="_blank" style="font-size:12px; font-weight:700; color:#F59E0B; text-decoration:none;">Open in New Tab &#8599;</a>
-            <button type="button" onclick="closeModuleView()" style="background-color:#1F2937; color:#FFFFFF; border:1px solid #4B5563; font-size:12px; font-weight:700; padding:5px 12px; border-radius:5px; cursor:pointer;">&#10005; Close</button>
-          </div>
-        </div>
-        <iframe id="moduleFrame" src="about:blank" style="width:100%; flex:1 1 auto; min-height:360px; border:none; background-color:#FFFFFF;"></iframe>
-      </div>
+    <div class="diamond-stage"></div>
 
-      <div id="aboutOverlay" style="display:none; margin:auto; max-width:680px; width:calc(100% - 48px); background-color:rgba(11, 13, 16, 0.92); border:1px solid #374151; border-radius:12px; padding:32px; box-shadow:0 20px 50px rgba(0,0,0,0.9);">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-          <span style="font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:1.5px; color:#F59E0B;">About DrivOps // Otsego Maintenance</span>
-          <button type="button" onclick="closeModuleView()" style="background:none; border:1px solid #4B5563; color:#FFFFFF; border-radius:5px; padding:4px 10px; font-size:12px; cursor:pointer;">&#10005; Close</button>
-        </div>
-        <h2 style="margin:0 0 12px 0; font-size:26px; color:#FFFFFF;">Industrial Maintenance &amp; Machine Repair Hub</h2>
-        <p style="margin:0; font-size:14px; color:#D1D5DB;">
-          Select any of the 6 modules below to jump directly into your Otsego Maintenance SharePoint Lists, machine asset trees, preventive maintenance schedules, or MRO spare parts crib.
-        </p>
-      </div>
-    </div>
-
-    <!-- 3. LOWER DARK STRIP (AUTO-POPULATED WITH ALL 6 REVOLVING ICONS) -->
+    <!-- 3. LOWER DARK STRIP WITH ALL 6 PURE-HTML REVOLVING ICONS -->
     <div class="icon-dock">
-      <div id="iconGrid" class="icon-grid"></div>
+      <div class="icon-grid">
+
+        <a class="tile" href="https://sharepoint.com">
+          <div class="inner">
+            <div class="front">
+              <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span class="lbl">Rapid Dispatch</span>
+            </div>
+            <div class="back">
+              <span class="sub">Work Orders &amp; QR</span>
+              <span class="btn">Open List &rarr;</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="tile" href="https://sharepoint.com">
+          <div class="inner">
+            <div class="front">
+              <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              <span class="lbl">Asset Tree</span>
+            </div>
+            <div class="back">
+              <span class="sub">Machines &amp; Manuals</span>
+              <span class="btn">Open Assets &rarr;</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="tile" href="https://sharepoint.com">
+          <div class="inner">
+            <div class="front">
+              <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span class="lbl">Meter PMs</span>
+            </div>
+            <div class="back">
+              <span class="sub">Runtime Schedules</span>
+              <span class="btn">View PMs &rarr;</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="tile" href="https://sharepoint.com">
+          <div class="inner">
+            <div class="front">
+              <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              <span class="lbl">MRO Parts</span>
+            </div>
+            <div class="back">
+              <span class="sub">Spare Parts Crib</span>
+              <span class="btn">Check Stock &rarr;</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="tile" href="https://sharepoint.com">
+          <div class="inner">
+            <div class="front">
+              <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              <span class="lbl">Safety &amp; LOTO</span>
+            </div>
+            <div class="back">
+              <span class="sub">Lockout Procedures</span>
+              <span class="btn">Open LOTO &rarr;</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="tile" href="https://sharepoint.com">
+          <div class="inner">
+            <div class="front">
+              <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <span class="lbl">Uptime KPIs</span>
+            </div>
+            <div class="back">
+              <span class="sub">Site Home &amp; Logs</span>
+              <span class="btn">Open Site &rarr;</span>
+            </div>
+          </div>
+        </a>
+
+      </div>
     </div>
 
   </div>
-
-  <script>
-    var modules = [
-      {
-        label: "Rapid Dispatch",
-        sub: "Work Orders & QR",
-        btn: "Open List \u2192",
-        url: "https://sharepoint.com",
-        svg: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>'
-      },
-      {
-        label: "Asset Tree",
-        sub: "Machines & Manuals",
-        btn: "Open Assets \u2192",
-        url: "https://sharepoint.com",
-        svg: '<rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect>'
-      },
-      {
-        label: "Meter PMs",
-        sub: "Runtime Schedules",
-        btn: "View PMs \u2192",
-        url: "https://sharepoint.com",
-        svg: '<circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline>'
-      },
-      {
-        label: "MRO Parts",
-        sub: "Spare Parts Crib",
-        btn: "Check Stock \u2192",
-        url: "https://sharepoint.com",
-        svg: '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line>'
-      },
-      {
-        label: "Safety & LOTO",
-        sub: "Lockout Procedures",
-        btn: "Open LOTO \u2192",
-        url: "https://sharepoint.com",
-        svg: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline>'
-      },
-      {
-        label: "Uptime KPIs",
-        sub: "Site Home & Logs",
-        btn: "Open Site \u2192",
-        url: "https://sharepoint.com",
-        svg: '<line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line>'
-      }
-    ];
-
-    var grid = document.getElementById("iconGrid");
-    modules.forEach(function(m, idx) {
-      var tile = document.createElement("div");
-      tile.id = "tile-" + idx;
-      tile.className = "flip-tile";
-      tile.onclick = function() { loadModule(m.label + " â€” " + m.sub, m.url, idx); };
-      tile.innerHTML =
-        '<div class="flip-inner">' +
-          '<div class="flip-front">' +
-
+</body>
+</html>
