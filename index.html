@@ -106,16 +106,10 @@
       border-radius: 6px;
     }
   </style>
-    <script>
-    function openFrame(e, title, url) {
-      var isTeamsOrSP = (window.self !== window.top) || (window.location.hostname.indexOf('sharepoint.com') !== -1);
-      if (!isTeamsOrSP) {
-        e.preventDefault();
-        window.open(url, '_blank');
-        return;
-      }
+      <script>
+    function openFrame(title, spUrl) {
       document.getElementById('frameTitle').textContent = title;
-      document.getElementById('popoutLink').href = url;
+      document.getElementById('spLink').href = spUrl;
       document.getElementById('frameBox').style.display = 'flex';
     }
     function closeFrame() {
@@ -123,6 +117,7 @@
       document.getElementById('middleFrame').src = 'about:blank';
     }
   </script>
+
 
 </head>
 <body>
