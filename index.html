@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -106,7 +106,7 @@
       border-radius: 6px;
     }
   </style>
-      <script>
+    <script>
     function openFrame(title, spUrl) {
       document.getElementById('frameTitle').textContent = title;
       document.getElementById('spLink').href = spUrl;
@@ -117,7 +117,6 @@
       document.getElementById('middleFrame').src = 'about:blank';
     }
   </script>
-
 
 </head>
 <body>
@@ -134,7 +133,7 @@
           </svg>
           <span style="font-size:22px; font-weight:800; letter-spacing:1.5px; color:#FFFFFF;">DRIV<span style="color:#F59E0B;">OPS</span></span>
         </a>
-        <a href="https://sharepoint.com" target="middleFrame" onclick="openFrame(event, 'Otsego Maintenance Home', this.href)" style="font-size:14px; font-weight:600; color:#FFFFFF; text-decoration:none;">About</a>
+        <a href="https://sharepoint.com" target="sharepointTab" style="font-size:14px; font-weight:600; color:#FFFFFF; text-decoration:none;">Otsego SharePoint &#8599;</a>
       </div>
     </div>
 
@@ -142,13 +141,13 @@
     <div class="diamond-stage">
       <div id="frameBox" class="frame-box">
         <div class="frame-bar">
-          <strong id="frameTitle" style="font-size:13px; color:#F59E0B;">SharePoint View</strong>
+          <strong id="frameTitle" style="font-size:13px; color:#F59E0B;">Module View</strong>
           <div style="display:flex; gap:14px; align-items:center;">
-            <a id="popoutLink" href="#" target="_blank" style="font-size:12px; font-weight:700; color:#9CA3AF; text-decoration:none;">Open in Tab &#8599;</a>
+            <a id="spLink" href="https://sharepoint.com" target="sharepointTab" style="background:#F59E0B; color:#0B0D10; font-size:11px; font-weight:800; padding:4px 10px; border-radius:4px; text-decoration:none;">Open Live SharePoint List &#8599;</a>
             <button type="button" onclick="closeFrame()" style="background:#1F2937; color:#FFFFFF; border:1px solid #4B5563; font-size:12px; font-weight:700; padding:4px 10px; border-radius:4px; cursor:pointer;">&#10005; Close</button>
           </div>
         </div>
-        <iframe name="middleFrame" id="middleFrame" src="about:blank" style="width:100%; flex:1 1 auto; border:none; background-color:#FFFFFF;"></iframe>
+        <iframe name="middleFrame" id="middleFrame" src="about:blank" style="width:100%; flex:1 1 auto; border:none; background-color:#11161D;"></iframe>
       </div>
     </div>
 
@@ -156,7 +155,7 @@
     <div class="icon-dock">
       <div class="icon-grid">
 
-        <a class="tile" target="middleFrame" onclick="openFrame(event, 'Rapid Dispatch â€” Work Orders', this.href)" href="https://parkercorp.sharepoint.com/sites/FSCOtsegoMaintenance_b4c567/SitePages/Home.aspx">
+        <a class="tile" target="middleFrame" href="work-orders.html" onclick="openFrame('Rapid Dispatch â€” Work Orders & QR', 'https://sharepoint.com')">
           <div class="inner">
             <div class="front">
               <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
@@ -169,7 +168,7 @@
           </div>
         </a>
 
-        <a class="tile" target="middleFrame" onclick="openFrame(event, 'Asset Tree â€” Machines & Manuals', this.href)" href="https://parkercorp.sharepoint.com/sites/FSCOtsegoMaintenance_b4c567/SitePages/Home.aspx">
+        <a class="tile" target="middleFrame" href="assets.html" onclick="openFrame('Asset Tree â€” Machines & Manuals', 'https://sharepoint.com')">
           <div class="inner">
             <div class="front">
               <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
@@ -182,7 +181,7 @@
           </div>
         </a>
 
-        <a class="tile" target="middleFrame" onclick="openFrame(event, 'Meter PMs â€” Runtime Schedules', this.href)" href="https://parkercorp.sharepoint.com/sites/FSCOtsegoMaintenance_b4c567/SitePages/Home.aspx">
+        <a class="tile" target="middleFrame" href="pms.html" onclick="openFrame('Meter PMs â€” Runtime Schedules', 'https://sharepoint.com')">
           <div class="inner">
             <div class="front">
               <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -195,7 +194,7 @@
           </div>
         </a>
 
-        <a class="tile" target="middleFrame" onclick="openFrame(event, 'MRO Parts â€” Spare Parts Crib', this.href)" href="https://parkercorp.sharepoint.com/sites/FSCOtsegoMaintenance_b4c567/SitePages/Home.aspx">
+        <a class="tile" target="middleFrame" href="parts.html" onclick="openFrame('MRO Parts â€” Spare Parts Crib', 'https://sharepoint.com')">
           <div class="inner">
             <div class="front">
               <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
@@ -208,7 +207,7 @@
           </div>
         </a>
 
-        <a class="tile" target="middleFrame" onclick="openFrame(event, 'Quick Links', this.href)" href="quick-links.html">
+        <a class="tile" target="middleFrame" href="loto.html" onclick="openFrame('Safety & LOTO â€” Lockout Procedures', 'https://sharepoint.com')">
           <div class="inner">
             <div class="front">
               <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
@@ -220,5 +219,4 @@
             </div>
           </div>
         </a>
-
 
