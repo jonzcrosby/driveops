@@ -126,7 +126,7 @@
     <tbody id="issuesBody"></tbody>
   </table>
 
-    <script>
+     <script>
     var REPO = "jonzcrosby/drivops";
 
     async function loadIssues() {
@@ -136,7 +136,7 @@
 
       statusMsg.textContent = "Fetching issues from GitHub...";
       try {
-                var apiUrl = ["https://", "https://github.com", "/repos/", REPO, "/issues?state=", state, "&per_page=100"].join("");
+        var apiUrl = ["https://", "https://github.com", "/repos/", REPO, "/issues?state=", state, "&per_page=100"].join("");
         var res = await fetch(apiUrl);
         if (!res.ok) throw new Error("GitHub API returned HTTP " + res.status);
         var data = await res.json();
@@ -188,6 +188,7 @@
 
     loadIssues();
   </script>
+
 
 
 </body>
