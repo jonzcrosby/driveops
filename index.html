@@ -114,7 +114,7 @@
       border-radius: 6px;
     }
   </style>
-        <script>
+          <script>
     function openFrame(title, spUrl) {
       document.getElementById('frameTitle').textContent = title;
       var spBtn = document.getElementById('spLink');
@@ -125,12 +125,15 @@
         spBtn.style.display = 'none';
       }
       document.getElementById('frameBox').style.display = 'flex';
+      document.getElementById('iconDock').style.display = 'none';
     }
     function closeFrame() {
       document.getElementById('frameBox').style.display = 'none';
       document.getElementById('middleFrame').src = 'about:blank';
+      document.getElementById('iconDock').style.display = 'block';
     }
   </script>
+
 
 
 
@@ -172,8 +175,10 @@
       </div>
     </div>
 
+       
         <!-- 3. LOWER DARK STRIP WITH ALL 6 REVOLVING ICONS -->
-    <div class="icon-dock">
+    <div id="iconDock" class="icon-dock">
+
       <div class="icon-grid">
 
         <a class="tile" target="middleFrame" href="work-orders.html" onclick="openFrame('Rapid Dispatch &mdash; Work Orders &amp; QR', 'https://sharepoint.com')">
