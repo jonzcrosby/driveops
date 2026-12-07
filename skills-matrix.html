@@ -83,3 +83,77 @@
         <div class="pill active" onclick="setStatusFilter('ALL',this)">All Skills (274)</div>
         <div class="pill" onclick="setStatusFilter('NEEDED',this)">Training Needed (Lvl 0–1)</div>
         <div class="pill" onclick="setStatusFilter('UNASSESSED',this)">Lvl 0 (Zero Exp)</div>
+        <div class="pill" onclick="setStatusFilter('IN_PROGRESS',this)">Lvl 1 (Some Exp)</div>
+        <div class="pill" onclick="setStatusFilter('MASTERED',this)">Mastered (Lvl 2+)</div>
+      </div>
+      <div class="bulk-actions">
+        <span>Bulk Score Filtered:</span>
+        <button onclick="bulkScoreFiltered(2)">Set Filtered -&gt; Lvl 2</button>
+        <button onclick="bulkScoreFiltered(3)">Set Filtered -&gt; Lvl 3</button>
+        <button onclick="bulkScoreFiltered(0)">Clear Filtered -&gt; 0</button>
+      </div>
+    </div>
+    <div class="table-container">
+      <table>
+        <thead><tr><th style="width:50px">ID</th><th style="width:185px">Asset / Equipment</th><th style="width:180px">Discipline</th><th>Specific Competency / Task</th><th style="width:160px">Assessment (0–3)</th><th style="width:125px">Training Status</th></tr></thead>
+        <tbody id="skillsTableBody"></tbody>
+      </table>
+    </div>
+    <div class="legend">
+      <span><b>0 = Zero Experience</b> (Training Needed)</span>
+      <span><b>1 = Some Experience</b> (Low-risk PMs; needs check-ins)</span>
+      <span><b>2 = Mastered</b> (Independent repair &amp; training)</span>
+      <span><b>3 = SME</b> (Full mastery &amp; trains all levels)</span>
+    </div>
+  </main>
+</div>
+<script>
+const EMPLOYEES=[
+  {id:1,shift:"1",clock:"11477",first:"EZEKIEL",last:"DAVIES",dept:"E104",supervisor:"626071"},
+  {id:2,shift:"1",clock:"24869",first:"JUSTIN",last:"DUNITHAN",dept:"E104",supervisor:"626071"},
+  {id:3,shift:"1",clock:"31819",first:"RUPERT",last:"MCDONALD",dept:"E104",supervisor:"626071"},
+  {id:4,shift:"1",clock:"10599",first:"RUSTY",last:"SCHMIDT",dept:"E104",supervisor:"626071"},
+  {id:5,shift:"1",clock:"11259",first:"BRANDON",last:"TRIPP",dept:"E104",supervisor:"626071"},
+  {id:6,shift:"1",clock:"66376",first:"KEAWE",last:"VEA",dept:"E104",supervisor:"626071"},
+  {id:7,shift:"1",clock:"10397",first:"J-VES",last:"VEA",dept:"E104",supervisor:"626071"},
+  {id:8,shift:"1",clock:"10507",first:"BRYNN",last:"BAPTISTE",dept:"E104",supervisor:"626071"},
+  {id:9,shift:"2",clock:"22654",first:"SEGUNDO WALTER",last:"CUEVA",dept:"E104",supervisor:"626071"},
+  {id:10,shift:"2",clock:"11607",first:"THOMAS",last:"DEGRAW",dept:"E104",supervisor:"626071"},
+  {id:11,shift:"2",clock:"22452",first:"GARTH",last:"RYAN",dept:"E104",supervisor:"626071"},
+  {id:12,shift:"3",clock:"22838",first:"TROY",last:"ATKINSON",dept:"E104",supervisor:"626071"},
+  {id:13,shift:"3",clock:"69979",first:"CHAD",last:"BIESBROCK",dept:"E104",supervisor:"626071"},
+  {id:14,shift:"3",clock:"92601",first:"DUSTIN",last:"BOWMAN",dept:"E104",supervisor:"626071"}
+];
+const D=["Safety & LOTO","Operation & HMI","Preventative Maintenance (PMs)","Mechanical","Hydraulics / Air","Electrical / Controls","Major Rebuilds & Overhauls","Admin / CMMS / Support"];
+const STD=(id,a,s,hasMech=true,hasHyd=true)=>[
+  [id,a,D[0],s+" - Machine Guarding & LOTO Verification",2],
+  [id+1,a,D[1],s+" - Startup, Shutdown, HMI & Fault Reset",2],
+  [id+2,a,D[2],s+" - Scheduled PMs, Lubrication & Filter Checks",2],
+  ...(hasMech?[[id+3,a,D[3],s+" - Mechanical Drive, Spindles, Bearings & Alignment",2]]:[]),
+  ...(hasHyd?[[id+(hasMech?4:3),a,D[4],s+" - Hydraulic/Pneumatic Valves, Cylinders & FRLs",2]]:[]),
+  [id+(hasMech&&hasHyd?5:(hasMech||hasHyd?4:3)),a,D[5],s+" - Electrical Power, Sensors, PLC I/O & Controls",1]
+];
+const RAW_SKILLS=[
+  ...STD(1,"ACT Assembly Machines","ACT Assembly Machines"),
+  ...STD(7,"ASRS (Debur)","ASRS"),
+  ...STD(13,"Buffoli Machine","Buffoli Machine"),
+  [19,"Chip Bin (Exterior)",D[1],"Chip Bin - Exterior Chip Removal & Dump Operation",2],
+  [20,"Chip Bin (Exterior)",D[2],"Chip Bin - Scheduled Inspection & Cleaning",2],
+  [21,"CMMS / Work Orders",D[7],"Writing Work Orders",2],[22,"CMMS / Work Orders",D[7],"Closing Work Orders",2],[23,"CMMS / Work Orders",D[7],"Release PM",1],[24,"CMMS / Work Orders",D[7],"Schedule PM",1],[25,"CMMS / Work Orders",D[7],"Update CMMS (Equipment)",1],[26,"CMMS / Work Orders",D[7],"Update CMMS (Parts)",1],[27,"CMMS / Work Orders",D[7],"Update CMMS (Inventory)",1],
+  [28,"Compactors",D[0],"Compactors - Safety Interlocks & LOTO",2],[29,"Compactors",D[1],"Compactors - Operation & Cycle Reset",2],[30,"Compactors",D[2],"Compactors - Hydraulic & Structural PM",2],[31,"Compactors",D[4],"Compactors - Hydraulic Cylinder, Pump & Valve Repair",2],
+  [32,"Conveyance System",D[0],"Conveyance System - E-Stops, Guarding & LOTO",2],[33,"Conveyance System",D[2],"Conveyance System - Belt Tracking, Tension & Lubrication PM",2],[34,"Conveyance System",D[3],"Conveyance System - Rollers, Bearings, Chains & Gearboxes",2],[35,"Conveyance System",D[5],"Conveyance System - Motors, VFDs & Photo-Eye Sensors",1],
+  [36,"Coolant Systems",D[2],"Coolant Systems - Concentration Checks, Skimmers & Filter PM",2],[37,"Coolant Systems",D[3],"Coolant Systems - Pumps, Seals & Piping Maintenance",2],[38,"Coolant Systems",D[5],"Coolant Systems - Level Sensors & Pump Controls",1],
+  [39,"Cranes & Rigging",D[0],"Crane Operation - Overhead Crane Safety & Pre-Use Inspection",2],[40,"Cranes & Rigging",D[1],"Crane Operation - Pendant/Radio Operation & Load Handling",2],[41,"Cranes & Rigging",D[0],"Rigging - Sling/Hardware Inspection & Safe Load Rigging",2],
+  ...STD(42,"Crimp Station","Crimp Station"),
+  ...STD(48,"Davenports","Davenports"),
+  [54,"Duke Dryer",D[0],"Duke Dryer - Thermal/Gas/Electrical LOTO",2],[55,"Duke Dryer",D[1],"Duke Dryer - Startup, Temperature Control & Shutdown",2],[56,"Duke Dryer",D[2],"Duke Dryer - Burner, Blower & Filter PM",2],[57,"Duke Dryer",D[3],"Duke Dryer - Drum/Conveyor Drive, Bearings & Seals",2],[58,"Duke Dryer",D[5],"Duke Dryer - Burner Controls, Flame Sensor & Temp Loops",1],
+  [59,"Emergency Generator",D[0],"Emergency Generator - ATS & Electrical Isolation LOTO",2],[60,"Emergency Generator",D[1],"Emergency Generator - Manual/Auto Transfer Test & Alarms",2],[61,"Emergency Generator",D[2],"Emergency Generator - Weekly/Monthly Load Test, Oil & Coolant PM",2],[62,"Emergency Generator",D[5],"Emergency Generator - Battery Charger, Block Heater & ATS Controls",1],
+  [63,"Facility Procedures & Access",D[7],"Facility Keys & Restricted Area Access Control",1],[64,"Facility Procedures & Access",D[1],"Shop Start Up Process",2],[65,"Facility Procedures & Access",D[1],"Shop Shut Down Process",2],
+  [66,"Fork Trucks & Lifts",D[0],"Fork Truck / Scissor Lift / Boom Lift - Pre-Shift Safety & Certification",2],[67,"Fork Trucks & Lifts",D[1],"Fork Truck / Scissor Lift / Boom Lift - Safe Operation & Battery/Fuel Care",2],
+  [68,"Harpoon Lines",D[0],"Harpoon Lines - Chip Conveyor Guarding & LOTO",2],[69,"Harpoon Lines",D[2],"Harpoon Lines - Wear Strips, Cylinder & Sump PM",2],[70,"Harpoon Lines",D[3],"Harpoon Lines - Push-Rod, Flights & Structural Repair",2],[71,"Harpoon Lines",D[4],"Harpoon Lines - Hydraulic Drive Cylinders & Directional Valves",2],
+  [72,"Harshaw",D[0],"Harshaw - Chemical/Thermal Safety & LOTO",2],[73,"Harshaw",D[1],"Harshaw - System Operation & Process Monitoring",2],[74,"Harshaw",D[2],"Harshaw - Scheduled Inspection & Cleaning PM",2],[75,"Harshaw",D[3],"Harshaw - Pumps, Agitators, Conveyance & Seals",2],[76,"Harshaw",D[5],"Harshaw - Heaters, Level Probes & Control Panel",1],
+  [77,"HPT",D[0],"HPT - High-Pressure Safety & LOTO",2],[78,"HPT",D[1],"HPT - Operation & Cycle Controls",2],[79,"HPT",D[2],"HPT - Scheduled PM & Filter/Seal Inspection",2],[80,"HPT",D[3],"HPT - Pump/Drive Mechanical Troubleshooting",2],
+  [81,"Hydromat",D[0],"1. Introduction to Hydromat - What is a Hydromat?",2],[82,"Hydromat",D[0],"1. Introduction to Hydromat - Customer Support & Documentation",2],[83,"Hydromat",D[0],"10. Preventative Maintenance - Safety & Multi-Source LOTO",3],[84,"Hydromat",D[0],"10. Preventative Maintenance - Periodic Machine Safety Checks",3],
+  [85,"Hydromat",D[1],"1. Introduction to Hydromat - Tooling Overview",2],[86,"Hydromat",D[1],"1. Introduction to Hydromat - Units Overview",2],[87,"Hydromat",D[1],"1. Introduction to Hydromat - Feeding / Loading Systems Overview",2],[88,"Hydromat",D[1],"8. Pendant Controls - Main Screen Navigation",2],[89,"Hydromat",D[1],"8. Pendant Controls - Quickpanel Keyboard",2],[90,"Hydromat",D[1],"8. Pendant Controls - Main Menu",2],[91,"Hydromat",D[1],"8. Pendant Controls - Spindle I/O",2],[92,"Hydromat",D[1],"8. Pendant Controls - Diagnostics",2],[93,"Hydromat",D[1],"8. Pendant Controls - Status",2],[94,"Hydromat",D[1],"8. Pendant Controls - Chip Conveyor",2],[95,"Hydromat",D[1],"8. Pendant Controls - Barfeeder",2],[96,"Hydromat",D[1],"8. Pendant Controls - Inverter Control",2],[97,"Hydromat",D[1],"8. Pendant Controls - Tools Menu",2],[98,"Hydromat",D[1],"8. Pendant Controls - Misc I/O",2],[99,"Hydromat",D[1],"8. Pendant Controls - Set-Up Mode",2],[100,"Hydromat",D[1],"8. Pendant Controls - Collet Loading",2],[101,"Hydromat",D[1],"8. Pendant Controls - Pendant Light Indications",2],[102,"Hydromat",D[1],"8. Pendant Controls - Control Push Buttons",2],[103,"Hydromat",D[1],"General Competency - Hydromat Overall Knowledge & Troubleshooting",2],
+  [104,"Hydromat",D[2],"10. Preventative Maintenance - Overview & Reference",2],[105,"Hydromat",D[2],"10. Preventative Maintenance - Grease & Oil Specifications",2],[106,"Hydromat",D[2],"10. Preventative Maintenance - Threading Unit Lubrication",2],[107,"Hydromat",D[2],"10. Preventative Maintenance - Recess Unit Head Maintenance",2],[108,"Hydromat",D[2],"10. Preventative Maintenance - Cross & Drill Head Lubrication",2],[109,"Hydromat",D[2],"10. Preventative Maintenance - Cut-Off Unit Maintenance",2],[110,"Hydromat",D[2],"10. Preventative Maintenance - Chip Conveyor / Coolant Tank PM",2],[111,"Hydromat",D[2],"10. Preventative Maintenance - Hydraulic Control Valves PM",2],[112,"Hydromat",D[2],"10. Preventative Maintenance - Bar Feeding & Loading PM",2],[113,"Hydromat",D[2],"10. Preventative Maintenance - Bar Feeder Encoder Coupling Check",2],
+  [114,"Hydromat",D[3],"4. Index Tables - Index Table Overview",2],[115,"Hydromat",D[3],"4. Index Tables - Table Down",2],[116,"Hydromat",D[3],"4. Index Tables - Control Pivot (HW25-12 & HB32/45)",2],[117,"Hydromat",D[3],"4. Index Tables - Collet Replacement (HW25-12 & HB32/45)",2],[118,"Hydromat",D[3],"4. Index Tables - Index Table Mechanism & Drive Rack",2],[119,"Hydromat",D[3],"5. Toolspindle Units - Description of Toolspindle Units & Assembly",2],[120,"Hydromat",D[3],"5. Toolspindle Units - Unit Operation",2],[121,"Hydromat",D[3],"5. Toolspindle Units - Cut-Off Saw & Drive",2],[122,"Hydromat",D[3],"5. Toolspindle Units - Changing Pulleys",2],[123,"Hydromat",D[3],"5. Toolspindle Units - Spacer Rings",2],[124,"Hydromat",D[3],"5. Toolspindle Units - Setting the Stroke",2],[125,"Hydromat",D[3],"5. Toolspindle Units - Standard Unit",2],[126,"Hydromat",D[3],"5. Toolspindle Units - Recess Unit",2],[127,"Hydromat",D[3],"5. Toolspindle Units - Recess Turn Unit",2],[128,"Hydromat",D[3],"5. Toolspindle Units - Threading Unit",2],[129,"Hydromat",D[3],"5. Toolspindle Units - Threading Rolling Unit",2],[130,"Hydromat",D[3],"5. Toolspindle Units - Inverting Unit",2],[131,"Hydromat",D[3],"6. Feeding Systems - Bar Change Cycle & Sequence",2],[132,"Hydromat",D[3],"6. Feeding Systems - Barfeeder Components",2],[133,"Hydromat",D[3],"6. Feeding Systems - Feeding Troubleshooting",2],[134,"Hydromat",D[3],"6. Feeding Systems - Collet / Ejector Loading Option",2],[135,"Hydromat",D[3],"6. Feeding Systems - Bundle Loaders",2],[136,"Hydromat",D[3],"6. Feeding Systems - Belt Tension Adjustment",2],[137,"Hydromat",D[3],"7. Chip Conveyors - Recommendations & Troubleshooting",2],[138,"Hydromat",D[3],"7. Chip Conveyors - Coolant Oil Single & Double Bag Filter Systems",2],[139,"Hydromat",D[3],"7. Chip Conveyors - High Pressure Coolant & VRF Pumps",2],[140,"Hydromat",D[3],"7. Chip Conveyors - Centrifugal, Magnetic, Vacuum & Rotation Filters",2],[141,"Hydromat",D[3],"7. Chip Conveyors - VRF Chip Conveyor & Turmoil Cooler",2],
