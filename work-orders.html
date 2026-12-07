@@ -136,7 +136,7 @@
 
       statusMsg.textContent = "Fetching issues from GitHub...";
       try {
-        var apiUrl = "https://github.com" + REPO + "/issues?state=" + state + "&per_page=100";
+                var apiUrl = ["https://", "https://github.com", "/repos/", REPO, "/issues?state=", state, "&per_page=100"].join("");
         var res = await fetch(apiUrl);
         if (!res.ok) throw new Error("GitHub API returned HTTP " + res.status);
         var data = await res.json();
