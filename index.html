@@ -54,28 +54,11 @@
       align-items: center;
       justify-content: space-between;
     }
-    
     .icon-dock {
       flex: 0 0 auto;
       background-color: #0B0D10;
-      padding: 10px 24px 12px 24px;
+      padding: 18px 24px 22px 24px;
     }
-    .tile {
-      display: block;
-      text-decoration: none;
-      perspective: 1000px;
-      height: 76px;
-      cursor: pointer;
-    }
-    .lbl {
-      font-size: 12px;
-      font-weight: 800;
-      color: #FFFFFF;
-      margin-top: 5px;
-    }
-
-
-
     .icon-grid {
       max-width: 1220px;
       margin: 0 auto;
@@ -85,7 +68,13 @@
     }
     @media (max-width: 960px) { .icon-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 540px) { .icon-grid { grid-template-columns: repeat(2, 1fr); } }
-    
+    .tile {
+      display: block;
+      text-decoration: none;
+      perspective: 1000px;
+      height: 110px;
+      cursor: pointer;
+    }
     .inner {
       position: relative;
       width: 100%;
@@ -175,16 +164,14 @@
       </div>
     </div>
 
-    <!-- 3. LOWER DARK STRIP WITH ALL 6 REVOLVING ICONS -->
+        <!-- 3. LOWER DARK STRIP WITH ALL 6 REVOLVING ICONS -->
     <div class="icon-dock">
       <div class="icon-grid">
 
-        <a class="tile" target="middleFrame" href="work-orders.html" onclick="openFrame('Rapid Dispatch â€” Work Orders & QR', 'https://sharepoint.com')">
+        <a class="tile" target="middleFrame" href="work-orders.html" onclick="openFrame('Rapid Dispatch &mdash; Work Orders &amp; QR', 'https://sharepoint.com')">
           <div class="inner">
             <div class="front">
-              
-<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-
+              <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
               <span class="lbl">Rapid Dispatch</span>
             </div>
             <div class="back">
@@ -194,12 +181,10 @@
           </div>
         </a>
 
-        <a class="tile" target="middleFrame" href="assets.html" onclick="openFrame('Asset Tree â€” Machines & Manuals', 'https://sharepoint.com')">
+        <a class="tile" target="middleFrame" href="assets.html" onclick="openFrame('Asset Tree &mdash; Machines &amp; Manuals', 'https://sharepoint.com')">
           <div class="inner">
             <div class="front">
-              <!-- Example on Rapid Dispatch (repeat width="32" height="32" on all 6 SVGs) -->
-<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-
+              <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
               <span class="lbl">Asset Tree</span>
             </div>
             <div class="back">
@@ -209,12 +194,10 @@
           </div>
         </a>
 
-        <a class="tile" target="middleFrame" href="pms.html" onclick="openFrame('Meter PMs â€” Runtime Schedules', 'https://sharepoint.com')">
+        <a class="tile" target="middleFrame" href="pms.html" onclick="openFrame('Meter PMs &mdash; Runtime Schedules', 'https://sharepoint.com')">
           <div class="inner">
             <div class="front">
-              <!-- Example on Rapid Dispatch (repeat width="32" height="32" on all 6 SVGs) -->
-<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-
+              <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
               <span class="lbl">Meter PMs</span>
             </div>
             <div class="back">
@@ -224,12 +207,10 @@
           </div>
         </a>
 
-        <a class="tile" target="middleFrame" href="parts.html" onclick="openFrame('MRO Parts â€” Spare Parts Crib', 'https://sharepoint.com')">
+        <a class="tile" target="middleFrame" href="parts.html" onclick="openFrame('MRO Parts &mdash; Spare Parts Crib', 'https://sharepoint.com')">
           <div class="inner">
             <div class="front">
-              <!-- Example on Rapid Dispatch (repeat width="32" height="32" on all 6 SVGs) -->
-<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-
+              <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
               <span class="lbl">MRO Parts</span>
             </div>
             <div class="back">
@@ -239,13 +220,11 @@
           </div>
         </a>
 
-        <a class="tile" target="middleFrame" href="loto.html" onclick="openFrame('Safety & LOTO â€” Lockout Procedures', 'https://sharepoint.com')">
+        <a class="tile" target="middleFrame" href="safety.html" onclick="openFrame('Safety &amp; LOTO &mdash; Lockout Procedures', 'https://sharepoint.com')">
           <div class="inner">
             <div class="front">
-              <!-- Example on Rapid Dispatch (repeat width="32" height="32" on all 6 SVGs) -->
-<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-
-              <span class="lbl">Safety &amp; LOTO</span>
+              <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              <span class="lbl">Safety</span>
             </div>
             <div class="back">
               <span class="sub">Lockout Procedures</span>
@@ -254,3 +233,22 @@
           </div>
         </a>
 
+        <!-- 6TH TILE: EMPLOYEES -> SKILLS -->
+        <a class="tile" target="middleFrame" href="skills-matrix.html" onclick="openFrame('Employees &mdash; Team Skills Matrix (Dept E104)', 'skills-matrix.html')">
+          <div class="inner">
+            <div class="front">
+              <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span class="lbl">Employees</span>
+            </div>
+            <div class="back">
+              <span class="sub">Dept E104 Roster</span>
+              <span class="btn">Skills &rarr;</span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </div>
+</body>
+</html>
