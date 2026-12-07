@@ -126,56 +126,53 @@
     <tbody id="issuesBody"></tbody>
   </table>
 
-  <script>
-    const REPO = "jonzcrosby/drivops";
+    <script>
+    var REPO = "jonzcrosby/drivops";
 
     async function loadIssues() {
-      const tbody = document.getElementById("issuesBody");
-      const statusMsg = document.getElementById("statusMsg");
-      const state = document.getElementById("stateFilter").value;
+      var tbody = document.getElementById("issuesBody");
+      var statusMsg = document.getElementById("statusMsg");
+      var state = document.getElementById("stateFilter").value;
 
       statusMsg.textContent = "Fetching issues from GitHub...";
       try {
-        const res = await fetch(`https://github.com{REPO}/issues?state=${state}&per_page=100`);
+        var apiUrl = "https://github.com" + REPO + "/issues?state=" + state + "&per_page=100";
+        var res = await fetch(apiUrl);
         if (!res.ok) throw new Error("GitHub API returned HTTP " + res.status);
-        const data = await res.json();
+        var data = await res.json();
 
-        // Filter out pull requests (GitHub's issues endpoint returns both)
-        const issues = data.filter(item => !item.pull_request);
+        var issues = data.filter(function(item) { return !item.pull_request; });
 
         tbody.innerHTML = "";
         if (issues.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="6" style="color:#9CA3AF; text-align:center; padding:24px;">No ${state} issues found in ${REPO}. Click <strong>+ New Issue</strong> to log one!</td></tr>`;
+          tbody.innerHTML = '<tr><td colspan="6" style="color:#9CA3AF; text-align:center; padding:24px;">No ' + state + ' issues found in ' + REPO + '. Click <strong>+ New Issue</strong> to log one!</td></tr>';
         } else {
-          issues.forEach(issue => {
-            const labelsHtml = (issue.labels || []).map(l =>
-              `<span class="tag" style="background:#${l.color}33; color:#FFFFFF; border:1px solid #${l.color};">${l.name}</span>`
-            ).join("") || '<span style="color:#6B7280;">—</span>';
+          issues.forEach(function(issue) {
+            var labelsHtml = (issue.labels || []).map(function(l) {
+              return '<span class="tag" style="background:#' + l.color + '33; color:#FFFFFF; border:1px solid #' + l.color + ';">' + l.name + '</span>';
+            }).join("") || '<span style="color:#6B7280;">—</span>';
 
-            const assignee = issue.assignee ? issue.assignee.login : "Unassigned";
-            const created = new Date(issue.created_at).toLocaleDateString();
-            const snippet = issue.body ? issue.body.substring(0, 140) + (issue.body.length > 140 ? "..." : "") : "";
-            const badge = issue.state === "open"
+            var assignee = issue.assignee ? issue.assignee.login : "Unassigned";
+            var created = new Date(issue.created_at).toLocaleDateString();
+            var snippet = issue.body ? issue.body.substring(0, 140) + (issue.body.length > 140 ? "..." : "") : "";
+            var badge = issue.state === "open"
               ? '<span class="open-badge">Open</span>'
               : '<span class="closed-badge">Closed</span>';
 
-            const tr = document.createElement("tr");
-            tr.innerHTML = `
-              <td><strong>#${issue.number}</strong></td>
-              <td>
-                <a class="issue-link" href="${issue.html_url}" target="_blank" rel="noopener">${issue.title} &#8599;</a>
-                ${snippet ? `<div class="desc">${snippet}</div>` : ""}
-              </td>
-              <td>${labelsHtml}</td>
-              <td>${assignee}</td>
-              <td>${created}</td>
-              <td>${badge}</td>
-            `;
+            var tr = document.createElement("tr");
+            tr.innerHTML =
+              '<td><strong>#' + issue.number + '</strong></td>' +
+              '<td><a class="issue-link" href="' + issue.html_url + '" target="_blank" rel="noopener">' + issue.title + ' &#8599;</a>' +
+              (snippet ? '<div class="desc">' + snippet + '</div>' : '') + '</td>' +
+              '<td>' + labelsHtml + '</td>' +
+              '<td>' + assignee + '</td>' +
+              '<td>' + created + '</td>' +
+              '<td>' + badge + '</td>';
             tbody.appendChild(tr);
           });
         }
 
-        statusMsg.textContent = `Showing ${issues.length} ${state} issue(s) • Last synced: ${new Date().toLocaleTimeString()}`;
+        statusMsg.textContent = "Showing " + issues.length + " " + state + " issue(s) • Last synced: " + new Date().toLocaleTimeString();
         filterRows();
       } catch (err) {
         statusMsg.textContent = "Could not load GitHub issues: " + err.message;
@@ -183,14 +180,15 @@
     }
 
     function filterRows() {
-      const q = document.getElementById("q").value.toLowerCase();
-      document.querySelectorAll("#issuesBody tr").forEach(r => {
-        r.style.display = r.textContent.toLowerCase().includes(q) ? "" : "none";
+      var q = document.getElementById("q").value.toLowerCase();
+      document.querySelectorAll("#issuesBody tr").forEach(function(r) {
+        r.style.display = r.textContent.toLowerCase().indexOf(q) > -1 ? "" : "none";
       });
     }
 
     loadIssues();
   </script>
+
 
 </body>
 </html>
