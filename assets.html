@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asset Tree | DRIVOPS</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 20px; background: #11161D; color: #F3F4F6; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 12px; flex-wrap: wrap; }
+    h2 { margin: 0; font-size: 20px; color: #FFF; }
+    .sub { font-size: 12px; color: #9CA3AF; margin-top: 2px; }
+    input { background: #1B222C; border: 1px solid #374151; color: #FFF; padding: 8px 12px; border-radius: 6px; font-size: 13px; width: 240px; }
+    table { width: 100%; border-collapse: collapse; background: #161B24; border: 1px solid #2B3342; border-radius: 8px; overflow: hidden; }
+    th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #2B3342; font-size: 13px; }
+    th { background: #0B0D10; color: #F59E0B; text-transform: uppercase; font-size: 11px; letter-spacing: 0.8px; }
+    .badge { padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+    .red { background: #7F1D1D; color: #FCA5A5; }
+    .amber { background: #78350F; color: #FCD34D; }
+    .green { background: #064E3B; color: #6EE7B7; }
+    a.doc-link { color: #F59E0B; text-decoration: none; font-weight: 700; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <h2>Asset Tree — Otsego Production Equipment</h2>
+      <div class="sub">Criticality Tiers, OEM Models &amp; Electrical / Hydraulic Schematics</div>
+    </div>
+    <input id="q" onkeyup="filterRows()" placeholder="Search Asset ID, OEM, or Bay..." />
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Asset ID</th>
+        <th>Equipment Name</th>
+        <th>Location / Bay</th>
+        <th>OEM / Model</th>
+        <th>Criticality</th>
+        <th>Manuals &amp; Prints</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>OT-CNC-04</strong></td>
+        <td>5-Axis Vertical Machining Center</td>
+        <td>Bay 2 — Cell B</td>
+        <td>Haas UMC-750</td>
+        <td><span class="badge red">Tier 1 Critical</span></td>
+        <td><a class="doc-link" href="https://sharepoint.com" target="_blank">Schematics &#8599;</a></td>
+      </tr>
+      <tr>
+        <td><strong>OT-PRS-02</strong></td>
+        <td>150-Ton Hydraulic Forming Press</td>
+        <td>Bay 1 — Stamp Line</td>
+        <td>Parker Hannifin H-150</td>
+        <td><span class="badge red">Tier 1 Critical</span></td>
+        <td><a class="doc-link" href="https://sharepoint.com" target="_blank">Hydraulic Print &#8599;</a></td>
+      </tr>
+      <tr>
+        <td><strong>OT-CMP-01</strong></td>
+        <td>Rotary Screw Air Compressor</td>
+        <td>Utility Room North</td>
+        <td>Ingersoll Rand R75i</td>
+        <td><span class="badge amber">Tier 2 Support</span></td>
+        <td><a class="doc-link" href="https://sharepoint.com" target="_blank">OEM Manual &#8599;</a></td>
+      </tr>
+      <tr>
+        <td><strong>OT-WLD-06</strong></td>
+        <td>Robotic MIG Weld Cell</td>
+        <td>Bay 3 — Assembly</td>
+        <td>Fanuc ArcMate 100iD</td>
+        <td><span class="badge green">Tier 3 Standard</span></td>
+        <td><a class="doc-link" href="https://sharepoint.com" target="_blank">Cell Layout &#8599;</a></td>
+      </tr>
+    </tbody>
+  </table>
+  <script>
+    function filterRows() {
+      var q = document.getElementById('q').value.toLowerCase();
+      document.querySelectorAll('tbody tr').forEach(function(r) {
+        r.style.display = r.textContent.toLowerCase().indexOf(q) > -1 ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
