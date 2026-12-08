@@ -1,575 +1,308 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rapid Dispatch — MaintainX Decomposition Tree | DRIVOPS</title>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rapid Dispatch — Open Work Orders Decomposition Tree | DRIVOPS</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 18px 20px;
+      background: #11161D;
+      color: #F3F4F6;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    h2 { margin: 0; font-size: 19px; color: #FFF; }
+    .sub { font-size: 12px; color: #9CA3AF; margin-top: 2px; }
+    button {
+      background: #F59E0B;
+      color: #0B0D10;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .status-bar {
+      font-size: 12px;
+      color: #9CA3AF;
+      margin-bottom: 12px;
+    }
+    .tree-board {
+      display: grid;
+      grid-template-columns: 0.85fr 1fr 1.15fr 1.6fr;
+      gap: 12px;
+      align-items: start;
+      width: 100%;
+    }
+    @media (max-width: 980px) {
+      .tree-board { grid-template-columns: 1fr 1fr; }
+    }
+    .col {
+      background: #161B24;
+      border: 1px solid #2B3342;
+      border-radius: 8px;
+      padding: 12px;
+      min-height: 360px;
+      max-height: calc(100vh - 135px);
+      overflow-y: auto;
+    }
+    .col-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #F59E0B;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #2B3342;
+    }
+    .node {
+      background: #1B222C;
+      border: 1px solid #374151;
+      border-left: 4px solid #6B7280;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .node:hover { background: #222B38; }
+    .node.active {
+      border-color: #F59E0B;
+      border-left-width: 5px;
+      background: #232830;
+    }
+    .node-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFF;
+      margin-bottom: 6px;
+      gap: 6px;
+    }
+    .bar-bg {
+      width: 100%;
+      height: 6px;
+      background: #0B0D10;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: #F59E0B;
+      border-radius: 4px;
+    }
+    .p-high { border-left-color: #EF4444; }
+    .p-high .bar-fill { background: #EF4444; }
+    .p-med { border-left-color: #F59E0B; }
+    .p-low { border-left-color: #10B981; }
+    .p-low .bar-fill { background: #10B981; }
+    .wo-card {
+      background: #1B222C;
+      border: 1px solid #2B3342;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .wo-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFF;
+      text-decoration: none;
+    }
+    .wo-title:hover { color: #F59E0B; text-decoration: underline; }
+    .wo-meta {
+      font-size: 11px;
+      color: #9CA3AF;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
 
-    <style>
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        margin: 0;
-        padding: 20px;
-        background: #11161d;
-        color: #f3f4f6;
-        font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      }
-
-      .top {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 16px;
-        gap: 12px;
-        flex-wrap: wrap;
-      }
-
-      h2 {
-        margin: 0;
-        font-size: 20px;
-        color: #ffffff;
-      }
-
-      .sub {
-        font-size: 12px;
-        color: #9ca3af;
-        margin-top: 2px;
-      }
-
-      .controls {
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-        align-items: center;
-      }
-
-      input {
-        background: #1b222c;
-        border: 1px solid #374151;
-        color: #ffffff;
-        padding: 8px 12px;
-        border-radius: 6px;
-        font-size: 13px;
-        width: 250px;
-      }
-
-      button {
-        background: #f59e0b;
-        color: #0b0d10;
-        border: none;
-        padding: 8px 14px;
-        border-radius: 6px;
-        font-weight: 800;
-        font-size: 13px;
-        cursor: pointer;
-      }
-
-      button:disabled {
-        cursor: wait;
-        opacity: 0.65;
-      }
-
-      button.sec {
-        background: #1f2937;
-        color: #f3f4f6;
-        border: 1px solid #374151;
-      }
-
-      .status-bar {
-        font-size: 12px;
-        color: #9ca3af;
-        margin-bottom: 14px;
-      }
-
-      .tree-board {
-        display: grid;
-        grid-template-columns: 210px 230px 250px minmax(300px, 1fr);
-        gap: 16px;
-        align-items: start;
-        overflow-x: auto;
-      }
-
-      .col-header {
-        font-size: 11px;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.8px;
-        color: #f59e0b;
-        margin-bottom: 10px;
-        padding-bottom: 6px;
-        border-bottom: 1px solid #2b3342;
-      }
-
-      .node {
-        background: #161b24;
-        border: 1px solid #2b3342;
-        border-radius: 8px;
-        padding: 12px;
-        margin-bottom: 10px;
-        cursor: pointer;
-        transition:
-          border-color 0.15s,
-          background 0.15s;
-      }
-
-      .node:hover {
-        border-color: #f59e0b;
-        background: #1b222e;
-      }
-
-      .node.active {
-        border-color: #f59e0b;
-        background: rgba(245, 158, 11, 0.12);
-        box-shadow: 0 0 0 1px #f59e0b;
-      }
-
-      .node-title {
-        font-size: 13px;
-        font-weight: 700;
-        color: #ffffff;
-      }
-
-      .node-count {
-        font-size: 20px;
-        font-weight: 800;
-        color: #f59e0b;
-        margin-top: 4px;
-      }
-
-      .bar-bg {
-        height: 5px;
-        background: #0b0d10;
-        border-radius: 3px;
-        margin-top: 8px;
-        overflow: hidden;
-      }
-
-      .bar-fill {
-        height: 100%;
-        background: #f59e0b;
-        border-radius: 3px;
-      }
-
-      .wo-card {
-        background: #161b24;
-        border: 1px solid #2b3342;
-        border-left: 3px solid #f59e0b;
-        border-radius: 6px;
-        padding: 10px 12px;
-        margin-bottom: 8px;
-      }
-
-      .wo-head {
-        display: flex;
-        justify-content: space-between;
-        gap: 12px;
-        font-size: 13px;
-        font-weight: 700;
-        color: #ffffff;
-      }
-
-      .wo-meta {
-        font-size: 11px;
-        color: #9ca3af;
-        margin-top: 4px;
-      }
-
-      .badge {
-        padding: 2px 7px;
-        border-radius: 4px;
-        font-size: 10px;
-        font-weight: 800;
-        text-transform: uppercase;
-        white-space: nowrap;
-      }
-
-      .high {
-        background: #7f1d1d;
-        color: #fca5a5;
-      }
-
-      .med {
-        background: #78350f;
-        color: #fcd34d;
-      }
-
-      .low {
-        background: #064e3b;
-        color: #6ee7b7;
-      }
-
-      .empty-message {
-        color: #9ca3af;
-        font-size: 13px;
-        padding: 12px 0;
-      }
-    </style>
-  </head>
-
-  <body>
-    <div class="top">
-      <div>
-        <h2>Rapid Dispatch — Open Work Orders Decomposition Tree</h2>
-        <div class="sub">
-          Drill down: Open Work Orders → Priority → Asset / Location → Work Order Details
-        </div>
-      </div>
-
-      <div class="controls">
-        <input
-          type="password"
-          id="tokenInput"
-          placeholder="Paste MaintainX Bearer Token..."
-          autocomplete="off"
-        />
-        <button id="connectButton" type="button">Connect &amp; Load</button>
-        <button id="clearButton" class="sec" type="button">Clear Token</button>
-      </div>
+  <div class="top">
+    <div>
+      <h2>Rapid Dispatch — Open Work Orders Decomposition Tree</h2>
+      <div class="sub">Drill down: Open Work Orders &rarr; Priority &rarr; Asset / Location &rarr; Work Order Details</div>
     </div>
+    <button type="button" onclick="fetchOpenWorkOrders()">&#8635; Refresh MaintainX Data</button>
+  </div>
 
-    <div id="statusMsg" class="status-bar">
-      Enter your MaintainX API token above (stored only in your browser session).
+  <div id="statusMsg" class="status-bar">Connecting to MaintainX via Power Automate...</div>
+
+  <div class="tree-board">
+    <div class="col">
+      <div class="col-title">1. Root Metric</div>
+      <div id="colRoot"></div>
     </div>
-
-    <div class="tree-board">
-      <div>
-        <div class="col-header">1. Root Metric</div>
-        <div id="rootCol"></div>
-      </div>
-
-      <div>
-        <div class="col-header">2. By Priority</div>
-        <div id="priorityCol"></div>
-      </div>
-
-      <div>
-        <div class="col-header">3. By Asset / Location</div>
-        <div id="assetCol"></div>
-      </div>
-
-      <div>
-        <div class="col-header">4. Open Work Orders</div>
-        <div id="woCol"></div>
-      </div>
+    <div class="col">
+      <div class="col-title">2. By Priority</div>
+      <div id="colPriority"></div>
     </div>
+    <div class="col">
+      <div class="col-title">3. By Asset / Location</div>
+      <div id="colAsset"></div>
+    </div>
+    <div class="col">
+      <div class="col-title">4. Open Work Orders</div>
+      <div id="colList"></div>
+    </div>
+  </div>
 
-    <script>
-      let allOpenWOs = [];
-      let selectedPriority = "ALL";
-      let selectedAsset = null;
+  <script>
+    // PASTE YOUR POWER AUTOMATE HTTP GET URL BELOW:
+    var FLOW_URL = "https://defaultb5da5f3564424f5a962292ec6a5351.27.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/70c790f8913c475b93017e00eb0f7183/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Zh9eiAWtgaPVGjybB_VVo53P1KiHFeYMZTOxYl_qEwg";
 
-      const tokenInput = document.getElementById("tokenInput");
-      const connectButton = document.getElementById("connectButton");
-      const clearButton = document.getElementById("clearButton");
-      const statusMsg = document.getElementById("statusMsg");
+    var allWOs = [];
+    var selPriority = null;
+    var selAsset = null;
 
-      connectButton.addEventListener("click", saveAndLoad);
-      clearButton.addEventListener("click", clearToken);
+    window.addEventListener("DOMContentLoaded", fetchOpenWorkOrders);
 
-      // Restore the token for the current browser tab session.
-      const savedToken = sessionStorage.getItem("mx_token");
-      if (savedToken) {
-        tokenInput.value = savedToken;
-        fetchMaintainX(savedToken);
+    async function fetchOpenWorkOrders() {
+      var statusMsg = document.getElementById("statusMsg");
+      if (FLOW_URL.indexOf("PASTE_YOUR") !== -1) {
+        statusMsg.textContent = "Paste your Power Automate HTTP GET URL into FLOW_URL in work-orders.html.";
+        return;
       }
 
-      function saveAndLoad() {
-        const token = tokenInput.value.trim();
+      statusMsg.textContent = "Fetching live open work orders from MaintainX...";
+      try {
+        var res = await fetch(FLOW_URL);
+        if (!res.ok) throw new Error("HTTP " + res.status);
 
-        if (!token) {
-          alert("Please paste your MaintainX Bearer token first.");
-          return;
-        }
-
-        sessionStorage.setItem("mx_token", token);
-        fetchMaintainX(token);
-      }
-
-      function clearToken() {
-        sessionStorage.removeItem("mx_token");
-        tokenInput.value = "";
-        allOpenWOs = [];
-        selectedPriority = "ALL";
-        selectedAsset = null;
-
+        var data = await res.json();
+        allWOs = data.workOrders || data.data || (Array.isArray(data) ? data : []);
+        selPriority = null;
+        selAsset = null;
         renderTree();
-        statusMsg.textContent = "Session token cleared.";
+        statusMsg.textContent = "Loaded " + allWOs.length + " open work orders • Last synced: " + new Date().toLocaleTimeString();
+      } catch (err) {
+        statusMsg.textContent = "Error loading MaintainX data: " + err.message;
+      }
+    }
+
+    function groupCounts(items, keyFn) {
+      var map = {};
+      items.forEach(function (w) {
+        var k = keyFn(w);
+        map[k] = (map[k] || 0) + 1;
+      });
+      return Object.entries(map).sort(function (a, b) { return b[1] - a[1]; });
+    }
+
+    function getPriorityName(w) {
+      return (w.priority || "NONE").toUpperCase();
+    }
+
+    function getAssetName(w) {
+      if (w.asset && w.asset.name) return w.asset.name;
+      if (w.location && w.location.name) return "Loc: " + w.location.name;
+      if (w.assetId) return "Asset #" + w.assetId;
+      return "Unassigned Asset";
+    }
+
+    function pClass(p) {
+      if (p === "HIGH") return "p-high";
+      if (p === "MEDIUM") return "p-med";
+      if (p === "LOW") return "p-low";
+      return "";
+    }
+
+    function esc(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderTree() {
+      var colRoot = document.getElementById("colRoot");
+      var colPriority = document.getElementById("colPriority");
+      var colAsset = document.getElementById("colAsset");
+      var colList = document.getElementById("colList");
+
+      if (allWOs.length === 0) {
+        colRoot.innerHTML = "";
+        colPriority.innerHTML = "";
+        colAsset.innerHTML = "";
+        colList.innerHTML = "";
+        return;
       }
 
-      async function fetchMaintainX(token) {
-        connectButton.disabled = true;
-        statusMsg.textContent = "Querying MaintainX API for open work orders...";
+      colRoot.innerHTML =
+        '\x3Cdiv class="node ' + (!selPriority ? 'active' : '') + '" onclick="selectPriority(null)">' +
+          '\x3Cdiv class="node-head">\x3Cspan>All Open WOs\x3C/span>\x3Cspan>' + allWOs.length + '\x3C/span>\x3C/div>' +
+          '\x3Cdiv class="bar-bg">\x3Cdiv class="bar-fill" style="width:100%">\x3C/div>\x3C/div>' +
+        '\x3C/div>';
 
-        try {
-          /*
-            Replace this with your approved MaintainX API work-order endpoint.
-            The base URL, https://getmaintainx.com, is not itself a JSON work-order API endpoint.
-
-            Example only — verify the correct endpoint, parameters, and authentication
-            requirements in your MaintainX API documentation:
-            const url = "https://api.getmaintainx.com/v1/workorders?status=OPEN";
-          */
-          const url = "https://api.getmaintainx.com/v1/workorders?status=OPEN";
-
-          const response = await fetch(url, {
-            method: "GET",
-            headers: {
-              Authorization: `Bearer ${token}`,
-              Accept: "application/json"
-            }
-          });
-
-          if (!response.ok) {
-            throw new Error(`MaintainX API returned HTTP ${response.status}`);
-          }
-
-          const data = await response.json();
-
-          // Supports common response structures; adjust if your API schema differs.
-          allOpenWOs = data.workOrders || data.items || data.data || [];
-
-          if (!Array.isArray(allOpenWOs)) {
-            throw new Error("Unexpected API response format for work orders.");
-          }
-
-          selectedPriority = "ALL";
-          selectedAsset = null;
-
-          statusMsg.textContent =
-            `Loaded ${allOpenWOs.length} open work orders from MaintainX • ` +
-            new Date().toLocaleTimeString();
-
-          renderTree();
-        } catch (error) {
-          allOpenWOs = [];
-          renderTree();
-
-          statusMsg.textContent =
-            `Request failed: ${error.message}. ` +
-            "If browser requests are blocked, use an approved internal API service or Power Automate flow.";
-        } finally {
-          connectButton.disabled = false;
-        }
+      var prioGroups = groupCounts(allWOs, getPriorityName);
+      if (!selPriority && prioGroups.length > 0) {
+        selPriority = prioGroups[0][0];
       }
 
-      function groupBy(items, keyFunction) {
-        const groups = {};
+      colPriority.innerHTML = prioGroups.map(function (pair) {
+        var name = pair[0];
+        var count = pair[1];
+        var pct = Math.round((count / allWOs.length) * 100);
+        return '\x3Cdiv class="node ' + pClass(name) + ' ' + (selPriority === name ? 'active' : '') + '" onclick="selectPriority(\'' + esc(name) + '\')">' +
+          '\x3Cdiv class="node-head">\x3Cspan>' + esc(name) + '\x3C/span>\x3Cspan>' + count + ' (' + pct + '%)\x3C/span>\x3C/div>' +
+          '\x3Cdiv class="bar-bg">\x3Cdiv class="bar-fill" style="width:' + pct + '%">\x3C/div>\x3C/div>' +
+        '\x3C/div>';
+      }).join("");
 
-        items.forEach((item) => {
-          const key = keyFunction(item) || "Unassigned";
-
-          if (!groups[key]) {
-            groups[key] = [];
-          }
-
-          groups[key].push(item);
-        });
-
-        return Object.entries(groups).sort((a, b) => b[1].length - a[1].length);
+      var filteredByPrio = allWOs.filter(function (w) { return getPriorityName(w) === selPriority; });
+      var assetGroups = groupCounts(filteredByPrio, getAssetName);
+      if ((!selAsset || !assetGroups.some(function (g) { return g[0] === selAsset; })) && assetGroups.length > 0) {
+        selAsset = assetGroups[0][0];
       }
 
-      function getPriority(workOrder) {
-        return String(workOrder.priority || "NONE").toUpperCase();
-      }
+      colAsset.innerHTML = assetGroups.map(function (pair) {
+        var name = pair[0];
+        var count = pair[1];
+        var pct = Math.round((count / Math.max(filteredByPrio.length, 1)) * 100);
+        return '\x3Cdiv class="node ' + (selAsset === name ? 'active' : '') + '" onclick="selectAsset(\'' + esc(name) + '\')">' +
+          '\x3Cdiv class="node-head">\x3Cspan>' + esc(name) + '\x3C/span>\x3Cspan>' + count + '\x3C/span>\x3C/div>' +
+          '\x3Cdiv class="bar-bg">\x3Cdiv class="bar-fill" style="width:' + pct + '%">\x3C/div>\x3C/div>' +
+        '\x3C/div>';
+      }).join("");
 
-      function getAssetName(workOrder) {
-        return (
-          workOrder.asset?.name ||
-          workOrder.location?.name ||
-          "General / No Asset"
-        );
-      }
+      var finalWOs = filteredByPrio.filter(function (w) { return getAssetName(w) === selAsset; });
+      colList.innerHTML = finalWOs.map(function (w) {
+        var woUrl = "https://getmaintainx.com" + encodeURIComponent(w.id);
+        var due = w.dueDate ? " • Due " + new Date(w.dueDate).toLocaleDateString() : "";
+        return '\x3Cdiv class="wo-card">' +
+          '\x3Ca class="wo-title" href="' + woUrl + '" target="_blank" rel="noopener">#' + esc(w.id) + ' — ' + esc(w.title || "Untitled Work Order") + ' &#8599;\x3C/a>' +
+          '\x3Cdiv class="wo-meta">Status: ' + esc(w.status) + ' • Priority: ' + esc(getPriorityName(w)) + esc(due) + '\x3C/div>' +
+        '\x3C/div>';
+      }).join("");
+    }
 
-      function formatDueDate(value) {
-        if (!value) {
-          return "No due date";
-        }
-
-        const date = new Date(value);
-
-        if (Number.isNaN(date.getTime())) {
-          return "Invalid due date";
-        }
-
-        return date.toLocaleDateString();
-      }
-
-      function escapeHtml(value) {
-        return String(value ?? "").replace(/[&<>"']/g, (character) => {
-          const replacements = {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-          };
-
-          return replacements[character];
-        });
-      }
-
-      function renderTree() {
-        const rootCol = document.getElementById("rootCol");
-        const priorityCol = document.getElementById("priorityCol");
-        const assetCol = document.getElementById("assetCol");
-        const woCol = document.getElementById("woCol");
-
-        rootCol.innerHTML = "";
-        priorityCol.innerHTML = "";
-        assetCol.innerHTML = "";
-        woCol.innerHTML = "";
-
-        if (allOpenWOs.length === 0) {
-          rootCol.innerHTML = `<div class="empty-message">No open work orders loaded.</div>`;
-          return;
-        }
-
-        // Level 1: Root node
-        const rootDiv = document.createElement("div");
-        rootDiv.className = `node ${selectedPriority === "ALL" ? "active" : ""}`;
-        rootDiv.innerHTML = `
-          <div class="node-title">All Open Work Orders</div>
-          <div class="node-count">${allOpenWOs.length}</div>
-          <div class="bar-bg">
-            <div class="bar-fill" style="width: 100%"></div>
-          </div>
-        `;
-        rootDiv.addEventListener("click", () => {
-          selectedPriority = "ALL";
-          selectedAsset = null;
-          renderTree();
-        });
-        rootCol.appendChild(rootDiv);
-
-        // Level 2: Priority nodes
-        const priorityGroups = groupBy(allOpenWOs, getPriority);
-
-        priorityGroups.forEach(([priority, workOrders]) => {
-          const percentage = Math.round(
-            (workOrders.length / allOpenWOs.length) * 100
-          );
-
-          const div = document.createElement("div");
-          div.className = `node ${
-            priority === selectedPriority ? "active" : ""
-          }`;
-
-          div.innerHTML = `
-            <div class="node-title">${escapeHtml(priority)} Priority</div>
-            <div class="node-count">
-              ${workOrders.length}
-              <span style="font-size: 12px; color: #9ca3af;">
-                (${percentage}%)
-              </span>
-            </div>
-            <div class="bar-bg">
-              <div class="bar-fill" style="width: ${percentage}%"></div>
-            </div>
-          `;
-
-          div.addEventListener("click", () => {
-            selectedPriority = priority;
-            selectedAsset = null;
-            renderTree();
-          });
-
-          priorityCol.appendChild(div);
-        });
-
-        // Level 3: Asset/location nodes
-        const priorityFiltered =
-          selectedPriority === "ALL"
-            ? allOpenWOs
-            : allOpenWOs.filter(
-                (workOrder) => getPriority(workOrder) === selectedPriority
-              );
-
-        const assetGroups = groupBy(priorityFiltered, getAssetName);
-
-        if (
-          (!selectedAsset ||
-            !assetGroups.some(([assetName]) => assetName === selectedAsset)) &&
-          assetGroups.length > 0
-        ) {
-          selectedAsset = assetGroups[0][0];
-        }
-
-        assetGroups.forEach(([assetName, workOrders]) => {
-          const percentage = Math.round(
-            (workOrders.length / priorityFiltered.length) * 100
-          );
-
-          const div = document.createElement("div");
-          div.className = `node ${
-            assetName === selectedAsset ? "active" : ""
-          }`;
-
-          div.innerHTML = `
-            <div class="node-title">${escapeHtml(assetName)}</div>
-            <div class="node-count">
-              ${workOrders.length}
-              <span style="font-size: 12px; color: #9ca3af;">
-                (${percentage}%)
-              </span>
-            </div>
-            <div class="bar-bg">
-              <div class="bar-fill" style="width: ${percentage}%"></div>
-            </div>
-          `;
-
-          div.addEventListener("click", () => {
-            selectedAsset = assetName;
-            renderTree();
-          });
-
-          assetCol.appendChild(div);
-        });
-
-        // Level 4: Work-order cards
-        const leafWorkOrders = priorityFiltered.filter(
-          (workOrder) => getAssetName(workOrder) === selectedAsset
-        );
-
-        leafWorkOrders.forEach((workOrder) => {
-          const priority = getPriority(workOrder);
-          const badgeClass =
-            priority === "HIGH"
-              ? "high"
-              : priority === "MEDIUM"
-                ? "med"
-                : "low";
-
-          const dueDate = formatDueDate(workOrder.dueDate);
-          const workOrderId = escapeHtml(workOrder.id || "");
-          const workOrderTitle = escapeHtml(workOrder.title || "Untitled WO");
-          const workOrderStatus = escapeHtml(workOrder.status || "OPEN");
-
-          const card = document.createElement("div");
-          card.className = "wo-card";
-
-          // The missing backticks around this HTML caused the original syntax error.
-          card.innerHTML = `
-            <div class="wo-head">
-              <span>#${workOrderId} ${workOrderTitle}</span>
-              <span class="badge ${badgeClass}">${escapeHtml(priority)}</span>
-            </div>
-            <div class="wo-meta">
-              Status: ${workOrderStatus} &bull; Due: ${escapeHtml(dueDate)}
-            </div>
-          `;
-
-          woCol.appendChild(card);
-        });
-
-        if (leafWorkOrders.length === 0) {
-          woCol.innerHTML = `<div class="empty-message">No work orders found for this selection.</div>`;
-        }
-      }
-
+    function selectPriority(p) {
+      selPriority = p;
+      selAsset = null;
       renderTree();
-    </script>
-  </body>
+    }
+
+    function selectAsset(a) {
+      selAsset = a;
+      renderTree();
+    }
+  </script>
+
+</body>
 </html>
