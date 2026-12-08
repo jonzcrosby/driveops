@@ -2,16 +2,308 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Rapid Dispatch | DRIVOPS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rapid Dispatch — Open Work Orders Decomposition Tree | DRIVOPS</title>
   <style>
-    html, body { margin: 0; padding: 0; height: 100%; background: #11161D; overflow: hidden; }
-    iframe { width: 100%; height: 100%; border: none; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 18px 20px;
+      background: #11161D;
+      color: #F3F4F6;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    h2 { margin: 0; font-size: 19px; color: #FFF; }
+    .sub { font-size: 12px; color: #9CA3AF; margin-top: 2px; }
+    button {
+      background: #F59E0B;
+      color: #0B0D10;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .status-bar {
+      font-size: 12px;
+      color: #9CA3AF;
+      margin-bottom: 12px;
+    }
+    .tree-board {
+      display: grid;
+      grid-template-columns: 0.85fr 1fr 1.15fr 1.6fr;
+      gap: 12px;
+      align-items: start;
+      width: 100%;
+    }
+    @media (max-width: 980px) {
+      .tree-board { grid-template-columns: 1fr 1fr; }
+    }
+    .col {
+      background: #161B24;
+      border: 1px solid #2B3342;
+      border-radius: 8px;
+      padding: 12px;
+      min-height: 360px;
+      max-height: calc(100vh - 135px);
+      overflow-y: auto;
+    }
+    .col-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #F59E0B;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #2B3342;
+    }
+    .node {
+      background: #1B222C;
+      border: 1px solid #374151;
+      border-left: 4px solid #6B7280;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .node:hover { background: #222B38; }
+    .node.active {
+      border-color: #F59E0B;
+      border-left-width: 5px;
+      background: #232830;
+    }
+    .node-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFF;
+      margin-bottom: 6px;
+      gap: 6px;
+    }
+    .bar-bg {
+      width: 100%;
+      height: 6px;
+      background: #0B0D10;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: #F59E0B;
+      border-radius: 4px;
+    }
+    .p-high { border-left-color: #EF4444; }
+    .p-high .bar-fill { background: #EF4444; }
+    .p-med { border-left-color: #F59E0B; }
+    .p-low { border-left-color: #10B981; }
+    .p-low .bar-fill { background: #10B981; }
+    .wo-card {
+      background: #1B222C;
+      border: 1px solid #2B3342;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .wo-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFF;
+      text-decoration: none;
+    }
+    .wo-title:hover { color: #F59E0B; text-decoration: underline; }
+    .wo-meta {
+      font-size: 11px;
+      color: #9CA3AF;
+      margin-top: 4px;
+    }
   </style>
 </head>
 <body>
-  <iframe title="Open Work Orders Decomposition Tree"
-    src="    var FLOW_URL = "workorders.json?t=" + Date.now();"
-    allowFullScreen="true">
-  </iframe>
+
+  <div class="top">
+    <div>
+      <h2>Rapid Dispatch — Open Work Orders Decomposition Tree</h2>
+      <div class="sub">Drill down: Open Work Orders &rarr; Priority &rarr; Asset / Location &rarr; Work Order Details</div>
+    </div>
+    <button type="button" onclick="fetchOpenWorkOrders()">&#8635; Refresh MaintainX Data</button>
+  </div>
+
+  <div id="statusMsg" class="status-bar">Connecting to MaintainX via Power Automate...</div>
+
+  <div class="tree-board">
+    <div class="col">
+      <div class="col-title">1. Root Metric</div>
+      <div id="colRoot"></div>
+    </div>
+    <div class="col">
+      <div class="col-title">2. By Priority</div>
+      <div id="colPriority"></div>
+    </div>
+    <div class="col">
+      <div class="col-title">3. By Asset / Location</div>
+      <div id="colAsset"></div>
+    </div>
+    <div class="col">
+      <div class="col-title">4. Open Work Orders</div>
+      <div id="colList"></div>
+    </div>
+  </div>
+
+  <script>
+    // PASTE YOUR POWER AUTOMATE HTTP GET URL BELOW:
+    var FLOW_URL = "    var FLOW_URL = "workorders.json?t=" + Date.now();";
+
+    var allWOs = [];
+    var selPriority = null;
+    var selAsset = null;
+
+    window.addEventListener("DOMContentLoaded", fetchOpenWorkOrders);
+
+    async function fetchOpenWorkOrders() {
+      var statusMsg = document.getElementById("statusMsg");
+      if (FLOW_URL.indexOf("PASTE_YOUR") !== -1) {
+        statusMsg.textContent = "Paste your Power Automate HTTP GET URL into FLOW_URL in work-orders.html.";
+        return;
+      }
+
+      statusMsg.textContent = "Fetching live open work orders from MaintainX...";
+      try {
+        var res = await fetch(FLOW_URL);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+
+        var data = await res.json();
+        allWOs = data.workOrders || data.data || (Array.isArray(data) ? data : []);
+        selPriority = null;
+        selAsset = null;
+        renderTree();
+        statusMsg.textContent = "Loaded " + allWOs.length + " open work orders • Last synced: " + new Date().toLocaleTimeString();
+      } catch (err) {
+        statusMsg.textContent = "Error loading MaintainX data: " + err.message;
+      }
+    }
+
+    function groupCounts(items, keyFn) {
+      var map = {};
+      items.forEach(function (w) {
+        var k = keyFn(w);
+        map[k] = (map[k] || 0) + 1;
+      });
+      return Object.entries(map).sort(function (a, b) { return b[1] - a[1]; });
+    }
+
+    function getPriorityName(w) {
+      return (w.priority || "NONE").toUpperCase();
+    }
+
+    function getAssetName(w) {
+      if (w.asset && w.asset.name) return w.asset.name;
+      if (w.location && w.location.name) return "Loc: " + w.location.name;
+      if (w.assetId) return "Asset #" + w.assetId;
+      return "Unassigned Asset";
+    }
+
+    function pClass(p) {
+      if (p === "HIGH") return "p-high";
+      if (p === "MEDIUM") return "p-med";
+      if (p === "LOW") return "p-low";
+      return "";
+    }
+
+    function esc(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderTree() {
+      var colRoot = document.getElementById("colRoot");
+      var colPriority = document.getElementById("colPriority");
+      var colAsset = document.getElementById("colAsset");
+      var colList = document.getElementById("colList");
+
+      if (allWOs.length === 0) {
+        colRoot.innerHTML = "";
+        colPriority.innerHTML = "";
+        colAsset.innerHTML = "";
+        colList.innerHTML = "";
+        return;
+      }
+
+      colRoot.innerHTML =
+        '\x3Cdiv class="node ' + (!selPriority ? 'active' : '') + '" onclick="selectPriority(null)">' +
+          '\x3Cdiv class="node-head">\x3Cspan>All Open WOs\x3C/span>\x3Cspan>' + allWOs.length + '\x3C/span>\x3C/div>' +
+          '\x3Cdiv class="bar-bg">\x3Cdiv class="bar-fill" style="width:100%">\x3C/div>\x3C/div>' +
+        '\x3C/div>';
+
+      var prioGroups = groupCounts(allWOs, getPriorityName);
+      if (!selPriority && prioGroups.length > 0) {
+        selPriority = prioGroups[0][0];
+      }
+
+      colPriority.innerHTML = prioGroups.map(function (pair) {
+        var name = pair[0];
+        var count = pair[1];
+        var pct = Math.round((count / allWOs.length) * 100);
+        return '\x3Cdiv class="node ' + pClass(name) + ' ' + (selPriority === name ? 'active' : '') + '" onclick="selectPriority(\'' + esc(name) + '\')">' +
+          '\x3Cdiv class="node-head">\x3Cspan>' + esc(name) + '\x3C/span>\x3Cspan>' + count + ' (' + pct + '%)\x3C/span>\x3C/div>' +
+          '\x3Cdiv class="bar-bg">\x3Cdiv class="bar-fill" style="width:' + pct + '%">\x3C/div>\x3C/div>' +
+        '\x3C/div>';
+      }).join("");
+
+      var filteredByPrio = allWOs.filter(function (w) { return getPriorityName(w) === selPriority; });
+      var assetGroups = groupCounts(filteredByPrio, getAssetName);
+      if ((!selAsset || !assetGroups.some(function (g) { return g[0] === selAsset; })) && assetGroups.length > 0) {
+        selAsset = assetGroups[0][0];
+      }
+
+      colAsset.innerHTML = assetGroups.map(function (pair) {
+        var name = pair[0];
+        var count = pair[1];
+        var pct = Math.round((count / Math.max(filteredByPrio.length, 1)) * 100);
+        return '\x3Cdiv class="node ' + (selAsset === name ? 'active' : '') + '" onclick="selectAsset(\'' + esc(name) + '\')">' +
+          '\x3Cdiv class="node-head">\x3Cspan>' + esc(name) + '\x3C/span>\x3Cspan>' + count + '\x3C/span>\x3C/div>' +
+          '\x3Cdiv class="bar-bg">\x3Cdiv class="bar-fill" style="width:' + pct + '%">\x3C/div>\x3C/div>' +
+        '\x3C/div>';
+      }).join("");
+
+      var finalWOs = filteredByPrio.filter(function (w) { return getAssetName(w) === selAsset; });
+      colList.innerHTML = finalWOs.map(function (w) {
+        var woUrl = "https://getmaintainx.com" + encodeURIComponent(w.id);
+        var due = w.dueDate ? " • Due " + new Date(w.dueDate).toLocaleDateString() : "";
+        return '\x3Cdiv class="wo-card">' +
+          '\x3Ca class="wo-title" href="' + woUrl + '" target="_blank" rel="noopener">#' + esc(w.id) + ' — ' + esc(w.title || "Untitled Work Order") + ' &#8599;\x3C/a>' +
+          '\x3Cdiv class="wo-meta">Status: ' + esc(w.status) + ' • Priority: ' + esc(getPriorityName(w)) + esc(due) + '\x3C/div>' +
+        '\x3C/div>';
+      }).join("");
+    }
+
+    function selectPriority(p) {
+      selPriority = p;
+      selAsset = null;
+      renderTree();
+    }
+
+    function selectAsset(a) {
+      selAsset = a;
+      renderTree();
+    }
+  </script>
+
 </body>
 </html>
+
