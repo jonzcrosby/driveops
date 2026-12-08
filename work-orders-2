@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rapid Dispatch — MaintainX Decomposition Tree | DRIVOPS</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 20px;
+        background: #11161d;
+        color: #f3f4f6;
+        font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      h2 {
+        margin: 0;
+        font-size: 20px;
+        color: #fff;
+      }
+      .sub {
+        font-size: 12px;
+        color: #9ca3af;
+        margin-top: 2px;
+      }
+      .controls {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      input {
+        background: #1b222c;
+        border: 1px solid #374151;
+        color: #fff;
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 13px;
+        width: 250px;
+      }
+      button {
+        background: #f59e0b;
+        color: #0b0d10;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 6px;
+        font-weight: 800;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      button.sec {
+        background: #1f2937;
+        color: #f3f4f6;
+        border: 1px solid #374151;
+      }
+      .status-bar {
+        font-size: 12px;
+        color: #9ca3af;
+        margin-bottom: 14px;
+      }
+
+      /* Decomposition Tree Layout */
+      .tree-board {
+        display: grid;
+        grid-template-columns: 210px 230px 250px 1fr;
+        gap: 16px;
+        align-items: start;
+        overflow-x: auto;
+      }
+      .col-header {
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: #f59e0b;
+        margin-bottom: 10px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid #2b3342;
+      }
+      .node {
+        background: #161b24;
+        border: 1px solid #2b3342;
+        border-radius: 8px;
+        padding: 12px;
+        margin-bottom: 10px;
+        cursor: pointer;
+        transition:
+          border-color 0.15s,
+          background 0.15s;
+        position: relative;
+      }
+      .node:hover {
+        border-color: #f59e0b;
+        background: #1b222e;
+      }
+      .node.active {
+        border-color: #f59e0b;
+        background: rgba(245, 158, 11, 0.12);
+        box-shadow: 0 0 0 1px #f59e0b;
+      }
+      .node-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: #fff;
+      }
+      .node-count {
+        font-size: 20px;
+        font-weight: 800;
+        color: #f59e0b;
+        margin-top: 4px;
+      }
+      .bar-bg {
+        height: 5px;
+        background: #0b0d10;
+        border-radius: 3px;
+        margin-top: 8px;
+        overflow: hidden;
+      }
+      .bar-fill {
+        height: 100%;
+        background: #f59e0b;
+        border-radius: 3px;
+      }
+      .wo-card {
+        background: #161b24;
+        border: 1px solid #2b3342;
+        border-left: 3px solid #f59e0b;
+        border-radius: 6px;
+        padding: 10px 12px;
+        margin-bottom: 8px;
+      }
+      .wo-head {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        font-weight: 700;
+        color: #fff;
+      }
+      .wo-meta {
+        font-size: 11px;
+        color: #9ca3af;
+        margin-top: 4px;
+      }
+      .badge {
+        padding: 2px 7px;
+        border-radius: 4px;
+        font-size: 10px;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+      .high {
+        background: #7f1d1d;
+        color: #fca5a5;
+      }
+      .med {
+        background: #78350f;
+        color: #fcd34d;
+      }
+      .low {
+        background: #064e3b;
+        color: #6ee7b7;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <div>
+        <h2>Rapid Dispatch — Open Work Orders Decomposition Tree</h2>
+        <div class="sub">Drill down: Open Work Orders → Priority → Asset / Location → Work Order Details</div>
+      </div>
+      <div class="controls">
+        <input type="password" id="tokenInput" placeholder="Paste MaintainX Bearer Token..." />
+        <button onclick="saveAndLoad()">Connect &amp; Load</button>
+        <button class="sec" onclick="clearToken()">Clear Token</button>
+      </div>
+    </div>
+
+    <div id="statusMsg" class="status-bar">
+      Enter your MaintainX API token above (stored only in your browser session).
+    </div>
+
+    <div class="tree-board">
+      <!-- Level 1: Root -->
+      <div>
+        <div class="col-header">1. Root Metric</div>
+        <div id="rootCol"></div>
+      </div>
+
+      <!-- Level 2: Priority Breakdown -->
+      <div>
+        <div class="col-header">2. By Priority</div>
+        <div id="priorityCol"></div>
+      </div>
+
+      <!-- Level 3: Asset / Location Breakdown -->
+      <div>
+        <div class="col-header">3. By Asset / Location</div>
+        <div id="assetCol"></div>
+      </div>
+
+      <!-- Level 4: Leaf Work Orders -->
+      <div>
+        <div class="col-header">4. Open Work Orders</div>
+        <div id="woCol"></div>
+      </div>
+    </div>
+
+    <script>
+          let allOpenWOs = [];
+          let selectedPriority = null;
+          let selectedAsset = null;
+
+          // Restore session token if already entered during this tab session
+          const saved = sessionStorage.getItem("mx_token");
+          if (saved) {
+            document.getElementById("tokenInput").value = saved;
+            fetchMaintainX(saved);
+          }
+
+          function saveAndLoad() {
+            const tok = document.getElementById("tokenInput").value.trim();
+            if (!tok) return alert("Please paste your MaintainX Bearer token first.");
+            sessionStorage.setItem("mx_token", tok);
+            fetchMaintainX(tok);
+          }
+
+          function clearToken() {
+            sessionStorage.removeItem("mx_token");
+            document.getElementById("tokenInput").value = "";
+            allOpenWOs = [];
+            renderTree();
+            document.getElementById("statusMsg").textContent = "Session token cleared.";
+          }
+
+          async function fetchMaintainX(token) {
+            const statusMsg = document.getElementById("statusMsg");
+            statusMsg.textContent = "Querying MaintainX API for open work orders...";
+
+            try {
+              // MaintainX GET /v1/workorders endpoint filtered to OPEN status
+              const url = "https://getmaintainx.com";
+              const res = await fetch(url, {
+                method: "GET",
+                headers: {
+                  "Authorization": "Bearer " + token,
+                  "Accept": "application/json"
+                }
+              });
+
+              if (!res.ok) throw new Error("MaintainX API returned HTTP " + res.status);
+              const data = await res.json();
+              allOpenWOs = data.workOrders || data.items || [];
+
+              selectedPriority = null;
+              selectedAsset = null;
+              statusMsg.textContent = "Loaded " + allOpenWOs.length + " open work orders from MaintainX • " + new Date().toLocaleTimeString();
+              renderTree();
+            } catch (err) {
+              statusMsg.textContent = "Request blocked or failed (" + err.message + "). If MaintainX blocks browser CORS, route this call through a Power Automate HTTP flow.";
+            }
+          }
+
+          function groupBy(items, keyFn) {
+            const map = {};
+            items.forEach(item => {
+              const k = keyFn(item) || "Unassigned";
+              if (!map[k]) map[k] = [];
+              map[k].push(item);
+            });
+            return Object.entries(map).sort((a, b) => b[1].length - a[1].length);
+          }
+
+          function renderTree() {
+            const rootCol = document.getElementById("rootCol");
+            const priorityCol = document.getElementById("priorityCol");
+            const assetCol = document.getElementById("assetCol");
+            const woCol = document.getElementById("woCol");
+
+            rootCol.innerHTML = "";
+            priorityCol.innerHTML = "";
+            assetCol.innerHTML = "";
+            woCol.innerHTML = "";
+
+            if (allOpenWOs.length === 0) return;
+
+            // 1. Root Node
+            const rootDiv = document.createElement("div");
+            rootDiv.className = "node active";
+            rootDiv.innerHTML = `
+              <div class="node-title">All Open Work Orders</div>
+              <div class="node-count">${allOpenWOs.length}</div>
+              <div class="bar-bg"><div class="bar-fill" style="width:100%"></div></div>
+            `;
+            rootDiv.onclick = () => { selectedPriority = null; selectedAsset = null; renderTree(); };
+            rootCol.appendChild(rootDiv);
+
+            // 2. Priority Nodes
+            const priGroups = groupBy(allOpenWOs, w => w.priority || "NONE");
+            if (!selectedPriority && priGroups.length > 0) selectedPriority = priGroups[0][0];
+
+            priGroups.forEach(([pri, list]) => {
+              const pct = Math.round((list.length / allOpenWOs.length) * 100);
+              const div = document.createElement("div");
+              div.className = "node" + (pri === selectedPriority ? " active" : "");
+              div.innerHTML = `
+                <div class="node-title">${pri} Priority</div>
+                <div class="node-count">${list.length} <span style="font-size:12px; color:#9CA3AF;">(${pct}%)</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+              `;
+              div.onclick = () => { selectedPriority = pri; selectedAsset = null; renderTree(); };
+              priorityCol.appendChild(div);
+            });
+
+            // 3. Asset / Location Nodes (filtered by selected Priority)
+            const priFiltered = allOpenWOs.filter(w => (w.priority || "NONE") === selectedPriority);
+            const assetGroups = groupBy(priFiltered, w => (w.asset && w.asset.name) || (w.location && w.location.name) || "General / No Asset");
+            if (!selectedAsset && assetGroups.length > 0) selectedAsset = assetGroups[0][0];
+
+            assetGroups.forEach(([assetName, list]) => {
+              const pct = Math.round((list.length / priFiltered.length) * 100);
+              const div = document.createElement("div");
+              div.className = "node" + (assetName === selectedAsset ? " active" : "");
+              div.innerHTML = `
+                <div class="node-title">${assetName}</div>
+                <div class="node-count">${list.length} <span style="font-size:12px; color:#9CA3AF;">(${pct}%)</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+              `;
+              div.onclick = () => { selectedAsset = assetName; renderTree(); };
+              assetCol.appendChild(div);
+            });
+
+            // 4. Leaf Work Order Cards
+            const leafWOs = priFiltered.filter(w => ((w.asset && w.asset.name) || (w.location && w.location.name) || "General / No Asset") === selectedAsset);
+      leafWOs.forEach(w => {
+      const p = (w.priority || "NONE").toUpperCase();
+      const badgeCls = p === "HIGH" ? "high" : (p === "MEDIUM" ? "med" : "low");
+      const due = w.dueDate ? new Date(w.dueDate).toLocaleDateString() : "No due date";
+      const card = document.createElement("div");
+      card.className = "wo-card";
+      card.innerHTML = <div class="wo-head"> <span>#${w.id || ""} ${w.title || "Untitled WO"}</span> <span class="badge ${badgeCls}">${p}</span> </div> <div class="wo-meta">Status: ${w.status || "OPEN"} &bull; Due: ${due}</div>;
+      woCol.appendChild(card);
+      });
+      }
+    </script>
+  </body>
+</html>
