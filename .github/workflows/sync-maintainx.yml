@@ -19,10 +19,20 @@ jobs:
         env:
           MAINTAINX_TOKEN: ${{ secrets.MAINTAINX_TOKEN }}
         run: |
-          curl -s -f -H "Authorization: Bearer $MAINTAINX_TOKEN" \
+          if [ -z "$MAINTAINX_TOKEN" ]; then
+            echo "ERROR: MAINTAINX_TOKEN secret is empty or missing!"
+            exit 1
+          fi
+          HTTP_CODE=$(curl -s -w "%{http_code}" -H "Authorization: Bearer $MAINTAINX_TOKEN" \
                -H "Accept: application/json" \
                "https://getmaintainx.com" \
-               -o workorders.json
+               -o workorders.json)
+          echo "MaintainX HTTP Status: $HTTP_CODE"
+          if [ "$HTTP_CODE" != "200" ]; then
+            cat workorders.json
+            exit 1
+          fi
+
 
       - name: Commit updated workorders.json
         run: |
