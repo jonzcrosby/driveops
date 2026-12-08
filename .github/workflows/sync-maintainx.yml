@@ -1,0 +1,32 @@
+name: Sync MaintainX Work Orders
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch Open Work Orders from MaintainX
+        env:
+          MAINTAINX_TOKEN: ${{ secrets.MAINTAINX_TOKEN }}
+        run: |
+          curl -s -f -H "Authorization: Bearer $MAINTAINX_TOKEN" \
+               -H "Accept: application/json" \
+               "https://getmaintainx.com" \
+               -o workorders.json
+
+      - name: Commit updated workorders.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add workorders.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Sync MaintainX work orders" && git push)
