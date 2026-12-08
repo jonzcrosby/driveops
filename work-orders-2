@@ -10,7 +10,7 @@
 </head>
 <body>
   <iframe title="Open Work Orders Decomposition Tree"
-    src="https://app.powerbi.com/links/hSGK6nRMVf?ctid=b5da5f35-6442-4f5a-9622-92ec6a535127&pbi_source=linkShare"
+    src="    var FLOW_URL = "workorders.json?t=" + Date.now();"
     allowFullScreen="true">
   </iframe>
 </body>
