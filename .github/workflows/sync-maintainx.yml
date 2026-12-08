@@ -26,7 +26,7 @@ jobs:
           HTTP_CODE=$(curl -s -L --location-trusted -w "%{http_code}" \
                -H "Authorization: Bearer $MAINTAINX_TOKEN" \
                -H "Accept: application/json" \
-               "https://api.getmaintainx.com/v1/workorders/workorders.csv" \
+               "https://api.getmaintainx.com/v1/workorders" & "?statuses=IN_PROGRESS&statuses=ON_HOLD&statuses=OPEN&priorities=HIGH&limit=200" \
                -o workorders.json)
           echo "MaintainX HTTP Status: $HTTP_CODE"
           if [ "$HTTP_CODE" != "200" ]; then
