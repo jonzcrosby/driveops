@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DRIVOPS — Training Matrix Decomposition Tree</title>
+  <title>DRIVOPS — Training Matrix Decomposition Tree (v2.1)</title>
   <style>
     :root {
       --bg-base: #0b0e14;
-      --bg-header: #080a0f;
       --bg-panel: #111620;
       --bg-card: #161c28;
       --bg-card-hover: #1c2433;
@@ -27,78 +26,98 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    html, body {
-      height: 100%;
-      background-color: var(--bg-base);
-      color: var(--text-main);
-      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      height: 100vh;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
     }
 
-    /* Compact Toolbar Strip */
+    /* Compact Action Toolbar */
     .toolbar {
       background-color: #0e121a;
       border-bottom: 1px solid var(--border-subtle);
       padding: 10px 18px;
       display: flex;
-      flex-direction: column;
-      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
       flex: 0 0 auto;
     }
 
-    .toolbar-top {
+    .toolbar-left {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 6px;
     }
 
-    .toolbar-title-group {
+    .toolbar-title-row {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
 
     .toolbar-title {
       color: var(--gold);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
     }
 
-    .toolbar-stats {
-      font-size: 0.78rem;
+    .version-badge {
+      background-color: rgba(245, 158, 11, 0.16);
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .toolbar-meta {
+      font-size: 0.76rem;
       color: var(--text-muted);
     }
 
-    .toolbar-actions {
+    .toolbar-controls {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    select.filter-select {
+    .select-dark {
       background-color: var(--bg-card);
       color: var(--text-main);
       border: 1px solid var(--border-subtle);
       border-radius: 5px;
-      padding: 6px 10px;
+      padding: 5px 9px;
       font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
-      outline: none;
     }
 
-    select.filter-select:focus {
+    .select-mini {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-transform: none;
+      letter-spacing: normal;
+    }
+
+    .select-mini:hover, .select-dark:hover {
       border-color: var(--gold);
     }
 
@@ -107,7 +126,7 @@
       color: #0b0e14;
       border: none;
       border-radius: 5px;
-      padding: 6px 11px;
+      padding: 5px 11px;
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
@@ -126,19 +145,14 @@
       color: var(--text-main);
       border: 1px solid var(--border-subtle);
       border-radius: 5px;
-      padding: 6px 11px;
+      padding: 5px 10px;
       font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     .btn-dark:hover {
       border-color: var(--text-muted);
-      background-color: var(--bg-card-hover);
     }
 
     .btn-close {
@@ -147,32 +161,30 @@
       border: 1px solid #4b5563;
       border-radius: 5px;
       padding: 6px 12px;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .btn-close:hover {
-      background-color: #ef4444;
-      border-color: #ef4444;
-      color: #ffffff;
+      background-color: #374151;
+      border-color: var(--gold);
     }
 
-    /* Offline Local Banner */
+    /* Offline Local Loader Banner */
     .offline-banner {
       display: none;
-      background: rgba(245, 158, 11, 0.12);
+      background-color: rgba(245, 158, 11, 0.12);
       border-bottom: 1px solid rgba(245, 158, 11, 0.35);
-      padding: 7px 18px;
+      padding: 8px 18px;
       font-size: 0.78rem;
       color: #fcd34d;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex: 0 0 auto;
     }
 
@@ -188,7 +200,7 @@
     /* 4-Column Decomposition Grid */
     .tree-grid {
       display: grid;
-      grid-template-columns: 0.9fr 1.3fr 1.25fr 1.95fr;
+      grid-template-columns: 0.85fr 1.25fr 1.25fr 1.95fr;
       gap: 12px;
       flex: 1 1 auto;
       min-height: 0;
@@ -215,19 +227,19 @@
       display: flex;
       flex-direction: column;
       min-height: 0;
-      height: 100%;
     }
 
     .col-header {
       color: var(--gold);
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
       flex: 0 0 auto;
     }
 
@@ -287,7 +299,6 @@
       color: #ffffff;
       font-weight: 700;
       white-space: nowrap;
-      font-size: 0.82rem;
     }
 
     .progress-track {
@@ -316,14 +327,13 @@
       background-color: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 6px;
-      padding: 11px 13px;
+      padding: 10px 12px;
       cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      transition: border-color 0.15s ease;
     }
 
     .task-card:hover {
       border-color: var(--gold);
-      background-color: var(--bg-card-hover);
     }
 
     .task-title {
@@ -338,25 +348,28 @@
     }
 
     .task-meta {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
       align-items: center;
-      justify-content: space-between;
     }
 
-    .edit-link {
-      color: var(--gold);
-      font-weight: 700;
-      font-size: 0.74rem;
+    .disc-tag {
+      background: rgba(59, 130, 246, 0.14);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.68rem;
+      font-weight: 600;
     }
 
     .badge {
       padding: 2px 7px;
       border-radius: 4px;
-      font-size: 0.67rem;
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
       white-space: nowrap;
@@ -374,24 +387,24 @@
       border: 1px solid rgba(239, 68, 68, 0.35);
     }
 
-    /* Slide-over Scoring Drawer & Modal */
-    .overlay {
-      display: none;
+    /* Slide-Over Scoring Drawer */
+    .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      z-index: 100;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
       justify-content: flex-end;
+      z-index: 100;
     }
 
-    .overlay.open {
+    .drawer-backdrop.open {
       display: flex;
     }
 
-    .drawer {
-      width: 100%;
-      max-width: 520px;
-      background: var(--bg-panel);
+    .drawer-panel {
+      width: 440px;
+      max-width: 95vw;
+      background-color: var(--bg-panel);
       border-left: 1px solid var(--border-subtle);
       height: 100%;
       display: flex;
@@ -406,11 +419,10 @@
       border-bottom: 1px solid var(--border-subtle);
       padding-bottom: 12px;
       margin-bottom: 12px;
-      gap: 12px;
     }
 
     .drawer-body {
-      flex: 1 1 auto;
+      flex: 1;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -418,8 +430,8 @@
       padding-right: 4px;
     }
 
-    .emp-row {
-      background: var(--bg-card);
+    .emp-score-row {
+      background-color: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 6px;
       padding: 9px 12px;
@@ -429,91 +441,71 @@
       gap: 10px;
     }
 
-    .emp-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .emp-name {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .emp-sub {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-    }
-
-    .score-pills {
+    .score-btns {
       display: flex;
       gap: 4px;
     }
 
     .score-btn {
-      width: 30px;
+      width: 28px;
       height: 28px;
       border-radius: 4px;
       border: 1px solid var(--border-subtle);
-      background: #0e121a;
+      background-color: #0e121a;
       color: var(--text-muted);
       font-weight: 700;
       font-size: 0.78rem;
       cursor: pointer;
     }
 
-    .score-btn.sel-0 { background: #374151; color: #fff; border-color: #6b7280; }
-    .score-btn.sel-1 { background: rgba(59, 130, 246, 0.25); color: #93c5fd; border-color: #3b82f6; }
-    .score-btn.sel-2 { background: rgba(16, 185, 129, 0.25); color: #6ee7b7; border-color: #10b981; }
-    .score-btn.sel-3 { background: rgba(245, 158, 11, 0.28); color: #fcd34d; border-color: #f59e0b; }
+    .score-btn.active-0 { background: #374151; color: #fff; border-color: #6b7280; }
+    .score-btn.active-1 { background: rgba(59, 130, 246, 0.25); color: #60a5fa; border-color: #3b82f6; }
+    .score-btn.active-2 { background: rgba(16, 185, 129, 0.25); color: #34d399; border-color: #10b981; }
+    .score-btn.active-3 { background: rgba(245, 158, 11, 0.25); color: #fbbf24; border-color: #f59e0b; }
 
-    /* Add Skill Modal */
-    .modal-center {
-      display: none;
+    /* Modal for Adding New Skill */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      z-index: 120;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      z-index: 110;
     }
 
-    .modal-center.open {
+    .modal-backdrop.open {
       display: flex;
     }
 
     .modal-box {
-      background: var(--bg-panel);
+      background-color: var(--bg-panel);
       border: 1px solid var(--border-subtle);
       border-radius: 8px;
-      width: 100%;
-      max-width: 460px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      width: 440px;
+      max-width: 92vw;
+      padding: 18px;
     }
 
     .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
+      margin-bottom: 12px;
     }
 
     .form-group label {
+      display: block;
       font-size: 0.76rem;
-      font-weight: 700;
       color: var(--text-muted);
+      margin-bottom: 4px;
+      font-weight: 600;
     }
 
-    .form-group input, .form-group select {
-      background: var(--bg-card);
+    .form-input {
+      width: 100%;
+      background-color: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 5px;
-      padding: 8px 10px;
-      color: #fff;
+      padding: 7px 10px;
+      color: #ffffff;
       font-size: 0.82rem;
     }
   </style>
@@ -522,127 +514,166 @@
 
   <!-- Compact Toolbar -->
   <div class="toolbar">
-    <div class="toolbar-top">
-      <div class="toolbar-title-group">
+    <div class="toolbar-left">
+      <div class="toolbar-title-row">
         <span class="toolbar-title">Dept E104 &mdash; Maintenance &amp; Operations Training Matrix</span>
-        <span class="toolbar-stats" id="sync-status">Loading matrix data...</span>
+        <span class="version-badge">v2.1</span>
+        <span class="toolbar-meta" id="sync-status">Loading matrix data...</span>
       </div>
-      <button class="btn-close" type="button" onclick="closeParentFrame()">&#10005; Close</button>
+      <div class="toolbar-controls">
+        <select id="shiftFilter" class="select-dark" onchange="renderTree()">
+          <option value="ALL">All Shifts (14)</option>
+          <option value="1st Shift">1st Shift (8)</option>
+          <option value="2nd Shift">2nd Shift (3)</option>
+          <option value="3rd Shift">3rd Shift (3)</option>
+        </select>
+        <button class="btn-dark" onclick="openAddSkillModal()">+ Add New Skill</button>
+        <button class="btn-gold" onclick="exportJSON('employee_skills')">&#8681; Export employee_skills.json</button>
+        <button class="btn-dark" onclick="exportJSON('skills')">&#8681; Export skills.json</button>
+        <button class="btn-dark" onclick="resetTree()">&#8634; Reset Tree</button>
+        <button class="btn-dark" onclick="loadGitHubMatrix()">&#8635; Reload</button>
+      </div>
     </div>
-
-    <div class="toolbar-actions">
-      <select id="shiftFilter" class="filter-select" onchange="onShiftFilterChange()">
-        <option value="ALL">All Shifts (14)</option>
-        <option value="1st Shift">1st Shift (8)</option>
-        <option value="2nd Shift">2nd Shift (3)</option>
-        <option value="3rd Shift">3rd Shift (3)</option>
-      </select>
-      <button class="btn-dark" type="button" onclick="openAddSkillModal()">+ Add New Skill</button>
-      <button class="btn-gold" type="button" onclick="exportJSON('employee_skills')">&#8595; Export employee_skills.json</button>
-      <button class="btn-dark" type="button" onclick="exportJSON('skills')">&#8595; Export skills.json</button>
-      <button class="btn-dark" type="button" onclick="resetTree()">&#8634; Reset Tree</button>
-      <button class="btn-dark" type="button" onclick="loadGitHubMatrix()">&#8635; Reload</button>
-    </div>
+    <button class="btn-close" onclick="closeMatrixFrame()">&#10005; Close</button>
   </div>
 
-  <!-- Local Offline Banner (shows only if fetch fails under file://) -->
+  <!-- Local File Fallback Banner (shown only if fetch fails over file://) -->
   <div class="offline-banner" id="offlineBanner">
-    <span>Running locally without a web server: select your <code>employees.json</code>, <code>skills.json</code>, and <code>employee_skills.json</code> files to load data.</span>
+    <span>Running locally without a web server: select your <strong>employees.json</strong>, <strong>skills.json</strong>, and <strong>employee_skills.json</strong> files to load data.</span>
     <div>
-      <input type="file" id="localFilesInput" accept=".json" multiple style="display:none" onchange="handleLocalJSONFiles(event)" />
-      <button class="btn-gold" type="button" onclick="document.getElementById('localFilesInput').click()">Load Local JSON Files</button>
+      <input type="file" id="localFilesInput" multiple accept=".json" style="display:none" onchange="handleLocalFiles(event)" />
+      <button class="btn-gold" onclick="document.getElementById('localFilesInput').click()">Load Local JSON Files</button>
     </div>
   </div>
 
   <!-- Main Workspace -->
   <main class="main-container">
+    <!-- 4-Column Tree: Root -> Asset -> Discipline -> Competency -->
     <div class="tree-grid">
-      <!-- Column 1: Root Metric -->
       <section class="tree-col">
-        <div class="col-header">1. Root Metric</div>
+        <div class="col-header">
+          <span>1. Root Metric</span>
+        </div>
         <div class="col-scroll" id="col-root"></div>
       </section>
 
-      <!-- Column 2: By Asset / Equipment -->
       <section class="tree-col">
-        <div class="col-header">2. By Asset / Equipment</div>
+        <div class="col-header">
+          <span>2. By Asset / Equipment</span>
+          <select id="assetSort" class="select-mini" onchange="renderTree()">
+            <option value="ALPHA_ASC">A &rarr; Z</option>
+            <option value="ALPHA_DESC">Z &rarr; A</option>
+            <option value="GAPS_DESC">Most Gaps</option>
+            <option value="PCT_DESC">% OK (High)</option>
+            <option value="COUNT_DESC">Skill Count</option>
+          </select>
+        </div>
         <div class="col-scroll" id="col-assets"></div>
       </section>
 
-      <!-- Column 3: By Discipline -->
       <section class="tree-col">
-        <div class="col-header">3. By Discipline</div>
+        <div class="col-header">
+          <span>3. By Discipline</span>
+          <select id="discSort" class="select-mini" onchange="renderTree()">
+            <option value="STANDARD">Standard</option>
+            <option value="ALPHA_ASC">A &rarr; Z</option>
+            <option value="GAPS_DESC">Most Gaps</option>
+            <option value="PCT_DESC">% OK (High)</option>
+            <option value="COUNT_DESC">Skill Count</option>
+          </select>
+        </div>
         <div class="col-scroll" id="col-disciplines"></div>
       </section>
 
-      <!-- Column 4: Competencies & Coverage -->
       <section class="tree-col">
-        <div class="col-header" id="col-tasks-header">4. Competencies &amp; Coverage</div>
+        <div class="col-header">
+          <span id="col-tasks-header">4. Competencies &amp; Coverage</span>
+          <select id="taskSort" class="select-mini" onchange="renderTree()">
+            <option value="ID_ASC">Skill ID</option>
+            <option value="GAP_FIRST">Gaps First</option>
+            <option value="OK_FIRST">OK First</option>
+            <option value="SCORE_DESC">Score (High)</option>
+            <option value="SCORE_ASC">Score (Low)</option>
+            <option value="ALPHA_ASC">Task A &rarr; Z</option>
+          </select>
+        </div>
         <div class="col-scroll" id="col-tasks"></div>
       </section>
     </div>
   </main>
 
-  <!-- Slide-Over Technician Scoring Drawer -->
-  <div class="overlay" id="scoreDrawer" onclick="if(event.target===this) closeScoreDrawer()">
-    <div class="drawer">
+  <!-- Slide-over Technician Scoring Drawer -->
+  <div class="drawer-backdrop" id="scoreDrawer" onclick="if(event.target===this) closeScoreDrawer()">
+    <div class="drawer-panel">
       <div class="drawer-header">
         <div>
-          <div style="font-size:0.72rem; color:var(--gold); font-weight:700; text-transform:uppercase;" id="drawerAssetDisc">Asset &bull; Discipline</div>
-          <div style="font-size:0.95rem; font-weight:700; color:#fff; margin-top:3px;" id="drawerTaskTitle">Competency Title</div>
-          <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;" id="drawerTargetMeta">Target: 2 | Qualified (Lvl 2+): 0</div>
+          <div style="font-size:0.74rem; color:var(--gold); font-weight:700; text-transform:uppercase;" id="drawer-meta">Asset &bull; Discipline</div>
+          <h3 style="font-size:0.98rem; color:#fff; margin-top:3px;" id="drawer-title">Competency Title</h3>
+          <div style="font-size:0.76rem; color:var(--text-muted); margin-top:4px;" id="drawer-target">Target: 2 | Qualified (Lvl 2+): 0</div>
         </div>
-        <button class="btn-close" type="button" onclick="closeScoreDrawer()">&#10005;</button>
+        <button class="btn-dark" onclick="closeScoreDrawer()">&#10005;</button>
       </div>
-      <div style="font-size:0.72rem; color:var(--text-muted); margin-bottom:8px;">
+      <div style="font-size:0.72rem; color:var(--text-muted); margin-bottom:10px; background:#0e121a; padding:6px 8px; border-radius:4px;">
         <strong>0:</strong> None &nbsp;|&nbsp; <strong>1:</strong> Safe / PMs &nbsp;|&nbsp; <strong>2:</strong> Independent &nbsp;|&nbsp; <strong>3:</strong> SME / Trainer
       </div>
-      <div class="drawer-body" id="drawerEmpList"></div>
+      <div class="drawer-body" id="drawer-emp-list"></div>
     </div>
   </div>
 
   <!-- Add New Skill Modal -->
-  <div class="modal-center" id="addSkillModal" onclick="if(event.target===this) closeAddSkillModal()">
+  <div class="modal-backdrop" id="addSkillModal" onclick="if(event.target===this) closeAddSkillModal()">
     <div class="modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <strong style="color:var(--gold); font-size:0.95rem;">Add New Training Competency</strong>
-        <button class="btn-close" type="button" onclick="closeAddSkillModal()">&#10005;</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 style="font-size:1rem; color:var(--gold);">Add New Training Competency</h3>
+        <button class="btn-dark" onclick="closeAddSkillModal()">&#10005;</button>
       </div>
       <div class="form-group">
         <label>Asset / Equipment ID</label>
-        <input type="text" id="newSkillAsset" list="assetSuggestions" placeholder="e.g. Hydromat" />
-        <datalist id="assetSuggestions"></datalist>
+        <input type="text" id="newSkillAsset" class="form-input" list="assetOptions" placeholder="e.g., Hydromat or New CNC Cell" />
+        <datalist id="assetOptions"></datalist>
       </div>
       <div class="form-group">
         <label>Discipline Sub-Category</label>
-        <select id="newSkillDiscipline">
-          <option value="Safety & LOTO">Safety & LOTO</option>
-          <option value="Operation & HMI">Operation & HMI</option>
+        <select id="newSkillDiscipline" class="form-input">
+          <option value="Safety & LOTO">Safety &amp; LOTO</option>
+          <option value="Operation & HMI">Operation &amp; HMI</option>
           <option value="Preventative Maintenance (PMs)">Preventative Maintenance (PMs)</option>
           <option value="Mechanical">Mechanical</option>
           <option value="Hydraulics / Air">Hydraulics / Air</option>
           <option value="Electrical / Controls">Electrical / Controls</option>
-          <option value="Major Rebuilds & Overhauls">Major Rebuilds & Overhauls</option>
+          <option value="Major Rebuilds & Overhauls">Major Rebuilds &amp; Overhauls</option>
           <option value="Admin / CMMS / Support">Admin / CMMS / Support</option>
         </select>
       </div>
       <div class="form-group">
         <label>Specific Task / Competency Description</label>
-        <input type="text" id="newSkillTask" placeholder="e.g. Hydromat - Servo Valve Calibration" />
+        <input type="text" id="newSkillTask" class="form-input" placeholder="e.g., Robot End-of-Arm Tooling Calibration" />
       </div>
       <div class="form-group">
         <label>Target Min. Qualified Technicians (Lvl 2+)</label>
-        <input type="number" id="newSkillTarget" value="2" min="1" max="14" />
+        <input type="number" id="newSkillTarget" class="form-input" value="2" min="1" max="14" />
       </div>
-      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
-        <button class="btn-dark" type="button" onclick="closeAddSkillModal()">Cancel</button>
-        <button class="btn-gold" type="button" onclick="saveNewSkill()">Save Competency</button>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
+        <button class="btn-dark" onclick="closeAddSkillModal()">Cancel</button>
+        <button class="btn-gold" onclick="saveNewSkill()">Save Competency</button>
       </div>
     </div>
   </div>
 
   <script>
+    const DISCIPLINE_ORDER = [
+      "Safety & LOTO",
+      "Operation & HMI",
+      "Preventative Maintenance (PMs)",
+      "Mechanical",
+      "Hydraulics / Air",
+      "Electrical / Controls",
+      "Major Rebuilds & Overhauls",
+      "Admin / CMMS / Support"
+    ];
+
     const DISCIPLINE_COLORS = {
+      "ALL": "#f59e0b",
       "Safety & LOTO": "#ef4444",
       "Operation & HMI": "#3b82f6",
       "Preventative Maintenance (PMs)": "#10b981",
@@ -656,133 +687,117 @@
     let employeesData = [];
     let skillsData = [];
     let employeeSkillsData = [];
-    let matrixRows = [];
 
     let selectedAsset = null;
-    let selectedDiscipline = null;
-    let currentShiftFilter = "ALL";
+    let selectedDiscipline = "ALL";
     let activeDrawerSkillId = null;
 
-    function closeParentFrame() {
-      try {
-        if (window.parent && typeof window.parent.closeFrame === "function") {
-          window.parent.closeFrame();
-        }
-      } catch (e) {}
-      if (window.parent) {
+    function closeMatrixFrame() {
+      if (window.parent && window.parent !== window) {
         window.parent.postMessage({ type: "CLOSE_TRAINING_MATRIX" }, "*");
+        try {
+          if (typeof window.parent.closeFrame === "function") {
+            window.parent.closeFrame();
+          }
+        } catch (e) {}
+      } else {
+        window.close();
       }
     }
 
     async function loadGitHubMatrix() {
       const cacheBust = `?t=${Date.now()}`;
       try {
-        const [emps, skls, empSkls] = await Promise.all([
-          fetch(`./data/employees.json${cacheBust}`).then(r => { if (!r.ok) throw new Error(); return r.json(); }),
-          fetch(`./data/skills.json${cacheBust}`).then(r => { if (!r.ok) throw new Error(); return r.json(); }),
-          fetch(`./data/employee_skills.json${cacheBust}`).then(r => { if (!r.ok) throw new Error(); return r.json(); })
+        const [empRes, sklRes, esRes] = await Promise.all([
+          fetch(`./data/employees.json${cacheBust}`),
+          fetch(`./data/skills.json${cacheBust}`),
+          fetch(`./data/employee_skills.json${cacheBust}`)
         ]);
-        employeesData = emps;
-        skillsData = skls;
-        employeeSkillsData = empSkls;
+        if (!empRes.ok || !sklRes.ok || !esRes.ok) throw new Error("Fetch failed");
+        employeesData = await empRes.json();
+        skillsData = await sklRes.json();
+        employeeSkillsData = await esRes.json();
         document.getElementById("offlineBanner").style.display = "none";
-        rebuildMatrix();
+        populateAssetDatalist();
+        renderTree();
       } catch (err) {
         document.getElementById("offlineBanner").style.display = "flex";
-        document.getElementById("sync-status").textContent = "Offline mode — load local JSON files to view matrix";
+        document.getElementById("sync-status").textContent = "Waiting for local JSON files or web server...";
       }
     }
 
-    function handleLocalJSONFiles(event) {
+    function handleLocalFiles(event) {
       const files = Array.from(event.target.files);
       if (!files.length) return;
-      Promise.all(files.map(file => file.text().then(txt => ({ name: file.name, data: JSON.parse(txt) }))))
-        .then(results => {
-          for (const res of results) {
-            if (res.name.includes("employees") && !res.name.includes("skills")) employeesData = res.data;
-            else if (res.name.includes("employee_skills")) employeeSkillsData = res.data;
-            else if (res.name.includes("skills")) skillsData = res.data;
+      let loadedCount = 0;
+
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          try {
+            const json = JSON.parse(e.target.result);
+            if (file.name.includes("employees") && !file.name.includes("skills")) {
+              employeesData = json;
+            } else if (file.name.includes("employee_skills")) {
+              employeeSkillsData = json;
+            } else if (file.name.includes("skills")) {
+              skillsData = json;
+            }
+          } catch (err) {
+            alert(`Invalid JSON in ${file.name}`);
           }
-          if (employeesData.length && skillsData.length) {
+          loadedCount++;
+          if (loadedCount === files.length && employeesData.length && skillsData.length) {
             document.getElementById("offlineBanner").style.display = "none";
-            rebuildMatrix();
+            populateAssetDatalist();
+            renderTree();
           }
-        })
-        .catch(() => alert("Error parsing one of the JSON files."));
+        };
+        reader.readAsText(file);
+      });
+    }
+
+    function populateAssetDatalist() {
+      const assets = [...new Set(skillsData.map(s => s.asset))].sort();
+      document.getElementById("assetOptions").innerHTML = assets.map(a => `<option value="${a}">`).join("");
     }
 
     function getFilteredEmployees() {
-      return employeesData.filter(e => {
-        if (e.active === false) return false;
-        if (currentShiftFilter === "ALL") return true;
-        return e.shift === currentShiftFilter;
-      });
+      const shiftVal = document.getElementById("shiftFilter").value;
+      return employeesData.filter(e => e.active !== false && (shiftVal === "ALL" || e.shift === shiftVal));
     }
 
-    function rebuildMatrix() {
-      const activeEmps = getFilteredEmployees();
-      const activeEmpIds = new Set(activeEmps.map(e => e.employee_id));
+    function computeEnrichedSkills() {
+      const filteredEmps = getFilteredEmployees();
+      const empIdSet = new Set(filteredEmps.map(e => e.employee_id));
 
-      // Update shift dropdown counts
-      const allActive = employeesData.filter(e => e.active !== false);
-      const s1 = allActive.filter(e => e.shift === "1st Shift").length;
-      const s2 = allActive.filter(e => e.shift === "2nd Shift").length;
-      const s3 = allActive.filter(e => e.shift === "3rd Shift").length;
-      const sel = document.getElementById("shiftFilter");
-      sel.options[0].text = `All Shifts (${allActive.length})`;
-      sel.options[1].text = `1st Shift (${s1})`;
-      sel.options[2].text = `2nd Shift (${s2})`;
-      sel.options[3].text = `3rd Shift (${s3})`;
-
-      matrixRows = skillsData.filter(s => s.active !== false).map(skill => {
+      return skillsData.filter(s => s.active !== false).map(skill => {
         const records = employeeSkillsData.filter(
-          es => es.skill_id === skill.skill_id && activeEmpIds.has(es.employee_id)
+          es => es.skill_id === skill.skill_id && empIdSet.has(es.employee_id)
         );
         const qualified = records.filter(r => r.level >= 2).length;
         const totalScore = records.reduce((sum, r) => sum + r.level, 0);
-        const avgScore = activeEmpIds.size > 0 ? (totalScore / activeEmpIds.size).toFixed(2) : "0.00";
-        const target = Number(skill.target_min_qualified) || 1;
+        const avgScore = filteredEmps.length > 0 ? (totalScore / filteredEmps.length).toFixed(2) : "0.00";
 
         return {
-          skillId: skill.skill_id,
-          asset: skill.asset,
-          discipline: skill.discipline,
-          task: skill.task,
-          target: target,
-          qualified: qualified,
-          status: qualified >= target ? "OK" : "GAP",
-          avgScore: avgScore
+          ...skill,
+          qualified,
+          status: qualified >= skill.target_min_qualified ? "OK" : "GAP",
+          avgScore: parseFloat(avgScore),
+          avgScoreText: avgScore
         };
       });
-
-      // Populate asset suggestions for Add Skill modal
-      const uniqueAssets = [...new Set(skillsData.map(s => s.asset))].sort();
-      document.getElementById("assetSuggestions").innerHTML = uniqueAssets
-        .map(a => `<option value="${a.replace(/"/g, '&quot;')}"></option>`)
-        .join("");
-
-      renderTree();
     }
 
     function renderTree() {
-      if (!matrixRows.length) return;
+      const enriched = computeEnrichedSkills();
+      if (!enriched.length) return;
 
-      // Group by Asset / Equipment first (Column 2)
-      const assetsMap = {};
-      for (const r of matrixRows) {
-        if (!assetsMap[r.asset]) assetsMap[r.asset] = [];
-        assetsMap[r.asset].push(r);
-      }
-      const assetNames = Object.keys(assetsMap).sort((a, b) => a.localeCompare(b));
-      if (!selectedAsset || !assetsMap[selectedAsset]) {
-        selectedAsset = assetNames[0];
-      }
-
-      // Column 1: Root Metric
-      const totalCompetencies = matrixRows.length;
-      const totalMeetingTarget = matrixRows.filter(r => r.status === "OK").length;
-      const totalGaps = totalCompetencies - totalMeetingTarget;
-      const overallPct = Math.round((totalMeetingTarget / totalCompetencies) * 100);
+      // 1. Root Metric
+      const totalCompetencies = enriched.length;
+      const totalOK = enriched.filter(r => r.status === "OK").length;
+      const totalGaps = totalCompetencies - totalOK;
+      const overallPct = Math.round((totalOK / totalCompetencies) * 100);
 
       document.getElementById("col-root").innerHTML = `
         <div class="node-card active" onclick="resetTree()">
@@ -790,8 +805,8 @@
             <span>All Competencies</span>
             <span class="node-value">${totalCompetencies}</span>
           </div>
-          <div style="font-size:0.75rem; color:#9ca3af; margin-bottom:8px; display:flex; justify-content:space-between;">
-            <span>OK: <strong style="color:#10b981;">${totalMeetingTarget}</strong></span>
+          <div style="font-size:0.74rem; color:#9ca3af; margin-bottom:7px; display:flex; justify-content:space-between;">
+            <span>OK: <strong style="color:#10b981;">${totalOK}</strong></span>
             <span>Gaps: <strong style="color:#ef4444;">${totalGaps}</strong></span>
           </div>
           <div class="progress-track">
@@ -800,92 +815,174 @@
         </div>
       `;
 
-      // Column 2: By Asset / Equipment
-      document.getElementById("col-assets").innerHTML = assetNames.map(asset => {
-        const items = assetsMap[asset];
+      // Group by Asset (Column 2)
+      const assetsMap = {};
+      for (const r of enriched) {
+        if (!assetsMap[r.asset]) assetsMap[r.asset] = [];
+        assetsMap[r.asset].push(r);
+      }
+
+      const assetSortMode = document.getElementById("assetSort").value;
+      const assetEntries = Object.entries(assetsMap).map(([name, items]) => {
         const okCount = items.filter(i => i.status === "OK").length;
+        const gapCount = items.length - okCount;
         const pct = Math.round((okCount / items.length) * 100);
-        const isActive = asset === selectedAsset ? "active" : "";
-        const barColor = okCount === items.length ? "#10b981" : okCount > 0 ? "#f59e0b" : "#ef4444";
+        return { name, items, okCount, gapCount, pct };
+      });
+
+      assetEntries.sort((a, b) => {
+        if (assetSortMode === "ALPHA_ASC") return a.name.localeCompare(b.name);
+        if (assetSortMode === "ALPHA_DESC") return b.name.localeCompare(a.name);
+        if (assetSortMode === "GAPS_DESC") return b.gapCount - a.gapCount || a.name.localeCompare(b.name);
+        if (assetSortMode === "PCT_DESC") return b.pct - a.pct || a.name.localeCompare(b.name);
+        if (assetSortMode === "COUNT_DESC") return b.items.length - a.items.length || a.name.localeCompare(b.name);
+        return 0;
+      });
+
+      if (!selectedAsset || !assetsMap[selectedAsset]) {
+        selectedAsset = assetEntries[0].name;
+      }
+
+      document.getElementById("col-assets").innerHTML = assetEntries.map(entry => {
+        const isActive = entry.name === selectedAsset ? "active" : "";
+        const barColor = entry.pct === 100 ? "#10b981" : entry.pct >= 50 ? "#f59e0b" : "#ef4444";
 
         return `
-          <div class="node-card ${isActive}" onclick="selectAsset('${asset.replace(/'/g, "\'")}')">
+          <div class="node-card ${isActive}" onclick="selectAsset('${entry.name.replace(/'/g, "\'")}')">
             <div class="node-top">
-              <span>${asset}</span>
-              <span class="node-value">${items.length} <span style="font-size:0.74rem; color:#9ca3af;">(${pct}% OK)</span></span>
+              <span>${entry.name}</span>
+              <span class="node-value">${entry.items.length} <span style="font-size:0.72rem; color:#9ca3af;">(${entry.pct}% OK)</span></span>
             </div>
             <div class="progress-track">
-              <div class="progress-fill" style="width: ${Math.max(pct, 4)}%; background-color: ${barColor};"></div>
+              <div class="progress-fill" style="width: ${Math.max(entry.pct, 4)}%; background-color: ${barColor};"></div>
             </div>
           </div>
         `;
       }).join("");
 
-      // Column 3: By Discipline (filtered to selected Asset)
+      // Group by Discipline under selected Asset (Column 3)
       const activeAssetRows = assetsMap[selectedAsset];
-      const disciplinesMap = {};
+      const discMap = {};
       for (const r of activeAssetRows) {
-        if (!disciplinesMap[r.discipline]) disciplinesMap[r.discipline] = [];
-        disciplinesMap[r.discipline].push(r);
-      }
-      const disciplineNames = Object.keys(disciplinesMap);
-      if (!selectedDiscipline || !disciplinesMap[selectedDiscipline]) {
-        selectedDiscipline = disciplineNames[0];
+        if (!discMap[r.discipline]) discMap[r.discipline] = [];
+        discMap[r.discipline].push(r);
       }
 
-      document.getElementById("col-disciplines").innerHTML = disciplineNames.map(disc => {
-        const items = disciplinesMap[disc];
+      const discSortMode = document.getElementById("discSort").value;
+      const discEntries = Object.entries(discMap).map(([name, items]) => {
         const okCount = items.filter(i => i.status === "OK").length;
-        const isActive = disc === selectedDiscipline ? "active" : "";
-        const discColor = DISCIPLINE_COLORS[disc] || "#f59e0b";
+        const gapCount = items.length - okCount;
+        const pct = Math.round((okCount / items.length) * 100);
+        return { name, items, okCount, gapCount, pct };
+      });
+
+      discEntries.sort((a, b) => {
+        if (discSortMode === "STANDARD") {
+          const idxA = DISCIPLINE_ORDER.indexOf(a.name);
+          const idxB = DISCIPLINE_ORDER.indexOf(b.name);
+          return (idxA === -1 ? 99 : idxA) - (idxB === -1 ? 99 : idxB);
+        }
+        if (discSortMode === "ALPHA_ASC") return a.name.localeCompare(b.name);
+        if (discSortMode === "GAPS_DESC") return b.gapCount - a.gapCount || a.name.localeCompare(b.name);
+        if (discSortMode === "PCT_DESC") return b.pct - a.pct || a.name.localeCompare(b.name);
+        if (discSortMode === "COUNT_DESC") return b.items.length - a.items.length || a.name.localeCompare(b.name);
+        return 0;
+      });
+
+      if (selectedDiscipline !== "ALL" && !discMap[selectedDiscipline]) {
+        selectedDiscipline = "ALL";
+      }
+
+      // Build "All Disciplines" card at top of Column 3
+      const allDiscOk = activeAssetRows.filter(i => i.status === "OK").length;
+      const allDiscPct = Math.round((allDiscOk / activeAssetRows.length) * 100);
+      const allDiscActive = selectedDiscipline === "ALL" ? "active" : "";
+
+      const allDisciplinesCardHtml = `
+        <div class="node-card ${allDiscActive}" onclick="selectDiscipline('ALL')">
+          <div class="node-top" style="margin-bottom:4px;">
+            <span style="color:#f59e0b;">All Disciplines</span>
+            <span class="node-value">${allDiscOk}/${activeAssetRows.length} OK</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="dot-indicator" style="background-color:#f59e0b;"></span>
+            <span style="font-size:0.71rem; color:#9ca3af;">${allDiscPct}% readiness across ${discEntries.length} disciplines</span>
+          </div>
+        </div>
+      `;
+
+      const discCardsHtml = discEntries.map(entry => {
+        const isActive = entry.name === selectedDiscipline ? "active" : "";
+        const dotColor = DISCIPLINE_COLORS[entry.name] || "#f59e0b";
 
         return `
-          <div class="node-card ${isActive}" onclick="selectDiscipline('${disc.replace(/'/g, "\'")}')">
+          <div class="node-card ${isActive}" onclick="selectDiscipline('${entry.name.replace(/'/g, "\'")}')">
             <div class="node-top" style="margin-bottom:4px;">
-              <span>${disc}</span>
-              <span class="node-value">${okCount}/${items.length} OK</span>
+              <span>${entry.name}</span>
+              <span class="node-value">${entry.okCount}/${entry.items.length} OK</span>
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span class="dot-indicator" style="background-color:${discColor};"></span>
-              <span style="font-size:0.73rem; color:#9ca3af;">${items.length} ${items.length === 1 ? 'competency' : 'competencies'}</span>
+              <span class="dot-indicator" style="background-color:${dotColor};"></span>
+              <span style="font-size:0.71rem; color:#9ca3af;">${entry.items.length} ${entry.items.length === 1 ? 'competency' : 'competencies'}</span>
             </div>
           </div>
         `;
       }).join("");
 
-      // Column 4: Specific Competencies for selected Asset & Discipline
-      const activeTasks = disciplinesMap[selectedDiscipline];
-      document.getElementById("col-tasks-header").textContent = `4. ${selectedAsset} — ${selectedDiscipline} (${activeTasks.length})`;
+      document.getElementById("col-disciplines").innerHTML = allDisciplinesCardHtml + discCardsHtml;
+
+      // Column 4: Competencies under selected Asset (+ Discipline filter + Sort)
+      let activeTasks = selectedDiscipline === "ALL"
+        ? [...activeAssetRows]
+        : [...discMap[selectedDiscipline]];
+
+      const taskSortMode = document.getElementById("taskSort").value;
+      activeTasks.sort((a, b) => {
+        if (taskSortMode === "ID_ASC") return a.skill_id.localeCompare(b.skill_id);
+        if (taskSortMode === "GAP_FIRST") return (a.status === b.status ? a.skill_id.localeCompare(b.skill_id) : a.status === "GAP" ? -1 : 1);
+        if (taskSortMode === "OK_FIRST") return (a.status === b.status ? a.skill_id.localeCompare(b.skill_id) : a.status === "OK" ? -1 : 1);
+        if (taskSortMode === "SCORE_DESC") return b.avgScore - a.avgScore || a.skill_id.localeCompare(b.skill_id);
+        if (taskSortMode === "SCORE_ASC") return a.avgScore - b.avgScore || a.skill_id.localeCompare(b.skill_id);
+        if (taskSortMode === "ALPHA_ASC") return a.task.localeCompare(b.task);
+        return 0;
+      });
+
+      const headerLabel = selectedDiscipline === "ALL"
+        ? `4. ${selectedAsset} — All Disciplines (${activeTasks.length})`
+        : `4. ${selectedAsset} — ${selectedDiscipline} (${activeTasks.length})`;
+      document.getElementById("col-tasks-header").textContent = headerLabel;
 
       document.getElementById("col-tasks").innerHTML = activeTasks.map(t => {
         const badgeClass = t.status === "OK" ? "badge-ok" : "badge-gap";
+        const discTagHtml = selectedDiscipline === "ALL"
+          ? `<span class="disc-tag">${t.discipline}</span>`
+          : "";
         return `
-          <div class="task-card" onclick="openScoreDrawer('${t.skillId}')">
+          <div class="task-card" onclick="openScoreDrawer('${t.skill_id}')">
             <div class="task-title">
-              <span>${t.skillId} &mdash; ${t.task}</span>
+              <span>${t.skill_id} &mdash; ${t.task}</span>
               <span class="badge ${badgeClass}">${t.status}</span>
             </div>
             <div class="task-meta">
-              <div>
-                <span>Target Min (Lvl 2+): <strong>${t.target}</strong></span>
-                <span> &bull; </span>
-                <span>Qualified Techs: <strong>${t.qualified}</strong></span>
-                <span> &bull; </span>
-                <span>Avg Score: <strong>${t.avgScore} / 3.0</strong></span>
-              </div>
-              <span class="edit-link">Edit Scores &rarr;</span>
+              ${discTagHtml}
+              <span>Target Min (Lvl 2+): <strong>${t.target_min_qualified}</strong></span>
+              <span>&bull;</span>
+              <span>Qualified Techs: <strong>${t.qualified}</strong></span>
+              <span>&bull;</span>
+              <span>Avg Score: <strong>${t.avgScoreText} / 3.0</strong></span>
+              <span style="margin-left:auto; color:var(--gold); font-weight:600;">Edit Scores &rarr;</span>
             </div>
           </div>
         `;
       }).join("");
 
       document.getElementById("sync-status").textContent =
-        `${totalCompetencies} competencies • ${assetNames.length} assets • ${totalGaps} gaps`;
+        `${totalCompetencies} competencies • ${assetEntries.length} assets • ${totalGaps} gaps`;
     }
 
     function selectAsset(asset) {
       selectedAsset = asset;
-      selectedDiscipline = null;
+      selectedDiscipline = "ALL";
       renderTree();
     }
 
@@ -896,19 +993,14 @@
 
     function resetTree() {
       selectedAsset = null;
-      selectedDiscipline = null;
+      selectedDiscipline = "ALL";
       renderTree();
     }
 
-    function onShiftFilterChange() {
-      currentShiftFilter = document.getElementById("shiftFilter").value;
-      rebuildMatrix();
-    }
-
-    /* Slide-over Technician Scoring Drawer */
+    /* Slide-over Score Drawer */
     function openScoreDrawer(skillId) {
       activeDrawerSkillId = skillId;
-      renderScoreDrawer();
+      renderDrawer();
       document.getElementById("scoreDrawer").classList.add("open");
     }
 
@@ -917,71 +1009,67 @@
       activeDrawerSkillId = null;
     }
 
-    function renderScoreDrawer() {
+    function renderDrawer() {
       const skill = skillsData.find(s => s.skill_id === activeDrawerSkillId);
       if (!skill) return;
 
-      const emps = getFilteredEmployees();
-      const qualified = emps.filter(e => getEmpScore(e.employee_id, skill.skill_id) >= 2).length;
+      const filteredEmps = getFilteredEmployees();
+      const records = employeeSkillsData.filter(es => es.skill_id === skill.skill_id);
+      const qualCount = records.filter(r => r.level >= 2).length;
 
-      document.getElementById("drawerAssetDisc").textContent = `${skill.asset} • ${skill.discipline}`;
-      document.getElementById("drawerTaskTitle").textContent = `${skill.skill_id} — ${skill.task}`;
-      document.getElementById("drawerTargetMeta").innerHTML =
-        `Target Min (Lvl 2+): <strong>${skill.target_min_qualified}</strong> &nbsp;|&nbsp; Qualified: <strong style="color:${qualified >= skill.target_min_qualified ? '#10b981' : '#ef4444'}">${qualified}</strong>`;
+      document.getElementById("drawer-meta").textContent = `${skill.asset} • ${skill.discipline}`;
+      document.getElementById("drawer-title").textContent = `${skill.skill_id}: ${skill.task}`;
+      document.getElementById("drawer-target").innerHTML =
+        `Target Min (Lvl 2+): <strong>${skill.target_min_qualified}</strong> &nbsp;|&nbsp; Current Qualified: <strong style="color:${qualCount >= skill.target_min_qualified ? '#10b981' : '#ef4444'}">${qualCount}</strong>`;
 
-      document.getElementById("drawerEmpList").innerHTML = emps.map(emp => {
-        const curLevel = getEmpScore(emp.employee_id, skill.skill_id);
+      document.getElementById("drawer-emp-list").innerHTML = filteredEmps.map(emp => {
+        const rec = records.find(r => r.employee_id === emp.employee_id);
+        const curLevel = rec ? rec.level : 0;
+
         const btns = [0, 1, 2, 3].map(lvl => {
-          const selClass = curLevel === lvl ? `sel-${lvl}` : "";
-          return `<button type="button" class="score-btn ${selClass}" onclick="setEmpScore('${emp.employee_id}', '${skill.skill_id}', ${lvl})">${lvl}</button>`;
+          const activeClass = curLevel === lvl ? `active-${lvl}` : "";
+          return `<button class="score-btn ${activeClass}" onclick="setSkillScore('${emp.employee_id}', '${skill.skill_id}', ${lvl})">${lvl}</button>`;
         }).join("");
 
         return `
-          <div class="emp-row">
-            <div class="emp-info">
-              <span class="emp-name">${emp.name}</span>
-              <span class="emp-sub">${emp.employee_id} &bull; ${emp.shift}</span>
+          <div class="emp-score-row">
+            <div>
+              <div style="font-size:0.84rem; font-weight:700; color:#fff;">${emp.full_name}</div>
+              <div style="font-size:0.72rem; color:var(--text-muted);">#${emp.clock_number} &bull; ${emp.shift}</div>
             </div>
-            <div class="score-pills">${btns}</div>
+            <div class="score-btns">${btns}</div>
           </div>
         `;
       }).join("");
     }
 
-    function getEmpScore(empId, skillId) {
-      const rec = employeeSkillsData.find(r => r.employee_id === empId && r.skill_id === skillId);
-      return rec ? Number(rec.level) : 0;
-    }
+    function setSkillScore(employeeId, skillId, level) {
+      const idx = employeeSkillsData.findIndex(
+        es => es.employee_id === employeeId && es.skill_id === skillId
+      );
+      const today = new Date().toISOString().slice(0, 10);
 
-    function setEmpScore(empId, skillId, level) {
-      const idx = employeeSkillsData.findIndex(r => r.employee_id === empId && r.skill_id === skillId);
       if (level === 0) {
         if (idx !== -1) employeeSkillsData.splice(idx, 1);
       } else {
-        const today = new Date().toISOString().slice(0, 10);
         if (idx !== -1) {
           employeeSkillsData[idx].level = level;
           employeeSkillsData[idx].updated_at = today;
         } else {
           employeeSkillsData.push({
-            employee_id: empId,
+            employee_id: employeeId,
             skill_id: skillId,
             level: level,
             updated_at: today
           });
         }
       }
-      renderScoreDrawer();
-      rebuildMatrix();
+      renderDrawer();
+      renderTree();
     }
 
     /* Add New Skill Modal */
     function openAddSkillModal() {
-      document.getElementById("newSkillAsset").value = selectedAsset || "";
-      if (selectedDiscipline) {
-        document.getElementById("newSkillDiscipline").value = selectedDiscipline;
-      }
-      document.getElementById("newSkillTask").value = "";
       document.getElementById("addSkillModal").classList.add("open");
     }
 
@@ -996,7 +1084,7 @@
       const target = parseInt(document.getElementById("newSkillTarget").value, 10) || 2;
 
       if (!asset || !task) {
-        alert("Please enter both an Asset / Equipment ID and a Competency description.");
+        alert("Please enter both an Asset / Equipment ID and a Task Description.");
         return;
       }
 
@@ -1005,35 +1093,36 @@
 
       skillsData.push({
         skill_id: newId,
-        asset: asset,
-        discipline: discipline,
-        task: task,
+        asset,
+        discipline,
+        task,
         target_min_qualified: target,
         active: true
       });
 
+      document.getElementById("newSkillTask").value = "";
+      populateAssetDatalist();
+      closeAddSkillModal();
       selectedAsset = asset;
       selectedDiscipline = discipline;
-      closeAddSkillModal();
-      rebuildMatrix();
+      renderTree();
     }
 
-    /* Export JSON */
+    /* Export Updated JSON Files for GitHub Commit */
     function exportJSON(type) {
-      const dataObj = type === "skills" ? skillsData : employeeSkillsData;
-      const filename = `${type}.json`;
+      let dataObj = type === "skills" ? skillsData : employeeSkillsData;
+      let filename = type === "skills" ? "skills.json" : "employee_skills.json";
+
       const blob = new Blob([JSON.stringify(dataObj, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
       a.download = filename;
-      document.body.appendChild(a);
       a.click();
-      document.body.removeChild(a);
       URL.revokeObjectURL(url);
     }
 
-    // Initialize
+    // Boot
     loadGitHubMatrix();
   </script>
 </body>
