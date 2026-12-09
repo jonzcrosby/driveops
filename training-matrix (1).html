@@ -959,6 +959,15 @@
 
     // Boot
     loadGitHubMatrix();
+    window.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'CLOSE_TRAINING_MATRIX') {
+    // Call your existing close function (e.g., closeModule())
+    if (typeof closeModule === 'function') {
+      closeModule();
+    }
+  }
+});
+
   </script>
 </body>
 </html>
