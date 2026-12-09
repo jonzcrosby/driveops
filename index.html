@@ -120,38 +120,48 @@
 
 	</style>
 	<script>
-	      function openFrame(title, spUrl) {
-	        document.getElementById('frameTitle').textContent = title;
-	        var spBtn = document.getElementById('spLink');
-	        if (spUrl) {
-	          spBtn.href = spUrl;
-	          spBtn.style.display = 'inline-block';
-	        } else {
-	          spBtn.style.display = 'none';
-	        }
-	        document.getElementById('diamondStage').style.padding = '0';
-	        document.getElementById('frameBox').style.display = 'flex';
-	        document.getElementById('iconDock').style.display = 'none';
-	      }
-	      function closeFrame() {
-	        document.getElementById('frameBox').style.display = 'none';
-	        document.getElementById('middleFrame').src = 'about:blank';
-	        document.getElementById('diamondStage').style.padding = '16px 24px';
-	        document.getElementById('iconDock').style.display = 'block';
-	      }
-		function openModule(title, url, spUrl) {
-  const iframe = document.getElementById('module-iframe'); // match your iframe ID
-  const moduleHeader = document.getElementById('module-header'); // match your "Module View" bar ID
+  function openFrame(title, spUrl, hideTopBar) {
+    document.getElementById('frameTitle').textContent = title;
+    var spBtn = document.getElementById('spLink');
+    if (spUrl) {
+      spBtn.href = spUrl;
+      spBtn.style.display = 'inline-block';
+    } else {
+      spBtn.style.display = 'none';
+    }
 
-  iframe.src = url;
+    // Hide parent frame-bar for Training Matrix since it has its own toolbar & Close button
+    var frameBar = document.querySelector('.frame-bar');
+    if (frameBar) {
+      frameBar.style.display = hideTopBar ? 'none' : 'flex';
+    }
 
-  // Hide parent header bar for training-matrix.html since it has its own toolbar & Close button
-  if (moduleHeader) {
-    moduleHeader.style.display = url.includes('training-matrix (1).html') ? 'none' : 'flex';
+    document.getElementById('diamondStage').style.padding = '0';
+    document.getElementById('frameBox').style.display = 'flex';
+    document.getElementById('iconDock').style.display = 'none';
   }
-}
 
-	</script>
+  function closeFrame() {
+    document.getElementById('frameBox').style.display = 'none';
+    document.getElementById('middleFrame').src = 'about:blank';
+    document.getElementById('diamondStage').style.padding = '16px 24px';
+    document.getElementById('iconDock').style.display = 'block';
+
+    // Restore frame-bar for future tiles
+    var frameBar = document.querySelector('.frame-bar');
+    if (frameBar) {
+      frameBar.style.display = 'flex';
+    }
+  }
+
+  // Listen for the "✕ Close" button clicked inside training-matrix.html
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'CLOSE_TRAINING_MATRIX') {
+      closeFrame();
+    }
+  });
+</script>
+
 </head>
 <body>
 	<div class="app-shell">
