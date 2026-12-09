@@ -1,0 +1,2194 @@
+[
+  {
+    "skill_id": "SKL-001",
+    "asset": "ACT Assembly Machines",
+    "discipline": "Safety & LOTO",
+    "task": "ACT Assembly Machines - Machine Guarding & LOTO Verification",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-002",
+    "asset": "ACT Assembly Machines",
+    "discipline": "Operation & HMI",
+    "task": "ACT Assembly Machines - Startup, Shutdown, HMI & Fault Reset",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-003",
+    "asset": "ACT Assembly Machines",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "ACT Assembly Machines - Scheduled PMs, Lubrication & Filter Checks",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-004",
+    "asset": "ACT Assembly Machines",
+    "discipline": "Mechanical",
+    "task": "ACT Assembly Machines - Mechanical Drive, Spindles, Bearings & Alignment",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-005",
+    "asset": "ACT Assembly Machines",
+    "discipline": "Hydraulics / Air",
+    "task": "ACT Assembly Machines - Hydraulic/Pneumatic Valves, Cylinders & FRLs",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-006",
+    "asset": "ACT Assembly Machines",
+    "discipline": "Electrical / Controls",
+    "task": "ACT Assembly Machines - Electrical Power, Sensors, PLC I/O & Controls",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-007",
+    "asset": "ASRS (Debur)",
+    "discipline": "Safety & LOTO",
+    "task": "ASRS - Machine Guarding & LOTO Verification",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-008",
+    "asset": "ASRS (Debur)",
+    "discipline": "Operation & HMI",
+    "task": "ASRS - Startup, Shutdown, HMI & Fault Reset",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-009",
+    "asset": "ASRS (Debur)",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "ASRS - Scheduled PMs, Lubrication & Filter Checks",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-010",
+    "asset": "ASRS (Debur)",
+    "discipline": "Mechanical",
+    "task": "ASRS - Mechanical Drive, Spindles, Bearings & Alignment",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-011",
+    "asset": "ASRS (Debur)",
+    "discipline": "Hydraulics / Air",
+    "task": "ASRS - Hydraulic/Pneumatic Valves, Cylinders & FRLs",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-012",
+    "asset": "ASRS (Debur)",
+    "discipline": "Electrical / Controls",
+    "task": "ASRS - Electrical Power, Sensors, PLC I/O & Controls",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-013",
+    "asset": "Buffoli Machine",
+    "discipline": "Safety & LOTO",
+    "task": "Buffoli Machine - Machine Guarding & LOTO Verification",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-014",
+    "asset": "Buffoli Machine",
+    "discipline": "Operation & HMI",
+    "task": "Buffoli Machine - Startup, Shutdown, HMI & Fault Reset",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-015",
+    "asset": "Buffoli Machine",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "Buffoli Machine - Scheduled PMs, Lubrication & Filter Checks",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-016",
+    "asset": "Buffoli Machine",
+    "discipline": "Mechanical",
+    "task": "Buffoli Machine - Mechanical Drive, Spindles, Bearings & Alignment",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-017",
+    "asset": "Buffoli Machine",
+    "discipline": "Hydraulics / Air",
+    "task": "Buffoli Machine - Hydraulic/Pneumatic Valves, Cylinders & FRLs",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-018",
+    "asset": "Buffoli Machine",
+    "discipline": "Electrical / Controls",
+    "task": "Buffoli Machine - Electrical Power, Sensors, PLC I/O & Controls",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-019",
+    "asset": "Chip Bin (Exterior)",
+    "discipline": "Operation & HMI",
+    "task": "Chip Bin - Exterior Chip Removal & Dump Operation",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-020",
+    "asset": "Chip Bin (Exterior)",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "Chip Bin - Scheduled Inspection & Cleaning",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-021",
+    "asset": "CMMS / Work Orders",
+    "discipline": "Admin / CMMS / Support",
+    "task": "Writing Work Orders",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-022",
+    "asset": "CMMS / Work Orders",
+    "discipline": "Admin / CMMS / Support",
+    "task": "Closing Work Orders",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-023",
+    "asset": "CMMS / Work Orders",
+    "discipline": "Admin / CMMS / Support",
+    "task": "Release PM",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-024",
+    "asset": "CMMS / Work Orders",
+    "discipline": "Admin / CMMS / Support",
+    "task": "Schedule PM",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-025",
+    "asset": "CMMS / Work Orders",
+    "discipline": "Admin / CMMS / Support",
+    "task": "Update CMMS (Equipment)",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-026",
+    "asset": "CMMS / Work Orders",
+    "discipline": "Admin / CMMS / Support",
+    "task": "Update CMMS (Parts)",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-027",
+    "asset": "CMMS / Work Orders",
+    "discipline": "Admin / CMMS / Support",
+    "task": "Update CMMS (Inventory)",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-028",
+    "asset": "Compactors",
+    "discipline": "Safety & LOTO",
+    "task": "Compactors - Safety Interlocks & LOTO",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-029",
+    "asset": "Compactors",
+    "discipline": "Operation & HMI",
+    "task": "Compactors - Operation & Cycle Reset",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-030",
+    "asset": "Compactors",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "Compactors - Hydraulic & Structural PM",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-031",
+    "asset": "Compactors",
+    "discipline": "Hydraulics / Air",
+    "task": "Compactors - Hydraulic Cylinder, Pump & Valve Repair",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-032",
+    "asset": "Conveyance System",
+    "discipline": "Safety & LOTO",
+    "task": "Conveyance System - E-Stops, Guarding & LOTO",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-033",
+    "asset": "Conveyance System",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "Conveyance System - Belt Tracking, Tension & Lubrication PM",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-034",
+    "asset": "Conveyance System",
+    "discipline": "Mechanical",
+    "task": "Conveyance System - Rollers, Bearings, Chains & Gearboxes",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-035",
+    "asset": "Conveyance System",
+    "discipline": "Electrical / Controls",
+    "task": "Conveyance System - Motors, VFDs & Photo-Eye Sensors",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-036",
+    "asset": "Coolant Systems",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "Coolant Systems - Concentration Checks, Skimmers & Filter PM",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-037",
+    "asset": "Coolant Systems",
+    "discipline": "Mechanical",
+    "task": "Coolant Systems - Pumps, Seals & Piping Maintenance",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-038",
+    "asset": "Coolant Systems",
+    "discipline": "Electrical / Controls",
+    "task": "Coolant Systems - Level Sensors & Pump Controls",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-039",
+    "asset": "Cranes & Rigging",
+    "discipline": "Safety & LOTO",
+    "task": "Crane Operation - Overhead Crane Safety & Pre-Use Inspection",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-040",
+    "asset": "Cranes & Rigging",
+    "discipline": "Operation & HMI",
+    "task": "Crane Operation - Pendant/Radio Operation & Load Handling",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-041",
+    "asset": "Cranes & Rigging",
+    "discipline": "Safety & LOTO",
+    "task": "Rigging - Sling/Hardware Inspection & Safe Load Rigging",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-042",
+    "asset": "Crimp Station",
+    "discipline": "Safety & LOTO",
+    "task": "Crimp Station - Machine Guarding & LOTO Verification",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-043",
+    "asset": "Crimp Station",
+    "discipline": "Operation & HMI",
+    "task": "Crimp Station - Startup, Shutdown, HMI & Fault Reset",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-044",
+    "asset": "Crimp Station",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "Crimp Station - Scheduled PMs, Lubrication & Filter Checks",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-045",
+    "asset": "Crimp Station",
+    "discipline": "Mechanical",
+    "task": "Crimp Station - Mechanical Drive, Spindles, Bearings & Alignment",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-046",
+    "asset": "Crimp Station",
+    "discipline": "Hydraulics / Air",
+    "task": "Crimp Station - Hydraulic/Pneumatic Valves, Cylinders & FRLs",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-047",
+    "asset": "Crimp Station",
+    "discipline": "Electrical / Controls",
+    "task": "Crimp Station - Electrical Power, Sensors, PLC I/O & Controls",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-048",
+    "asset": "Davenports",
+    "discipline": "Safety & LOTO",
+    "task": "Davenports - Machine Guarding & LOTO Verification",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-049",
+    "asset": "Davenports",
+    "discipline": "Operation & HMI",
+    "task": "Davenports - Startup, Shutdown, HMI & Fault Reset",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-050",
+    "asset": "Davenports",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "Davenports - Scheduled PMs, Lubrication & Filter Checks",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-051",
+    "asset": "Davenports",
+    "discipline": "Mechanical",
+    "task": "Davenports - Mechanical Drive, Spindles, Bearings & Alignment",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-052",
+    "asset": "Davenports",
+    "discipline": "Hydraulics / Air",
+    "task": "Davenports - Hydraulic/Pneumatic Valves, Cylinders & FRLs",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-053",
+    "asset": "Davenports",
+    "discipline": "Electrical / Controls",
+    "task": "Davenports - Electrical Power, Sensors, PLC I/O & Controls",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-054",
+    "asset": "Duke Dryer",
+    "discipline": "Safety & LOTO",
+    "task": "Duke Dryer - Thermal/Gas/Electrical LOTO",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-055",
+    "asset": "Duke Dryer",
+    "discipline": "Operation & HMI",
+    "task": "Duke Dryer - Startup, Temperature Control & Shutdown",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-056",
+    "asset": "Duke Dryer",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "Duke Dryer - Burner, Blower & Filter PM",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-057",
+    "asset": "Duke Dryer",
+    "discipline": "Mechanical",
+    "task": "Duke Dryer - Drum/Conveyor Drive, Bearings & Seals",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-058",
+    "asset": "Duke Dryer",
+    "discipline": "Electrical / Controls",
+    "task": "Duke Dryer - Burner Controls, Flame Sensor & Temp Loops",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-059",
+    "asset": "Emergency Generator",
+    "discipline": "Safety & LOTO",
+    "task": "Emergency Generator - ATS & Electrical Isolation LOTO",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-060",
+    "asset": "Emergency Generator",
+    "discipline": "Operation & HMI",
+    "task": "Emergency Generator - Manual/Auto Transfer Test & Alarms",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-061",
+    "asset": "Emergency Generator",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "Emergency Generator - Weekly/Monthly Load Test, Oil & Coolant PM",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-062",
+    "asset": "Emergency Generator",
+    "discipline": "Electrical / Controls",
+    "task": "Emergency Generator - Battery Charger, Block Heater & ATS Controls",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-063",
+    "asset": "Facility Procedures & Access",
+    "discipline": "Admin / CMMS / Support",
+    "task": "Facility Keys & Restricted Area Access Control",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-064",
+    "asset": "Facility Procedures & Access",
+    "discipline": "Operation & HMI",
+    "task": "Shop Start Up Process",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-065",
+    "asset": "Facility Procedures & Access",
+    "discipline": "Operation & HMI",
+    "task": "Shop Shut Down Process",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-066",
+    "asset": "Fork Trucks & Lifts",
+    "discipline": "Safety & LOTO",
+    "task": "Fork Truck / Scissor Lift / Boom Lift - Pre-Shift Safety & Certification",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-067",
+    "asset": "Fork Trucks & Lifts",
+    "discipline": "Operation & HMI",
+    "task": "Fork Truck / Scissor Lift / Boom Lift - Safe Operation & Battery/Fuel Care",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-068",
+    "asset": "Harpoon Lines",
+    "discipline": "Safety & LOTO",
+    "task": "Harpoon Lines - Chip Conveyor Guarding & LOTO",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-069",
+    "asset": "Harpoon Lines",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "Harpoon Lines - Wear Strips, Cylinder & Sump PM",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-070",
+    "asset": "Harpoon Lines",
+    "discipline": "Mechanical",
+    "task": "Harpoon Lines - Push-Rod, Flights & Structural Repair",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-071",
+    "asset": "Harpoon Lines",
+    "discipline": "Hydraulics / Air",
+    "task": "Harpoon Lines - Hydraulic Drive Cylinders & Directional Valves",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-072",
+    "asset": "Harshaw",
+    "discipline": "Safety & LOTO",
+    "task": "Harshaw - Chemical/Thermal Safety & LOTO",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-073",
+    "asset": "Harshaw",
+    "discipline": "Operation & HMI",
+    "task": "Harshaw - System Operation & Process Monitoring",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-074",
+    "asset": "Harshaw",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "Harshaw - Scheduled Inspection & Cleaning PM",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-075",
+    "asset": "Harshaw",
+    "discipline": "Mechanical",
+    "task": "Harshaw - Pumps, Agitators, Conveyance & Seals",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-076",
+    "asset": "Harshaw",
+    "discipline": "Electrical / Controls",
+    "task": "Harshaw - Heaters, Level Probes & Control Panel",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-077",
+    "asset": "HPT",
+    "discipline": "Safety & LOTO",
+    "task": "HPT - High-Pressure Safety & LOTO",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-078",
+    "asset": "HPT",
+    "discipline": "Operation & HMI",
+    "task": "HPT - Operation & Cycle Controls",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-079",
+    "asset": "HPT",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "HPT - Scheduled PM & Filter/Seal Inspection",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-080",
+    "asset": "HPT",
+    "discipline": "Mechanical",
+    "task": "HPT - Pump/Drive Mechanical Troubleshooting",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-081",
+    "asset": "Hydromat",
+    "discipline": "Safety & LOTO",
+    "task": "1. Introduction to Hydromat - What is a Hydromat?",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-082",
+    "asset": "Hydromat",
+    "discipline": "Safety & LOTO",
+    "task": "1. Introduction to Hydromat - Customer Support & Documentation",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-083",
+    "asset": "Hydromat",
+    "discipline": "Safety & LOTO",
+    "task": "10. Preventative Maintenance - Safety & Multi-Source LOTO",
+    "target_min_qualified": 3,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-084",
+    "asset": "Hydromat",
+    "discipline": "Safety & LOTO",
+    "task": "10. Preventative Maintenance - Periodic Machine Safety Checks",
+    "target_min_qualified": 3,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-085",
+    "asset": "Hydromat",
+    "discipline": "Operation & HMI",
+    "task": "1. Introduction to Hydromat - Tooling Overview",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-086",
+    "asset": "Hydromat",
+    "discipline": "Operation & HMI",
+    "task": "1. Introduction to Hydromat - Units Overview",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-087",
+    "asset": "Hydromat",
+    "discipline": "Operation & HMI",
+    "task": "1. Introduction to Hydromat - Feeding / Loading Systems Overview",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-088",
+    "asset": "Hydromat",
+    "discipline": "Operation & HMI",
+    "task": "8. Pendant Controls - Main Screen Navigation",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-089",
+    "asset": "Hydromat",
+    "discipline": "Operation & HMI",
+    "task": "8. Pendant Controls - Quickpanel Keyboard",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-090",
+    "asset": "Hydromat",
+    "discipline": "Operation & HMI",
+    "task": "8. Pendant Controls - Main Menu",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-091",
+    "asset": "Hydromat",
+    "discipline": "Operation & HMI",
+    "task": "8. Pendant Controls - Spindle I/O",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-092",
+    "asset": "Hydromat",
+    "discipline": "Operation & HMI",
+    "task": "8. Pendant Controls - Diagnostics",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-093",
+    "asset": "Hydromat",
+    "discipline": "Operation & HMI",
+    "task": "8. Pendant Controls - Status",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-094",
+    "asset": "Hydromat",
+    "discipline": "Operation & HMI",
+    "task": "8. Pendant Controls - Chip Conveyor",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-095",
+    "asset": "Hydromat",
+    "discipline": "Operation & HMI",
+    "task": "8. Pendant Controls - Barfeeder",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-096",
+    "asset": "Hydromat",
+    "discipline": "Operation & HMI",
+    "task": "8. Pendant Controls - Inverter Control",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-097",
+    "asset": "Hydromat",
+    "discipline": "Operation & HMI",
+    "task": "8. Pendant Controls - Tools Menu",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-098",
+    "asset": "Hydromat",
+    "discipline": "Operation & HMI",
+    "task": "8. Pendant Controls - Misc I/O",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-099",
+    "asset": "Hydromat",
+    "discipline": "Operation & HMI",
+    "task": "8. Pendant Controls - Set-Up Mode",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-100",
+    "asset": "Hydromat",
+    "discipline": "Operation & HMI",
+    "task": "8. Pendant Controls - Collet Loading",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-101",
+    "asset": "Hydromat",
+    "discipline": "Operation & HMI",
+    "task": "8. Pendant Controls - Pendant Light Indications",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-102",
+    "asset": "Hydromat",
+    "discipline": "Operation & HMI",
+    "task": "8. Pendant Controls - Control Push Buttons",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-103",
+    "asset": "Hydromat",
+    "discipline": "Operation & HMI",
+    "task": "General Competency - Hydromat Overall Knowledge & Troubleshooting",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-104",
+    "asset": "Hydromat",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "10. Preventative Maintenance - Overview & Reference",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-105",
+    "asset": "Hydromat",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "10. Preventative Maintenance - Grease & Oil Specifications",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-106",
+    "asset": "Hydromat",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "10. Preventative Maintenance - Threading Unit Lubrication",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-107",
+    "asset": "Hydromat",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "10. Preventative Maintenance - Recess Unit Head Maintenance",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-108",
+    "asset": "Hydromat",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "10. Preventative Maintenance - Cross & Drill Head Lubrication",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-109",
+    "asset": "Hydromat",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "10. Preventative Maintenance - Cut-Off Unit Maintenance",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-110",
+    "asset": "Hydromat",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "10. Preventative Maintenance - Chip Conveyor / Coolant Tank PM",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-111",
+    "asset": "Hydromat",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "10. Preventative Maintenance - Hydraulic Control Valves PM",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-112",
+    "asset": "Hydromat",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "10. Preventative Maintenance - Bar Feeding & Loading PM",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-113",
+    "asset": "Hydromat",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "10. Preventative Maintenance - Bar Feeder Encoder Coupling Check",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-114",
+    "asset": "Hydromat",
+    "discipline": "Mechanical",
+    "task": "4. Index Tables - Index Table Overview",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-115",
+    "asset": "Hydromat",
+    "discipline": "Mechanical",
+    "task": "4. Index Tables - Table Down",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-116",
+    "asset": "Hydromat",
+    "discipline": "Mechanical",
+    "task": "4. Index Tables - Control Pivot (HW25-12 & HB32/45)",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-117",
+    "asset": "Hydromat",
+    "discipline": "Mechanical",
+    "task": "4. Index Tables - Collet Replacement (HW25-12 & HB32/45)",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-118",
+    "asset": "Hydromat",
+    "discipline": "Mechanical",
+    "task": "4. Index Tables - Index Table Mechanism & Drive Rack",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-119",
+    "asset": "Hydromat",
+    "discipline": "Mechanical",
+    "task": "5. Toolspindle Units - Description of Toolspindle Units & Assembly",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-120",
+    "asset": "Hydromat",
+    "discipline": "Mechanical",
+    "task": "5. Toolspindle Units - Unit Operation",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-121",
+    "asset": "Hydromat",
+    "discipline": "Mechanical",
+    "task": "5. Toolspindle Units - Cut-Off Saw & Drive",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-122",
+    "asset": "Hydromat",
+    "discipline": "Mechanical",
+    "task": "5. Toolspindle Units - Changing Pulleys",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-123",
+    "asset": "Hydromat",
+    "discipline": "Mechanical",
+    "task": "5. Toolspindle Units - Spacer Rings",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-124",
+    "asset": "Hydromat",
+    "discipline": "Mechanical",
+    "task": "5. Toolspindle Units - Setting the Stroke",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-125",
+    "asset": "Hydromat",
+    "discipline": "Mechanical",
+    "task": "5. Toolspindle Units - Standard Unit",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-126",
+    "asset": "Hydromat",
+    "discipline": "Mechanical",
+    "task": "5. Toolspindle Units - Recess Unit",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-127",
+    "asset": "Hydromat",
+    "discipline": "Mechanical",
+    "task": "5. Toolspindle Units - Recess Turn Unit",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-128",
+    "asset": "Hydromat",
+    "discipline": "Mechanical",
+    "task": "5. Toolspindle Units - Threading Unit",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-129",
+    "asset": "Hydromat",
+    "discipline": "Mechanical",
+    "task": "5. Toolspindle Units - Threading Rolling Unit",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-130",
+    "asset": "Hydromat",
+    "discipline": "Mechanical",
+    "task": "5. Toolspindle Units - Inverting Unit",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-131",
+    "asset": "Hydromat",
+    "discipline": "Mechanical",
+    "task": "6. Feeding Systems - Bar Change Cycle & Sequence",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-132",
+    "asset": "Hydromat",
+    "discipline": "Mechanical",
+    "task": "6. Feeding Systems - Barfeeder Components",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-133",
+    "asset": "Hydromat",
+    "discipline": "Mechanical",
+    "task": "6. Feeding Systems - Feeding Troubleshooting",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-134",
+    "asset": "Hydromat",
+    "discipline": "Mechanical",
+    "task": "6. Feeding Systems - Collet / Ejector Loading Option",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-135",
+    "asset": "Hydromat",
+    "discipline": "Mechanical",
+    "task": "6. Feeding Systems - Bundle Loaders",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-136",
+    "asset": "Hydromat",
+    "discipline": "Mechanical",
+    "task": "6. Feeding Systems - Belt Tension Adjustment",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-137",
+    "asset": "Hydromat",
+    "discipline": "Mechanical",
+    "task": "7. Chip Conveyors - Recommendations & Troubleshooting",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-138",
+    "asset": "Hydromat",
+    "discipline": "Mechanical",
+    "task": "7. Chip Conveyors - Coolant Oil Single & Double Bag Filter Systems",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-139",
+    "asset": "Hydromat",
+    "discipline": "Mechanical",
+    "task": "7. Chip Conveyors - High Pressure Coolant & VRF Pumps",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-140",
+    "asset": "Hydromat",
+    "discipline": "Mechanical",
+    "task": "7. Chip Conveyors - Centrifugal, Magnetic, Vacuum & Rotation Filters",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-141",
+    "asset": "Hydromat",
+    "discipline": "Mechanical",
+    "task": "7. Chip Conveyors - VRF Chip Conveyor & Turmoil Cooler",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-142",
+    "asset": "Hydromat",
+    "discipline": "Hydraulics / Air",
+    "task": "2. Hydraulics - Understanding Fluid Pressure",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-143",
+    "asset": "Hydromat",
+    "discipline": "Hydraulics / Air",
+    "task": "2. Hydraulics - Control Valves",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-144",
+    "asset": "Hydromat",
+    "discipline": "Hydraulics / Air",
+    "task": "2. Hydraulics - Pumps & Power Packs",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-145",
+    "asset": "Hydromat",
+    "discipline": "Hydraulics / Air",
+    "task": "2. Hydraulics - Seals & Segment Plates",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-146",
+    "asset": "Hydromat",
+    "discipline": "Hydraulics / Air",
+    "task": "2. Hydraulics - Pressure Switches & ST2 Pressure Switch Blocks",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-147",
+    "asset": "Hydromat",
+    "discipline": "Hydraulics / Air",
+    "task": "2. Hydraulics - Hydraulic Troubleshooting & Accumulator Repair",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-148",
+    "asset": "Hydromat",
+    "discipline": "Hydraulics / Air",
+    "task": "2. Hydraulics - Solenoids",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-149",
+    "asset": "Hydromat",
+    "discipline": "Hydraulics / Air",
+    "task": "3. Valves - Control Valve & Calibrating Feed Throttle",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-150",
+    "asset": "Hydromat",
+    "discipline": "Hydraulics / Air",
+    "task": "3. Valves - Infinite Approach Control Valve",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-151",
+    "asset": "Hydromat",
+    "discipline": "Hydraulics / Air",
+    "task": "3. Valves - Loading Valve & Inverting Valve",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-152",
+    "asset": "Hydromat",
+    "discipline": "Hydraulics / Air",
+    "task": "3. Valves - Table Index Valve & Half Index Valve",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-153",
+    "asset": "Hydromat",
+    "discipline": "Hydraulics / Air",
+    "task": "3. Valves - Woodpecker Valve, Chip Breaker Valve & Multi-Step Valve",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-154",
+    "asset": "Hydromat",
+    "discipline": "Hydraulics / Air",
+    "task": "4. Index Tables - Hydraulic Mechanisms & Table Manifold Hose",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-155",
+    "asset": "Hydromat",
+    "discipline": "Electrical / Controls",
+    "task": "9. Electrical Schematics - Table of Contents & Basic Layout",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-156",
+    "asset": "Hydromat",
+    "discipline": "Electrical / Controls",
+    "task": "9. Electrical Schematics - 3-Phase Power (Sheets 1–3)",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-157",
+    "asset": "Hydromat",
+    "discipline": "Electrical / Controls",
+    "task": "9. Electrical Schematics - Control Voltage & Utility Plugs",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-158",
+    "asset": "Hydromat",
+    "discipline": "Electrical / Controls",
+    "task": "9. Electrical Schematics - 24 VDC & 120 VAC Inputs",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-159",
+    "asset": "Hydromat",
+    "discipline": "Electrical / Controls",
+    "task": "9. Electrical Schematics - Barfeeder Inputs & Controls",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-160",
+    "asset": "Hydromat",
+    "discipline": "Electrical / Controls",
+    "task": "9. Electrical Schematics - 120 VAC Outputs (Sheets 1–3)",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-161",
+    "asset": "Hydromat",
+    "discipline": "Electrical / Controls",
+    "task": "9. Electrical Schematics - HS Counter / Encoder",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-162",
+    "asset": "Hydromat",
+    "discipline": "Electrical / Controls",
+    "task": "9. Electrical Schematics - Frequency Drive (VFD)",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-163",
+    "asset": "Hydromat",
+    "discipline": "Electrical / Controls",
+    "task": "9. Electrical Schematics - Touch Screen & Pendant Layout",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-164",
+    "asset": "Hydromat",
+    "discipline": "Electrical / Controls",
+    "task": "9. Electrical Schematics - Distributor & Chip Conveyor Layout",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-165",
+    "asset": "Hydromat",
+    "discipline": "Electrical / Controls",
+    "task": "9. Electrical Schematics - Modem Connections & Machine J-boxes",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-166",
+    "asset": "Hydromat",
+    "discipline": "Electrical / Controls",
+    "task": "9. Electrical Schematics - Cabinet Views, Main Enclosure & Terminal Blocks",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-167",
+    "asset": "Hydromat",
+    "discipline": "Electrical / Controls",
+    "task": "9. Electrical Schematics - Bill of Materials",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-168",
+    "asset": "Hydromat",
+    "discipline": "Major Rebuilds & Overhauls",
+    "task": "10. Preventative Maintenance - Valve Repair",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-169",
+    "asset": "Hydromat",
+    "discipline": "Major Rebuilds & Overhauls",
+    "task": "Rebuild - Full Machine Rebuild",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-170",
+    "asset": "Hydromat",
+    "discipline": "Major Rebuilds & Overhauls",
+    "task": "Rebuild - Infinity Valve Rebuild",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-171",
+    "asset": "Hydromat",
+    "discipline": "Major Rebuilds & Overhauls",
+    "task": "Rebuild - Inverting Valve Rebuild",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-172",
+    "asset": "Hydromat",
+    "discipline": "Major Rebuilds & Overhauls",
+    "task": "Rebuild - Inverting Unit Rebuild",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-173",
+    "asset": "Hydromat",
+    "discipline": "Major Rebuilds & Overhauls",
+    "task": "Rebuild - Test Stand Operation & Validation",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-174",
+    "asset": "Hydromat",
+    "discipline": "Major Rebuilds & Overhauls",
+    "task": "Rebuild - 35/60 Unit Rebuild",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-175",
+    "asset": "Hydromat",
+    "discipline": "Major Rebuilds & Overhauls",
+    "task": "Rebuild - 40/80 Unit Rebuild",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-176",
+    "asset": "Hydromat",
+    "discipline": "Major Rebuilds & Overhauls",
+    "task": "Rebuild - Saw Unit Rebuild",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-177",
+    "asset": "Hydromat",
+    "discipline": "Major Rebuilds & Overhauls",
+    "task": "Rebuild - Recess Unit Rebuild",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-178",
+    "asset": "Hydromat",
+    "discipline": "Major Rebuilds & Overhauls",
+    "task": "Rebuild - Table Rebuild",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-179",
+    "asset": "Hydromat",
+    "discipline": "Major Rebuilds & Overhauls",
+    "task": "Rebuild - Threading Unit Rebuild",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-180",
+    "asset": "Kingsburry",
+    "discipline": "Safety & LOTO",
+    "task": "Kingsburry - Machine Guarding & LOTO Verification",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-181",
+    "asset": "Kingsburry",
+    "discipline": "Operation & HMI",
+    "task": "Kingsburry - Startup, Shutdown, HMI & Fault Reset",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-182",
+    "asset": "Kingsburry",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "Kingsburry - Scheduled PMs, Lubrication & Filter Checks",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-183",
+    "asset": "Kingsburry",
+    "discipline": "Mechanical",
+    "task": "Kingsburry - Mechanical Drive, Spindles, Bearings & Alignment",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-184",
+    "asset": "Kingsburry",
+    "discipline": "Hydraulics / Air",
+    "task": "Kingsburry - Hydraulic/Pneumatic Valves, Cylinders & FRLs",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-185",
+    "asset": "Kingsburry",
+    "discipline": "Electrical / Controls",
+    "task": "Kingsburry - Electrical Power, Sensors, PLC I/O & Controls",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-186",
+    "asset": "Lynx",
+    "discipline": "Safety & LOTO",
+    "task": "Lynx - Machine Guarding & LOTO Verification",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-187",
+    "asset": "Lynx",
+    "discipline": "Operation & HMI",
+    "task": "Lynx - Startup, Shutdown, HMI & Fault Reset",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-188",
+    "asset": "Lynx",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "Lynx - Scheduled PMs, Lubrication & Filter Checks",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-189",
+    "asset": "Lynx",
+    "discipline": "Mechanical",
+    "task": "Lynx - Mechanical Drive, Spindles, Bearings & Alignment",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-190",
+    "asset": "Lynx",
+    "discipline": "Hydraulics / Air",
+    "task": "Lynx - Hydraulic/Pneumatic Valves, Cylinders & FRLs",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-191",
+    "asset": "Lynx",
+    "discipline": "Electrical / Controls",
+    "task": "Lynx - Electrical Power, Sensors, PLC I/O & Controls",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-192",
+    "asset": "Manual Cells",
+    "discipline": "Safety & LOTO",
+    "task": "Manual Cells - Ergonomics, Light Curtains & LOTO",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-193",
+    "asset": "Manual Cells",
+    "discipline": "Operation & HMI",
+    "task": "Manual Cells - Fixture Operation & Cycle Reset",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-194",
+    "asset": "Manual Cells",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "Manual Cells - Routine Fixture & Air Line PM",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-195",
+    "asset": "Manual Cells",
+    "discipline": "Hydraulics / Air",
+    "task": "Manual Cells - Pneumatic Clamps, Cylinders & FRLs",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-196",
+    "asset": "Manual Cells",
+    "discipline": "Electrical / Controls",
+    "task": "Manual Cells - Proximity Sensors, Two-Hand Controls & PLC I/O",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-197",
+    "asset": "MAXICAM Machine",
+    "discipline": "Safety & LOTO",
+    "task": "MAXICAM Machine - Machine Guarding & LOTO Verification",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-198",
+    "asset": "MAXICAM Machine",
+    "discipline": "Operation & HMI",
+    "task": "MAXICAM Machine - Startup, Shutdown, HMI & Fault Reset",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-199",
+    "asset": "MAXICAM Machine",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "MAXICAM Machine - Scheduled PMs, Lubrication & Filter Checks",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-200",
+    "asset": "MAXICAM Machine",
+    "discipline": "Mechanical",
+    "task": "MAXICAM Machine - Mechanical Drive, Spindles, Bearings & Alignment",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-201",
+    "asset": "MAXICAM Machine",
+    "discipline": "Hydraulics / Air",
+    "task": "MAXICAM Machine - Hydraulic/Pneumatic Valves, Cylinders & FRLs",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-202",
+    "asset": "MAXICAM Machine",
+    "discipline": "Electrical / Controls",
+    "task": "MAXICAM Machine - Electrical Power, Sensors, PLC I/O & Controls",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-203",
+    "asset": "MRO & Purchasing",
+    "discipline": "Admin / CMMS / Support",
+    "task": "Searching / Requesting Parts (MRO)",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-204",
+    "asset": "MRO & Purchasing",
+    "discipline": "Admin / CMMS / Support",
+    "task": "P.O. Process",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-205",
+    "asset": "MRO & Purchasing",
+    "discipline": "Admin / CMMS / Support",
+    "task": "Credit Card Process",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-206",
+    "asset": "MRO & Purchasing",
+    "discipline": "Admin / CMMS / Support",
+    "task": "Vendor Management",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-207",
+    "asset": "Nacumura",
+    "discipline": "Safety & LOTO",
+    "task": "Nacumura - Machine Guarding & LOTO Verification",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-208",
+    "asset": "Nacumura",
+    "discipline": "Operation & HMI",
+    "task": "Nacumura - Startup, Shutdown, HMI & Fault Reset",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-209",
+    "asset": "Nacumura",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "Nacumura - Scheduled PMs, Lubrication & Filter Checks",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-210",
+    "asset": "Nacumura",
+    "discipline": "Mechanical",
+    "task": "Nacumura - Mechanical Drive, Spindles, Bearings & Alignment",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-211",
+    "asset": "Nacumura",
+    "discipline": "Hydraulics / Air",
+    "task": "Nacumura - Hydraulic/Pneumatic Valves, Cylinders & FRLs",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-212",
+    "asset": "Nacumura",
+    "discipline": "Electrical / Controls",
+    "task": "Nacumura - Electrical Power, Sensors, PLC I/O & Controls",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-213",
+    "asset": "NOCAM Machines",
+    "discipline": "Safety & LOTO",
+    "task": "NOCAM Machines - Machine Guarding & LOTO Verification",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-214",
+    "asset": "NOCAM Machines",
+    "discipline": "Operation & HMI",
+    "task": "NOCAM Machines - Startup, Shutdown, HMI & Fault Reset",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-215",
+    "asset": "NOCAM Machines",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "NOCAM Machines - Scheduled PMs, Lubrication & Filter Checks",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-216",
+    "asset": "NOCAM Machines",
+    "discipline": "Mechanical",
+    "task": "NOCAM Machines - Mechanical Drive, Spindles, Bearings & Alignment",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-217",
+    "asset": "NOCAM Machines",
+    "discipline": "Hydraulics / Air",
+    "task": "NOCAM Machines - Hydraulic/Pneumatic Valves, Cylinders & FRLs",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-218",
+    "asset": "NOCAM Machines",
+    "discipline": "Electrical / Controls",
+    "task": "NOCAM Machines - Electrical Power, Sensors, PLC I/O & Controls",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-219",
+    "asset": "Palletizer",
+    "discipline": "Safety & LOTO",
+    "task": "Palletizer - Perimeter Guarding, Light Curtains & LOTO",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-220",
+    "asset": "Palletizer",
+    "discipline": "Operation & HMI",
+    "task": "Palletizer - Pattern Selection, HMI & Jam Recovery",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-221",
+    "asset": "Palletizer",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "Palletizer - Chains, Belts & Sensor Cleaning PM",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-222",
+    "asset": "Palletizer",
+    "discipline": "Mechanical",
+    "task": "Palletizer - Hoist, Carriage, Rollers & Gearbox Repair",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-223",
+    "asset": "Palletizer",
+    "discipline": "Electrical / Controls",
+    "task": "Palletizer - Servo/VFD Drives, Encoders & PLC Controls",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-224",
+    "asset": "Planning & Reporting",
+    "discipline": "Admin / CMMS / Support",
+    "task": "Work Planning",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-225",
+    "asset": "Planning & Reporting",
+    "discipline": "Admin / CMMS / Support",
+    "task": "Metric Reporting",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-226",
+    "asset": "Plant PLC Systems",
+    "discipline": "Safety & LOTO",
+    "task": "PLC Guarding - Safety Relays, Interlocks & Guard Verification",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-227",
+    "asset": "Plant PLC Systems",
+    "discipline": "Electrical / Controls",
+    "task": "PLC Controls - Online Diagnostics, I/O Forcing & Program Backups",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-228",
+    "asset": "Prab",
+    "discipline": "Safety & LOTO",
+    "task": "Prab - Chip Processing Guarding & LOTO",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-229",
+    "asset": "Prab",
+    "discipline": "Operation & HMI",
+    "task": "Prab - Wringer/Conveyor Operation & Overload Reset",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-230",
+    "asset": "Prab",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "Prab - Bearings, Belts & Sump Cleaning PM",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-231",
+    "asset": "Prab",
+    "discipline": "Mechanical",
+    "task": "Prab - Centrifuge/Wringer Basket, Flights & Drive Repair",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-232",
+    "asset": "Pumphouse",
+    "discipline": "Safety & LOTO",
+    "task": "Pumphouse - Electrical & Valve Isolation LOTO",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-233",
+    "asset": "Pumphouse",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "Pumphouse - Pressure Gauges, Strainers & Seal PM",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-234",
+    "asset": "Pumphouse",
+    "discipline": "Mechanical",
+    "task": "Pumphouse - Centrifugal/Booster Pumps, Check Valves & Piping",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-235",
+    "asset": "Pumphouse",
+    "discipline": "Electrical / Controls",
+    "task": "Pumphouse - Pressure Transducers, VFDs & Alternator Controls",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-236",
+    "asset": "Riello Machines",
+    "discipline": "Safety & LOTO",
+    "task": "Riello Machines - Machine Guarding & LOTO Verification",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-237",
+    "asset": "Riello Machines",
+    "discipline": "Operation & HMI",
+    "task": "Riello Machines - Startup, Shutdown, HMI & Fault Reset",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-238",
+    "asset": "Riello Machines",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "Riello Machines - Scheduled PMs, Lubrication & Filter Checks",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-239",
+    "asset": "Riello Machines",
+    "discipline": "Mechanical",
+    "task": "Riello Machines - Mechanical Drive, Spindles, Bearings & Alignment",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-240",
+    "asset": "Riello Machines",
+    "discipline": "Hydraulics / Air",
+    "task": "Riello Machines - Hydraulic/Pneumatic Valves, Cylinders & FRLs",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-241",
+    "asset": "Riello Machines",
+    "discipline": "Electrical / Controls",
+    "task": "Riello Machines - Electrical Power, Sensors, PLC I/O & Controls",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-242",
+    "asset": "Shop Fabrication & Machine Tools",
+    "discipline": "Safety & LOTO",
+    "task": "Welding - Hot Work Safety, PPE & Fume Extraction",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-243",
+    "asset": "Shop Fabrication & Machine Tools",
+    "discipline": "Mechanical",
+    "task": "Welding - MIG/TIG/Stick Fabrication & Structural Repair",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-244",
+    "asset": "Shop Fabrication & Machine Tools",
+    "discipline": "Mechanical",
+    "task": "Shop Mill - Manual Milling Setup & Precision Machining",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-245",
+    "asset": "Shop Fabrication & Machine Tools",
+    "discipline": "Mechanical",
+    "task": "Shop Lathe - Manual Turning, Boring & Threading",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-246",
+    "asset": "Shop Fabrication & Machine Tools",
+    "discipline": "Mechanical",
+    "task": "Shop Press - Hydraulic Arbor/Shop Press Operation & Tooling",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-247",
+    "asset": "Shop Fabrication & Machine Tools",
+    "discipline": "Mechanical",
+    "task": "Shop Band Saw - Blade Replacement, Feed Setup & Cutting",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-248",
+    "asset": "Shop Fabrication & Machine Tools",
+    "discipline": "Mechanical",
+    "task": "Shop Metal Shear - Blade Gap, Backgauge & Sheet Shearing",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-249",
+    "asset": "Shrink Wrapper",
+    "discipline": "Safety & LOTO",
+    "task": "Shrink Wrapper - Turntable/Film Carriage Guarding & LOTO",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-250",
+    "asset": "Shrink Wrapper",
+    "discipline": "Operation & HMI",
+    "task": "Shrink Wrapper - Film Threading, Tension & Wrap Cycle Setup",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-251",
+    "asset": "Shrink Wrapper",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "Shrink Wrapper - Rollers, Drive Belts & Photo-Eye PM",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-252",
+    "asset": "Shrink Wrapper",
+    "discipline": "Electrical / Controls",
+    "task": "Shrink Wrapper - VFDs, Home Prox Sensors & Control Board",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-253",
+    "asset": "Site Utilities (Air / Water / Electrical)",
+    "discipline": "Safety & LOTO",
+    "task": "Site Utilities - Main Electrical, Compressed Air & Water LOTO",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-254",
+    "asset": "Site Utilities (Air / Water / Electrical)",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "Site Utilities - Air Compressors, Dryers, Filters & Condensate Drains PM",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-255",
+    "asset": "Site Utilities (Air / Water / Electrical)",
+    "discipline": "Hydraulics / Air",
+    "task": "Site Utilities - Compressed Air Header, Regulators & Leak Repair",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-256",
+    "asset": "Site Utilities (Air / Water / Electrical)",
+    "discipline": "Electrical / Controls",
+    "task": "Site Utilities - 480V/120V Distribution, Transformers & Panel Checks",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-257",
+    "asset": "Swiss Machines",
+    "discipline": "Safety & LOTO",
+    "task": "Swiss Machines - Machine Guarding & LOTO Verification",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-258",
+    "asset": "Swiss Machines",
+    "discipline": "Operation & HMI",
+    "task": "Swiss Machines - Startup, Shutdown, HMI & Fault Reset",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-259",
+    "asset": "Swiss Machines",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "Swiss Machines - Scheduled PMs, Lubrication & Filter Checks",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-260",
+    "asset": "Swiss Machines",
+    "discipline": "Mechanical",
+    "task": "Swiss Machines - Mechanical Drive, Spindles, Bearings & Alignment",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-261",
+    "asset": "Swiss Machines",
+    "discipline": "Hydraulics / Air",
+    "task": "Swiss Machines - Hydraulic/Pneumatic Valves, Cylinders & FRLs",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-262",
+    "asset": "Swiss Machines",
+    "discipline": "Electrical / Controls",
+    "task": "Swiss Machines - Electrical Power, Sensors, PLC I/O & Controls",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-263",
+    "asset": "Truck Pits & Loading",
+    "discipline": "Safety & LOTO",
+    "task": "Truck Pits - Confined Space / Pit Safety & Wheel Chock Protocols",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-264",
+    "asset": "Truck Pits & Loading",
+    "discipline": "Operation & HMI",
+    "task": "Truck Loading - Dock Leveler, Restraint & Safe Loading",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-265",
+    "asset": "Truck Pits & Loading",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "Truck Pits - Sump Pump, Grating & Dock Leveler PM",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-266",
+    "asset": "Vibraseal Ovens",
+    "discipline": "Safety & LOTO",
+    "task": "Vibraseal Ovens - Thermal/Electrical LOTO & Ventilation",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-267",
+    "asset": "Vibraseal Ovens",
+    "discipline": "Operation & HMI",
+    "task": "Vibraseal Ovens - Temp Profiles, Conveyor Speed & Startup/Shutdown",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-268",
+    "asset": "Vibraseal Ovens",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "Vibraseal Ovens - Heating Elements, Blower & Belt PM",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-269",
+    "asset": "Vibraseal Ovens",
+    "discipline": "Mechanical",
+    "task": "Vibraseal Ovens - Conveyor Drive, Bearings & Vibration Isolation",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-270",
+    "asset": "Vibraseal Ovens",
+    "discipline": "Electrical / Controls",
+    "task": "Vibraseal Ovens - Thermocouples, SSRs/Contactors & PID Controllers",
+    "target_min_qualified": 1,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-271",
+    "asset": "Waste Water / Oil Areas",
+    "discipline": "Safety & LOTO",
+    "task": "Waste Water / Oil Areas - Spill Containment, PPE & Pump LOTO",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-272",
+    "asset": "Waste Water / Oil Areas",
+    "discipline": "Operation & HMI",
+    "task": "Waste Water / Oil Areas - Level Monitoring & Transfer Operation",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-273",
+    "asset": "Waste Water / Oil Areas",
+    "discipline": "Preventative Maintenance (PMs)",
+    "task": "Waste Water / Oil Areas - Skimmers, Filters & Level Float PM",
+    "target_min_qualified": 2,
+    "active": true
+  },
+  {
+    "skill_id": "SKL-274",
+    "asset": "Waste Water / Oil Areas",
+    "discipline": "Mechanical",
+    "task": "Waste Water / Oil Areas - AODD/Transfer Pumps, Valves & Piping",
+    "target_min_qualified": 2,
+    "active": true
+  }
+]
