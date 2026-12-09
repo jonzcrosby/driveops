@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRIVOPS — Training Matrix Decomposition Tree & Editor</title>
+  <style>
+    :root {
+      --bg-base: #0b0e14;
+      --bg-header: #080a0f;
+      --bg-panel: #111620;
+      --bg-card: #161c28;
+      --bg-card-hover: #1c2433;
+      --border-subtle: #232c3d;
+      --border-active: #f59e0b;
+      --gold: #f59e0b;
+      --gold-hover: #d97706;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --status-green: #10b981;
+      --status-red: #ef4444;
+      --status-amber: #f59e0b;
+      --status-blue: #3b82f6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-bar {
+      background-color: var(--bg-header);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+    }
+
+    .brand-icon {
+      width: 24px;
+      height: 24px;
+      stroke: var(--gold);
+    }
+
+    .quick-links {
+      color: var(--gold);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .sub-bar {
+      background-color: #0e121a;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .sub-bar-title {
+      color: var(--gold);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .sub-bar-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-gold {
+      background-color: var(--gold);
+      color: #0b0e14;
+      border: none;
+      border-radius: 5px;
+      padding: 7px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-gold:hover {
+      background-color: var(--gold-hover);
+    }
+
+    .btn-dark {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 5px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-dark:hover {
+      border-color: var(--text-muted);
+    }
+
+    .main-container {
+      padding: 20px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .hero-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .hero-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .hero-meta {
+      font-size: 0.78rem;
+      color: #6b7280;
+    }
+
+    .tree-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.2fr 1.2fr 2.1fr;
+      gap: 14px;
+      flex: 1;
+      min-height: 520px;
+    }
+
+    @media (max-width: 1150px) {
+      .tree-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .tree-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tree-col {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      max-height: 640px;
+    }
+
+    .col-header {
+      color: var(--gold);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .col-scroll {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 4px;
+    }
+
+    .col-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .col-scroll::-webkit-scrollbar-track {
+      background: #0d1118;
+      border-radius: 4px;
+    }
+    .col-scroll::-webkit-scrollbar-thumb {
+      background: #2c374b;
+      border-radius: 4px;
+    }
+
+    .node-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .node-card:hover {
+      background-color: var(--bg-card-hover);
+      border-color: #374151;
+    }
+
+    .node-card.active {
+      border: 1.5px solid var(--border-active);
+      background-color: #192130;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.12);
+    }
+
+    .node-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.86rem;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .node-value {
+      color: #ffffff;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background-color: #252e3f;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 0.3s ease;
+    }
+
+    .dot-indicator {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .task-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .task-card:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--gold);
+    }
+
+    .task-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .task-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .badge {
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .badge-ok {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--status-green);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .badge-gap {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--status-red);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .scale-bar {
+      margin-top: 16px;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .scale-bar strong {
+      color: var(--gold);
+    }
+
+    /* Slide-over Drawer for Scoring */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      display: none;
+      justify-content: flex-end;
+      z-index: 1000;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: 100%;
+      max-width: 540px;
+      background-color: var(--bg-panel);
+      border-left: 1px solid var(--border-subtle);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .drawer-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .drawer-sub {
+      font-size: 0.78rem;
+      color: var(--gold);
+      margin-top: 3px;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      margin: 14px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 4px;
+    }
+
+    .emp-row {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .emp-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .emp-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .emp-meta {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .score-group {
+      display: flex;
+      gap: 4px;
+    }
+
+    .score-btn {
+      width: 32px;
+      height: 30px;
+      border-radius: 4px;
+      border: 1px solid var(--border-subtle);
+      background-color: #0e121a;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .score-btn:hover {
+      border-color: var(--gold);
+      color: #ffffff;
+    }
+
+    .score-btn.sel-0 {
+      background-color: #252e3f;
+      color: #ffffff;
+      border-color: #4b5563;
+    }
+    .score-btn.sel-1 {
+      background-color: rgba(59, 130, 246, 0.25);
+      color: #60a5fa;
+      border-color: #3b82f6;
+    }
+    .score-btn.sel-2 {
+      background-color: rgba(16, 185, 129, 0.25);
+      color: #34d399;
+      border-color: #10b981;
+    }
+    .score-btn.sel-3 {
+      background-color: rgba(245, 158, 11, 0.25);
+      color: #fbbf24;
+      border-color: #f59e0b;
+    }
+
+    .drawer-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke-width="2.2">
+        <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+        <circle cx="12" cy="12" r="3"></circle>
+      </svg>
+      <span>DRIVOPS</span>
+    </div>
+    <span class="quick-links" id="roster-pill">Dept E104 Roster (14 Active)</span>
+  </header>
+
+  <div class="sub-bar">
+    <div class="sub-bar-title">Dept E104 &mdash; Maintenance &amp; Operations Training Matrix</div>
+    <div class="sub-bar-actions">
+      <button class="btn-dark" onclick="openAddSkillModal()">+ Add New Skill</button>
+      <button class="btn-gold" onclick="downloadJSON('employee_skills.json', employeeSkills)">&#8681; Export employee_skills.json</button>
+      <button class="btn-dark" onclick="downloadJSON('skills.json', skills)">&#8681; Export skills.json</button>
+      <button class="btn-dark" onclick="resetTree()">&#8634; Reset Tree</button>
+    </div>
+  </div>
+
+  <main class="main-container">
+    <div class="hero-row">
+      <div>
+        <h1 class="hero-title">Plant Training Matrix &mdash; Readiness Decomposition Tree</h1>
+        <p class="hero-subtitle">Drill down: Total Competencies &rarr; Discipline &rarr; Asset &rarr; Click any Competency to Score Technicians (0&ndash;3)</p>
+        <p class="hero-meta" id="sync-status">Loading GitHub JSON files from ./data/ ...</p>
+      </div>
+      <button class="btn-gold" onclick="loadGitHubMatrix()">&#8635; Reload GitHub Data</button>
+    </div>
+
+    <div class="tree-grid">
+      <section class="tree-col">
+        <div class="col-header">1. Root Metric</div>
+        <div class="col-scroll" id="col-root"></div>
+      </section>
+
+      <section class="tree-col">
+        <div class="col-header">2. By Discipline</div>
+        <div class="col-scroll" id="col-disciplines"></div>
+      </section>
+
+      <section class="tree-col">
+        <div class="col-header">3. By Asset / Equipment</div>
+        <div class="col-scroll" id="col-assets"></div>
+      </section>
+
+      <section class="tree-col">
+        <div class="col-header" id="col-tasks-header">4. Competencies (Click to Score)</div>
+        <div class="col-scroll" id="col-tasks"></div>
+      </section>
+    </div>
+
+    <div class="scale-bar">
+      <span><strong>0 — Zero Experience:</strong> Must work with Lvl 2/3</span>
+      <span><strong>1 — Some Experience:</strong> Safe on low-risk tasks/PMs</span>
+      <span><strong>2 — Experience:</strong> Independent troubleshooting/repair; can train Lvl 1/2</span>
+      <span><strong>3 — Subject Matter Expert:</strong> Full mastery; can train all levels</span>
+    </div>
+  </main>
+
+  <!-- Score Editor Drawer -->
+  <div class="drawer-backdrop" id="scoreDrawer" onclick="if(event.target===this) closeDrawer()">
+    <div class="drawer">
+      <div class="drawer-header">
+        <div>
+          <div class="drawer-title" id="drawerSkillTitle">Skill Title</div>
+          <div class="drawer-sub" id="drawerSkillSub">Asset &bull; Discipline &bull; Target Min: 2</div>
+        </div>
+        <button class="btn-dark" onclick="closeDrawer()">&#10005; Close</button>
+      </div>
+      <div class="drawer-body" id="drawerEmpList"></div>
+      <div class="drawer-footer">
+        <span style="font-size:0.75rem; color:#9ca3af;">Changes save automatically in session. Export JSON to commit to GitHub.</span>
+        <button class="btn-gold" onclick="downloadJSON('employee_skills.json', employeeSkills)">&#8681; Download employee_skills.json</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add New Skill Modal -->
+  <div class="drawer-backdrop" id="addSkillModal" onclick="if(event.target===this) closeAddSkillModal()">
+    <div class="drawer" style="max-width:440px;">
+      <div class="drawer-header">
+        <div>
+          <div class="drawer-title">Add New Training Skill</div>
+          <div class="drawer-sub">Appends to skills.json for GitHub commit</div>
+        </div>
+        <button class="btn-dark" onclick="closeAddSkillModal()">&#10005;</button>
+      </div>
+      <div class="drawer-body" style="gap:14px;">
+        <div>
+          <label style="display:block; font-size:0.78rem; color:#9ca3af; margin-bottom:4px;">Asset / Equipment ID</label>
+          <input id="newSkillAsset" type="text" placeholder="e.g., Hydromat" style="width:100%; padding:8px 10px; background:#161c28; border:1px solid #232c3d; color:#fff; border-radius:5px;" />
+        </div>
+        <div>
+          <label style="display:block; font-size:0.78rem; color:#9ca3af; margin-bottom:4px;">Discipline Sub-Category</label>
+          <select id="newSkillDisc" style="width:100%; padding:8px 10px; background:#161c28; border:1px solid #232c3d; color:#fff; border-radius:5px;">
+            <option>Safety &amp; LOTO</option>
+            <option>Operation &amp; HMI</option>
+            <option>Preventative Maintenance (PMs)</option>
+            <option>Mechanical</option>
+            <option>Hydraulics / Air</option>
+            <option>Electrical / Controls</option>
+            <option>Major Rebuilds &amp; Overhauls</option>
+            <option>Admin / CMMS / Support</option>
+          </select>
+        </div>
+        <div>
+          <label style="display:block; font-size:0.78rem; color:#9ca3af; margin-bottom:4px;">Specific Task / Competency</label>
+          <input id="newSkillTask" type="text" placeholder="e.g., Hydromat - Servo Valve Calibration" style="width:100%; padding:8px 10px; background:#161c28; border:1px solid #232c3d; color:#fff; border-radius:5px;" />
+        </div>
+        <div>
+          <label style="display:block; font-size:0.78rem; color:#9ca3af; margin-bottom:4px;">Target Min. Qualified (Lvl 2+)</label>
+          <input id="newSkillTarget" type="number" min="1" max="14" value="2" style="width:100%; padding:8px 10px; background:#161c28; border:1px solid #232c3d; color:#fff; border-radius:5px;" />
+        </div>
+      </div>
+      <div class="drawer-footer">
+        <button class="btn-dark" onclick="closeAddSkillModal()">Cancel</button>
+        <button class="btn-gold" onclick="saveNewSkill()">Add Skill &amp; Update Tree</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DISCIPLINE_COLORS = {
+      "Safety & LOTO": "#ef4444",
+      "Operation & HMI": "#3b82f6",
+      "Preventative Maintenance (PMs)": "#10b981",
+      "Mechanical": "#f59e0b",
+      "Hydraulics / Air": "#06b6d4",
+      "Electrical / Controls": "#8b5cf6",
+      "Major Rebuilds & Overhauls": "#ec4899",
+      "Admin / CMMS / Support": "#64748b"
+    };
+
+    const FALLBACK_EMPLOYEES = [
+      { employee_id: "EMP-11477", clock_number: "11477", first_name: "Ezekiel", last_name: "Davies", full_name: "Ezekiel Davies", department: "E104", supervisor_id: "626071", shift: "1st Shift", shift_code: "1", active: true },
+      { employee_id: "EMP-24869", clock_number: "24869", first_name: "Justin", last_name: "Dunithan", full_name: "Justin Dunithan", department: "E104", supervisor_id: "626071", shift: "1st Shift", shift_code: "1", active: true },
+      { employee_id: "EMP-31819", clock_number: "31819", first_name: "Rupert", last_name: "McDonald", full_name: "Rupert McDonald", department: "E104", supervisor_id: "626071", shift: "1st Shift", shift_code: "1", active: true },
+      { employee_id: "EMP-10599", clock_number: "10599", first_name: "Rusty", last_name: "Schmidt", full_name: "Rusty Schmidt", department: "E104", supervisor_id: "626071", shift: "1st Shift", shift_code: "1", active: true },
+      { employee_id: "EMP-11259", clock_number: "11259", first_name: "Brandon", last_name: "Tripp", full_name: "Brandon Tripp", department: "E104", supervisor_id: "626071", shift: "1st Shift", shift_code: "1", active: true },
+      { employee_id: "EMP-66376", clock_number: "66376", first_name: "Keawe", last_name: "Vea", full_name: "Keawe Vea", department: "E104", supervisor_id: "626071", shift: "1st Shift", shift_code: "1", active: true },
+      { employee_id: "EMP-10397", clock_number: "10397", first_name: "J-Ves", last_name: "Vea", full_name: "J-Ves Vea", department: "E104", supervisor_id: "626071", shift: "1st Shift", shift_code: "1", active: true },
+      { employee_id: "EMP-10507", clock_number: "10507", first_name: "Brynn", last_name: "Baptiste", full_name: "Brynn Baptiste", department: "E104", supervisor_id: "626071", shift: "1st Shift", shift_code: "1", active: true },
+      { employee_id: "EMP-22654", clock_number: "22654", first_name: "Segundo Walter", last_name: "Cueva", full_name: "Segundo Walter Cueva", department: "E104", supervisor_id: "626071", shift: "2nd Shift", shift_code: "2", active: true },
+      { employee_id: "EMP-11607", clock_number: "11607", first_name: "Thomas", last_name: "DeGraw", full_name: "Thomas DeGraw", department: "E104", supervisor_id: "626071", shift: "2nd Shift", shift_code: "2", active: true },
+      { employee_id: "EMP-22452", clock_number: "22452", first_name: "Garth", last_name: "Ryan", full_name: "Garth Ryan", department: "E104", supervisor_id: "626071", shift: "2nd Shift", shift_code: "2", active: true },
+      { employee_id: "EMP-22838", clock_number: "22838", first_name: "Troy", last_name: "Atkinson", full_name: "Troy Atkinson", department: "E104", supervisor_id: "626071", shift: "3rd Shift", shift_code: "3", active: true },
+      { employee_id: "EMP-69979", clock_number: "69979", first_name: "Chad", last_name: "Biesbrock", full_name: "Chad Biesbrock", department: "E104", supervisor_id: "626071", shift: "3rd Shift", shift_code: "3", active: true },
+      { employee_id: "EMP-92601", clock_number: "92601", first_name: "Dustin", last_name: "Bowman", full_name: "Dustin Bowman", department: "E104", supervisor_id: "626071", shift: "3rd Shift", shift_code: "3", active: true }
+    ];
+
+    let employees = [];
+    let skills = [];
+    let employeeSkills = [];
+    let matrixRows = [];
+    let selectedDiscipline = null;
+    let selectedAsset = null;
+    let activeDrawerSkillId = null;
+
+    async function loadGitHubMatrix() {
+      const cacheBust = `?t=${Date.now()}`;
+      try {
+        const [empRes, sklRes, esRes] = await Promise.all([
+          fetch(`./data/employees.json${cacheBust}`),
+          fetch(`./data/skills.json${cacheBust}`),
+          fetch(`./data/employee_skills.json${cacheBust}`)
+        ]);
+        employees = empRes.ok ? await empRes.json() : FALLBACK_EMPLOYEES;
+        skills = sklRes.ok ? await sklRes.json() : [];
+        employeeSkills = esRes.ok ? await esRes.json() : [];
+      } catch (err) {
+        employees = FALLBACK_EMPLOYEES;
+        console.warn("Running in local fallback mode; place JSON files in ./data/ on GitHub.", err);
+      }
+      rebuildMatrix();
+    }
+
+    function rebuildMatrix() {
+      const activeEmps = employees.filter(e => e.active !== false);
+      const activeEmpIds = new Set(activeEmps.map(e => e.employee_id));
+      document.getElementById("roster-pill").textContent = `Dept E104 Roster (${activeEmps.length} Active)`;
+
+      matrixRows = skills.filter(s => s.active !== false).map(skill => {
+        const records = employeeSkills.filter(
+          es => es.skill_id === skill.skill_id && activeEmpIds.has(es.employee_id) && es.level > 0
+        );
+        const qualified = records.filter(r => r.level >= 2).length;
+        const totalScore = records.reduce((sum, r) => sum + Number(r.level || 0), 0);
+        const avgScore = activeEmps.length > 0 ? (totalScore / activeEmps.length).toFixed(2) : "0.00";
+
+        return {
+          skillId: skill.skill_id,
+          asset: skill.asset,
+          discipline: skill.discipline,
+          task: skill.task,
+          target: Number(skill.target_min_qualified || 1),
+          qualified: qualified,
+          status: qualified >= Number(skill.target_min_qualified || 1) ? "OK" : "GAP",
+          avgScore: avgScore,
+          ratings: records
+        };
+      });
+
+      renderTree();
+    }
+
+    function renderTree() {
+      if (!matrixRows.length) {
+        document.getElementById("sync-status").textContent = "No skills loaded yet. Ensure ./data/skills.json is committed in your repo.";
+        return;
+      }
+
+      const disciplinesMap = {};
+      for (const r of matrixRows) {
+        if (!disciplinesMap[r.discipline]) disciplinesMap[r.discipline] = [];
+        disciplinesMap[r.discipline].push(r);
+      }
+      const disciplineNames = Object.keys(disciplinesMap);
+      if (!selectedDiscipline || !disciplinesMap[selectedDiscipline]) {
+        selectedDiscipline = disciplineNames[0];
+      }
+
+      const totalCompetencies = matrixRows.length;
+      const totalMeetingTarget = matrixRows.filter(r => r.status === "OK").length;
+      const totalGaps = totalCompetencies - totalMeetingTarget;
+      const overallPct = Math.round((totalMeetingTarget / totalCompetencies) * 100);
+
+      document.getElementById("col-root").innerHTML = `
+        <div class="node-card active" onclick="resetTree()">
+          <div class="node-top">
+            <span>All Competencies</span>
+            <span class="node-value">${totalCompetencies}</span>
+          </div>
+          <div style="font-size:0.76rem; color:#9ca3af; margin-bottom:8px; display:flex; justify-content:space-between;">
+            <span>OK: <strong style="color:#10b981;">${totalMeetingTarget}</strong></span>
+            <span>Gaps: <strong style="color:#ef4444;">${totalGaps}</strong></span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: ${Math.max(overallPct, 3)}%; background-color: #f59e0b;"></div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("col-disciplines").innerHTML = disciplineNames.map(disc => {
+        const items = disciplinesMap[disc];
+        const okCount = items.filter(i => i.status === "OK").length;
+        const pct = Math.round((okCount / items.length) * 100);
+        const isActive = disc === selectedDiscipline ? "active" : "";
+        const barColor = DISCIPLINE_COLORS[disc] || "#f59e0b";
+
+        return `
+          <div class="node-card ${isActive}" onclick="selectDiscipline('${disc.replace(/'/g, "\\'")}')">
+            <div class="node-top">
+              <span>${disc}</span>
+              <span class="node-value">${items.length} <span style="font-size:0.75rem; color:#9ca3af;">(${pct}% OK)</span></span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: ${Math.max(pct, 4)}%; background-color: ${barColor};"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const activeDiscRows = disciplinesMap[selectedDiscipline];
+      const assetsMap = {};
+      for (const r of activeDiscRows) {
+        if (!assetsMap[r.asset]) assetsMap[r.asset] = [];
+        assetsMap[r.asset].push(r);
+      }
+      const assetNames = Object.keys(assetsMap);
+      if (!selectedAsset || !assetsMap[selectedAsset]) {
+        selectedAsset = assetNames[0];
+      }
+
+      document.getElementById("col-assets").innerHTML = assetNames.map(asset => {
+        const items = assetsMap[asset];
+        const okCount = items.filter(i => i.status === "OK").length;
+        const isActive = asset === selectedAsset ? "active" : "";
+        const dotColor = okCount === items.length ? "#10b981" : okCount > 0 ? "#f59e0b" : "#ef4444";
+
+        return `
+          <div class="node-card ${isActive}" onclick="selectAsset('${asset.replace(/'/g, "\\'")}')">
+            <div class="node-top" style="margin-bottom:4px;">
+              <span>${asset}</span>
+              <span class="node-value">${okCount}/${items.length} OK</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="dot-indicator" style="background-color:${dotColor};"></span>
+              <span style="font-size:0.73rem; color:#9ca3af;">${items.length} ${items.length === 1 ? 'competency' : 'competencies'}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const activeTasks = assetsMap[selectedAsset];
+      document.getElementById("col-tasks-header").textContent = `4. ${selectedAsset} (${activeTasks.length})`;
+
+      document.getElementById("col-tasks").innerHTML = activeTasks.map(t => {
+        const badgeClass = t.status === "OK" ? "badge-ok" : "badge-gap";
+        return `
+          <div class="task-card" onclick="openScoreDrawer('${t.skillId}')">
+            <div class="task-title">
+              <span><span style="color:#f59e0b;">${t.skillId}</span> &mdash; ${t.task}</span>
+              <span class="badge ${badgeClass}">${t.status}</span>
+            </div>
+            <div class="task-meta">
+              <span>Target Min (Lvl 2+): <strong>${t.target}</strong></span>
+              <span>&bull;</span>
+              <span>Qualified Techs: <strong>${t.qualified}</strong></span>
+              <span>&bull;</span>
+              <span>Avg Score: <strong>${t.avgScore} / 3.0</strong></span>
+              <span style="margin-left:auto; color:#f59e0b; font-weight:600;">Edit Scores &rarr;</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const uniqueAssets = new Set(matrixRows.map(r => r.asset)).size;
+      document.getElementById("sync-status").textContent =
+        `Loaded ${totalCompetencies} competencies across ${uniqueAssets} assets • ${totalGaps} coverage gaps remaining • Last synced: ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
+    }
+
+    function openScoreDrawer(skillId) {
+      activeDrawerSkillId = skillId;
+      const skill = skills.find(s => s.skill_id === skillId);
+      if (!skill) return;
+
+      document.getElementById("drawerSkillTitle").textContent = `${skill.skill_id} — ${skill.task}`;
+      document.getElementById("drawerSkillSub").textContent = `${skill.asset} • ${skill.discipline} • Target Min (Lvl 2+): ${skill.target_min_qualified}`;
+
+      renderDrawerEmployees();
+      document.getElementById("scoreDrawer").classList.add("open");
+    }
+
+    function renderDrawerEmployees() {
+      const activeEmps = employees.filter(e => e.active !== false);
+      document.getElementById("drawerEmpList").innerHTML = activeEmps.map(emp => {
+        const existing = employeeSkills.find(
+          es => es.skill_id === activeDrawerSkillId && es.employee_id === emp.employee_id
+        );
+        const currentLvl = existing ? Number(existing.level) : 0;
+
+        const buttons = [0, 1, 2, 3].map(lvl => {
+          const selClass = currentLvl === lvl ? `sel-${lvl}` : "";
+          return `<button class="score-btn ${selClass}" onclick="setEmployeeScore('${emp.employee_id}', ${lvl})">${lvl}</button>`;
+        }).join("");
+
+        return `
+          <div class="emp-row">
+            <div class="emp-info">
+              <span class="emp-name">${emp.full_name}</span>
+              <span class="emp-meta">Clock #${emp.clock_number} &bull; ${emp.shift}</span>
+            </div>
+            <div class="score-group">${buttons}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setEmployeeScore(employeeId, level) {
+      const idx = employeeSkills.findIndex(
+        es => es.skill_id === activeDrawerSkillId && es.employee_id === employeeId
+      );
+      const today = new Date().toISOString().split("T")[0];
+
+      if (level === 0) {
+        if (idx > -1) employeeSkills.splice(idx, 1);
+      } else if (idx > -1) {
+        employeeSkills[idx].level = level;
+        employeeSkills[idx].updated_date = today;
+      } else {
+        employeeSkills.push({
+          employee_id: employeeId,
+          skill_id: activeDrawerSkillId,
+          level: level,
+          updated_date: today
+        });
+      }
+
+      renderDrawerEmployees();
+      rebuildMatrix();
+    }
+
+    function closeDrawer() {
+      document.getElementById("scoreDrawer").classList.remove("open");
+      activeDrawerSkillId = null;
+    }
+
+    function openAddSkillModal() {
+      if (selectedAsset) document.getElementById("newSkillAsset").value = selectedAsset;
+      document.getElementById("addSkillModal").classList.add("open");
+    }
+
+    function closeAddSkillModal() {
+      document.getElementById("addSkillModal").classList.remove("open");
+    }
+
+    function saveNewSkill() {
+      const asset = document.getElementById("newSkillAsset").value.trim();
+      const discipline = document.getElementById("newSkillDisc").value.trim();
+      const task = document.getElementById("newSkillTask").value.trim();
+      const target = parseInt(document.getElementById("newSkillTarget").value, 10) || 2;
+
+      if (!asset || !task) {
+        alert("Please enter both an Asset / Equipment ID and a Specific Task.");
+        return;
+      }
+
+      const nextNum = skills.length + 1;
+      const skillId = `SKL-${String(nextNum).padStart(3, "0")}`;
+
+      skills.push({
+        skill_id: skillId,
+        asset: asset,
+        discipline: discipline,
+        task: task,
+        target_min_qualified: target,
+        active: true
+      });
+
+      selectedDiscipline = discipline;
+      selectedAsset = asset;
+      closeAddSkillModal();
+      rebuildMatrix();
+    }
+
+    function downloadJSON(filename, dataObj) {
+      const blob = new Blob([JSON.stringify(dataObj, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function selectDiscipline(disc) {
+      selectedDiscipline = disc;
+      selectedAsset = null;
+      renderTree();
+    }
+
+    function selectAsset(asset) {
+      selectedAsset = asset;
+      renderTree();
+    }
+
+    function resetTree() {
+      selectedDiscipline = null;
+      selectedAsset = null;
+      renderTree();
+    }
+
+    loadGitHubMatrix();
+  </script>
+</body>
+</html>
