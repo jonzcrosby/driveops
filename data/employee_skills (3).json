@@ -1,0 +1,2726 @@
+[
+  {
+    "employee_id": "EMP-11477",
+    "skill_id": "SKL-001",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-002",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-31819",
+    "skill_id": "SKL-002",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-004",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-005",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22654",
+    "skill_id": "SKL-007",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-008",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-008",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-008",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11259",
+    "skill_id": "SKL-008",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11259",
+    "skill_id": "SKL-010",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-31819",
+    "skill_id": "SKL-010",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-010",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-66376",
+    "skill_id": "SKL-011",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-69979",
+    "skill_id": "SKL-013",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11477",
+    "skill_id": "SKL-013",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22838",
+    "skill_id": "SKL-013",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22654",
+    "skill_id": "SKL-014",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-016",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-016",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22838",
+    "skill_id": "SKL-016",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-017",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-019",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-31819",
+    "skill_id": "SKL-020",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-66376",
+    "skill_id": "SKL-020",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-69979",
+    "skill_id": "SKL-020",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-022",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-31819",
+    "skill_id": "SKL-023",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-023",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-025",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-66376",
+    "skill_id": "SKL-025",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-026",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11477",
+    "skill_id": "SKL-026",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-028",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-029",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-029",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-029",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-31819",
+    "skill_id": "SKL-031",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-031",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22838",
+    "skill_id": "SKL-031",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-66376",
+    "skill_id": "SKL-032",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-032",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-31819",
+    "skill_id": "SKL-032",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22654",
+    "skill_id": "SKL-032",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-69979",
+    "skill_id": "SKL-034",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-034",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-035",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-035",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22654",
+    "skill_id": "SKL-035",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11259",
+    "skill_id": "SKL-035",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-69979",
+    "skill_id": "SKL-037",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-037",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-66376",
+    "skill_id": "SKL-037",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22654",
+    "skill_id": "SKL-038",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-69979",
+    "skill_id": "SKL-038",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-31819",
+    "skill_id": "SKL-038",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-31819",
+    "skill_id": "SKL-040",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-66376",
+    "skill_id": "SKL-040",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-041",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-043",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-044",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11477",
+    "skill_id": "SKL-044",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-044",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-046",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-046",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22654",
+    "skill_id": "SKL-046",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-31819",
+    "skill_id": "SKL-046",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-047",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22654",
+    "skill_id": "SKL-047",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22838",
+    "skill_id": "SKL-047",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-047",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-049",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-049",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-69979",
+    "skill_id": "SKL-049",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-049",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22838",
+    "skill_id": "SKL-050",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-052",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11477",
+    "skill_id": "SKL-052",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11259",
+    "skill_id": "SKL-053",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-053",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-055",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-69979",
+    "skill_id": "SKL-055",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-055",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-055",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-056",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22838",
+    "skill_id": "SKL-056",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11477",
+    "skill_id": "SKL-056",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-056",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-058",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-31819",
+    "skill_id": "SKL-059",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-059",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-059",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11259",
+    "skill_id": "SKL-059",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11477",
+    "skill_id": "SKL-061",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-062",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-31819",
+    "skill_id": "SKL-064",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-064",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11477",
+    "skill_id": "SKL-065",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-31819",
+    "skill_id": "SKL-065",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-065",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-065",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22838",
+    "skill_id": "SKL-067",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-067",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22654",
+    "skill_id": "SKL-067",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-067",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22838",
+    "skill_id": "SKL-068",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-070",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11477",
+    "skill_id": "SKL-071",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22654",
+    "skill_id": "SKL-071",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-073",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-074",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-074",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-074",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-69979",
+    "skill_id": "SKL-074",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11259",
+    "skill_id": "SKL-076",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-076",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-076",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-077",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-66376",
+    "skill_id": "SKL-077",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-077",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-079",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-31819",
+    "skill_id": "SKL-080",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-66376",
+    "skill_id": "SKL-080",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-080",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-082",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-69979",
+    "skill_id": "SKL-082",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-082",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-31819",
+    "skill_id": "SKL-083",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22838",
+    "skill_id": "SKL-085",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11259",
+    "skill_id": "SKL-086",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-086",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-086",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22654",
+    "skill_id": "SKL-088",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-088",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11259",
+    "skill_id": "SKL-088",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-089",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11259",
+    "skill_id": "SKL-089",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11477",
+    "skill_id": "SKL-089",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22838",
+    "skill_id": "SKL-089",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22654",
+    "skill_id": "SKL-091",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22838",
+    "skill_id": "SKL-091",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-091",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-091",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-092",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-094",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-31819",
+    "skill_id": "SKL-094",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-66376",
+    "skill_id": "SKL-095",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-097",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-097",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-098",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22838",
+    "skill_id": "SKL-098",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-31819",
+    "skill_id": "SKL-098",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-098",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-31819",
+    "skill_id": "SKL-100",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-69979",
+    "skill_id": "SKL-101",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-101",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-101",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-103",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-104",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-104",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-104",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-66376",
+    "skill_id": "SKL-104",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-106",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-66376",
+    "skill_id": "SKL-106",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-66376",
+    "skill_id": "SKL-107",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-107",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22654",
+    "skill_id": "SKL-107",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-109",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-31819",
+    "skill_id": "SKL-110",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-110",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11259",
+    "skill_id": "SKL-110",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-112",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-112",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22654",
+    "skill_id": "SKL-112",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22838",
+    "skill_id": "SKL-113",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-66376",
+    "skill_id": "SKL-115",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-115",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-116",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-66376",
+    "skill_id": "SKL-116",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-116",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-118",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-118",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-66376",
+    "skill_id": "SKL-118",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-119",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-119",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-119",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-31819",
+    "skill_id": "SKL-119",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-121",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-121",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-121",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22654",
+    "skill_id": "SKL-122",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-122",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-124",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-124",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-125",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-69979",
+    "skill_id": "SKL-125",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-125",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11477",
+    "skill_id": "SKL-127",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-128",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-69979",
+    "skill_id": "SKL-128",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-128",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-128",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-130",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-130",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-31819",
+    "skill_id": "SKL-130",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-130",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-131",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-31819",
+    "skill_id": "SKL-131",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22838",
+    "skill_id": "SKL-131",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22654",
+    "skill_id": "SKL-131",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-69979",
+    "skill_id": "SKL-133",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-133",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-69979",
+    "skill_id": "SKL-134",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-134",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-134",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-31819",
+    "skill_id": "SKL-136",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22838",
+    "skill_id": "SKL-136",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-136",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-69979",
+    "skill_id": "SKL-136",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-137",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-137",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11259",
+    "skill_id": "SKL-137",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-137",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-31819",
+    "skill_id": "SKL-139",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22838",
+    "skill_id": "SKL-140",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-31819",
+    "skill_id": "SKL-140",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-140",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-140",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-142",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-142",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-143",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-145",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11477",
+    "skill_id": "SKL-145",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-66376",
+    "skill_id": "SKL-145",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11259",
+    "skill_id": "SKL-145",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-146",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-146",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-66376",
+    "skill_id": "SKL-148",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-148",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-69979",
+    "skill_id": "SKL-148",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-148",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-149",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-151",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-152",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-152",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-154",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-154",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-66376",
+    "skill_id": "SKL-154",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11259",
+    "skill_id": "SKL-155",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-155",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-155",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11477",
+    "skill_id": "SKL-155",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-69979",
+    "skill_id": "SKL-157",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-69979",
+    "skill_id": "SKL-158",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-160",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11477",
+    "skill_id": "SKL-160",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-161",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-161",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-161",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-161",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-69979",
+    "skill_id": "SKL-163",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-164",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-164",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11477",
+    "skill_id": "SKL-164",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-166",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22838",
+    "skill_id": "SKL-166",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-166",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-166",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-167",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-167",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-167",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-66376",
+    "skill_id": "SKL-169",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-170",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22654",
+    "skill_id": "SKL-170",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-170",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-172",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22838",
+    "skill_id": "SKL-173",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-31819",
+    "skill_id": "SKL-173",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-173",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-69979",
+    "skill_id": "SKL-173",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-175",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-175",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22838",
+    "skill_id": "SKL-175",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-175",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-176",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-69979",
+    "skill_id": "SKL-176",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-176",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-176",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-178",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-178",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-179",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22838",
+    "skill_id": "SKL-179",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11259",
+    "skill_id": "SKL-179",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22838",
+    "skill_id": "SKL-181",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-181",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-182",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22838",
+    "skill_id": "SKL-182",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-182",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-69979",
+    "skill_id": "SKL-182",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-184",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-184",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-66376",
+    "skill_id": "SKL-184",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-66376",
+    "skill_id": "SKL-185",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22838",
+    "skill_id": "SKL-185",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-185",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-66376",
+    "skill_id": "SKL-187",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-187",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-188",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-188",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-190",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-190",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11259",
+    "skill_id": "SKL-190",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11259",
+    "skill_id": "SKL-191",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11477",
+    "skill_id": "SKL-191",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-193",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-69979",
+    "skill_id": "SKL-193",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-194",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-194",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-69979",
+    "skill_id": "SKL-194",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-196",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-196",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-196",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-196",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-197",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-197",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-197",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-69979",
+    "skill_id": "SKL-199",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22654",
+    "skill_id": "SKL-199",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-200",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-200",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-200",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-69979",
+    "skill_id": "SKL-202",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11259",
+    "skill_id": "SKL-203",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-203",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-31819",
+    "skill_id": "SKL-205",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22838",
+    "skill_id": "SKL-206",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-206",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-206",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11259",
+    "skill_id": "SKL-206",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-208",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-69979",
+    "skill_id": "SKL-209",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-209",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-209",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22654",
+    "skill_id": "SKL-211",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11259",
+    "skill_id": "SKL-212",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-31819",
+    "skill_id": "SKL-212",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-214",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22838",
+    "skill_id": "SKL-214",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-214",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22838",
+    "skill_id": "SKL-215",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-215",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11259",
+    "skill_id": "SKL-215",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-217",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11477",
+    "skill_id": "SKL-218",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-218",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-218",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-69979",
+    "skill_id": "SKL-220",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-221",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11477",
+    "skill_id": "SKL-221",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-31819",
+    "skill_id": "SKL-221",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-223",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-223",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-224",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-66376",
+    "skill_id": "SKL-226",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-226",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-226",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-227",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-227",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22654",
+    "skill_id": "SKL-227",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-69979",
+    "skill_id": "SKL-229",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-230",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-232",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11477",
+    "skill_id": "SKL-232",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-232",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22654",
+    "skill_id": "SKL-232",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11259",
+    "skill_id": "SKL-233",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22654",
+    "skill_id": "SKL-233",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-235",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11477",
+    "skill_id": "SKL-235",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-235",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-235",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-236",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-236",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-236",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-236",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22654",
+    "skill_id": "SKL-238",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22838",
+    "skill_id": "SKL-238",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11259",
+    "skill_id": "SKL-238",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22654",
+    "skill_id": "SKL-239",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-31819",
+    "skill_id": "SKL-239",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-239",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-239",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-69979",
+    "skill_id": "SKL-241",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-241",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-241",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11259",
+    "skill_id": "SKL-242",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-244",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-31819",
+    "skill_id": "SKL-244",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-244",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22654",
+    "skill_id": "SKL-244",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-245",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-245",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22838",
+    "skill_id": "SKL-245",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11477",
+    "skill_id": "SKL-247",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-66376",
+    "skill_id": "SKL-247",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22838",
+    "skill_id": "SKL-247",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-247",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-248",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11477",
+    "skill_id": "SKL-248",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-250",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-250",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-250",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-251",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-251",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-66376",
+    "skill_id": "SKL-253",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-253",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22838",
+    "skill_id": "SKL-253",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-66376",
+    "skill_id": "SKL-254",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-254",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22838",
+    "skill_id": "SKL-254",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-254",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-256",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22838",
+    "skill_id": "SKL-256",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-256",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-257",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11477",
+    "skill_id": "SKL-259",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-259",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-66376",
+    "skill_id": "SKL-259",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-260",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22654",
+    "skill_id": "SKL-260",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-31819",
+    "skill_id": "SKL-262",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-262",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-263",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-263",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-265",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11259",
+    "skill_id": "SKL-265",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-265",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-266",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-266",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-268",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10397",
+    "skill_id": "SKL-268",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22838",
+    "skill_id": "SKL-268",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-269",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10507",
+    "skill_id": "SKL-269",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-269",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-269",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-271",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11477",
+    "skill_id": "SKL-272",
+    "level": 2,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-272",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-22452",
+    "skill_id": "SKL-272",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-92601",
+    "skill_id": "SKL-274",
+    "level": 3,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11259",
+    "skill_id": "SKL-274",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-10599",
+    "skill_id": "SKL-274",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  },
+  {
+    "employee_id": "EMP-11607",
+    "skill_id": "SKL-274",
+    "level": 1,
+    "updated_at": "2026-12-08"
+  }
+]
