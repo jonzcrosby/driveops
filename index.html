@@ -139,6 +139,18 @@
 	        document.getElementById('diamondStage').style.padding = '16px 24px';
 	        document.getElementById('iconDock').style.display = 'block';
 	      }
+		function openModule(title, url, spUrl) {
+  const iframe = document.getElementById('module-iframe'); // match your iframe ID
+  const moduleHeader = document.getElementById('module-header'); // match your "Module View" bar ID
+
+  iframe.src = url;
+
+  // Hide parent header bar for training-matrix.html since it has its own toolbar & Close button
+  if (moduleHeader) {
+    moduleHeader.style.display = url.includes('training-matrix.html') ? 'none' : 'flex';
+  }
+}
+
 	</script>
 </head>
 <body>
