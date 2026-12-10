@@ -1537,8 +1537,9 @@ function openVisualDashboardReport() {
 <head>
   <meta charset="UTF-8" />
   <title>Dept E104 — Visual Training Matrix</title>
+    <script src="https://jsdelivr.net">${sClose}
   <script src="https://jsdelivr.net">${sClose}
-  <script src="https://jsdelivr.net">${sClose}
+
   <style>
     :root {
       --navy-dark: #1b263b; --navy-med: #2b3a4a; --bg-light: #f4f6f9; --border: #d0d7de;
@@ -1631,10 +1632,12 @@ function openVisualDashboardReport() {
     </div>
     <div class="table-wrap"><table class="matrix" id="matrixTable"></table></div>
   </div>
-  ${sOpen}
-    const DATA = ${JSON.stringify(matrixPayload)};
-    Chart.register(ChartDataLabels);
+      const DATA = ${JSON.stringify(matrixPayload)};
+    if (typeof Chart !== "undefined" && typeof ChartDataLabels !== "undefined") {
+      Chart.register(ChartDataLabels);
+    }
     let chart = null;
+
 
     const assetSel = document.getElementById("assetFilter");
     assetSel.innerHTML = '<option value="ALL">All Assets (' + DATA.skills.length + ' Competencies)</option>' +
@@ -1662,29 +1665,32 @@ function openVisualDashboardReport() {
 
       ["X", "1", "2", "3", "4"].forEach(k => document.getElementById("cnt-" + k).textContent = counts[k]);
 
-      if (chart) chart.destroy();
-      chart = new Chart(document.getElementById("levelChart").getContext("2d"), {
-        type: "bar",
-        data: {
-          labels: ["X", "1", "2", "3", "4"],
-          datasets: [{
-            data: [counts["X"], counts["1"], counts["2"], counts["3"], counts["4"]],
-            backgroundColor: ["#a6a6a6", "#e74c3c", "#f39c12", "#58d68d", "#2e86c1"],
-            borderRadius: 3, barPercentage: 0.55
-          }]
-        },
-        options: {
-          responsive: true, maintainAspectRatio: false, animation: false,
-          plugins: {
-            legend: { display: false },
-            datalabels: { anchor: "end", align: "top", color: "#1f2328", font: { weight: "bold", size: 11 } }
+            if (typeof Chart !== "undefined") {
+        if (chart) chart.destroy();
+        chart = new Chart(document.getElementById("levelChart").getContext("2d"), {
+          type: "bar",
+          data: {
+            labels: ["X", "1", "2", "3", "4"],
+            datasets: [{
+              data: [counts["X"], counts["1"], counts["2"], counts["3"], counts["4"]],
+              backgroundColor: ["#a6a6a6", "#e74c3c", "#f39c12", "#58d68d", "#2e86c1"],
+              borderRadius: 3, barPercentage: 0.55
+            }]
           },
-          scales: {
-            y: { beginAtZero: true, grace: "18%", grid: { color: "#e2e8f0" } },
-            x: { grid: { display: false }, ticks: { font: { weight: "bold" } } }
+          options: {
+            responsive: true, maintainAspectRatio: false, animation: false,
+            plugins: {
+              legend: { display: false },
+              datalabels: { anchor: "end", align: "top", color: "#1f2328", font: { weight: "bold", size: 11 } }
+            },
+            scales: {
+              y: { beginAtZero: true, grace: "18%", grid: { color: "#e2e8f0" } },
+              x: { grid: { display: false }, ticks: { font: { weight: "bold" } } }
+            }
           }
-        }
-      });
+        });
+      }
+
 
       let html = '<thead><tr><th class="th-member" rowspan="2">Team Member</th><th class="th-role" rowspan="2">Shift</th>';
       visibleSkills.forEach(s => {
