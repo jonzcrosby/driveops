@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DRIVOPS — Training Matrix Decomposition Tree v2.2</title>
+  <title>DRIVOPS — Training Matrix Decomposition Tree</title>
+  <!-- SheetJS for multi-tab .xlsx Excel export -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
     :root {
       --bg-base: #0b0e14;
+      --bg-header: #080a0f;
       --bg-panel: #111620;
       --bg-card: #161c28;
       --bg-card-hover: #1c2433;
@@ -38,7 +41,7 @@
       overflow: hidden;
     }
 
-    /* Compact Iframe Top Toolbar */
+    /* Compact Toolbar Strip */
     .toolbar {
       background-color: #0e121a;
       border-bottom: 1px solid var(--border-subtle);
@@ -57,7 +60,7 @@
       gap: 6px;
     }
 
-    .title-row {
+    .toolbar-title-row {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -71,63 +74,61 @@
     }
 
     .version-badge {
-      background: rgba(245, 158, 11, 0.16);
+      background-color: rgba(245, 158, 11, 0.16);
       color: var(--gold);
       border: 1px solid rgba(245, 158, 11, 0.45);
       border-radius: 4px;
       padding: 1px 6px;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.04em;
     }
 
     .sync-meta {
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
     }
 
-    .controls-row {
+    .toolbar-controls {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    /* View Mode Segmented Toggle */
-    .mode-toggle {
-      display: inline-flex;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 5px;
-      padding: 2px;
-    }
-
-    .mode-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .mode-btn.active {
-      background-color: var(--gold);
-      color: #0b0e14;
-    }
-
-    select.ctrl-select {
+    .select-dark {
       background-color: var(--bg-card);
       color: var(--text-main);
       border: 1px solid var(--border-subtle);
       border-radius: 5px;
       padding: 6px 10px;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .view-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .view-btn.active {
+      background-color: var(--gold);
+      color: #0b0e14;
     }
 
     .btn-gold {
@@ -136,7 +137,7 @@
       border: none;
       border-radius: 5px;
       padding: 6px 12px;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -155,12 +156,9 @@
       border: 1px solid var(--border-subtle);
       border-radius: 5px;
       padding: 6px 11px;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
     }
 
     .btn-dark:hover {
@@ -176,29 +174,29 @@
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
-      align-self: flex-start;
     }
 
     .btn-close:hover {
-      background-color: #374151;
-      border-color: #9ca3af;
+      background-color: #ef4444;
+      border-color: #ef4444;
     }
 
-    /* Offline Banner */
+    /* Offline Local Loader Banner */
     .offline-banner {
       display: none;
       background-color: rgba(245, 158, 11, 0.12);
       border-bottom: 1px solid rgba(245, 158, 11, 0.35);
       padding: 7px 18px;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       color: #fcd34d;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      flex: 0 0 auto;
     }
 
-    /* 4-Column Workspace */
-    .main-workspace {
+    /* Main Tree Grid */
+    .main-container {
       padding: 14px 18px;
       flex: 1 1 auto;
       display: flex;
@@ -208,19 +206,17 @@
 
     .tree-grid {
       display: grid;
-      grid-template-columns: 0.92fr 1.25fr 1.25fr 1.95fr;
+      grid-template-columns: 0.9fr 1.25fr 1.25fr 1.9fr;
       gap: 12px;
       flex: 1 1 auto;
       min-height: 0;
     }
 
     @media (max-width: 1100px) {
-      body { height: auto; overflow-y: auto; }
-      .tree-grid { grid-template-columns: 1fr 1fr; }
-    }
-
-    @media (max-width: 680px) {
-      .tree-grid { grid-template-columns: 1fr; }
+      .tree-grid {
+        grid-template-columns: 1fr 1fr;
+        overflow-y: auto;
+      }
     }
 
     .tree-col {
@@ -235,7 +231,7 @@
 
     .col-header {
       color: var(--gold);
-      font-size: 0.72rem;
+      font-size: 0.73rem;
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
@@ -243,17 +239,17 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       flex: 0 0 auto;
     }
 
     .col-sort {
-      background-color: var(--bg-card);
+      background-color: #0b0e14;
       color: var(--text-muted);
       border: 1px solid var(--border-subtle);
       border-radius: 4px;
       padding: 2px 6px;
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -279,7 +275,7 @@
       border-radius: 4px;
     }
 
-    /* Interactive Tree Cards */
+    /* Interactive Cards */
     .node-card {
       background-color: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -303,7 +299,7 @@
     .node-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       font-weight: 700;
       font-size: 0.84rem;
       margin-bottom: 6px;
@@ -314,7 +310,7 @@
       color: #ffffff;
       font-weight: 700;
       white-space: nowrap;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
 
     .progress-track {
@@ -338,12 +334,17 @@
       border-radius: 50%;
     }
 
-    /* Column 4 Task Cards */
+    /* Task Cards in Column 4 */
     .task-card {
       background-color: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 6px;
-      padding: 11px 13px;
+      padding: 10px 12px;
+      transition: border-color 0.15s ease;
+    }
+
+    .task-card:hover {
+      border-color: #3b475e;
     }
 
     .task-title {
@@ -354,7 +355,7 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 10px;
+      gap: 8px;
     }
 
     .task-meta {
@@ -362,27 +363,25 @@
       color: var(--text-muted);
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
       justify-content: space-between;
     }
 
     .disc-pill {
-      display: inline-block;
-      background: rgba(59, 130, 246, 0.14);
+      background: rgba(59, 130, 246, 0.15);
       color: #93c5fd;
-      border: 1px solid rgba(59, 130, 246, 0.3);
-      border-radius: 4px;
+      border: 1px solid rgba(59, 130, 246, 0.35);
       padding: 1px 6px;
+      border-radius: 4px;
       font-size: 0.68rem;
       font-weight: 600;
-      margin-bottom: 5px;
     }
 
     .badge {
       padding: 2px 7px;
       border-radius: 4px;
-      font-size: 0.67rem;
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
       white-space: nowrap;
@@ -404,22 +403,22 @@
       color: var(--gold);
       font-weight: 700;
       cursor: pointer;
-      text-decoration: none;
+      font-size: 0.74rem;
     }
 
     .edit-link:hover {
       text-decoration: underline;
     }
 
-    /* Inline 0-3 Score Pills (Used in Drawer & Employee Readiness View) */
-    .score-group {
+    /* Inline Rating Pills (Employee Readiness View) */
+    .rating-group {
       display: inline-flex;
       gap: 4px;
     }
 
-    .score-btn {
-      width: 26px;
-      height: 24px;
+    .rate-btn {
+      width: 24px;
+      height: 22px;
       border-radius: 4px;
       border: 1px solid var(--border-subtle);
       background-color: #0e121a;
@@ -427,26 +426,20 @@
       font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.12s ease;
     }
 
-    .score-btn:hover {
-      border-color: var(--gold);
-      color: #ffffff;
-    }
+    .rate-btn.sel-0 { background-color: #334155; color: #fff; border-color: #64748b; }
+    .rate-btn.sel-1 { background-color: rgba(245, 158, 11, 0.25); color: #fbbf24; border-color: #f59e0b; }
+    .rate-btn.sel-2 { background-color: rgba(59, 130, 246, 0.25); color: #60a5fa; border-color: #3b82f6; }
+    .rate-btn.sel-3 { background-color: rgba(16, 185, 129, 0.25); color: #34d399; border-color: #10b981; }
 
-    .score-btn.sel-0 { background: #374151; color: #ffffff; border-color: #6b7280; }
-    .score-btn.sel-1 { background: rgba(245, 158, 11, 0.25); color: #fcd34d; border-color: #f59e0b; }
-    .score-btn.sel-2 { background: rgba(59, 130, 246, 0.25); color: #93c5fd; border-color: #3b82f6; }
-    .score-btn.sel-3 { background: rgba(16, 185, 129, 0.25); color: #6ee7b7; border-color: #10b981; }
-
-    /* Slide-Over Scoring Drawer & Add Skill Modal */
+    /* Slide-over Drawer & Modal */
     .overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      z-index: 50;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 100;
       justify-content: flex-end;
     }
 
@@ -477,7 +470,6 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      padding-right: 4px;
     }
 
     .emp-score-row {
@@ -488,77 +480,66 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-    }
-
-    .modal-center {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      z-index: 60;
-      align-items: center;
-      justify-content: center;
     }
 
     .modal-box {
-      width: 440px;
-      max-width: 92vw;
       background-color: var(--bg-panel);
       border: 1px solid var(--border-subtle);
       border-radius: 8px;
       padding: 20px;
+      width: 440px;
+      max-width: 94vw;
+      margin: auto;
     }
 
-    .form-field {
+    .form-group {
       margin-bottom: 12px;
     }
 
-    .form-field label {
+    .form-group label {
       display: block;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
       margin-bottom: 4px;
       font-weight: 600;
     }
 
-    .form-field input, .form-field select {
+    .form-input {
       width: 100%;
       background-color: var(--bg-card);
       border: 1px solid var(--border-subtle);
+      color: #ffffff;
       border-radius: 5px;
       padding: 8px 10px;
-      color: #ffffff;
       font-size: 0.82rem;
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Compact Toolbar -->
+  <!-- Compact Toolbar -->
   <div class="toolbar">
     <div class="toolbar-left">
-      <div class="title-row">
+      <div class="toolbar-title-row">
         <span class="toolbar-title">Dept E104 &mdash; Maintenance &amp; Operations Training Matrix</span>
-        <span class="version-badge">v2.2</span>
+        <span class="version-badge">v2.3</span>
         <span class="sync-meta" id="sync-status">Loading matrix data...</span>
       </div>
-      <div class="controls-row">
-        <div class="mode-toggle">
-          <button class="mode-btn active" id="btnModeAsset" onclick="setViewMode('asset')">Asset Tree</button>
-          <button class="mode-btn" id="btnModeEmployee" onclick="setViewMode('employee')">Employee Readiness</button>
+      <div class="toolbar-controls">
+        <div class="view-toggle">
+          <button class="view-btn active" id="btnViewAsset" onclick="setViewMode('asset')">Asset Tree</button>
+          <button class="view-btn" id="btnViewEmp" onclick="setViewMode('employee')">Employee Readiness</button>
         </div>
 
-        <select class="ctrl-select" id="shiftFilter" onchange="onFilterChange()">
+        <select class="select-dark" id="shiftFilter" onchange="onShiftFilterChange()">
           <option value="ALL">All Shifts (14)</option>
-          <option value="1st Shift">1st Shift (8)</option>
-          <option value="2nd Shift">2nd Shift (3)</option>
-          <option value="3rd Shift">3rd Shift (3)</option>
+          <option value="1st Shift">1st Shift</option>
+          <option value="2nd Shift">2nd Shift</option>
+          <option value="3rd Shift">3rd Shift</option>
         </select>
 
         <button class="btn-dark" onclick="openAddSkillModal()">+ Add New Skill</button>
-        <button class="btn-gold" onclick="exportJSON('employee_skills')">&#8681; Export employee_skills.json</button>
-        <button class="btn-dark" onclick="exportJSON('skills')">&#8681; Export skills.json</button>
+        <button class="btn-gold" onclick="exportExcelReport()">&#8681; Export Excel Report (.xlsx)</button>
         <button class="btn-dark" onclick="resetTree()">&#8634; Reset Tree</button>
         <button class="btn-dark" onclick="loadGitHubData()">&#8635; Reload</button>
       </div>
@@ -567,103 +548,100 @@
     <button class="btn-close" onclick="closeParentFrame()">&#10005; Close</button>
   </div>
 
-  <!-- Local File Fallback Banner -->
+  <!-- Local File Fallback Banner (shown only if fetch is blocked on file://) -->
   <div class="offline-banner" id="offlineBanner">
-    <span>Running in local file mode (browser blocked automatic <code>./data/*.json</code> fetch). Load your 3 local JSON files manually:</span>
+    <span><strong>Local Offline Mode:</strong> Select your local <code>employees.json</code>, <code>skills.json</code>, and <code>employee_skills.json</code> files to load data without a server.</span>
     <div>
-      <input type="file" id="localJsonPicker" accept=".json" multiple style="display:none" onchange="handleLocalFiles(event)" />
+      <input type="file" id="localJsonPicker" accept=".json" multiple style="display:none" onchange="handleLocalJsonFiles(event)" />
       <button class="btn-gold" onclick="document.getElementById('localJsonPicker').click()">Load Local JSON Files</button>
     </div>
   </div>
 
-  <!-- 4-Column Main Workspace -->
-  <main class="main-workspace">
-    <div class="tree-grid">
+  <!-- Main 4-Column Tree -->
+  <main class="main-container">
+    <div class="tree-grid" id="treeGrid">
       <!-- Column 1 -->
       <section class="tree-col">
-        <div class="col-header" id="col1-header">1. Root Metric</div>
-        <div class="col-scroll" id="col1-body"></div>
+        <div class="col-header" id="col1Header">1. ROOT METRIC</div>
+        <div class="col-scroll" id="col1Body"></div>
       </section>
 
       <!-- Column 2 -->
       <section class="tree-col">
         <div class="col-header">
-          <span id="col2-header">2. By Asset / Equipment</span>
-          <select class="col-sort" id="col2-sort" onchange="renderTree()"></select>
+          <span id="col2Title">2. BY ASSET / EQUIPMENT</span>
+          <select class="col-sort" id="col2Sort" onchange="renderView()"></select>
         </div>
-        <div class="col-scroll" id="col2-body"></div>
+        <div class="col-scroll" id="col2Body"></div>
       </section>
 
       <!-- Column 3 -->
       <section class="tree-col">
         <div class="col-header">
-          <span id="col3-header">3. By Discipline</span>
-          <select class="col-sort" id="col3-sort" onchange="renderTree()"></select>
+          <span id="col3Title">3. BY DISCIPLINE</span>
+          <select class="col-sort" id="col3Sort" onchange="renderView()"></select>
         </div>
-        <div class="col-scroll" id="col3-body"></div>
+        <div class="col-scroll" id="col3Body"></div>
       </section>
 
       <!-- Column 4 -->
       <section class="tree-col">
         <div class="col-header">
-          <span id="col4-header">4. Competencies &amp; Coverage</span>
-          <select class="col-sort" id="col4-sort" onchange="renderTree()"></select>
+          <span id="col4Title">4. COMPETENCIES &amp; COVERAGE</span>
+          <select class="col-sort" id="col4Sort" onchange="renderView()"></select>
         </div>
-        <div class="col-scroll" id="col4-body"></div>
+        <div class="col-scroll" id="col4Body"></div>
       </section>
     </div>
   </main>
 
-  <!-- Slide-Over Technician Scoring Drawer (Asset Tree Mode) -->
+  <!-- Slide-Over Technician Scoring Drawer -->
   <div class="overlay" id="scoreDrawerOverlay" onclick="if(event.target===this) closeScoreDrawer()">
     <div class="drawer">
       <div class="drawer-header">
         <div>
-          <div style="font-size:0.72rem; color:var(--gold); font-weight:700;" id="drawerSkillId">SKL-001</div>
+          <div style="font-size:0.72rem; color:var(--gold); font-weight:700; text-transform:uppercase;" id="drawerSkillId">SKL-001</div>
           <div style="font-size:0.95rem; font-weight:700; color:#fff; margin-top:2px;" id="drawerSkillTitle">Task Name</div>
-          <div style="font-size:0.74rem; color:var(--text-muted); margin-top:3px;" id="drawerSkillSub">Asset &bull; Discipline</div>
+          <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;" id="drawerSkillMeta">Target Min: 2</div>
         </div>
-        <button class="btn-dark" onclick="closeScoreDrawer()">&#10005;</button>
-      </div>
-      <div style="font-size:0.72rem; color:var(--text-muted); margin-bottom:10px;">
-        <strong>0</strong> = None &nbsp;|&nbsp; <strong>1</strong> = Basic &nbsp;|&nbsp; <strong>2</strong> = Qualified &nbsp;|&nbsp; <strong>3</strong> = SME / Trainer
+        <button class="btn-close" onclick="closeScoreDrawer()">&#10005;</button>
       </div>
       <div class="drawer-body" id="drawerEmpList"></div>
     </div>
   </div>
 
   <!-- Add New Skill Modal -->
-  <div class="modal-center" id="addSkillModal" onclick="if(event.target===this) closeAddSkillModal()">
+  <div class="overlay" id="addSkillOverlay" onclick="if(event.target===this) closeAddSkillModal()">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
         <strong style="color:var(--gold); font-size:0.95rem;">+ Add New Training Competency</strong>
-        <button class="btn-dark" onclick="closeAddSkillModal()">&#10005;</button>
+        <button class="btn-close" onclick="closeAddSkillModal()">&#10005;</button>
       </div>
-      <div class="form-field">
+      <div class="form-group">
         <label>Asset / Equipment ID</label>
-        <input type="text" id="newSkillAsset" list="assetSuggestions" placeholder="e.g. Hydromat" />
+        <input type="text" class="form-input" id="newSkillAsset" list="assetSuggestions" placeholder="e.g., Hydromat or New Machine" />
         <datalist id="assetSuggestions"></datalist>
       </div>
-      <div class="form-field">
+      <div class="form-group">
         <label>Discipline Sub-Category</label>
-        <select id="newSkillDiscipline">
-          <option value="Safety & LOTO">Safety &amp; LOTO</option>
-          <option value="Operation & HMI">Operation &amp; HMI</option>
+        <select class="form-input" id="newSkillDiscipline">
+          <option value="Safety & LOTO">Safety & LOTO</option>
+          <option value="Operation & HMI">Operation & HMI</option>
           <option value="Preventative Maintenance (PMs)">Preventative Maintenance (PMs)</option>
           <option value="Mechanical">Mechanical</option>
           <option value="Hydraulics / Air">Hydraulics / Air</option>
           <option value="Electrical / Controls">Electrical / Controls</option>
-          <option value="Major Rebuilds & Overhauls">Major Rebuilds &amp; Overhauls</option>
+          <option value="Major Rebuilds & Overhauls">Major Rebuilds & Overhauls</option>
           <option value="Admin / CMMS / Support">Admin / CMMS / Support</option>
         </select>
       </div>
-      <div class="form-field">
+      <div class="form-group">
         <label>Specific Task / Competency Description</label>
-        <input type="text" id="newSkillTask" placeholder="e.g. Hydromat - Servo Valve Calibration" />
+        <input type="text" class="form-input" id="newSkillTask" placeholder="e.g., Spindle Bearing Replacement & Runout Check" />
       </div>
-      <div class="form-field">
-        <label>Target Min. Qualified (Level 2+)</label>
-        <input type="number" id="newSkillTarget" value="2" min="1" max="10" />
+      <div class="form-group">
+        <label>Target Minimum Qualified Technicians (Level 2+)</label>
+        <input type="number" class="form-input" id="newSkillTarget" value="2" min="1" max="14" />
       </div>
       <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
         <button class="btn-dark" onclick="closeAddSkillModal()">Cancel</button>
@@ -695,16 +673,21 @@
       "Admin / CMMS / Support": "#64748b"
     };
 
+    // Global State
     let employees = [];
     let skills = [];
     let employeeSkills = [];
+    let viewMode = "asset"; // 'asset' | 'employee'
+    let shiftFilter = "ALL";
 
-    // Navigation & View State
-    let viewMode = "asset"; // "asset" | "employee"
+    // Asset View Selection
     let selectedAsset = null;
-    let selectedDiscipline = "ALL";
-    let selectedEmployeeId = null;
-    let selectedEmpAsset = "ALL";
+    let selectedDiscipline = "__ALL__";
+
+    // Employee Readiness View Selection
+    let selectedEmpId = null;
+    let selectedEmpAsset = "__ALL__";
+
     let activeDrawerSkillId = null;
 
     function closeParentFrame() {
@@ -731,15 +714,15 @@
         skills = await sklRes.json();
         employeeSkills = await esRes.json();
         document.getElementById("offlineBanner").style.display = "none";
-        populateSortDropdowns();
-        renderTree();
+        populateShiftDropdown();
+        renderView();
       } catch (err) {
         document.getElementById("offlineBanner").style.display = "flex";
-        document.getElementById("sync-status").textContent = "Waiting for local JSON files...";
+        document.getElementById("sync-status").textContent = "Waiting for local JSON files or server host...";
       }
     }
 
-    function handleLocalFiles(event) {
+    function handleLocalJsonFiles(event) {
       const files = Array.from(event.target.files);
       if (!files.length) return;
       let loaded = 0;
@@ -748,34 +731,50 @@
         reader.onload = e => {
           try {
             const data = JSON.parse(e.target.result);
-            if (file.name.includes("employee_skills")) employeeSkills = data;
-            else if (file.name.includes("employees")) employees = data;
-            else if (file.name.includes("skills")) skills = data;
+            if (file.name.includes("employees") && !file.name.includes("skills")) {
+              employees = data;
+            } else if (file.name.includes("employee_skills")) {
+              employeeSkills = data;
+            } else if (file.name.includes("skills")) {
+              skills = data;
+            }
           } catch (err) {
             alert("Invalid JSON in " + file.name);
           }
           loaded++;
-          if (loaded === files.length) {
+          if (loaded === files.length && employees.length && skills.length) {
             document.getElementById("offlineBanner").style.display = "none";
-            populateSortDropdowns();
-            renderTree();
+            populateShiftDropdown();
+            renderView();
           }
         };
         reader.readAsText(file);
       });
     }
 
+    function populateShiftDropdown() {
+      const activeEmps = employees.filter(e => e.active !== false);
+      const shifts = [...new Set(activeEmps.map(e => e.shift).filter(Boolean))];
+      const sel = document.getElementById("shiftFilter");
+      const current = sel.value;
+      sel.innerHTML = `<option value="ALL">All Shifts (${activeEmps.length})</option>` +
+        shifts.map(s => {
+          const cnt = activeEmps.filter(e => e.shift === s).length;
+          return `<option value="${s}">${s} (${cnt})</option>`;
+        }).join("");
+      if ([...sel.options].some(o => o.value === current)) sel.value = current;
+    }
+
     function getFilteredEmployees() {
-      const shift = document.getElementById("shiftFilter").value;
-      return employees.filter(e => e.active !== false && (shift === "ALL" || e.shift === shift));
+      return employees.filter(e => e.active !== false && (shiftFilter === "ALL" || e.shift === shiftFilter));
     }
 
-    function getRating(empId, skillId) {
-      const found = employeeSkills.find(r => r.employee_id === empId && r.skill_id === skillId);
-      return found ? Number(found.level) : 0;
+    function getScore(empId, skillId) {
+      const rec = employeeSkills.find(r => r.employee_id === empId && r.skill_id === skillId);
+      return rec ? Number(rec.level) : 0;
     }
 
-    function setRating(empId, skillId, level) {
+    function setScore(empId, skillId, level) {
       const idx = employeeSkills.findIndex(r => r.employee_id === empId && r.skill_id === skillId);
       const today = new Date().toISOString().slice(0, 10);
       if (level === 0) {
@@ -784,529 +783,524 @@
         employeeSkills[idx].level = level;
         employeeSkills[idx].updated_at = today;
       } else {
-        employeeSkills.push({
-          employee_id: empId,
-          skill_id: skillId,
-          level: level,
-          updated_at: today
-        });
+        employeeSkills.push({ employee_id: empId, skill_id: skillId, level: level, updated_at: today });
       }
-      renderTree();
-      if (activeDrawerSkillId === skillId) {
-        renderDrawerEmployees(skillId);
-      }
-    }
-
-    function populateSortDropdowns() {
-      const c2 = document.getElementById("col2-sort");
-      const c3 = document.getElementById("col3-sort");
-      const c4 = document.getElementById("col4-sort");
-
-      if (viewMode === "asset") {
-        c2.innerHTML = `
-          <option value="az">A &rarr; Z</option>
-          <option value="za">Z &rarr; A</option>
-          <option value="gaps">Most Gaps</option>
-          <option value="ok_pct">% OK (High)</option>
-          <option value="count">Skill Count</option>
-        `;
-        c3.innerHTML = `
-          <option value="standard">Standard Order</option>
-          <option value="az">A &rarr; Z</option>
-          <option value="gaps">Most Gaps</option>
-          <option value="ok_pct">% OK (High)</option>
-          <option value="count">Skill Count</option>
-        `;
-        c4.innerHTML = `
-          <option value="id">Skill ID</option>
-          <option value="gaps">Gaps First</option>
-          <option value="ok">OK First</option>
-          <option value="score_hi">Avg Score (High)</option>
-          <option value="score_lo">Avg Score (Low)</option>
-          <option value="az">Task A &rarr; Z</option>
-        `;
-      } else {
-        c2.innerHTML = `
-          <option value="az">Name A &rarr; Z</option>
-          <option value="qual_hi">Most Qualified (Lvl 2+)</option>
-          <option value="avg_hi">Highest Avg Rating</option>
-          <option value="shift">By Shift</option>
-        `;
-        c3.innerHTML = `
-          <option value="az">Asset A &rarr; Z</option>
-          <option value="qual_hi">Most Qualified (Lvl 2+)</option>
-          <option value="needs_train">Needs Training</option>
-        `;
-        c4.innerHTML = `
-          <option value="id">Skill ID</option>
-          <option value="lvl_hi">Rating (High &rarr; Low)</option>
-          <option value="lvl_lo">Rating (Low &rarr; High)</option>
-          <option value="az">Task A &rarr; Z</option>
-        `;
-      }
+      renderView();
+      if (activeDrawerSkillId === skillId) renderDrawerList();
     }
 
     function setViewMode(mode) {
       viewMode = mode;
-      document.getElementById("btnModeAsset").classList.toggle("active", mode === "asset");
-      document.getElementById("btnModeEmployee").classList.toggle("active", mode === "employee");
-      populateSortDropdowns();
-      renderTree();
+      document.getElementById("btnViewAsset").classList.toggle("active", mode === "asset");
+      document.getElementById("btnViewEmp").classList.toggle("active", mode === "employee");
+      configureSortOptions();
+      renderView();
     }
 
-    function onFilterChange() {
-      renderTree();
-      if (activeDrawerSkillId) renderDrawerEmployees(activeDrawerSkillId);
+    function configureSortOptions() {
+      const s2 = document.getElementById("col2Sort");
+      const s3 = document.getElementById("col3Sort");
+      const s4 = document.getElementById("col4Sort");
+
+      if (viewMode === "asset") {
+        document.getElementById("col1Header").textContent = "1. ROOT METRIC";
+        document.getElementById("col2Title").textContent = "2. BY ASSET / EQUIPMENT";
+        document.getElementById("col3Title").textContent = "3. BY DISCIPLINE";
+
+        s2.innerHTML = `
+          <option value="az">A &rarr; Z</option>
+          <option value="za">Z &rarr; A</option>
+          <option value="gaps">Most Gaps</option>
+          <option value="pct_desc">% OK (High)</option>
+          <option value="count_desc">Skill Count</option>
+        `;
+        s3.innerHTML = `
+          <option value="standard">Standard</option>
+          <option value="az">A &rarr; Z</option>
+          <option value="gaps">Most Gaps</option>
+          <option value="pct_desc">% OK (High)</option>
+          <option value="count_desc">Skill Count</option>
+        `;
+        s4.innerHTML = `
+          <option value="id">Skill ID</option>
+          <option value="gaps">Gaps First</option>
+          <option value="ok">OK First</option>
+          <option value="avg_desc">Avg Score (High)</option>
+          <option value="avg_asc">Avg Score (Low)</option>
+          <option value="az">Task A &rarr; Z</option>
+        `;
+      } else {
+        document.getElementById("col1Header").textContent = "1. ROSTER SUMMARY";
+        document.getElementById("col2Title").textContent = "2. BY TECHNICIAN";
+        document.getElementById("col3Title").textContent = "3. BY ASSET / EQUIPMENT";
+
+        s2.innerHTML = `
+          <option value="az">Name A &rarr; Z</option>
+          <option value="qual_desc">Most Qualified (Lvl 2+)</option>
+          <option value="avg_desc">Highest Avg Score</option>
+        `;
+        s3.innerHTML = `
+          <option value="az">Asset A &rarr; Z</option>
+          <option value="qual_desc">Highest Qualified</option>
+          <option value="needs_train">Needs Training</option>
+        `;
+        s4.innerHTML = `
+          <option value="id">Skill ID</option>
+          <option value="score_desc">Rating (3 &rarr; 0)</option>
+          <option value="score_asc">Rating (0 &rarr; 3)</option>
+          <option value="az">Task A &rarr; Z</option>
+        `;
+      }
+    }
+
+    function onShiftFilterChange() {
+      shiftFilter = document.getElementById("shiftFilter").value;
+      renderView();
     }
 
     function resetTree() {
       selectedAsset = null;
-      selectedDiscipline = "ALL";
-      selectedEmployeeId = null;
-      selectedEmpAsset = "ALL";
-      renderTree();
+      selectedDiscipline = "__ALL__";
+      selectedEmpId = null;
+      selectedEmpAsset = "__ALL__";
+      renderView();
     }
 
-    function renderTree() {
+    function renderView() {
       if (!skills.length) return;
-      if (viewMode === "asset") renderAssetView();
-      else renderEmployeeView();
+      if (!document.getElementById("col2Sort").options.length) configureSortOptions();
+
+      if (viewMode === "asset") {
+        renderAssetTree();
+      } else {
+        renderEmployeeReadiness();
+      }
     }
 
-    // =========================================================
-    // VIEW 1: ASSET -> DISCIPLINE -> COMPETENCIES
-    // =========================================================
-    function renderAssetView() {
-      document.getElementById("col1-header").textContent = "1. Root Metric";
-      document.getElementById("col2-header").textContent = "2. By Asset / Equipment";
-      document.getElementById("col3-header").textContent = "3. By Discipline";
+    // ==========================================
+    // MODE 1: ASSET -> DISCIPLINE -> COMPETENCIES
+    // ==========================================
+    function renderAssetTree() {
+      const filteredEmps = getFilteredEmployees();
+      const empIds = new Set(filteredEmps.map(e => e.employee_id));
+      const activeSkills = skills.filter(s => s.active !== false);
 
-      const activeEmps = getFilteredEmployees();
-      const activeEmpIds = new Set(activeEmps.map(e => e.employee_id));
-
-      // Compute metrics per skill for active shift filter
-      const enrichedSkills = skills.filter(s => s.active !== false).map(s => {
-        const scores = activeEmps.map(e => getRating(e.employee_id, s.skill_id));
-        const qualified = scores.filter(lvl => lvl >= 2).length;
-        const avg = scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
-        const isOk = qualified >= s.target_min_qualified;
-        return { ...s, qualified, avg, isOk };
+      // Compute live metrics per skill
+      const enriched = activeSkills.map(s => {
+        let qual = 0;
+        let sum = 0;
+        filteredEmps.forEach(e => {
+          const lvl = getScore(e.employee_id, s.skill_id);
+          if (lvl >= 2) qual++;
+          sum += lvl;
+        });
+        const avg = filteredEmps.length ? (sum / filteredEmps.length) : 0;
+        const ok = qual >= s.target_min_qualified;
+        return { ...s, qual, avg, ok };
       });
 
-      const totalSkills = enrichedSkills.length;
-      const totalOk = enrichedSkills.filter(s => s.isOk).length;
-      const totalGaps = totalSkills - totalOk;
-      const okPct = totalSkills ? Math.round((totalOk / totalSkills) * 100) : 0;
+      const totalCount = enriched.length;
+      const okTotal = enriched.filter(s => s.ok).length;
+      const gapTotal = totalCount - okTotal;
+      const overallPct = totalCount ? Math.round((okTotal / totalCount) * 100) : 0;
+      const uniqueAssets = [...new Set(enriched.map(s => s.asset))];
+
+      document.getElementById("sync-status").textContent =
+        `${totalCount} competencies • ${uniqueAssets.length} assets • ${gapTotal} gaps`;
 
       // Col 1: Root Metric
-      document.getElementById("col1-body").innerHTML = `
+      document.getElementById("col1Body").innerHTML = `
         <div class="node-card active" onclick="resetTree()">
           <div class="node-top">
             <span>All Competencies</span>
-            <span class="node-value">${totalSkills}</span>
+            <span class="node-value">${totalCount}</span>
           </div>
           <div style="font-size:0.75rem; color:#9ca3af; margin-bottom:8px; display:flex; justify-content:space-between;">
-            <span>OK: <strong style="color:#10b981;">${totalOk}</strong></span>
-            <span>Gaps: <strong style="color:#ef4444;">${totalGaps}</strong></span>
+            <span>OK: <strong style="color:#10b981;">${okTotal}</strong></span>
+            <span>Gaps: <strong style="color:#ef4444;">${gapTotal}</strong></span>
           </div>
           <div class="progress-track">
-            <div class="progress-fill" style="width:${Math.max(okPct, 3)}%; background:#f59e0b;"></div>
+            <div class="progress-fill" style="width:${Math.max(overallPct, 3)}%; background-color:#f59e0b;"></div>
           </div>
         </div>
       `;
 
       // Group by Asset
-      const assetMap = {};
-      enrichedSkills.forEach(s => {
-        if (!assetMap[s.asset]) assetMap[s.asset] = [];
-        assetMap[s.asset].push(s);
+      const assetGroups = uniqueAssets.map(assetName => {
+        const items = enriched.filter(s => s.asset === assetName);
+        const okCnt = items.filter(i => i.ok).length;
+        const gaps = items.length - okCnt;
+        const pct = items.length ? Math.round((okCnt / items.length) * 100) : 0;
+        return { asset: assetName, items, okCnt, gaps, pct };
       });
 
-      let assetList = Object.keys(assetMap).map(name => {
-        const items = assetMap[name];
-        const okCount = items.filter(i => i.isOk).length;
-        const gapCount = items.length - okCount;
-        const pct = Math.round((okCount / items.length) * 100);
-        return { name, items, okCount, gapCount, pct };
+      const sort2 = document.getElementById("col2Sort").value;
+      assetGroups.sort((a, b) => {
+        if (sort2 === "za") return b.asset.localeCompare(a.asset);
+        if (sort2 === "gaps") return b.gaps - a.gaps || a.asset.localeCompare(b.asset);
+        if (sort2 === "pct_desc") return b.pct - a.pct || a.asset.localeCompare(b.asset);
+        if (sort2 === "count_desc") return b.items.length - a.items.length || a.asset.localeCompare(b.asset);
+        return a.asset.localeCompare(b.asset);
       });
 
-      const c2Sort = document.getElementById("col2-sort").value;
-      assetList.sort((a, b) => {
-        if (c2Sort === "za") return b.name.localeCompare(a.name);
-        if (c2Sort === "gaps") return b.gapCount - a.gapCount || a.name.localeCompare(b.name);
-        if (c2Sort === "ok_pct") return b.pct - a.pct || a.name.localeCompare(b.name);
-        if (c2Sort === "count") return b.items.length - a.items.length || a.name.localeCompare(b.name);
-        return a.name.localeCompare(b.name);
-      });
-
-      if (!selectedAsset || !assetMap[selectedAsset]) {
-        selectedAsset = assetList[0]?.name || null;
-        selectedDiscipline = "ALL";
+      if (!selectedAsset || !assetGroups.some(g => g.asset === selectedAsset)) {
+        selectedAsset = assetGroups[0]?.asset || null;
+        selectedDiscipline = "__ALL__";
       }
 
-      // Col 2: Assets
-      document.getElementById("col2-body").innerHTML = assetList.map(a => {
-        const isActive = a.name === selectedAsset ? "active" : "";
-        const barColor = a.pct === 100 ? "#10b981" : a.pct > 0 ? "#f59e0b" : "#ef4444";
+      document.getElementById("col2Body").innerHTML = assetGroups.map(g => {
+        const isActive = g.asset === selectedAsset ? "active" : "";
+        const barColor = g.pct === 100 ? "#10b981" : g.pct > 0 ? "#f59e0b" : "#ef4444";
         return `
-          <div class="node-card ${isActive}" onclick="selectAsset('${a.name.replace(/'/g, "\'")}')">
+          <div class="node-card ${isActive}" onclick="selectAsset('${g.asset.replace(/'/g, "\'")}')">
             <div class="node-top">
-              <span>${a.name}</span>
-              <span class="node-value">${a.items.length} <span style="font-size:0.73rem; color:#9ca3af;">(${a.pct}% OK)</span></span>
+              <span>${g.asset}</span>
+              <span class="node-value">${g.items.length} <span style="color:#9ca3af; font-weight:500;">(${g.pct}% OK)</span></span>
             </div>
             <div class="progress-track">
-              <div class="progress-fill" style="width:${Math.max(a.pct, 4)}%; background:${barColor};"></div>
+              <div class="progress-fill" style="width:${Math.max(g.pct, 4)}%; background-color:${barColor};"></div>
             </div>
           </div>
         `;
       }).join("");
 
-      // Col 3: Disciplines for selected Asset (with "All Disciplines" at top)
-      const assetSkills = assetMap[selectedAsset] || [];
-      const discMap = {};
-      assetSkills.forEach(s => {
-        if (!discMap[s.discipline]) discMap[s.discipline] = [];
-        discMap[s.discipline].push(s);
+      // Col 3: Disciplines for selected Asset + "All Disciplines"
+      const currentAssetItems = enriched.filter(s => s.asset === selectedAsset);
+      const discNames = [...new Set(currentAssetItems.map(s => s.discipline))];
+      const discGroups = discNames.map(dName => {
+        const items = currentAssetItems.filter(s => s.discipline === dName);
+        const okCnt = items.filter(i => i.ok).length;
+        const gaps = items.length - okCnt;
+        const pct = items.length ? Math.round((okCnt / items.length) * 100) : 0;
+        return { discipline: dName, items, okCnt, gaps, pct };
       });
 
-      let discList = Object.keys(discMap).map(name => {
-        const items = discMap[name];
-        const okCount = items.filter(i => i.isOk).length;
-        const gapCount = items.length - okCount;
-        const pct = Math.round((okCount / items.length) * 100);
-        return { name, items, okCount, gapCount, pct };
-      });
-
-      const c3Sort = document.getElementById("col3-sort").value;
-      discList.sort((a, b) => {
-        if (c3Sort === "az") return a.name.localeCompare(b.name);
-        if (c3Sort === "gaps") return b.gapCount - a.gapCount;
-        if (c3Sort === "ok_pct") return b.pct - a.pct;
-        if (c3Sort === "count") return b.items.length - a.items.length;
-        const ia = DISCIPLINE_ORDER.indexOf(a.name);
-        const ib = DISCIPLINE_ORDER.indexOf(b.name);
+      const sort3 = document.getElementById("col3Sort").value;
+      discGroups.sort((a, b) => {
+        if (sort3 === "az") return a.discipline.localeCompare(b.discipline);
+        if (sort3 === "gaps") return b.gaps - a.gaps;
+        if (sort3 === "pct_desc") return b.pct - a.pct;
+        if (sort3 === "count_desc") return b.items.length - a.items.length;
+        const ia = DISCIPLINE_ORDER.indexOf(a.discipline);
+        const ib = DISCIPLINE_ORDER.indexOf(b.discipline);
         return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
       });
 
-      if (selectedDiscipline !== "ALL" && !discMap[selectedDiscipline]) {
-        selectedDiscipline = "ALL";
+      if (selectedDiscipline !== "__ALL__" && !discGroups.some(d => d.discipline === selectedDiscipline)) {
+        selectedDiscipline = "__ALL__";
       }
 
-      const allOkCount = assetSkills.filter(i => i.isOk).length;
-      const allDot = allOkCount === assetSkills.length ? "#10b981" : allOkCount > 0 ? "#f59e0b" : "#ef4444";
+      const allOkCnt = currentAssetItems.filter(i => i.ok).length;
+      const allPct = currentAssetItems.length ? Math.round((allOkCnt / currentAssetItems.length) * 100) : 0;
+      const allDot = allOkCnt === currentAssetItems.length ? "#10b981" : allOkCnt > 0 ? "#f59e0b" : "#ef4444";
 
       const allCardHtml = `
-        <div class="node-card ${selectedDiscipline === 'ALL' ? 'active' : ''}" onclick="selectDiscipline('ALL')">
+        <div class="node-card ${selectedDiscipline === "__ALL__" ? "active" : ""}" onclick="selectDiscipline('__ALL__')">
           <div class="node-top" style="margin-bottom:4px;">
             <span>All Disciplines</span>
-            <span class="node-value">${allOkCount}/${assetSkills.length} OK</span>
+            <span class="node-value">${allOkCnt}/${currentAssetItems.length} OK</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span class="dot-indicator" style="background:${allDot};"></span>
-            <span style="font-size:0.72rem; color:#9ca3af;">${assetSkills.length} total ${assetSkills.length === 1 ? 'competency' : 'competencies'}</span>
+            <span class="dot-indicator" style="background-color:${allDot};"></span>
+            <span style="font-size:0.72rem; color:#9ca3af;">${allPct}% readiness across ${discGroups.length} disciplines</span>
           </div>
         </div>
       `;
 
-      const discCardsHtml = discList.map(d => {
-        const isActive = d.name === selectedDiscipline ? "active" : "";
-        const dotColor = DISCIPLINE_COLORS[d.name] || "#f59e0b";
+      const discCardsHtml = discGroups.map(d => {
+        const isActive = d.discipline === selectedDiscipline ? "active" : "";
+        const dotColor = DISCIPLINE_COLORS[d.discipline] || "#f59e0b";
         return `
-          <div class="node-card ${isActive}" onclick="selectDiscipline('${d.name.replace(/'/g, "\'")}')">
+          <div class="node-card ${isActive}" onclick="selectDiscipline('${d.discipline.replace(/'/g, "\'")}')">
             <div class="node-top" style="margin-bottom:4px;">
-              <span>${d.name}</span>
-              <span class="node-value">${d.okCount}/${d.items.length} OK</span>
+              <span>${d.discipline}</span>
+              <span class="node-value">${d.okCnt}/${d.items.length} OK</span>
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span class="dot-indicator" style="background:${dotColor};"></span>
-              <span style="font-size:0.72rem; color:#9ca3af;">${d.items.length} ${d.items.length === 1 ? 'competency' : 'competencies'}</span>
+              <span class="dot-indicator" style="background-color:${dotColor};"></span>
+              <span style="font-size:0.72rem; color:#9ca3af;">${d.items.length} ${d.items.length === 1 ? "competency" : "competencies"}</span>
             </div>
           </div>
         `;
       }).join("");
 
-      document.getElementById("col3-body").innerHTML = allCardHtml + discCardsHtml;
+      document.getElementById("col3Body").innerHTML = allCardHtml + discCardsHtml;
 
       // Col 4: Competencies
-      let visibleTasks = selectedDiscipline === "ALL" ? [...assetSkills] : [...(discMap[selectedDiscipline] || [])];
-      const c4Sort = document.getElementById("col4-sort").value;
+      let visibleTasks = selectedDiscipline === "__ALL__"
+        ? [...currentAssetItems]
+        : currentAssetItems.filter(s => s.discipline === selectedDiscipline);
+
+      const sort4 = document.getElementById("col4Sort").value;
       visibleTasks.sort((a, b) => {
-        if (c4Sort === "gaps") return (a.isOk === b.isOk ? 0 : a.isOk ? 1 : -1) || a.skill_id.localeCompare(b.skill_id);
-        if (c4Sort === "ok") return (a.isOk === b.isOk ? 0 : a.isOk ? -1 : 1) || a.skill_id.localeCompare(b.skill_id);
-        if (c4Sort === "score_hi") return b.avg - a.avg;
-        if (c4Sort === "score_lo") return a.avg - b.avg;
-        if (c4Sort === "az") return a.task.localeCompare(b.task);
+        if (sort4 === "gaps") return (a.ok === b.ok ? 0 : a.ok ? 1 : -1) || a.skill_id.localeCompare(b.skill_id);
+        if (sort4 === "ok") return (a.ok === b.ok ? 0 : a.ok ? -1 : 1) || a.skill_id.localeCompare(b.skill_id);
+        if (sort4 === "avg_desc") return b.avg - a.avg;
+        if (sort4 === "avg_asc") return a.avg - b.avg;
+        if (sort4 === "az") return a.task.localeCompare(b.task);
         return a.skill_id.localeCompare(b.skill_id);
       });
 
-      const discLabel = selectedDiscipline === "ALL" ? "ALL DISCIPLINES" : selectedDiscipline.toUpperCase();
-      document.getElementById("col4-header").textContent = `4. ${selectedAsset} — ${discLabel} (${visibleTasks.length})`;
+      const discLabel = selectedDiscipline === "__ALL__" ? "ALL DISCIPLINES" : selectedDiscipline.toUpperCase();
+      document.getElementById("col4Title").textContent = `4. ${selectedAsset.toUpperCase()} — ${discLabel} (${visibleTasks.length})`;
 
-      document.getElementById("col4-body").innerHTML = visibleTasks.map(t => {
-        const badgeClass = t.isOk ? "badge-ok" : "badge-gap";
-        const badgeText = t.isOk ? "OK" : "GAP";
-        const discTag = selectedDiscipline === "ALL" ? `<div class="disc-pill">${t.discipline}</div>` : "";
-        return `
-          <div class="task-card">
-            ${discTag}
-            <div class="task-title">
-              <span>${t.skill_id} &mdash; ${t.task}</span>
-              <span class="badge ${badgeClass}">${badgeText}</span>
-            </div>
-            <div class="task-meta">
-              <div>
-                <span>Target Min (Lvl 2+): <strong>${t.target_min_qualified}</strong></span>
-                <span> &bull; </span>
-                <span>Qualified Techs: <strong>${t.qualified}</strong></span>
-                <span> &bull; </span>
-                <span>Avg Score: <strong>${t.avg.toFixed(2)} / 3.0</strong></span>
-              </div>
-              <a class="edit-link" onclick="openScoreDrawer('${t.skill_id}')">Edit Scores &rarr;</a>
-            </div>
+      document.getElementById("col4Body").innerHTML = visibleTasks.map(t => `
+        <div class="task-card">
+          <div class="task-title">
+            <span>${t.skill_id} &mdash; ${t.task}</span>
+            <span class="badge ${t.ok ? "badge-ok" : "badge-gap"}">${t.ok ? "OK" : "GAP"}</span>
           </div>
-        `;
-      }).join("");
-
-      document.getElementById("sync-status").textContent =
-        `${totalSkills} competencies • ${assetList.length} assets • ${totalGaps} gaps (${activeEmps.length} techs)`;
+          <div class="task-meta">
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+              <span class="disc-pill">${t.discipline}</span>
+              <span>Target Min (Lvl 2+): <strong>${t.target_min_qualified}</strong></span>
+              <span>&bull;</span>
+              <span>Qualified Techs: <strong>${t.qual}</strong></span>
+              <span>&bull;</span>
+              <span>Avg Score: <strong>${t.avg.toFixed(2)} / 3.0</strong></span>
+            </div>
+            <span class="edit-link" onclick="openScoreDrawer('${t.skill_id}')">Edit Scores &rarr;</span>
+          </div>
+        </div>
+      `).join("");
     }
 
-    function selectAsset(assetName) {
-      selectedAsset = assetName;
-      selectedDiscipline = "ALL";
-      renderTree();
+    function selectAsset(asset) {
+      selectedAsset = asset;
+      selectedDiscipline = "__ALL__";
+      renderView();
     }
 
-    function selectDiscipline(discName) {
-      selectedDiscipline = discName;
-      renderTree();
+    function selectDiscipline(disc) {
+      selectedDiscipline = disc;
+      renderView();
     }
 
-    // =========================================================
-    // VIEW 2: EMPLOYEE READINESS (ROSTER -> TECH -> ASSET -> 0-3 RATINGS)
-    // =========================================================
-    function renderEmployeeView() {
-      document.getElementById("col1-header").textContent = "1. Roster Summary";
-      document.getElementById("col2-header").textContent = "2. By Technician";
-      document.getElementById("col3-header").textContent = "3. By Asset / Equipment";
-
-      const activeEmps = getFilteredEmployees();
+    // ==========================================
+    // MODE 2: EMPLOYEE READINESS VIEW
+    // ==========================================
+    function renderEmployeeReadiness() {
+      const filteredEmps = getFilteredEmployees();
       const activeSkills = skills.filter(s => s.active !== false);
 
-      let empStats = activeEmps.map(emp => {
+      if (!filteredEmps.length) {
+        document.getElementById("col1Body").innerHTML = `<div class="node-card">No active technicians in this shift.</div>`;
+        document.getElementById("col2Body").innerHTML = "";
+        document.getElementById("col3Body").innerHTML = "";
+        document.getElementById("col4Body").innerHTML = "";
+        return;
+      }
+
+      // Enrich employees
+      const empStats = filteredEmps.map(e => {
         let qualCount = 0;
-        let sumScore = 0;
+        let totalPts = 0;
         activeSkills.forEach(s => {
-          const lvl = getRating(emp.employee_id, s.skill_id);
+          const lvl = getScore(e.employee_id, s.skill_id);
           if (lvl >= 2) qualCount++;
-          sumScore += lvl;
+          totalPts += lvl;
         });
-        const avg = activeSkills.length ? sumScore / activeSkills.length : 0;
         const pct = activeSkills.length ? Math.round((qualCount / activeSkills.length) * 100) : 0;
-        return { ...emp, qualCount, avg, pct };
+        const avg = activeSkills.length ? (totalPts / activeSkills.length) : 0;
+        return { ...e, qualCount, pct, avg };
       });
 
-      const c2Sort = document.getElementById("col2-sort").value;
+      const sort2 = document.getElementById("col2Sort").value;
       empStats.sort((a, b) => {
-        if (c2Sort === "qual_hi") return b.qualCount - a.qualCount || a.name.localeCompare(b.name);
-        if (c2Sort === "avg_hi") return b.avg - a.avg || a.name.localeCompare(b.name);
-        if (c2Sort === "shift") return a.shift.localeCompare(b.shift) || a.name.localeCompare(b.name);
+        if (sort2 === "qual_desc") return b.qualCount - a.qualCount || a.name.localeCompare(b.name);
+        if (sort2 === "avg_desc") return b.avg - a.avg || a.name.localeCompare(b.name);
         return a.name.localeCompare(b.name);
       });
 
-      if (!selectedEmployeeId || !empStats.some(e => e.employee_id === selectedEmployeeId)) {
-        selectedEmployeeId = empStats[0]?.employee_id || null;
-        selectedEmpAsset = "ALL";
+      if (!selectedEmpId || !empStats.some(e => e.employee_id === selectedEmpId)) {
+        selectedEmpId = empStats[0].employee_id;
+        selectedEmpAsset = "__ALL__";
       }
 
-      const avgQualRate = empStats.length
-        ? Math.round(empStats.reduce((sum, e) => sum + e.pct, 0) / empStats.length)
-        : 0;
-      const fleetAvgScore = empStats.length
-        ? (empStats.reduce((sum, e) => sum + e.avg, 0) / empStats.length).toFixed(2)
-        : "0.00";
+      const avgQualPct = Math.round(empStats.reduce((s, e) => s + e.pct, 0) / empStats.length);
+      const rosterAvg = (empStats.reduce((s, e) => s + e.avg, 0) / empStats.length).toFixed(2);
+
+      document.getElementById("sync-status").textContent =
+        `${empStats.length} active technicians • ${activeSkills.length} tracked competencies • Roster Avg: ${rosterAvg} / 3.0`;
 
       // Col 1: Roster Summary
-      document.getElementById("col1-body").innerHTML = `
+      document.getElementById("col1Body").innerHTML = `
         <div class="node-card active" onclick="resetTree()">
           <div class="node-top">
             <span>Active Technicians</span>
             <span class="node-value">${empStats.length}</span>
           </div>
           <div style="font-size:0.75rem; color:#9ca3af; margin-bottom:8px; display:flex; justify-content:space-between;">
-            <span>Avg Lvl 2+: <strong style="color:#10b981;">${avgQualRate}%</strong></span>
-            <span>Avg Rating: <strong style="color:#f59e0b;">${fleetAvgScore}</strong></span>
+            <span>Avg Qualified: <strong style="color:#10b981;">${avgQualPct}%</strong></span>
+            <span>Avg Score: <strong style="color:#f59e0b;">${rosterAvg}</strong></span>
           </div>
           <div class="progress-track">
-            <div class="progress-fill" style="width:${Math.max(avgQualRate, 4)}%; background:#f59e0b;"></div>
+            <div class="progress-fill" style="width:${Math.max(avgQualPct, 4)}%; background-color:#f59e0b;"></div>
           </div>
         </div>
       `;
 
       // Col 2: Technicians
-      document.getElementById("col2-body").innerHTML = empStats.map(emp => {
-        const isActive = emp.employee_id === selectedEmployeeId ? "active" : "";
+      document.getElementById("col2Body").innerHTML = empStats.map(e => {
+        const isActive = e.employee_id === selectedEmpId ? "active" : "";
         return `
-          <div class="node-card ${isActive}" onclick="selectEmployee('${emp.employee_id}')">
+          <div class="node-card ${isActive}" onclick="selectEmployee('${e.employee_id}')">
             <div class="node-top" style="margin-bottom:4px;">
-              <span>${emp.name}</span>
-              <span class="node-value">${emp.qualCount}/${activeSkills.length} <span style="font-size:0.72rem; color:#9ca3af;">Lvl 2+</span></span>
+              <span>${e.name}</span>
+              <span class="node-value">${e.qualCount}/${activeSkills.length} <span style="color:#9ca3af; font-weight:500;">(${e.pct}%)</span></span>
             </div>
-            <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:#9ca3af; margin-bottom:6px;">
-              <span>${emp.shift} &bull; #${emp.clock}</span>
-              <span>Avg: <strong style="color:#f3f4f6;">${emp.avg.toFixed(2)}</strong></span>
+            <div style="font-size:0.72rem; color:#9ca3af; margin-bottom:6px; display:flex; justify-content:space-between;">
+              <span>${e.employee_id} &bull; ${e.shift || "Unassigned"}</span>
+              <span>Avg: <strong style="color:#fff;">${e.avg.toFixed(2)}</strong></span>
             </div>
             <div class="progress-track">
-              <div class="progress-fill" style="width:${Math.max(emp.pct, 4)}%; background:#3b82f6;"></div>
+              <div class="progress-fill" style="width:${Math.max(e.pct, 4)}%; background-color:#3b82f6;"></div>
             </div>
           </div>
         `;
       }).join("");
 
-      const currentEmp = empStats.find(e => e.employee_id === selectedEmployeeId);
-      if (!currentEmp) return;
-
       // Col 3: Assets for selected Technician
-      const assetMap = {};
-      activeSkills.forEach(s => {
-        if (!assetMap[s.asset]) assetMap[s.asset] = [];
-        assetMap[s.asset].push({
-          ...s,
-          empLevel: getRating(currentEmp.employee_id, s.skill_id)
+      const activeEmp = empStats.find(e => e.employee_id === selectedEmpId);
+      const uniqueAssets = [...new Set(activeSkills.map(s => s.asset))];
+
+      const empAssetGroups = uniqueAssets.map(assetName => {
+        const items = activeSkills.filter(s => s.asset === assetName);
+        let qual = 0;
+        let pts = 0;
+        items.forEach(s => {
+          const lvl = getScore(activeEmp.employee_id, s.skill_id);
+          if (lvl >= 2) qual++;
+          pts += lvl;
         });
+        const pct = items.length ? Math.round((qual / items.length) * 100) : 0;
+        const avg = items.length ? (pts / items.length) : 0;
+        return { asset: assetName, items, qual, pct, avg };
       });
 
-      let empAssetList = Object.keys(assetMap).map(name => {
-        const items = assetMap[name];
-        const qualCount = items.filter(i => i.empLevel >= 2).length;
-        const pct = Math.round((qualCount / items.length) * 100);
-        return { name, items, qualCount, pct };
+      const sort3 = document.getElementById("col3Sort").value;
+      empAssetGroups.sort((a, b) => {
+        if (sort3 === "qual_desc") return b.pct - a.pct || a.asset.localeCompare(b.asset);
+        if (sort3 === "needs_train") return a.pct - b.pct || a.asset.localeCompare(b.asset);
+        return a.asset.localeCompare(b.asset);
       });
-
-      const c3Sort = document.getElementById("col3-sort").value;
-      empAssetList.sort((a, b) => {
-        if (c3Sort === "qual_hi") return b.pct - a.pct || a.name.localeCompare(b.name);
-        if (c3Sort === "needs_train") return a.pct - b.pct || a.name.localeCompare(b.name);
-        return a.name.localeCompare(b.name);
-      });
-
-      if (selectedEmpAsset !== "ALL" && !assetMap[selectedEmpAsset]) {
-        selectedEmpAsset = "ALL";
-      }
 
       const allAssetsCard = `
-        <div class="node-card ${selectedEmpAsset === 'ALL' ? 'active' : ''}" onclick="selectEmpAsset('ALL')">
+        <div class="node-card ${selectedEmpAsset === "__ALL__" ? "active" : ""}" onclick="selectEmpAsset('__ALL__')">
           <div class="node-top" style="margin-bottom:4px;">
             <span>All Assets</span>
-            <span class="node-value">${currentEmp.qualCount}/${activeSkills.length} Lvl 2+</span>
+            <span class="node-value">${activeEmp.qualCount}/${activeSkills.length} Lvl 2+</span>
           </div>
-          <div style="font-size:0.72rem; color:#9ca3af;">Full technician matrix across ${empAssetList.length} assets</div>
+          <div style="font-size:0.72rem; color:#9ca3af;">
+            ${activeEmp.pct}% qualified across ${empAssetGroups.length} assets
+          </div>
         </div>
       `;
 
-      const assetCardsHtml = empAssetList.map(a => {
-        const isActive = a.name === selectedEmpAsset ? "active" : "";
-        const dotColor = a.pct === 100 ? "#10b981" : a.pct > 0 ? "#3b82f6" : "#6b7280";
+      const assetCardsHtml = empAssetGroups.map(g => {
+        const isActive = g.asset === selectedEmpAsset ? "active" : "";
+        const dotColor = g.pct === 100 ? "#10b981" : g.pct > 0 ? "#f59e0b" : "#ef4444";
         return `
-          <div class="node-card ${isActive}" onclick="selectEmpAsset('${a.name.replace(/'/g, "\'")}')">
+          <div class="node-card ${isActive}" onclick="selectEmpAsset('${g.asset.replace(/'/g, "\'")}')">
             <div class="node-top" style="margin-bottom:4px;">
-              <span>${a.name}</span>
-              <span class="node-value">${a.qualCount}/${a.items.length} Lvl 2+</span>
+              <span>${g.asset}</span>
+              <span class="node-value">${g.qual}/${g.items.length} Lvl 2+</span>
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span class="dot-indicator" style="background:${dotColor};"></span>
-              <span style="font-size:0.72rem; color:#9ca3af;">${a.pct}% qualified</span>
+              <span class="dot-indicator" style="background-color:${dotColor};"></span>
+              <span style="font-size:0.72rem; color:#9ca3af;">Avg Score: ${g.avg.toFixed(2)} / 3.0</span>
             </div>
           </div>
         `;
       }).join("");
 
-      document.getElementById("col3-body").innerHTML = allAssetsCard + assetCardsHtml;
+      document.getElementById("col3Body").innerHTML = allAssetsCard + assetCardsHtml;
 
-      // Col 4: Technician's 0-3 Competency Cards
-      let techSkills = selectedEmpAsset === "ALL"
-        ? activeSkills.map(s => ({ ...s, empLevel: getRating(currentEmp.employee_id, s.skill_id) }))
-        : [...(assetMap[selectedEmpAsset] || [])];
+      // Col 4: Inline 0-3 Rating Cards for Technician
+      let empTasks = selectedEmpAsset === "__ALL__"
+        ? [...activeSkills]
+        : activeSkills.filter(s => s.asset === selectedEmpAsset);
 
-      const c4Sort = document.getElementById("col4-sort").value;
-      techSkills.sort((a, b) => {
-        if (c4Sort === "lvl_hi") return b.empLevel - a.empLevel || a.skill_id.localeCompare(b.skill_id);
-        if (c4Sort === "lvl_lo") return a.empLevel - b.empLevel || a.skill_id.localeCompare(b.skill_id);
-        if (c4Sort === "az") return a.task.localeCompare(b.task);
+      empTasks = empTasks.map(s => ({
+        ...s,
+        empLevel: getScore(activeEmp.employee_id, s.skill_id)
+      }));
+
+      const sort4 = document.getElementById("col4Sort").value;
+      empTasks.sort((a, b) => {
+        if (sort4 === "score_desc") return b.empLevel - a.empLevel || a.skill_id.localeCompare(b.skill_id);
+        if (sort4 === "score_asc") return a.empLevel - b.empLevel || a.skill_id.localeCompare(b.skill_id);
+        if (sort4 === "az") return a.task.localeCompare(b.task);
         return a.skill_id.localeCompare(b.skill_id);
       });
 
-      const scopeLabel = selectedEmpAsset === "ALL" ? "ALL ASSETS" : selectedEmpAsset.toUpperCase();
-      document.getElementById("col4-header").textContent = `4. ${currentEmp.name} — ${scopeLabel} (${techSkills.length})`;
+      const assetLabel = selectedEmpAsset === "__ALL__" ? "ALL ASSETS" : selectedEmpAsset.toUpperCase();
+      document.getElementById("col4Title").textContent = `4. ${activeEmp.name.toUpperCase()} — ${assetLabel} (${empTasks.length})`;
 
-      document.getElementById("col4-body").innerHTML = techSkills.map(t => {
-        const badgeClass = t.empLevel >= 2 ? "badge-ok" : "badge-gap";
-        const badgeText = t.empLevel === 3 ? "LVL 3 SME" : t.empLevel === 2 ? "LVL 2 QUAL" : t.empLevel === 1 ? "LVL 1 BASIC" : "LVL 0 NONE";
+      document.getElementById("col4Body").innerHTML = empTasks.map(t => {
+        const lvl = t.empLevel;
         return `
           <div class="task-card">
-            <div class="disc-pill">${t.asset} &bull; ${t.discipline}</div>
             <div class="task-title">
               <span>${t.skill_id} &mdash; ${t.task}</span>
-              <span class="badge ${badgeClass}">${badgeText}</span>
-            </div>
-            <div class="task-meta">
-              <span>Click to set rating:</span>
-              <div class="score-group">
-                ${[0, 1, 2, 3].map(lvl => `
-                  <button class="score-btn ${t.empLevel === lvl ? 'sel-' + lvl : ''}"
-                    onclick="setRating('${currentEmp.employee_id}', '${t.skill_id}', ${lvl})">${lvl}</button>
+              <div class="rating-group">
+                ${[0, 1, 2, 3].map(n => `
+                  <button class="rate-btn ${lvl === n ? "sel-" + n : ""}" onclick="setScore('${activeEmp.employee_id}', '${t.skill_id}', ${n})">${n}</button>
                 `).join("")}
               </div>
+            </div>
+            <div class="task-meta">
+              <div>
+                <span class="disc-pill">${t.discipline}</span>
+                <span style="margin-left:6px;">Asset: <strong>${t.asset}</strong></span>
+              </div>
+              <span>${lvl >= 2 ? '<strong style="color:#10b981;">Qualified (Lvl 2+)</strong>' : lvl === 1 ? '<span style="color:#fbbf24;">In Training (Lvl 1)</span>' : 'Not Rated (0)'}</span>
             </div>
           </div>
         `;
       }).join("");
-
-      document.getElementById("sync-status").textContent =
-        `Viewing ${currentEmp.name} (${currentEmp.shift}) • ${currentEmp.qualCount}/${activeSkills.length} qualified (Lvl 2+)`;
     }
 
     function selectEmployee(empId) {
-      selectedEmployeeId = empId;
-      selectedEmpAsset = "ALL";
-      renderTree();
+      selectedEmpId = empId;
+      selectedEmpAsset = "__ALL__";
+      renderView();
     }
 
-    function selectEmpAsset(assetName) {
-      selectedEmpAsset = assetName;
-      renderTree();
+    function selectEmpAsset(asset) {
+      selectedEmpAsset = asset;
+      renderView();
     }
 
-    // =========================================================
-    // DRAWER & MODAL HELPERS
-    // =========================================================
+    // ==========================================
+    // SLIDE-OVER DRAWER (EDIT SCORES BY SKILL)
+    // ==========================================
     function openScoreDrawer(skillId) {
       activeDrawerSkillId = skillId;
       const skill = skills.find(s => s.skill_id === skillId);
       if (!skill) return;
 
-      document.getElementById("drawerSkillId").textContent = skill.skill_id;
+      document.getElementById("drawerSkillId").textContent = `${skill.skill_id} • ${skill.asset}`;
       document.getElementById("drawerSkillTitle").textContent = skill.task;
-      document.getElementById("drawerSkillSub").textContent = `${skill.asset} • ${skill.discipline} (Target Min: ${skill.target_min_qualified})`;
+      document.getElementById("drawerSkillMeta").textContent = `${skill.discipline} • Target Min Qualified (Lvl 2+): ${skill.target_min_qualified}`;
 
-      renderDrawerEmployees(skillId);
+      renderDrawerList();
       document.getElementById("scoreDrawerOverlay").style.display = "flex";
     }
 
-    function renderDrawerEmployees(skillId) {
-      const emps = getFilteredEmployees();
-      document.getElementById("drawerEmpList").innerHTML = emps.map(emp => {
-        const curLvl = getRating(emp.employee_id, skillId);
+    function renderDrawerList() {
+      const filteredEmps = getFilteredEmployees();
+      document.getElementById("drawerEmpList").innerHTML = filteredEmps.map(emp => {
+        const lvl = getScore(emp.employee_id, activeDrawerSkillId);
         return `
           <div class="emp-score-row">
             <div>
-              <div style="font-size:0.83rem; font-weight:700; color:#fff;">${emp.name}</div>
-              <div style="font-size:0.71rem; color:var(--text-muted);">${emp.shift} &bull; #${emp.clock}</div>
+              <div style="font-size:0.84rem; font-weight:700; color:#fff;">${emp.name}</div>
+              <div style="font-size:0.72rem; color:var(--text-muted);">${emp.employee_id} &bull; ${emp.shift || "Unassigned"}</div>
             </div>
-            <div class="score-group">
-              ${[0, 1, 2, 3].map(lvl => `
-                <button class="score-btn ${curLvl === lvl ? 'sel-' + lvl : ''}"
-                  onclick="setRating('${emp.employee_id}', '${skillId}', ${lvl})">${lvl}</button>
+            <div class="rating-group">
+              ${[0, 1, 2, 3].map(n => `
+                <button class="rate-btn ${lvl === n ? "sel-" + n : ""}" onclick="setScore('${emp.employee_id}', '${activeDrawerSkillId}', ${n})">${n}</button>
               `).join("")}
             </div>
           </div>
@@ -1315,18 +1309,21 @@
     }
 
     function closeScoreDrawer() {
-      activeDrawerSkillId = null;
       document.getElementById("scoreDrawerOverlay").style.display = "none";
+      activeDrawerSkillId = null;
     }
 
+    // ==========================================
+    // ADD NEW SKILL MODAL
+    // ==========================================
     function openAddSkillModal() {
       const uniqueAssets = [...new Set(skills.map(s => s.asset))].sort();
       document.getElementById("assetSuggestions").innerHTML = uniqueAssets.map(a => `<option value="${a}">`).join("");
-      document.getElementById("addSkillModal").style.display = "flex";
+      document.getElementById("addSkillOverlay").style.display = "flex";
     }
 
     function closeAddSkillModal() {
-      document.getElementById("addSkillModal").style.display = "none";
+      document.getElementById("addSkillOverlay").style.display = "none";
     }
 
     function saveNewSkill() {
@@ -1336,15 +1333,15 @@
       const target = parseInt(document.getElementById("newSkillTarget").value, 10) || 2;
 
       if (!asset || !task) {
-        alert("Please enter both an Asset / Equipment ID and a Competency Description.");
+        alert("Please enter both an Asset / Equipment ID and a Task description.");
         return;
       }
 
       const nextNum = skills.length + 1;
-      const newId = "SKL-" + String(nextNum).padStart(3, "0");
+      const skillId = `SKL-${String(nextNum).padStart(3, "0")}`;
 
       skills.push({
-        skill_id: newId,
+        skill_id: skillId,
         asset: asset,
         discipline: discipline,
         task: task,
@@ -1355,26 +1352,142 @@
       document.getElementById("newSkillTask").value = "";
       closeAddSkillModal();
       selectedAsset = asset;
-      selectedDiscipline = discipline;
-      renderTree();
+      selectedDiscipline = "__ALL__";
+      renderView();
     }
 
-    function exportJSON(type) {
-      const data = type === "skills" ? skills : employeeSkills;
-      const filename = type === "skills" ? "skills.json" : "employee_skills.json";
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+    // ==========================================
+    // MULTI-TAB EXCEL (.XLSX) REPORT EXPORT
+    // ==========================================
+    function exportExcelReport() {
+      if (typeof XLSX === "undefined") {
+        alert("Excel export library is still loading. Please try again in a moment.");
+        return;
+      }
+
+      const activeEmps = getFilteredEmployees();
+      const activeSkills = skills.filter(s => s.active !== false);
+      const uniqueAssets = [...new Set(activeSkills.map(s => s.asset))].sort();
+
+      const wb = XLSX.utils.book_new();
+
+      // TAB 1: Asset-by-Employee Matrix (Cross-Tab Grid)
+      const tab1Header = [
+        "Asset / Equipment ID",
+        "Total Competencies",
+        "Target Min (Lvl 2+)",
+        ...activeEmps.map(e => `${e.name} (${e.shift || "N/A"})`),
+        "Qualified Techs (Lvl 2+)",
+        "Avg Asset Score (0-3)",
+        "Coverage Status"
+      ];
+
+      const tab1Rows = [tab1Header];
+
+      uniqueAssets.forEach(asset => {
+        const assetTasks = activeSkills.filter(s => s.asset === asset);
+        const maxTarget = Math.max(...assetTasks.map(t => t.target_min_qualified || 1));
+
+        let qualTechsCount = 0;
+        let empAvgSum = 0;
+
+        const empCells = activeEmps.map(emp => {
+          let sum = 0;
+          assetTasks.forEach(t => {
+            sum += getScore(emp.employee_id, t.skill_id);
+          });
+          const avg = assetTasks.length ? Number((sum / assetTasks.length).toFixed(2)) : 0;
+          if (avg >= 2.0) qualTechsCount++;
+          empAvgSum += avg;
+          return avg;
+        });
+
+        const overallAssetAvg = activeEmps.length ? Number((empAvgSum / activeEmps.length).toFixed(2)) : 0;
+        const status = qualTechsCount >= maxTarget ? "OK" : "GAP";
+
+        tab1Rows.push([
+          asset,
+          assetTasks.length,
+          maxTarget,
+          ...empCells,
+          qualTechsCount,
+          overallAssetAvg,
+          status
+        ]);
+      });
+
+      const ws1 = XLSX.utils.aoa_to_sheet(tab1Rows);
+      ws1["!cols"] = [
+        { wch: 36 },
+        { wch: 18 },
+        { wch: 18 },
+        ...activeEmps.map(() => ({ wch: 18 })),
+        { wch: 20 },
+        { wch: 20 },
+        { wch: 15 }
+      ];
+      XLSX.utils.book_append_sheet(wb, ws1, "Asset-by-Employee Matrix");
+
+      // TAB 2: Full Competency Detail (All 274+ Competencies)
+      const tab2Header = [
+        "Skill ID",
+        "Asset / Equipment ID",
+        "Discipline Sub-Category",
+        "Specific Task / Competency",
+        "Target Min (Lvl 2+)",
+        ...activeEmps.map(e => e.name),
+        "Qualified Techs (Lvl 2+)",
+        "Coverage Status",
+        "Avg Skill Score"
+      ];
+
+      const tab2Rows = [tab2Header];
+
+      activeSkills.forEach(s => {
+        let qual = 0;
+        let sum = 0;
+        const scores = activeEmps.map(emp => {
+          const lvl = getScore(emp.employee_id, s.skill_id);
+          if (lvl >= 2) qual++;
+          sum += lvl;
+          return lvl;
+        });
+        const avg = activeEmps.length ? Number((sum / activeEmps.length).toFixed(2)) : 0;
+        const status = qual >= s.target_min_qualified ? "OK" : "GAP";
+
+        tab2Rows.push([
+          s.skill_id,
+          s.asset,
+          s.discipline,
+          s.task,
+          s.target_min_qualified,
+          ...scores,
+          qual,
+          status,
+          avg
+        ]);
+      });
+
+      const ws2 = XLSX.utils.aoa_to_sheet(tab2Rows);
+      ws2["!cols"] = [
+        { wch: 10 },
+        { wch: 30 },
+        { wch: 26 },
+        { wch: 52 },
+        { wch: 18 },
+        ...activeEmps.map(() => ({ wch: 16 })),
+        { wch: 20 },
+        { wch: 15 },
+        { wch: 15 }
+      ];
+      XLSX.utils.book_append_sheet(wb, ws2, "Full Competency Detail");
+
+      const dateStr = new Date().toISOString().slice(0, 10);
+      XLSX.writeFile(wb, `DRIVOPS_Training_Matrix_${dateStr}.xlsx`);
     }
 
-    // Initialize
-    populateSortDropdowns();
+    // Boot
+    configureSortOptions();
     loadGitHubData();
   </script>
 </body>
