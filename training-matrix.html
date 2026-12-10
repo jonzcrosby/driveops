@@ -1725,23 +1725,24 @@ function openVisualDashboardReport() {
         });
       }
 
-      let html = '<thead><tr><th class="th-member" rowspan="2">Team Member</th><th class="th-role" rowspan="2">Shift</th>';
-visibleSkills.forEach(s => {
-const label = s.task.replace(s.asset + " - ", "");
-html += '' + label + '';
-});
-html += '' + visibleSkills.map(() => 'CurTar').join("") + '';
-DATA.employees.forEach(emp => {
-html += '' + emp.name + '' + emp.shift + '';
-visibleSkills.forEach(s => {
-const raw = DATA.scores[emp.employee_id + "_" + s.skill_id];
-const cur = (!raw || raw === 0 || raw === "X") ? "X" : String(raw);
-html += '' + cur + '' + s.target + '';
-});
-html += '';
-});
-document.getElementById("matrixTable").innerHTML = html + '';
-}
+            let html = '<thead><tr><th class="th-member" rowspan="2">Team Member</th><th class="th-role" rowspan="2">Shift</th>';
+      visibleSkills.forEach(s => {
+        const label = s.task.replace(s.asset + " - ", "");
+        html += '<th class="th-skill" colspan="2" title="' + s.skill_id + ': ' + s.task + '"><div class="vertical-text">' + label + '</div></th>';
+      });
+      html += '</tr><tr>' + visibleSkills.map(() => '<th class="sub-hdr">Cur</th><th class="sub-hdr">Tar</th>').join("") + '</tr></thead><tbody>';
+
+      DATA.employees.forEach(emp => {
+        html += '<tr><td class="td-name">' + emp.name + '</td><td class="td-shift">' + emp.shift + '</td>';
+        visibleSkills.forEach(s => {
+          const raw = DATA.scores[emp.employee_id + "_" + s.skill_id];
+          const cur = (!raw || raw === 0 || raw === "X") ? "X" : String(raw);
+          html += '<td class="cell-cur bg-' + cur + '">' + cur + '</td><td class="cell-tar">' + s.target + '</td>';
+        });
+        html += '</tr>';
+      });
+      document.getElementById("matrixTable").innerHTML = html + '</tbody>';
+
 render();
 ${sClose}
 
@@ -1751,10 +1752,6 @@ reportWin.document.write(docHead + docBody);
 reportWin.document.close();
 }
   
- 
-
- 
-
 
 	  
     // Boot
