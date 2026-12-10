@@ -1528,35 +1528,41 @@ function openVisualDashboardReport() {
     alert("Popup blocked! Please allow popups for this site to view the visual report.");
     return;
   }
-
-  const sOpen = "<scr" + "ipt>";
-  const sClose = "</scr" + "ipt>";
+  const sOpen = "<" + "script>";
+  const sClose = "<" + "/script>";
+  const chartUrl = "https://" + "cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js";
+  const datalabelsUrl = "https://" + "cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js";
+  const safePayload = JSON.stringify(matrixPayload).replace(/</g, "\\u003c");
 
   const docHead = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <title>Dept E104 — Visual Training Matrix</title>
-    <script src="https:/cdn.jsdelivr.net + /npm/chart.js + /dist/chart.umd.min.js
-">${sClose}
-  <script src="https://cdn.jsdelivr.net + /npm/chart.js + /dist/chart.umd.min.js
-">${sClose}
-
+  <script src="${chartUrl}">${sClose}
+  <script src="${datalabelsUrl}">${sClose}
   <style>
     :root {
-      --navy-dark: #1b263b; --navy-med: #2b3a4a; --bg-light: #f4f6f9; --border: #d0d7de;
-      --lvl-x: #a6a6a6; --lvl-1: #e74c3c; --lvl-2: #f39c12; --lvl-3: #58d68d; --lvl-4: #2e86c1;
+      --navy-dark: #1b263b;
+      --navy-med: #2b3a4a;
+      --bg-light: #f4f6f9;
+      --border: #d0d7de;
+      --lvl-x: #a6a6a6;
+      --lvl-1: #e74c3c;
+      --lvl-2: #f39c12;
+      --lvl-3: #58d68d;
+      --lvl-4: #2e86c1;
     }
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
     body { margin: 0; padding: 16px; background: #e9ecef; color: #1f2328; }
     .toolbar {
       max-width: 1440px; margin: 0 auto 14px auto; background: #fff; padding: 10px 16px;
       border-radius: 6px; display: flex; justify-content: space-between; align-items: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
     }
     select, button { padding: 7px 12px; border-radius: 5px; border: 1px solid var(--border); font-size: 13px; }
     button.primary { background: var(--navy-dark); color: #fff; border: none; font-weight: 600; cursor: pointer; }
-    .report-sheet { max-width: 1440px; margin: 0 auto; background: #fff; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .report-sheet { max-width: 1440px; margin: 0 auto; background: #fff; padding: 20px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
     .header-banner { display: grid; grid-template-columns: 210px 1fr; gap: 8px; margin-bottom: 14px; }
     .date-box { background: var(--navy-dark); color: #fff; padding: 10px 14px; }
     .date-box .label { font-size: 9px; letter-spacing: 0.8px; color: #cbd5e1; text-transform: uppercase; }
@@ -1600,7 +1606,9 @@ function openVisualDashboardReport() {
     }
   </style>
 </head>`;
-  const docBody = `<body>
+
+  const docBody = `
+<body>
   <div class="toolbar">
     <div>
       <label for="assetFilter"><strong>Filter Asset for Print:</strong></label>
@@ -1615,31 +1623,55 @@ function openVisualDashboardReport() {
         <div class="val" id="lastUpdate"></div>
       </div>
       <div class="title-box">
-        <h1>Dept E104 — Operations & Maintenance Optimization</h1>
+        <h1>Dept E104 — Operations &amp; Maintenance Optimization</h1>
         <div class="sub" id="reportSubtitle"></div>
       </div>
     </div>
     <div class="analytics-row">
-      <div class="chart-card"><canvas id="levelChart"></canvas></div>
+      <div class="chart-card">
+        <canvas id="levelChart"></canvas>
+      </div>
       <div class="right-panel">
         <div class="kpi-grid">
-          <div class="kpi-card"><div class="kpi-badge bg-X">X</div><div class="kpi-desc">Skill Not Required</div><div class="kpi-count" id="cnt-X">0</div></div>
-          <div class="kpi-card"><div class="kpi-badge bg-1">1</div><div class="kpi-desc">No Experience or Training</div><div class="kpi-count" id="cnt-1">0</div></div>
-          <div class="kpi-card"><div class="kpi-badge bg-2">2</div><div class="kpi-desc">Beginner, Needs Supervision</div><div class="kpi-count" id="cnt-2">0</div></div>
-          <div class="kpi-card"><div class="kpi-badge bg-3">3</div><div class="kpi-desc">Capable, Occasional Supervision</div><div class="kpi-count" id="cnt-3">0</div></div>
-          <div class="kpi-card"><div class="kpi-badge bg-4">4</div><div class="kpi-desc">Expert, Capable of Training</div><div class="kpi-count" id="cnt-4">0</div></div>
+          <div class="kpi-card">
+            <div class="kpi-badge bg-X">X</div>
+            <div class="kpi-desc">Skill Not Required</div>
+            <div class="kpi-count" id="cnt-X">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-badge bg-1">1</div>
+            <div class="kpi-desc">No Experience or Training</div>
+            <div class="kpi-count" id="cnt-1">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-badge bg-2">2</div>
+            <div class="kpi-desc">Beginner, Needs Supervision</div>
+            <div class="kpi-count" id="cnt-2">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-badge bg-3">3</div>
+            <div class="kpi-desc">Capable, Occasional Supervision</div>
+            <div class="kpi-count" id="cnt-3">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-badge bg-4">4</div>
+            <div class="kpi-desc">Expert, Capable of Training</div>
+            <div class="kpi-count" id="cnt-4">0</div>
+          </div>
         </div>
         <div class="section-divider">Skills, Tasks, Steps, or Process Descriptions (Cur = Employee Level | Tar = Target Min Qualified)</div>
       </div>
     </div>
-    <div class="table-wrap"><table class="matrix" id="matrixTable"></table></div>
+    <div class="table-wrap">
+      <table class="matrix" id="matrixTable"></table>
+    </div>
   </div>
-      const DATA = ${JSON.stringify(matrixPayload)};
+  ${sOpen}
+    const DATA = ${safePayload};
     if (typeof Chart !== "undefined" && typeof ChartDataLabels !== "undefined") {
       Chart.register(ChartDataLabels);
     }
     let chart = null;
-
 
     const assetSel = document.getElementById("assetFilter");
     assetSel.innerHTML = '<option value="ALL">All Assets (' + DATA.skills.length + ' Competencies)</option>' +
@@ -1667,7 +1699,7 @@ function openVisualDashboardReport() {
 
       ["X", "1", "2", "3", "4"].forEach(k => document.getElementById("cnt-" + k).textContent = counts[k]);
 
-            if (typeof Chart !== "undefined") {
+      if (typeof Chart !== "undefined") {
         if (chart) chart.destroy();
         chart = new Chart(document.getElementById("levelChart").getContext("2d"), {
           type: "bar",
@@ -1693,35 +1725,35 @@ function openVisualDashboardReport() {
         });
       }
 
-
       let html = '<thead><tr><th class="th-member" rowspan="2">Team Member</th><th class="th-role" rowspan="2">Shift</th>';
-      visibleSkills.forEach(s => {
-        const label = s.task.replace(s.asset + " - ", "");
-        html += '<th class="th-skill" colspan="2" title="' + s.skill_id + ': ' + s.task + '"><div class="vertical-text">' + label + '</div></th>';
-      });
-      html += '</tr><tr>' + visibleSkills.map(() => '<th class="sub-hdr">Cur</th><th class="sub-hdr">Tar</th>').join("") + '</tr></thead><tbody>';
-
-      DATA.employees.forEach(emp => {
-        html += '<tr><td class="td-name">' + emp.name + '</td><td class="td-shift">' + emp.shift + '</td>';
-        visibleSkills.forEach(s => {
-          const raw = DATA.scores[emp.employee_id + "_" + s.skill_id];
-          const cur = (!raw || raw === 0 || raw === "X") ? "X" : String(raw);
-          html += '<td class="cell-cur bg-' + cur + '">' + cur + '</td><td class="cell-tar">' + s.target + '</td>';
-        });
-        html += '</tr>';
-      });
-      document.getElementById("matrixTable").innerHTML = html + '</tbody>';
-    }
-    render();
-  ${sClose}
-</body>
-</html>`;
-
-  reportWin.document.open();
-  reportWin.document.write(docHead + docBody);
-  reportWin.document.close();
+visibleSkills.forEach(s => {
+const label = s.task.replace(s.asset + " - ", "");
+html += '' + label + '';
+});
+html += '' + visibleSkills.map(() => 'CurTar').join("") + '';
+DATA.employees.forEach(emp => {
+html += '' + emp.name + '' + emp.shift + '';
+visibleSkills.forEach(s => {
+const raw = DATA.scores[emp.employee_id + "_" + s.skill_id];
+const cur = (!raw || raw === 0 || raw === "X") ? "X" : String(raw);
+html += '' + cur + '' + s.target + '';
+});
+html += '';
+});
+document.getElementById("matrixTable").innerHTML = html + '';
 }
+render();
+${sClose}
 
+`;
+reportWin.document.open();
+reportWin.document.write(docHead + docBody);
+reportWin.document.close();
+}
+  
+ 
+
+ 
 
 
 	  
