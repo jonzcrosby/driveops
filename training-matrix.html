@@ -542,6 +542,8 @@
 
         <button class="btn-dark" onclick="openAddSkillModal()">+ Add New Skill</button>
         <button class="btn-gold" onclick="exportExcelReport()">&#8681; Export Excel Report (.xlsx)</button>
+        <button onclick="openVisualDashboardReport()">📊 Visual Dashboard / PDF</button>
+
         <button class="btn-dark" onclick="resetTree()">&#8634; Reset Tree</button>
         <button class="btn-dark" onclick="loadGitHubData()">&#8635; Reload</button>
       </div>
@@ -1487,7 +1489,223 @@
       const dateStr = new Date().toISOString().slice(0, 10);
       XLSX.writeFile(wb, `DRIVOPS_Training_Matrix_${dateStr}.xlsx`);
     }
+// ==========================================
+// PRINTABLE VISUAL DASHBOARD / PDF REPORT
+// ==========================================
+function openVisualDashboardReport() {
+  const activeEmps = getFilteredEmployees();
+  const activeSkills = skills.filter(s => s.active !== false);
+  const assets = [...new Set(activeSkills.map(s => s.asset))].sort();
 
+  // Safely read updated_at if employeeSkills array exists globally
+  let latestDate = new Date().toISOString().slice(0, 10);
+  if (typeof employeeSkills !== "undefined" && Array.isArray(employeeSkills)) {
+    const dates = employeeSkills.map(r => r.updated_at).filter(Boolean).sort();
+    if (dates.length) latestDate = dates[dates.length - 1];
+  }
+
+  // Build score lookup using your existing getScore() helper
+  const matrixPayload = {
+    latestDate,
+    assets,
+    employees: activeEmps.map(e => ({
+      employee_id: e.employee_id,
+      name: e.name,
+      shift: e.shift || "N/A"
+    })),
+    skills: activeSkills.map(s => ({
+      skill_id: s.skill_id,
+      asset: s.asset,
+      task: s.task,
+      target: s.target_min_qualified ?? 2
+    })),
+    scores: {}
+  };
+
+  activeEmps.forEach(emp => {
+    activeSkills.forEach(skl => {
+      matrixPayload.scores[`${emp.employee_id}_${skl.skill_id}`] = getScore(emp.employee_id, skl.skill_id);
+    });
+  });
+
+  const reportWin = window.open("", "_blank");
+  reportWin.document.write(`
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dept E104 — Visual Training Matrix</title>
+  <script src="https://jsdelivr.net"><\/script>
+  <script src="https://jsdelivr.net"><\/script>
+  <style>
+    :root {
+      --navy-dark: #1b263b; --navy-med: #2b3a4a; --bg-light: #f4f6f9; --border: #d0d7de;
+      --lvl-x: #a6a6a6; --lvl-1: #e74c3c; --lvl-2: #f39c12; --lvl-3: #58d68d; --lvl-4: #2e86c1;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body { margin: 0; padding: 16px; background: #e9ecef; color: #1f2328; }
+    .toolbar {
+      max-width: 1440px; margin: 0 auto 14px auto; background: #fff; padding: 10px 16px;
+      border-radius: 6px; display: flex; justify-content: space-between; align-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    select, button { padding: 7px 12px; border-radius: 5px; border: 1px solid var(--border); font-size: 13px; }
+    button.primary { background: var(--navy-dark); color: #fff; border: none; font-weight: 600; cursor: pointer; }
+    .report-sheet { max-width: 1440px; margin: 0 auto; background: #fff; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .header-banner { display: grid; grid-template-columns: 210px 1fr; gap: 8px; margin-bottom: 14px; }
+    .date-box { background: var(--navy-dark); color: #fff; padding: 10px 14px; }
+    .date-box .label { font-size: 9px; letter-spacing: 0.8px; color: #cbd5e1; text-transform: uppercase; }
+    .date-box .val { font-size: 20px; font-weight: 700; margin-top: 2px; }
+    .title-box { background: var(--navy-med); color: #fff; padding: 10px 18px; display: flex; flex-direction: column; justify-content: center; }
+    .title-box h1 { margin: 0; font-size: 19px; text-transform: uppercase; }
+    .title-box .sub { font-size: 11px; color: #cbd5e1; margin-top: 3px; }
+    .analytics-row { display: grid; grid-template-columns: 330px 1fr; gap: 16px; margin-bottom: 16px; }
+    .chart-card { border: 1px solid var(--border); padding: 10px; border-radius: 4px; height: 180px; }
+    .right-panel { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .kpi-card { border: 1px solid var(--border); text-align: center; display: flex; flex-direction: column; }
+    .kpi-badge { color: #fff; font-weight: 700; font-size: 15px; padding: 5px; }
+    .kpi-desc { background: var(--bg-light); font-size: 11px; font-weight: 600; padding: 8px 6px; flex-grow: 1; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--border); }
+    .kpi-count { font-size: 18px; font-weight: 700; padding: 7px; background: #fff; }
+    .section-divider { background: var(--navy-dark); color: #fff; text-align: center; padding: 6px; font-size: 11.5px; font-weight: 700; }
+    .table-wrap { overflow-x: auto; }
+    table.matrix { width: 100%; border-collapse: collapse; font-size: 10px; }
+    table.matrix th, table.matrix td { border: 1px solid #bfc7d1; text-align: center; padding: 2px; }
+    .th-member { background: var(--navy-dark); color: #fff; font-size: 11px; min-width: 135px; }
+    .th-role { background: var(--navy-dark); color: #fff; font-size: 11px; min-width: 85px; }
+    .th-skill { background: var(--bg-light); height: 135px; vertical-align: bottom; padding: 6px 2px !important; min-width: 42px; max-width: 42px; }
+    .vertical-text { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: 122px; margin: 0 auto; font-weight: 600; font-size: 9.5px; }
+    .sub-hdr { background: #e2e8f0; font-size: 8.5px; font-weight: 700; color: #334155; }
+    .td-name { text-align: left !important; padding: 4px 8px !important; font-weight: 600; white-space: nowrap; }
+    .td-shift { color: #475569; white-space: nowrap; padding: 4px 6px !important; }
+    .cell-cur { font-weight: 700; width: 21px; }
+    .cell-tar { background: #ebf5fb; color: #334155; width: 21px; }
+    .bg-X { background: var(--lvl-x); color: #fff; }
+    .bg-1 { background: var(--lvl-1); color: #fff; }
+    .bg-2 { background: var(--lvl-2); color: #111; }
+    .bg-3 { background: var(--lvl-3); color: #111; }
+    .bg-4 { background: var(--lvl-4); color: #fff; }
+    @media print {
+      @page { size: landscape; margin: 0.3in; }
+      body { background: #fff; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .toolbar { display: none !important; }
+      .report-sheet { box-shadow: none; padding: 0; max-width: 100%; }
+      .table-wrap { overflow: visible; }
+      tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div>
+      <label for="assetFilter"><strong>Filter Asset for Print:</strong></label>
+      <select id="assetFilter"></select>
+    </div>
+    <button class="primary" onclick="window.print()">🖨️ Download / Print PDF</button>
+  </div>
+  <div class="report-sheet">
+    <div class="header-banner">
+      <div class="date-box">
+        <div class="label">Matrix Last Update</div>
+        <div class="val" id="lastUpdate"></div>
+      </div>
+      <div class="title-box">
+        <h1>Dept E104 — Operations & Maintenance Optimization</h1>
+        <div class="sub" id="reportSubtitle"></div>
+      </div>
+    </div>
+    <div class="analytics-row">
+      <div class="chart-card"><canvas id="levelChart"></canvas></div>
+      <div class="right-panel">
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-badge bg-X">X</div><div class="kpi-desc">Skill Not Required</div><div class="kpi-count" id="cnt-X">0</div></div>
+          <div class="kpi-card"><div class="kpi-badge bg-1">1</div><div class="kpi-desc">No Experience or Training</div><div class="kpi-count" id="cnt-1">0</div></div>
+          <div class="kpi-card"><div class="kpi-badge bg-2">2</div><div class="kpi-desc">Beginner, Needs Supervision</div><div class="kpi-count" id="cnt-2">0</div></div>
+          <div class="kpi-card"><div class="kpi-badge bg-3">3</div><div class="kpi-desc">Capable, Occasional Supervision</div><div class="kpi-count" id="cnt-3">0</div></div>
+          <div class="kpi-card"><div class="kpi-badge bg-4">4</div><div class="kpi-desc">Expert, Capable of Training</div><div class="kpi-count" id="cnt-4">0</div></div>
+        </div>
+        <div class="section-divider">Skills, Tasks, Steps, or Process Descriptions (Cur = Employee Level | Tar = Target Min Qualified)</div>
+      </div>
+    </div>
+    <div class="table-wrap"><table class="matrix" id="matrixTable"></table></div>
+  </div>
+  <script>
+    const DATA = ${JSON.stringify(matrixPayload)};
+    Chart.register(ChartDataLabels);
+    let chart = null;
+
+    const assetSel = document.getElementById("assetFilter");
+    assetSel.innerHTML = '<option value="ALL">All Assets (' + DATA.skills.length + ' Competencies)</option>' +
+      DATA.assets.map(a => '<option value="' + a + '">' + a + '</option>').join("");
+    assetSel.addEventListener("change", render);
+
+    function render() {
+      const selectedAsset = assetSel.value;
+      const visibleSkills = selectedAsset === "ALL"
+        ? DATA.skills
+        : DATA.skills.filter(s => s.asset === selectedAsset);
+
+      document.getElementById("lastUpdate").textContent = DATA.latestDate;
+      document.getElementById("reportSubtitle").textContent =
+        "Asset Scope: " + selectedAsset + " | Technicians: " + DATA.employees.length + " | Competencies: " + visibleSkills.length;
+
+      const counts = { "X": 0, "1": 0, "2": 0, "3": 0, "4": 0 };
+      DATA.employees.forEach(emp => {
+        visibleSkills.forEach(skl => {
+          const raw = DATA.scores[emp.employee_id + "_" + skl.skill_id];
+          const key = (!raw || raw === 0 || raw === "X") ? "X" : String(raw);
+          counts[key] = (counts[key] || 0) + 1;
+        });
+      });
+
+      ["X", "1", "2", "3", "4"].forEach(k => document.getElementById("cnt-" + k).textContent = counts[k]);
+
+      if (chart) chart.destroy();
+      chart = new Chart(document.getElementById("levelChart").getContext("2d"), {
+        type: "bar",
+        data: {
+          labels: ["X", "1", "2", "3", "4"],
+          datasets: [{
+            data: [counts["X"], counts["1"], counts["2"], counts["3"], counts["4"]],
+            backgroundColor: ["#a6a6a6", "#e74c3c", "#f39c12", "#58d68d", "#2e86c1"],
+            borderRadius: 3, barPercentage: 0.55
+          }]
+        },
+        options: {
+responsive: true, maintainAspectRatio: false, animation: false,
+plugins: {
+legend: { display: false },
+datalabels: { anchor: "end", align: "top", color: "#1f2328", font: { weight: "bold", size: 11 } }
+},
+scales: {
+y: { beginAtZero: true, grace: "18%", grid: { color: "#e2e8f0" } },
+x: { grid: { display: false }, ticks: { font: { weight: "bold" } } }
+}
+}
+});
+let html = 'Team MemberShift';
+visibleSkills.forEach(s => {
+const label = s.task.replace(s.asset + " - ", "");
+html += '' + label + '';
+});
+html += '' + visibleSkills.map(() => 'CurTar').join("") + '';
+DATA.employees.forEach(emp => {
+html += '' + emp.name + '' + emp.shift + '';
+visibleSkills.forEach(s => {
+const raw = DATA.scores[emp.employee_id + "_" + s.skill_id];
+const cur = (!raw || raw === 0 || raw === "X") ? "X" : String(raw);
+html += '' + cur + '' + s.target + '';
+});
+html += '';
+});
+document.getElementById("matrixTable").innerHTML = html + '';
+}
+render();
+</script>
+
+`);
+reportWin.document.close();
+}
     // Boot
     configureSortOptions();
     loadGitHubData();
