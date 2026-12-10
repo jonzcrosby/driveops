@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dept E104 — Training Matrix Report</title>
+    <script src="https://jsdelivr.net"></script>
+    <script src="https://jsdelivr.net"></script>
+    <style>
+      :root {
+        --navy-dark: #1b263b;
+        --navy-med: #2b3a4a;
+        --bg-light: #f4f6f9;
+        --border: #d0d7de;
+        --lvl-x: #a6a6a6;
+        --lvl-1: #e74c3c;
+        --lvl-2: #f39c12;
+        --lvl-3: #58d68d;
+        --lvl-4: #2e86c1;
+      }
+
+      * {
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        margin: 0;
+        padding: 16px;
+        background: #e9ecef;
+        color: #1f2328;
+      }
+
+      /* Toolbar (Hidden on Print) */
+      .toolbar {
+        max-width: 1440px;
+        margin: 0 auto 16px auto;
+        background: #fff;
+        padding: 12px 16px;
+        border-radius: 8px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      }
+
+      .toolbar-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+
+      select,
+      button,
+      input[type="file"] {
+        padding: 7px 12px;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+        font-size: 13px;
+      }
+
+      button.primary {
+        background: var(--navy-dark);
+        color: #fff;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      button.primary:hover {
+        background: var(--navy-med);
+      }
+
+      /* Report Canvas */
+      .report-sheet {
+        max-width: 1440px;
+        margin: 0 auto;
+        background: #fff;
+        padding: 20px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Top Banner */
+      .header-banner {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+
+      .date-box {
+        background: var(--navy-dark);
+        color: #fff;
+        padding: 10px 14px;
+      }
+
+      .date-box .label {
+        font-size: 9px;
+        letter-spacing: 0.8px;
+        color: #cbd5e1;
+        text-transform: uppercase;
+      }
+
+      .date-box .val {
+        font-size: 20px;
+        font-weight: 700;
+        margin-top: 2px;
+      }
+
+      .title-box {
+        background: var(--navy-med);
+        color: #fff;
+        padding: 10px 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .title-box h1 {
+        margin: 0;
+        font-size: 20px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+
+      .title-box .sub {
+        font-size: 11px;
+        color: #cbd5e1;
+        margin-top: 3px;
+      }
+
+      /* Middle Analytics Row: Chart + 5 KPI Cards */
+      .analytics-row {
+        display: grid;
+        grid-template-columns: 340px 1fr;
+        gap: 16px;
+        margin-bottom: 18px;
+        align-items: stretch;
+      }
+
+      .chart-card {
+        border: 1px solid var(--border);
+        padding: 10px;
+        border-radius: 4px;
+        height: 185px;
+      }
+
+      .right-panel {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+      }
+
+      .kpi-card {
+        border: 1px solid var(--border);
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .kpi-badge {
+        color: #fff;
+        font-weight: 700;
+        font-size: 15px;
+        padding: 5px;
+      }
+
+      .kpi-desc {
+        background: var(--bg-light);
+        font-size: 11px;
+        font-weight: 600;
+        padding: 8px 6px;
+        flex-grow: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .kpi-count {
+        font-size: 18px;
+        font-weight: 700;
+        padding: 8px;
+        background: #fff;
+      }
+
+      .section-divider {
+        background: var(--navy-dark);
+        color: #fff;
+        text-align: center;
+        padding: 6px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+      }
+
+      /* Matrix Table */
+      .table-wrap {
+        overflow-x: auto;
+      }
+
+      table.matrix {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 10px;
+      }
+
+      table.matrix th,
+      table.matrix td {
+        border: 1px solid #bfc7d1;
+        text-align: center;
+        padding: 2px;
+      }
+
+      .th-member {
+        background: var(--navy-dark);
+        color: #fff;
+        font-size: 11px;
+        min-width: 135px;
+      }
+
+      .th-role {
+        background: var(--navy-dark);
+        color: #fff;
+        font-size: 11px;
+        min-width: 90px;
+      }
+
+      .th-skill {
+        background: var(--bg-light);
+        height: 135px;
+        vertical-align: bottom;
+        padding: 6px 2px !important;
+        min-width: 44px;
+        max-width: 44px;
+      }
+
+      .vertical-text {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-height: 122px;
+        margin: 0 auto;
+        font-weight: 600;
+        font-size: 9.5px;
+        color: #1f2328;
+      }
+
+      .sub-hdr {
+        background: #e2e8f0;
+        font-size: 8.5px;
+        font-weight: 700;
+        color: #334155;
+      }
+
+      .td-name {
+        text-align: left !important;
+        padding: 4px 8px !important;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .td-shift {
+        color: #475569;
+        white-space: nowrap;
+        padding: 4px 6px !important;
+      }
+
+      .cell-cur {
+        font-weight: 700;
+        width: 22px;
+      }
+
+      .cell-tar {
+        background: #ebf5fb;
+        color: #334155;
+        width: 22px;
+      }
+
+      /* Level Colors */
+      .bg-X {
+        background: var(--lvl-x);
+        color: #fff;
+      }
+
+      .bg-1 {
+        background: var(--lvl-1);
+        color: #fff;
+      }
+
+      .bg-2 {
+        background: var(--lvl-2);
+        color: #111;
+      }
+
+      .bg-3 {
+        background: var(--lvl-3);
+        color: #111;
+      }
+
+      .bg-4 {
+        background: var(--lvl-4);
+        color: #fff;
+      }
+
+      /* Print Styling for Exact PDF Export */
+      @media print {
+        @page {
+          size: landscape;
+          margin: 0.35in;
+        }
+
+        body {
+          background: #fff;
+          padding: 0;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+
+        .toolbar {
+          display: none !important;
+        }
+
+        .report-sheet {
+          box-shadow: none;
+          padding: 0;
+          max-width: 100%;
+        }
+
+        .table-wrap {
+          overflow: visible;
+        }
+
+        tr {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Interactive Controls (Hidden when printing/saving PDF) -->
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <strong>Local JSON Loader:</strong>
+        <input type="file" id="jsonFiles" multiple accept=".json" title="Select employees.json, skills.json, and employee_skills.json" />
+      </div>
+      <div class="toolbar-group">
+        <label for="shiftFilter">Shift:</label>
+        <select id="shiftFilter">
+          <option value="ALL">All Shifts</option>
+        </select>
+        <label for="assetFilter">Asset:</label>
+        <select id="assetFilter">
+          <option value="ALL">All Assets</option>
+        </select>
+        <button class="primary" onclick="window.print()">🖨️ Download / Print PDF</button>
+      </div>
+    </div>
+    <!-- Printable Report Sheet -->
+    <div class="report-sheet">
+      <div class="header-banner">
+        <div class="date-box">
+          <div class="label">Matrix Last Update</div>
+          <div class="val" id="lastUpdate">—</div>
+        </div>
+        <div class="title-box">
+          <h1>Dept E104 — Operations & Maintenance Optimization</h1>
+          <div class="sub" id="reportSubtitle">Training Readiness & Competency Matrix</div>
+        </div>
+      </div>
+      <div class="analytics-row">
+        <div class="chart-card">
+          <canvas id="levelChart"></canvas>
+        </div>
+        <div class="right-panel">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-badge bg-X">X</div>
+              <div class="kpi-desc">Skill Not Required</div>
+              <div class="kpi-count" id="cnt-X">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-badge bg-1">1</div>
+              <div class="kpi-desc">No Experience or Training</div>
+              <div class="kpi-count" id="cnt-1">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-badge bg-2">2</div>
+              <div class="kpi-desc">Beginner, Needs Supervision</div>
+              <div class="kpi-count" id="cnt-2">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-badge bg-3">3</div>
+              <div class="kpi-desc">Capable, Occasional Supervision</div>
+              <div class="kpi-count" id="cnt-3">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-badge bg-4">4</div>
+              <div class="kpi-desc">Expert, Capable of Training</div>
+              <div class="kpi-count" id="cnt-4">0</div>
+            </div>
+          </div>
+          <div class="section-divider">Skills, Tasks, Steps, or Process Descriptions (Cur = Employee Level | Tar = Target Min Qualified)</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="matrix" id="matrixTable"></table>
+      </div>
+    </div>
+    <script>
+      Chart.register(ChartDataLabels);
+      let employeesData = [];
+      let skillsData = [];
+      let empSkillsData = [];
+      let barChart = null;
+      // 1. Auto-fetch JSON files if hosted on GitHub Pages / local server
+      async function init() {
+        try {
+          const [empRes, sklRes, esRes] = await Promise.all([
+            fetch('employees.json'),
+            fetch('skills.json'),
+            fetch('employee_skills.json')
+          ]);
+          if (empRes.ok && sklRes.ok && esRes.ok) {
+            employeesData = await empRes.json();
+            skillsData = await sklRes.json();
+            empSkillsData = await esRes.json();
+            populateFilters();
+            renderDashboard();
+          }
+        } catch (e) {
+          console.log('Waiting for manual JSON file selection in offline mode.');
+        }
+      }
+      // 2. Local Offline File Input Handler
+      document.getElementById('jsonFiles').addEventListener('change', async (e) => {
+        for (const file of e.target.files) {
+          const text = await file.text();
+          const json = JSON.parse(text);
+          if (file.name.includes('employee_skills')) empSkillsData = json;
+          else if (file.name.includes('employees')) employeesData = json;
+          else if (file.name.includes('skills')) skillsData = json;
+        }
+        if (employeesData.length && skillsData.length) {
+          populateFilters();
+          renderDashboard();
+        }
+      });
+      document.getElementById('shiftFilter').addEventListener('change', renderDashboard);
+      document.getElementById('assetFilter').addEventListener('change', renderDashboard);
+
+      function populateFilters() {
+        const shiftSel = document.getElementById('shiftFilter');
+        const assetSel = document.getElementById('assetFilter');
+        const shifts = [...new Set(employeesData.filter(e => e.active !== false).map(e => e.shift))];
+        shiftSel.innerHTML = 'All Shifts' + shifts.map(s => < option value = "${s}" > $ {
+              s
+            } < /option>).join('');
+            const assets = [...new Set(skillsData.filter(s => s.active !== false).map(s => s.asset))]; assetSel.innerHTML = 'All Assets' + assets.map(a => < option value = "${a}" > $ {
+                a
+              } < /option>).join('');
+            }
+
+            function renderDashboard() {
+              const shiftVal = document.getElementById('shiftFilter').value;
+              const assetVal = document.getElementById('assetFilter').value;
+              const activeEmployees = employeesData.filter(e => e.active !== false && (shiftVal === 'ALL' || e.shift === shiftVal));
+              const activeSkills = skillsData.filter(s => s.active !== false && (assetVal === 'ALL' || s.asset === assetVal));
+              // Lookup map & latest update date
+              const levelMap = {};
+              let latestDate = '';
+              empSkillsData.forEach(rec => {
+                levelMap[$ {
+                    rec.employee_id
+                  }
+                  _$ {
+                    rec.skill_id
+                  }] = rec.level;
+                if (rec.updated_at && rec.updated_at > latestDate) latestDate = rec.updated_at;
+              });
+              document.getElementById('lastUpdate').textContent = latestDate || new Date().toISOString().slice(0, 10);
+              document.getElementById('reportSubtitle').textContent = Shift: $ {
+                shiftVal
+              } | Asset Scope: $ {
+                assetVal
+              } | Technicians: $ {
+                activeEmployees.length
+              } | Competencies: $ {
+                activeSkills.length
+              };
+              // Calculate Counts
+              const counts = {
+                'X': 0,
+                '1': 0,
+                '2': 0,
+                '3': 0,
+                '4': 0
+              };
+              activeEmployees.forEach(emp => {
+                activeSkills.forEach(skl => {
+                  const raw = levelMap[$ {
+                      emp.employee_id
+                    }
+                    _$ {
+                      skl.skill_id
+                    }];
+                  const key = (raw === undefined || raw === null || raw === 0 || raw === 'X') ? 'X' : String(raw);
+                  if (counts[key] !== undefined) counts[key]++;
+                  else counts['X']++;
+                });
+              });
+              ['X', '1', '2', '3', '4'].forEach(k => {
+                document.getElementById(cnt - $ {
+                  k
+                }).textContent = counts[k];
+              });
+              renderChart(counts);
+              renderMatrixTable(activeEmployees, activeSkills, levelMap);
+            }
+
+            function renderChart(counts) {
+              const ctx = document.getElementById('levelChart').getContext('2d');
+              if (barChart) barChart.destroy();
+              barChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                  labels: ['X', '1', '2', '3', '4'],
+                  datasets: [{
+                    data: [counts['X'], counts['1'], counts['2'], counts['3'], counts['4']],
+                    backgroundColor: ['#a6a6a6', '#e74c3c', '#f39c12', '#58d68d', '#2e86c1'],
+                    borderRadius: 3,
+                    barPercentage: 0.55
+                  }]
+                },
+                options: {
+                  responsive: true,
+                  maintainAspectRatio: false,
+                  animation: false, // Ensures crisp immediate rendering for PDF print
+                  plugins: {
+                    legend: {
+                      display: false
+                    },
+                    datalabels: {
+                      anchor: 'end',
+                      align: 'top',
+                      color: '#1f2328',
+                      font: {
+                        weight: 'bold',
+                        size: 11
+                      }
+                    }
+                  },
+                  scales: {
+                    y: {
+                      beginAtZero: true,
+                      grace: '18%',
+                      grid: {
+                        color: '#e2e8f0'
+                      },
+                      ticks: {
+                        font: {
+                          size: 10
+                        }
+                      }
+                    },
+                    x: {
+                      grid: {
+                        display: false
+                      },
+                      ticks: {
+                        font: {
+                          weight: 'bold',
+                          size: 11
+                        }
+                      }
+                    }
+                  }
+                }
+              });
+            }
+
+            function renderMatrixTable(employees, skills, levelMap) {
+              const table = document.getElementById('matrixTable');
+              // Row 1: Rotated Task Headers
+              let thead = `
+Team Member
+Shift / Role
+`;
+              skills.forEach(skl => {
+                const cleanLabel = skl.task.replace($ {
+                  skl.asset
+                } - , '');
+                thead += < th class = "th-skill"
+                colspan = "2"
+                title = "${skl.skill_id}: ${skl.task}" > < div class = "vertical-text" > $ {
+                  cleanLabel
+                } < /div> < /th>;
+              });
+              thead += < /tr> < tr > ;
+              // Row 2: Cur | Tar Subheaders
+              skills.forEach(() => {
+                thead += < th class = "sub-hdr" > Cur < /th> < th class = "sub-hdr" > Tar < /th>;
+              });
+              thead += < /tr> < /thead>;
+              // Body: Employee Rows
+              let tbody = < tbody > ;
+              employees.forEach(emp => {
+                tbody += `
+${emp.name}
+${emp.shift}
+`;
+                skills.forEach(skl => {
+                  const raw = levelMap[$ {
+                      emp.employee_id
+                    }
+                    _$ {
+                      skl.skill_id
+                    }];
+                  const cur = (raw === undefined || raw === null || raw === 0 || raw === 'X') ? 'X' : String(raw);
+                  const tar = skl.target_min_qualified ?? 2;
+                  tbody += `${cur}
+${tar}
+`;
+                });
+                tbody += < /tr>;
+              });
+              tbody += < /tbody>;
+              table.innerHTML = thead + tbody;
+            }
+            init();
