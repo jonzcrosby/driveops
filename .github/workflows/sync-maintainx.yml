@@ -40,7 +40,7 @@ jobs:
                   params = list(extra_params)
                   if cursor:
                       params.append(("cursor", cursor))
-                  url = f"https://api.getmaintainx.com/v1{endpoint}?" + urllib.parse.urlencode(params)
+                  url = f"https://api.getmaintainx.com/v1/workorders{endpoint}?" + urllib.parse.urlencode(params)
                   req = urllib.request.Request(url, headers=headers)
                   try:
                       with urllib.request.urlopen(req) as resp:
