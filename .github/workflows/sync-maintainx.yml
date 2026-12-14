@@ -27,7 +27,7 @@ jobs:
           HTTP_WO=$(curl -s -L --location-trusted -w "%{http_code}" \
                -H "Authorization: Bearer $MAINTAINX_TOKEN" \
                -H "Accept: application/json" \
-               "https://getmaintainx.com" \
+               "https://api.getmaintainx.com" \
                -o workorders.json)
           echo "Work Orders HTTP: $HTTP_WO"
           [ "$HTTP_WO" = "200" ] || { cat workorders.json; exit 1; }
@@ -35,7 +35,7 @@ jobs:
           HTTP_AST=$(curl -s -L --location-trusted -w "%{http_code}" \
                -H "Authorization: Bearer $MAINTAINX_TOKEN" \
                -H "Accept: application/json" \
-               "https://getmaintainx.com" \
+               "https://api.getmaintainx.com" \
                -o assets.json)
           echo "Assets HTTP: $HTTP_AST"
           [ "$HTTP_AST" = "200" ] || echo '{"assets":[]}' > assets.json
@@ -43,7 +43,7 @@ jobs:
           HTTP_LOC=$(curl -s -L --location-trusted -w "%{http_code}" \
                -H "Authorization: Bearer $MAINTAINX_TOKEN" \
                -H "Accept: application/json" \
-               "https://getmaintainx.com" \
+               "https://api.getmaintainx.com" \
                -o locations.json)
           echo "Locations HTTP: $HTTP_LOC"
           [ "$HTTP_LOC" = "200" ] || echo '{"locations":[]}' > locations.json
