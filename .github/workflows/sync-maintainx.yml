@@ -15,7 +15,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Fetch Open Work Orders from MaintainX
+      - name: Fetch MaintainX Work Orders, Assets & Locations
         env:
           MAINTAINX_TOKEN: ${{ secrets.MAINTAINX_TOKEN }}
         run: |
@@ -23,20 +23,34 @@ jobs:
             echo "ERROR: MAINTAINX_TOKEN secret is empty or missing!"
             exit 1
           fi
-          HTTP_CODE=$(curl -s -L --location-trusted -w "%{http_code}" \
+
+          HTTP_WO=$(curl -s -L --location-trusted -w "%{http_code}" \
                -H "Authorization: Bearer $MAINTAINX_TOKEN" \
                -H "Accept: application/json" \
-               "https://api.getmaintainx.com/v1/workorders?statuses=IN_PROGRESS&statuses=ON_HOLD&statuses=OPEN&limit=200" \
+               "https://getmaintainx.com" \
                -o workorders.json)
-          echo "MaintainX HTTP Status: $HTTP_CODE"
-          if [ "$HTTP_CODE" != "200" ]; then
-            cat workorders.json
-            exit 1
-          fi
+          echo "Work Orders HTTP: $HTTP_WO"
+          [ "$HTTP_WO" = "200" ] || { cat workorders.json; exit 1; }
 
-      - name: Commit updated workorders.json
+          HTTP_AST=$(curl -s -L --location-trusted -w "%{http_code}" \
+               -H "Authorization: Bearer $MAINTAINX_TOKEN" \
+               -H "Accept: application/json" \
+               "https://getmaintainx.com" \
+               -o assets.json)
+          echo "Assets HTTP: $HTTP_AST"
+          [ "$HTTP_AST" = "200" ] || echo '{"assets":[]}' > assets.json
+
+          HTTP_LOC=$(curl -s -L --location-trusted -w "%{http_code}" \
+               -H "Authorization: Bearer $MAINTAINX_TOKEN" \
+               -H "Accept: application/json" \
+               "https://getmaintainx.com" \
+               -o locations.json)
+          echo "Locations HTTP: $HTTP_LOC"
+          [ "$HTTP_LOC" = "200" ] || echo '{"locations":[]}' > locations.json
+
+      - name: Commit updated MaintainX JSON files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
-          git add workorders.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Sync MaintainX work orders" && git push)
+          git add workorders.json assets.json locations.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Sync MaintainX work orders, assets, and locations" && git push)
