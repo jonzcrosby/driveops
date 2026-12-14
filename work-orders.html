@@ -318,8 +318,7 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
-   
-          function renderTree() {
+       function renderTree() {
       var colRoot = document.getElementById("colRoot");
       var colPriority = document.getElementById("colPriority");
       var colAsset = document.getElementById("colAsset");
@@ -334,17 +333,23 @@
       }
 
       colRoot.innerHTML =
-        '\x3Cdiv class="node ' + (!selPriority ? 'active' : '') + '" onclick="selectPriority(null)">' +
+        '\x3Cdiv class="node active" onclick="selectPriority(\'ALL\')">' +
           '\x3Cdiv class="node-head">\x3Cspan>All Open WOs\x3C/span>\x3Cspan>' + allWOs.length + '\x3C/span>\x3C/div>' +
           '\x3Cdiv class="bar-bg">\x3Cdiv class="bar-fill" style="width:100%">\x3C/div>\x3C/div>' +
         '\x3C/div>';
 
       var prioGroups = groupCounts(allWOs, getPriorityName);
-      if (!selPriority && prioGroups.length > 0) {
-        selPriority = prioGroups[0][0];
+      if (!selPriority) {
+        selPriority = "ALL";
       }
 
-      colPriority.innerHTML = prioGroups.map(function (pair) {
+      var allPrioCard =
+        '\x3Cdiv class="node ' + (selPriority === "ALL" ? 'active' : '') + '" onclick="selectPriority(\'ALL\')">' +
+          '\x3Cdiv class="node-head">\x3Cspan>ALL PRIORITIES\x3C/span>\x3Cspan>' + allWOs.length + ' (100%)\x3C/span>\x3C/div>' +
+          '\x3Cdiv class="bar-bg">\x3Cdiv class="bar-fill" style="width:100%">\x3C/div>\x3C/div>' +
+        '\x3C/div>';
+
+      colPriority.innerHTML = allPrioCard + prioGroups.map(function (pair) {
         var name = pair[0];
         var count = pair[1];
         var pct = Math.round((count / allWOs.length) * 100);
@@ -354,7 +359,10 @@
         '\x3C/div>';
       }).join("");
 
-      var filteredByPrio = allWOs.filter(function (w) { return getPriorityName(w) === selPriority; });
+      var filteredByPrio = (selPriority === "ALL")
+        ? allWOs
+        : allWOs.filter(function (w) { return getPriorityName(w) === selPriority; });
+
       var assetGroups = groupCounts(filteredByPrio, getAssetName);
 
       // Filter & Sort Column 3 (Assets / Locations)
@@ -371,20 +379,29 @@
         if (aSort === "count_asc") return a[1] - b[1];
         if (aSort === "name_asc") return a[0].localeCompare(b[0]);
         if (aSort === "name_desc") return b[0].localeCompare(a[0]);
-        return b[1] - a[1]; // count_desc default
+        return b[1] - a[1];
       });
 
-      if ((!selAsset || !assetGroups.some(function (g) { return g[0] === selAsset; })) && assetGroups.length > 0) {
-        selAsset = assetGroups[0][0];
+      if (!selAsset) {
+        selAsset = "ALL";
+      } else if (selAsset !== "ALL" && !assetGroups.some(function (g) { return g[0] === selAsset; })) {
+        selAsset = assetGroups.length > 0 ? assetGroups[0][0] : "ALL";
       }
 
-      if (assetGroups.length === 0) {
+      var allAssetCard = !aQuery
+        ? '\x3Cdiv class="node ' + (selAsset === "ALL" ? 'active' : '') + '" onclick="selectAsset(\'ALL\')">' +
+            '\x3Cdiv class="node-head">\x3Cspan>ALL ASSETS / LOCATIONS\x3C/span>\x3Cspan>' + filteredByPrio.length + '\x3C/span>\x3C/div>' +
+            '\x3Cdiv class="bar-bg">\x3Cdiv class="bar-fill" style="width:100%">\x3C/div>\x3C/div>' +
+          '\x3C/div>'
+        : "";
+
+      if (assetGroups.length === 0 && aQuery) {
         colAsset.innerHTML = '\x3Cdiv class="wo-meta" style="padding:8px;">No matching assets or locations.\x3C/div>';
         colList.innerHTML = "";
         return;
       }
 
-      colAsset.innerHTML = assetGroups.map(function (pair) {
+      colAsset.innerHTML = allAssetCard + assetGroups.map(function (pair) {
         var name = pair[0];
         var count = pair[1];
         var pct = Math.round((count / Math.max(filteredByPrio.length, 1)) * 100);
@@ -395,13 +412,16 @@
       }).join("");
 
       // Filter & Sort Column 4 (Work Orders)
-      var finalWOs = filteredByPrio.filter(function (w) { return getAssetName(w) === selAsset; });
+      var finalWOs = (selAsset === "ALL")
+        ? filteredByPrio.slice()
+        : filteredByPrio.filter(function (w) { return getAssetName(w) === selAsset; });
+
       var wQuery = (document.getElementById("woSearch").value || "").toLowerCase();
       var wSort = document.getElementById("woSort").value;
 
       if (wQuery) {
         finalWOs = finalWOs.filter(function (w) {
-          var text = (String(w.id) + " " + (w.title || "") + " " + (w.status || "")).toLowerCase();
+          var text = (String(w.id) + " " + (w.title || "") + " " + (w.status || "") + " " + getAssetName(w)).toLowerCase();
           return text.indexOf(wQuery) !== -1;
         });
       }
@@ -415,7 +435,7 @@
         }
         if (wSort === "status_asc") return (a.status || "").localeCompare(b.status || "");
         if (wSort === "title_asc") return (a.title || "").localeCompare(b.title || "");
-        return Number(b.id) - Number(a.id); // id_desc default
+        return Number(b.id) - Number(a.id);
       });
 
       if (finalWOs.length === 0) {
@@ -426,14 +446,15 @@
       colList.innerHTML = finalWOs.map(function (w) {
         var woUrl = "https://getmaintainx.com" + encodeURIComponent(w.id);
         var due = w.dueDate ? " • Due " + new Date(w.dueDate).toLocaleDateString() : "";
+        var assetLabel = (selAsset === "ALL") ? " • " + esc(getAssetName(w)) : "";
         return '\x3Cdiv class="wo-card">' +
           '\x3Ca class="wo-title" href="' + woUrl + '" target="_blank" rel="noopener">#' + esc(w.id) + ' — ' + esc(w.title || "Untitled Work Order") + ' &#8599;\x3C/a>' +
-          '\x3Cdiv class="wo-meta">Status: ' + esc(w.status) + ' • Priority: ' + esc(getPriorityName(w)) + esc(due) + '\x3C/div>' +
+          '\x3Cdiv class="wo-meta">Status: ' + esc(w.status) + ' • Priority: ' + esc(getPriorityName(w)) + assetLabel + esc(due) + '\x3C/div>' +
         '\x3C/div>';
       }).join("");
     }
 
-      function selectPriority(p) {
+          function selectPriority(p) {
       selPriority = p;
       selAsset = null;
       renderTree();
