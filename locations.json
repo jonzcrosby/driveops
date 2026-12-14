@@ -1,1 +1,524 @@
-{"locations":[{"id":2813828,"name":"02 - MAINTENANCE CRIB","address":null,"description":null,"parentId":2720029,"externalId":null,"createdAt":"2025-02-13T18:40:09.067Z","updatedAt":"2026-07-06T18:47:30.806Z"},{"id":2813832,"name":"10 - POLE BARN - LARGE","address":null,"description":null,"parentId":2720029,"externalId":null,"createdAt":"2025-02-13T18:40:09.067Z","updatedAt":"2026-07-06T16:58:04.946Z"},{"id":4489551,"name":"Albion","address":null,"description":null,"parentId":null,"externalId":null,"createdAt":"2026-02-23T18:19:45.610Z","updatedAt":"2026-02-23T18:19:45.610Z"},{"id":2720030,"name":"E100 - Building","address":null,"description":"Building","parentId":2720029,"externalId":null,"createdAt":"2025-01-13T18:26:13.241Z","updatedAt":"2025-02-21T15:19:09.161Z"},{"id":2720031,"name":"E101 - Rod Receiving","address":null,"description":"Rod Receiving","parentId":2720029,"externalId":null,"createdAt":"2025-01-13T18:26:13.241Z","updatedAt":"2025-02-21T15:19:09.309Z"},{"id":2720032,"name":"E102 - Tool crib- Tool room","address":null,"description":"Tool crib- Tool room","parentId":2720029,"externalId":null,"createdAt":"2025-01-13T18:26:13.241Z","updatedAt":"2025-02-21T15:19:09.432Z"},{"id":2720033,"name":"E103 - Tool room","address":null,"description":"Tool room","parentId":2720029,"externalId":null,"createdAt":"2025-01-13T18:26:13.241Z","updatedAt":"2025-02-21T15:19:09.549Z"},{"id":2720034,"name":"E104 - Maintenance","address":null,"description":"Maintenance","parentId":2720029,"externalId":null,"createdAt":"2025-01-13T18:26:13.241Z","updatedAt":"2025-02-21T15:19:09.675Z"},{"id":2720035,"name":"E105 - Saws","address":null,"description":"Saws","parentId":2720029,"externalId":null,"createdAt":"2025-01-13T18:26:13.241Z","updatedAt":"2025-02-21T15:19:09.790Z"},{"id":2720036,"name":"E106 - Parts Washing","address":null,"description":"Parts Washing","parentId":2720029,"externalId":null,"createdAt":"2025-01-13T18:26:13.241Z","updatedAt":"2025-02-21T15:19:09.908Z"},{"id":2720037,"name":"E107 - Quality Control","address":null,"description":"Quality Control","parentId":2720029,"externalId":null,"createdAt":"2025-01-13T18:26:13.241Z","updatedAt":"2025-02-21T15:19:10.032Z"},{"id":2720038,"name":"E108 - Over the Road Trucks","address":null,"description":"Over the Road Trucks","parentId":2720029,"externalId":null,"createdAt":"2025-01-13T18:26:13.241Z","updatedAt":"2025-02-21T15:19:10.159Z"},{"id":2720039,"name":"E109 - Utility","address":null,"description":"Utility","parentId":2720029,"externalId":null,"createdAt":"2025-01-13T18:26:13.241Z","updatedAt":"2025-02-21T15:19:10.331Z"},{"id":2720040,"name":"E121 - Automatics- Single Spindle","address":null,"description":"Automatics- Single Spindle","parentId":2720029,"externalId":null,"createdAt":"2025-01-13T18:26:13.241Z","updatedAt":"2025-02-21T15:19:10.446Z"},{"id":2720041,"name":"E122 - Automatic- Davenports","address":null,"description":"Automatic- Davenports","parentId":2720029,"externalId":null,"createdAt":"2025-01-13T18:26:13.241Z","updatedAt":"2025-02-21T15:19:10.560Z"},{"id":2720042,"name":"E123 - Automatics- NoCam","address":null,"description":"Automatics- NoCam","parentId":2720029,"externalId":null,"createdAt":"2025-01-13T18:26:13.241Z","updatedAt":"2025-02-21T15:19:10.675Z"},{"id":2720043,"name":"E124 - Automatics- Acme","address":null,"description":"Automatics- Acme","parentId":2720029,"externalId":null,"createdAt":"2025-01-13T18:26:13.241Z","updatedAt":"2025-02-21T15:19:10.792Z"},{"id":2720044,"name":"E125 - Nova","address":null,"description":"Nova","parentId":2720029,"externalId":null,"createdAt":"2025-01-13T18:26:13.241Z","updatedAt":"2025-02-21T15:19:10.906Z"},{"id":2720045,"name":"E126 - Rotary- Kingsbury","address":null,"description":"Rotary- Kingsbury","parentId":2720029,"externalId":null,"createdAt":"2025-01-13T18:26:13.241Z","updatedAt":"2025-02-21T15:19:11.024Z"},{"id":2720046,"name":"E127 - Rotary- Riello","address":null,"description":"Rotary- Riello","parentId":2720029,"externalId":null,"createdAt":"2025-01-13T18:26:13.241Z","updatedAt":"2025-02-21T15:19:11.147Z"},{"id":2720047,"name":"E128 - Hydromats","address":null,"description":"Hydromats","parentId":2720029,"externalId":null,"createdAt":"2025-01-13T18:26:13.241Z","updatedAt":"2025-02-21T15:19:12.366Z"},{"id":2720048,"name":"E129 - Assembly manual","address":null,"description":"Assembly","parentId":2720029,"externalId":null,"createdAt":"2025-01-13T18:26:13.241Z","updatedAt":"2025-02-21T15:19:12.719Z"},{"id":3006800,"name":"E130- Assembly automatics","address":null,"description":"Assembly automatics","parentId":2720029,"externalId":null,"createdAt":"2025-04-01T19:41:10.134Z","updatedAt":"2025-04-01T19:41:10.134Z"},{"id":2720049,"name":"E135 - Short Run","address":null,"description":"Short Run","parentId":2720029,"externalId":null,"createdAt":"2025-01-13T18:26:13.241Z","updatedAt":"2025-02-21T15:19:12.853Z"},{"id":2720050,"name":"E145 - Manufacturing Administration","address":null,"description":"Manufacturing Administration","parentId":2720029,"externalId":null,"createdAt":"2025-01-13T18:26:13.241Z","updatedAt":"2025-03-18T18:26:55.457Z"},{"id":2720051,"name":"E158 - Packaging/Deburr","address":null,"description":"Packaging/Deburr","parentId":2720029,"externalId":null,"createdAt":"2025-01-13T18:26:13.241Z","updatedAt":"2025-02-21T15:19:13.093Z"},{"id":2720052,"name":"E159 - Warehouse","address":null,"description":"Warehouse","parentId":2720029,"externalId":null,"createdAt":"2025-01-13T18:26:13.241Z","updatedAt":"2025-02-21T15:19:13.208Z"},{"id":2720053,"name":"E162","address":null,"description":"","parentId":2720029,"externalId":null,"createdAt":"2025-01-13T18:26:13.241Z","updatedAt":"2025-01-13T18:26:13.518Z"},{"id":5041413,"name":"E200","address":null,"description":null,"parentId":5041123,"externalId":null,"createdAt":"2026-06-17T14:28:03.479Z","updatedAt":"2026-06-17T14:28:03.479Z"},{"id":5041414,"name":"E201","address":null,"description":null,"parentId":5041123,"externalId":null,"createdAt":"2026-06-17T14:28:05.071Z","updatedAt":"2026-06-17T14:28:05.071Z"},{"id":5041130,"name":"E202","address":null,"description":null,"parentId":5041123,"externalId":null,"createdAt":"2026-06-17T14:26:54.348Z","updatedAt":"2026-06-17T14:26:54.348Z"},{"id":5041131,"name":"E203","address":null,"description":null,"parentId":5041123,"externalId":null,"createdAt":"2026-06-17T14:26:56.535Z","updatedAt":"2026-06-17T14:26:56.535Z"},{"id":5041133,"name":"E205","address":null,"description":null,"parentId":5041123,"externalId":null,"createdAt":"2026-06-17T14:27:29.756Z","updatedAt":"2026-06-17T14:27:29.756Z"},{"id":5041129,"name":"E211","address":null,"description":null,"parentId":5041123,"externalId":null,"createdAt":"2026-06-17T14:26:51.997Z","updatedAt":"2026-06-17T14:26:51.997Z"},{"id":5041126,"name":"E221","address":null,"description":null,"parentId":5041123,"externalId":null,"createdAt":"2026-06-17T14:26:41.066Z","updatedAt":"2026-06-17T14:26:41.066Z"},{"id":5041125,"name":"E222","address":null,"description":null,"parentId":5041123,"externalId":null,"createdAt":"2026-06-17T14:26:34.039Z","updatedAt":"2026-06-17T14:26:34.039Z"},{"id":5041127,"name":"E224","address":null,"description":null,"parentId":5041123,"externalId":null,"createdAt":"2026-06-17T14:26:47.644Z","updatedAt":"2026-06-17T14:26:47.644Z"},{"id":5041128,"name":"E226","address":null,"description":null,"parentId":5041123,"externalId":null,"createdAt":"2026-06-17T14:26:50.168Z","updatedAt":"2026-06-17T14:26:50.168Z"},{"id":5041132,"name":"E229","address":null,"description":null,"parentId":5041123,"externalId":null,"createdAt":"2026-06-17T14:27:00.482Z","updatedAt":"2026-06-17T14:27:00.482Z"},{"id":5041411,"name":"E258","address":null,"description":null,"parentId":5041123,"externalId":null,"createdAt":"2026-06-17T14:27:57.955Z","updatedAt":"2026-06-17T14:27:57.955Z"},{"id":2720055,"name":"E742 - Data Processing","address":null,"description":"Data Processing","parentId":2720029,"externalId":null,"createdAt":"2025-01-13T18:26:13.241Z","updatedAt":"2025-02-21T15:19:13.326Z"},{"id":2720056,"name":"E746 - Design Engineering/Lab","address":null,"description":"Design Engineering/Lab","parentId":2720029,"externalId":null,"createdAt":"2025-01-13T18:26:13.241Z","updatedAt":"2025-02-21T15:19:13.444Z"},{"id":2720057,"name":"E923 - Assembly","address":null,"description":"Assembly","parentId":2720029,"externalId":null,"createdAt":"2025-01-13T18:26:13.241Z","updatedAt":"2025-02-21T15:19:13.561Z"},{"id":2936549,"name":"East offices","address":null,"description":null,"parentId":2720029,"externalId":null,"createdAt":"2025-03-19T09:42:38.786Z","updatedAt":"2025-03-19T09:50:11.251Z"},{"id":3328453,"name":"General Storage","address":null,"description":"This is the default location for parts. It is used when parts are created without a specific location.","parentId":2720029,"externalId":null,"createdAt":"2025-04-09T21:54:09.668Z","updatedAt":"2025-12-08T16:03:36.486Z"},{"id":5041123,"name":"Lakeview","address":"8790 Tamarack Rd  Lakeview, MI 48850","description":null,"parentId":null,"externalId":null,"createdAt":"2026-06-17T14:26:03.216Z","updatedAt":"2026-06-17T14:26:03.216Z"},{"id":4205614,"name":"Lobby","address":null,"description":null,"parentId":2720029,"externalId":null,"createdAt":"2025-12-08T13:49:09.037Z","updatedAt":"2025-12-08T13:49:09.037Z"},{"id":2720029,"name":"Otsego","address":"300 Parker dr. Otsego Michigan 49078","description":"cylinder configurator: https://www.phconnect.com/CRM/Config/StackIT/Pneumatic/ParkerConfigurator/51cbe63d-d2ea-e111-a6a2-005056bc0011?ControlAndValueString=&ReturnURL=\n4MA Catalog: https://www.parker.com/content/dam/Parker-com/Literature/Literature-Files/pneumatic/Literature/Actuator-Cylinder/0900/0900P_Tie_Rod.pdf\nLP catalog: https://www.parker.com/content/dam/Parker-com/Literature/Literature-Files/pneumatic/Literature/Actuator-Cylinder/0900/0900P_Compact.pdf","parentId":null,"externalId":null,"createdAt":"2025-01-13T18:26:12.949Z","updatedAt":"2025-10-09T19:38:14.322Z"},{"id":3817995,"name":"Rizzo","address":null,"description":null,"parentId":null,"externalId":null,"createdAt":"2025-08-22T20:02:55.873Z","updatedAt":"2025-08-22T20:02:55.873Z"},{"id":4207843,"name":"South breakroom","address":null,"description":null,"parentId":2720029,"externalId":null,"createdAt":"2025-12-08T16:43:47.606Z","updatedAt":"2025-12-08T16:43:47.606Z"},{"id":4605283,"name":"Welding area","address":null,"description":"Welding area hoist was running","parentId":2720029,"externalId":null,"createdAt":"2026-03-20T07:38:18.795Z","updatedAt":"2026-07-02T18:13:29.272Z"},{"id":2936550,"name":"West offices","address":null,"description":null,"parentId":2720029,"externalId":null,"createdAt":"2025-03-19T09:42:46.213Z","updatedAt":"2025-03-19T09:51:20.318Z"}],"nextCursor":null,"nextPageUrl":null}
+{
+  "locations": [
+    {
+      "id": 2813828,
+      "name": "02 - MAINTENANCE CRIB",
+      "address": null,
+      "description": null,
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-02-13T18:40:09.067Z",
+      "updatedAt": "2026-07-06T18:47:30.806Z"
+    },
+    {
+      "id": 2813832,
+      "name": "10 - POLE BARN - LARGE",
+      "address": null,
+      "description": null,
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-02-13T18:40:09.067Z",
+      "updatedAt": "2026-07-06T16:58:04.946Z"
+    },
+    {
+      "id": 4489551,
+      "name": "Albion",
+      "address": null,
+      "description": null,
+      "parentId": null,
+      "externalId": null,
+      "createdAt": "2026-02-23T18:19:45.610Z",
+      "updatedAt": "2026-02-23T18:19:45.610Z"
+    },
+    {
+      "id": 2720030,
+      "name": "E100 - Building",
+      "address": null,
+      "description": "Building",
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-01-13T18:26:13.241Z",
+      "updatedAt": "2025-02-21T15:19:09.161Z"
+    },
+    {
+      "id": 2720031,
+      "name": "E101 - Rod Receiving",
+      "address": null,
+      "description": "Rod Receiving",
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-01-13T18:26:13.241Z",
+      "updatedAt": "2025-02-21T15:19:09.309Z"
+    },
+    {
+      "id": 2720032,
+      "name": "E102 - Tool crib- Tool room",
+      "address": null,
+      "description": "Tool crib- Tool room",
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-01-13T18:26:13.241Z",
+      "updatedAt": "2025-02-21T15:19:09.432Z"
+    },
+    {
+      "id": 2720033,
+      "name": "E103 - Tool room",
+      "address": null,
+      "description": "Tool room",
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-01-13T18:26:13.241Z",
+      "updatedAt": "2025-02-21T15:19:09.549Z"
+    },
+    {
+      "id": 2720034,
+      "name": "E104 - Maintenance",
+      "address": null,
+      "description": "Maintenance",
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-01-13T18:26:13.241Z",
+      "updatedAt": "2025-02-21T15:19:09.675Z"
+    },
+    {
+      "id": 2720035,
+      "name": "E105 - Saws",
+      "address": null,
+      "description": "Saws",
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-01-13T18:26:13.241Z",
+      "updatedAt": "2025-02-21T15:19:09.790Z"
+    },
+    {
+      "id": 2720036,
+      "name": "E106 - Parts Washing",
+      "address": null,
+      "description": "Parts Washing",
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-01-13T18:26:13.241Z",
+      "updatedAt": "2025-02-21T15:19:09.908Z"
+    },
+    {
+      "id": 2720037,
+      "name": "E107 - Quality Control",
+      "address": null,
+      "description": "Quality Control",
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-01-13T18:26:13.241Z",
+      "updatedAt": "2025-02-21T15:19:10.032Z"
+    },
+    {
+      "id": 2720038,
+      "name": "E108 - Over the Road Trucks",
+      "address": null,
+      "description": "Over the Road Trucks",
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-01-13T18:26:13.241Z",
+      "updatedAt": "2025-02-21T15:19:10.159Z"
+    },
+    {
+      "id": 2720039,
+      "name": "E109 - Utility",
+      "address": null,
+      "description": "Utility",
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-01-13T18:26:13.241Z",
+      "updatedAt": "2025-02-21T15:19:10.331Z"
+    },
+    {
+      "id": 2720040,
+      "name": "E121 - Automatics- Single Spindle",
+      "address": null,
+      "description": "Automatics- Single Spindle",
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-01-13T18:26:13.241Z",
+      "updatedAt": "2025-02-21T15:19:10.446Z"
+    },
+    {
+      "id": 2720041,
+      "name": "E122 - Automatic- Davenports",
+      "address": null,
+      "description": "Automatic- Davenports",
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-01-13T18:26:13.241Z",
+      "updatedAt": "2025-02-21T15:19:10.560Z"
+    },
+    {
+      "id": 2720042,
+      "name": "E123 - Automatics- NoCam",
+      "address": null,
+      "description": "Automatics- NoCam",
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-01-13T18:26:13.241Z",
+      "updatedAt": "2025-02-21T15:19:10.675Z"
+    },
+    {
+      "id": 2720043,
+      "name": "E124 - Automatics- Acme",
+      "address": null,
+      "description": "Automatics- Acme",
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-01-13T18:26:13.241Z",
+      "updatedAt": "2025-02-21T15:19:10.792Z"
+    },
+    {
+      "id": 2720044,
+      "name": "E125 - Nova",
+      "address": null,
+      "description": "Nova",
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-01-13T18:26:13.241Z",
+      "updatedAt": "2025-02-21T15:19:10.906Z"
+    },
+    {
+      "id": 2720045,
+      "name": "E126 - Rotary- Kingsbury",
+      "address": null,
+      "description": "Rotary- Kingsbury",
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-01-13T18:26:13.241Z",
+      "updatedAt": "2025-02-21T15:19:11.024Z"
+    },
+    {
+      "id": 2720046,
+      "name": "E127 - Rotary- Riello",
+      "address": null,
+      "description": "Rotary- Riello",
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-01-13T18:26:13.241Z",
+      "updatedAt": "2025-02-21T15:19:11.147Z"
+    },
+    {
+      "id": 2720047,
+      "name": "E128 - Hydromats",
+      "address": null,
+      "description": "Hydromats",
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-01-13T18:26:13.241Z",
+      "updatedAt": "2025-02-21T15:19:12.366Z"
+    },
+    {
+      "id": 2720048,
+      "name": "E129 - Assembly manual",
+      "address": null,
+      "description": "Assembly",
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-01-13T18:26:13.241Z",
+      "updatedAt": "2025-02-21T15:19:12.719Z"
+    },
+    {
+      "id": 3006800,
+      "name": "E130- Assembly automatics",
+      "address": null,
+      "description": "Assembly automatics",
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-04-01T19:41:10.134Z",
+      "updatedAt": "2025-04-01T19:41:10.134Z"
+    },
+    {
+      "id": 2720049,
+      "name": "E135 - Short Run",
+      "address": null,
+      "description": "Short Run",
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-01-13T18:26:13.241Z",
+      "updatedAt": "2025-02-21T15:19:12.853Z"
+    },
+    {
+      "id": 2720050,
+      "name": "E145 - Manufacturing Administration",
+      "address": null,
+      "description": "Manufacturing Administration",
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-01-13T18:26:13.241Z",
+      "updatedAt": "2025-03-18T18:26:55.457Z"
+    },
+    {
+      "id": 2720051,
+      "name": "E158 - Packaging/Deburr",
+      "address": null,
+      "description": "Packaging/Deburr",
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-01-13T18:26:13.241Z",
+      "updatedAt": "2025-02-21T15:19:13.093Z"
+    },
+    {
+      "id": 2720052,
+      "name": "E159 - Warehouse",
+      "address": null,
+      "description": "Warehouse",
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-01-13T18:26:13.241Z",
+      "updatedAt": "2025-02-21T15:19:13.208Z"
+    },
+    {
+      "id": 2720053,
+      "name": "E162",
+      "address": null,
+      "description": "",
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-01-13T18:26:13.241Z",
+      "updatedAt": "2025-01-13T18:26:13.518Z"
+    },
+    {
+      "id": 5041413,
+      "name": "E200",
+      "address": null,
+      "description": null,
+      "parentId": 5041123,
+      "externalId": null,
+      "createdAt": "2026-06-17T14:28:03.479Z",
+      "updatedAt": "2026-06-17T14:28:03.479Z"
+    },
+    {
+      "id": 5041414,
+      "name": "E201",
+      "address": null,
+      "description": null,
+      "parentId": 5041123,
+      "externalId": null,
+      "createdAt": "2026-06-17T14:28:05.071Z",
+      "updatedAt": "2026-06-17T14:28:05.071Z"
+    },
+    {
+      "id": 5041130,
+      "name": "E202",
+      "address": null,
+      "description": null,
+      "parentId": 5041123,
+      "externalId": null,
+      "createdAt": "2026-06-17T14:26:54.348Z",
+      "updatedAt": "2026-06-17T14:26:54.348Z"
+    },
+    {
+      "id": 5041131,
+      "name": "E203",
+      "address": null,
+      "description": null,
+      "parentId": 5041123,
+      "externalId": null,
+      "createdAt": "2026-06-17T14:26:56.535Z",
+      "updatedAt": "2026-06-17T14:26:56.535Z"
+    },
+    {
+      "id": 5041133,
+      "name": "E205",
+      "address": null,
+      "description": null,
+      "parentId": 5041123,
+      "externalId": null,
+      "createdAt": "2026-06-17T14:27:29.756Z",
+      "updatedAt": "2026-06-17T14:27:29.756Z"
+    },
+    {
+      "id": 5041129,
+      "name": "E211",
+      "address": null,
+      "description": null,
+      "parentId": 5041123,
+      "externalId": null,
+      "createdAt": "2026-06-17T14:26:51.997Z",
+      "updatedAt": "2026-06-17T14:26:51.997Z"
+    },
+    {
+      "id": 5041126,
+      "name": "E221",
+      "address": null,
+      "description": null,
+      "parentId": 5041123,
+      "externalId": null,
+      "createdAt": "2026-06-17T14:26:41.066Z",
+      "updatedAt": "2026-06-17T14:26:41.066Z"
+    },
+    {
+      "id": 5041125,
+      "name": "E222",
+      "address": null,
+      "description": null,
+      "parentId": 5041123,
+      "externalId": null,
+      "createdAt": "2026-06-17T14:26:34.039Z",
+      "updatedAt": "2026-06-17T14:26:34.039Z"
+    },
+    {
+      "id": 5041127,
+      "name": "E224",
+      "address": null,
+      "description": null,
+      "parentId": 5041123,
+      "externalId": null,
+      "createdAt": "2026-06-17T14:26:47.644Z",
+      "updatedAt": "2026-06-17T14:26:47.644Z"
+    },
+    {
+      "id": 5041128,
+      "name": "E226",
+      "address": null,
+      "description": null,
+      "parentId": 5041123,
+      "externalId": null,
+      "createdAt": "2026-06-17T14:26:50.168Z",
+      "updatedAt": "2026-06-17T14:26:50.168Z"
+    },
+    {
+      "id": 5041132,
+      "name": "E229",
+      "address": null,
+      "description": null,
+      "parentId": 5041123,
+      "externalId": null,
+      "createdAt": "2026-06-17T14:27:00.482Z",
+      "updatedAt": "2026-06-17T14:27:00.482Z"
+    },
+    {
+      "id": 5041411,
+      "name": "E258",
+      "address": null,
+      "description": null,
+      "parentId": 5041123,
+      "externalId": null,
+      "createdAt": "2026-06-17T14:27:57.955Z",
+      "updatedAt": "2026-06-17T14:27:57.955Z"
+    },
+    {
+      "id": 2720055,
+      "name": "E742 - Data Processing",
+      "address": null,
+      "description": "Data Processing",
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-01-13T18:26:13.241Z",
+      "updatedAt": "2025-02-21T15:19:13.326Z"
+    },
+    {
+      "id": 2720056,
+      "name": "E746 - Design Engineering/Lab",
+      "address": null,
+      "description": "Design Engineering/Lab",
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-01-13T18:26:13.241Z",
+      "updatedAt": "2025-02-21T15:19:13.444Z"
+    },
+    {
+      "id": 2720057,
+      "name": "E923 - Assembly",
+      "address": null,
+      "description": "Assembly",
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-01-13T18:26:13.241Z",
+      "updatedAt": "2025-02-21T15:19:13.561Z"
+    },
+    {
+      "id": 2936549,
+      "name": "East offices",
+      "address": null,
+      "description": null,
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-03-19T09:42:38.786Z",
+      "updatedAt": "2025-03-19T09:50:11.251Z"
+    },
+    {
+      "id": 3328453,
+      "name": "General Storage",
+      "address": null,
+      "description": "This is the default location for parts. It is used when parts are created without a specific location.",
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-04-09T21:54:09.668Z",
+      "updatedAt": "2025-12-08T16:03:36.486Z"
+    },
+    {
+      "id": 5041123,
+      "name": "Lakeview",
+      "address": "8790 Tamarack Rd  Lakeview, MI 48850",
+      "description": null,
+      "parentId": null,
+      "externalId": null,
+      "createdAt": "2026-06-17T14:26:03.216Z",
+      "updatedAt": "2026-06-17T14:26:03.216Z"
+    },
+    {
+      "id": 4205614,
+      "name": "Lobby",
+      "address": null,
+      "description": null,
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-12-08T13:49:09.037Z",
+      "updatedAt": "2025-12-08T13:49:09.037Z"
+    },
+    {
+      "id": 2720029,
+      "name": "Otsego",
+      "address": "300 Parker dr. Otsego Michigan 49078",
+      "description": "cylinder configurator: https://www.phconnect.com/CRM/Config/StackIT/Pneumatic/ParkerConfigurator/51cbe63d-d2ea-e111-a6a2-005056bc0011?ControlAndValueString=&ReturnURL=\n4MA Catalog: https://www.parker.com/content/dam/Parker-com/Literature/Literature-Files/pneumatic/Literature/Actuator-Cylinder/0900/0900P_Tie_Rod.pdf\nLP catalog: https://www.parker.com/content/dam/Parker-com/Literature/Literature-Files/pneumatic/Literature/Actuator-Cylinder/0900/0900P_Compact.pdf",
+      "parentId": null,
+      "externalId": null,
+      "createdAt": "2025-01-13T18:26:12.949Z",
+      "updatedAt": "2025-10-09T19:38:14.322Z"
+    },
+    {
+      "id": 3817995,
+      "name": "Rizzo",
+      "address": null,
+      "description": null,
+      "parentId": null,
+      "externalId": null,
+      "createdAt": "2025-08-22T20:02:55.873Z",
+      "updatedAt": "2025-08-22T20:02:55.873Z"
+    },
+    {
+      "id": 4207843,
+      "name": "South breakroom",
+      "address": null,
+      "description": null,
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-12-08T16:43:47.606Z",
+      "updatedAt": "2025-12-08T16:43:47.606Z"
+    },
+    {
+      "id": 4605283,
+      "name": "Welding area",
+      "address": null,
+      "description": "Welding area hoist was running",
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2026-03-20T07:38:18.795Z",
+      "updatedAt": "2026-07-02T18:13:29.272Z"
+    },
+    {
+      "id": 2936550,
+      "name": "West offices",
+      "address": null,
+      "description": null,
+      "parentId": 2720029,
+      "externalId": null,
+      "createdAt": "2025-03-19T09:42:46.213Z",
+      "updatedAt": "2025-03-19T09:51:20.318Z"
+    }
+  ]
+}
