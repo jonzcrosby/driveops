@@ -297,6 +297,58 @@
       }
     },
     {
+      "id": 133798597,
+      "sequentialId": 72622,
+      "assetId": 9712110,
+      "createdAt": "2026-12-14T09:02:15.368Z",
+      "creatorId": 736103,
+      "customerId": null,
+      "description": "Weekly washer cleaning.",
+      "dueDate": "2026-12-20T12:00:00.000Z",
+      "externalId": null,
+      "locationId": 2720036,
+      "maintenancePlanId": null,
+      "organizationId": 307550,
+      "partStatus": "NO_PARTS",
+      "previousId": 132640509,
+      "priority": "HIGH",
+      "recurrenceInfo": {
+        "type": "WEEKLY",
+        "interval": 1,
+        "days": [
+          "SUNDAY"
+        ]
+      },
+      "startDate": "2026-12-14T21:02:15.360Z",
+      "status": "OPEN",
+      "title": "Weekly washer PM",
+      "type": "PREVENTIVE",
+      "updatedAt": "2026-12-14T09:02:15.432Z",
+      "workOrderSummary": null,
+      "asset": {
+        "id": 9712110,
+        "name": "HARSHAW 1321",
+        "description": "Harshaw Parts Washer",
+        "locationId": 2720036,
+        "parentId": null,
+        "creatorId": 777702,
+        "createdAt": "2025-03-27T17:50:02.919Z",
+        "updatedAt": "2026-05-07T13:10:29.258Z",
+        "serialNumber": null,
+        "criticalityId": 1504295
+      },
+      "location": {
+        "id": 2720036,
+        "name": "E106 - Parts Washing",
+        "address": null,
+        "description": "Parts Washing",
+        "parentId": 2720029,
+        "externalId": null,
+        "createdAt": "2025-01-13T18:26:13.241Z",
+        "updatedAt": "2025-02-21T15:19:09.908Z"
+      }
+    },
+    {
       "id": 133790494,
       "sequentialId": 72619,
       "assetId": 8128034,
@@ -349,7 +401,7 @@
       "description": null,
       "dueDate": "2026-12-22T04:00:00.000Z",
       "externalId": null,
-      "lastMessageSentAt": "2026-12-14T19:49:05.866Z",
+      "lastMessageSentAt": "2026-12-14T21:06:57.743Z",
       "locationId": 2720030,
       "maintenancePlanId": null,
       "organizationId": 307550,
@@ -551,6 +603,7 @@
       "description": "5s area and desk, shop cleanliness.",
       "dueDate": "2026-12-21T17:00:00.000Z",
       "externalId": null,
+      "lastMessageSentAt": "2026-12-14T21:04:27.181Z",
       "locationId": 2720034,
       "maintenancePlanId": null,
       "organizationId": 307550,
@@ -6824,49 +6877,6 @@
         "externalId": null,
         "createdAt": "2025-01-13T18:26:12.949Z",
         "updatedAt": "2025-10-09T19:38:14.322Z"
-      }
-    },
-    {
-      "id": 125151807,
-      "sequentialId": 71968,
-      "assetId": 8127280,
-      "createdAt": "2026-10-23T10:00:35.369Z",
-      "creatorId": 899339,
-      "customerId": null,
-      "description": "Polygon cutter not spinning. The photo shows the fault displayed on the screen.",
-      "externalId": null,
-      "lastMessageSentAt": "2026-10-23T10:22:38.925Z",
-      "locationId": 2720040,
-      "maintenancePlanId": null,
-      "organizationId": 307550,
-      "partStatus": "NO_PARTS",
-      "priority": "HIGH",
-      "status": "OPEN",
-      "title": "A50 Polygon cutter",
-      "type": "REACTIVE",
-      "updatedAt": "2026-10-23T10:23:01.921Z",
-      "workOrderSummary": null,
-      "asset": {
-        "id": 8127280,
-        "name": "A50 TSUGAMI MARK III SWISSTURN LATHE",
-        "description": "TSUGAMI MARK III SWISSTURN LATHE WITH IEMCA LOADER M/N BOSS 332/E, S/N A05080805 AFE #06-1016-120",
-        "locationId": 2720040,
-        "parentId": null,
-        "creatorId": 1337,
-        "createdAt": "2025-01-17T17:55:03.328Z",
-        "updatedAt": "2026-07-06T15:10:20.361Z",
-        "serialNumber": "1129",
-        "criticalityId": 1504294
-      },
-      "location": {
-        "id": 2720040,
-        "name": "E121 - Automatics- Single Spindle",
-        "address": null,
-        "description": "Automatics- Single Spindle",
-        "parentId": 2720029,
-        "externalId": null,
-        "createdAt": "2025-01-13T18:26:13.241Z",
-        "updatedAt": "2025-02-21T15:19:10.446Z"
       }
     },
     {
