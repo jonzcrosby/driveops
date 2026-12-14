@@ -232,9 +232,11 @@
     <script>
     var allWOs = [];
     var assetMap = {};
+    var assetLocationMap = {};
     var locationMap = {};
     var selPriority = null;
     var selAsset = null;
+
 
     window.addEventListener("DOMContentLoaded", fetchOpenWorkOrders);
 
@@ -254,14 +256,21 @@
         var woData = await results[0].json();
         allWOs = woData.workOrders || woData.data || (Array.isArray(woData) ? woData : []);
 
-        assetMap = {};
+                assetMap = {};
+        assetLocationMap = {};
         if (results[1] && results[1].ok) {
           var astData = await results[1].json();
           var astList = astData.assets || astData.data || (Array.isArray(astData) ? astData : []);
           astList.forEach(function (a) {
-            if (a && a.id) assetMap[String(a.id)] = a.name || ("Asset #" + a.id);
+            if (a && a.id) {
+              assetMap[String(a.id)] = a.name || ("Asset #" + a.id);
+              if (a.locationId) {
+                assetLocationMap[String(a.id)] = String(a.locationId);
+              }
+            }
           });
         }
+
 
         locationMap = {};
         if (results[2] && results[2].ok) {
@@ -294,15 +303,24 @@
       return (w.priority || "NONE").toUpperCase();
     }
 
-    function getAssetName(w) {
+        function getGroupLocation(w) {
+      if (w.location && w.location.name) return w.location.name;
+      if (w.locationId && locationMap[String(w.locationId)]) return locationMap[String(w.locationId)];
+      if (w.assetId && assetLocationMap[String(w.assetId)]) {
+        var parentLocId = assetLocationMap[String(w.assetId)];
+        if (locationMap[parentLocId]) return locationMap[parentLocId];
+      }
+      if (w.locationId) return "Location #" + w.locationId;
+      return "Unassigned Location";
+    }
+
+    function getMachineLabel(w) {
       if (w.asset && w.asset.name) return w.asset.name;
       if (w.assetId && assetMap[String(w.assetId)]) return assetMap[String(w.assetId)];
-      if (w.location && w.location.name) return "Loc: " + w.location.name;
-      if (w.locationId && locationMap[String(w.locationId)]) return "Loc: " + locationMap[String(w.locationId)];
       if (w.assetId) return "Asset #" + w.assetId;
-      if (w.locationId) return "Location #" + w.locationId;
-      return "Unassigned Asset";
+      return "";
     }
+
 
     function pClass(p) {
       if (p === "HIGH") return "p-high";
@@ -363,7 +381,8 @@
         ? allWOs
         : allWOs.filter(function (w) { return getPriorityName(w) === selPriority; });
 
-      var assetGroups = groupCounts(filteredByPrio, getAssetName);
+      var assetGroups = groupCounts(filteredByPrio, getGroupLocation);
+
 
       // Filter & Sort Column 3 (Assets / Locations)
       var aQuery = (document.getElementById("assetSearch").value || "").toLowerCase();
@@ -413,15 +432,17 @@
 
       // Filter & Sort Column 4 (Work Orders)
       var finalWOs = (selAsset === "ALL")
-        ? filteredByPrio.slice()
-        : filteredByPrio.filter(function (w) { return getAssetName(w) === selAsset; });
+  ? filteredByPrio.slice()
+  : filteredByPrio.filter(function (w) { return getGroupLocation(w) === selAsset; });
+
 
       var wQuery = (document.getElementById("woSearch").value || "").toLowerCase();
       var wSort = document.getElementById("woSort").value;
 
       if (wQuery) {
         finalWOs = finalWOs.filter(function (w) {
-          var text = (String(w.id) + " " + (w.title || "") + " " + (w.status || "") + " " + getAssetName(w)).toLowerCase();
+          var text = (String(w.id) + " " + (w.title || "") + " " + (w.status || "") + " " + getGroupLocation(w) + " " + getMachineLabel(w)).toLowerCase();
+
           return text.indexOf(wQuery) !== -1;
         });
       }
@@ -444,15 +465,17 @@
       }
 
       colList.innerHTML = finalWOs.map(function (w) {
-        var woUrl = "https://app.getmaintainx.com/workorders/" + encodeURIComponent(w.id);
-        var due = w.dueDate ? " • Due " + new Date(w.dueDate).toLocaleDateString() : "";
-        var assetLabel = (selAsset === "ALL") ? " • " + esc(getAssetName(w)) : "";
-        return '\x3Cdiv class="wo-card">' +
-          '\x3Ca class="wo-title" href="' + woUrl + '" target="_blank" rel="noopener">#' + esc(w.id) + ' — ' + esc(w.title || "Untitled Work Order") + ' &#8599;\x3C/a>' +
-          '\x3Cdiv class="wo-meta">Status: ' + esc(w.status) + ' • Priority: ' + esc(getPriorityName(w)) + assetLabel + esc(due) + '\x3C/div>' +
-        '\x3C/div>';
-      }).join("");
-    }
+  var woUrl = "https://getmaintainx.com" + encodeURIComponent(w.id);
+  var due = w.dueDate ? " • Due " + new Date(w.dueDate).toLocaleDateString() : "";
+  var machine = getMachineLabel(w);
+  var assetLabel = machine ? " • Asset: " + esc(machine) : "";
+  var locLabel = (selAsset === "ALL") ? " • Loc: " + esc(getGroupLocation(w)) : "";
+  return '\x3Cdiv class="wo-card">' +
+    '\x3Ca class="wo-title" href="' + woUrl + '" target="_blank" rel="noopener">#' + esc(w.id) + ' — ' + esc(w.title || "Untitled Work Order") + ' &#8599;\x3C/a>' +
+    '\x3Cdiv class="wo-meta">Status: ' + esc(w.status) + ' • Priority: ' + esc(getPriorityName(w)) + assetLabel + locLabel + esc(due) + '\x3C/div>' +
+  '\x3C/div>';
+}).join("");
+
 
           function selectPriority(p) {
       selPriority = p;
