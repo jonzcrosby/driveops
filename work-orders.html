@@ -129,17 +129,41 @@
       color: #9CA3AF;
       margin-top: 4px;
     }
+        .btn-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .close-btn {
+      background: #1F2937;
+      color: #F3F4F6;
+      border: 1px solid #374151;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .close-btn:hover {
+      background: #374151;
+      color: #FFFFFF;
+    }
+
   </style>
 </head>
 <body>
 
-  <div class="top">
+    <div class="top">
     <div>
       <h2>Rapid Dispatch — Open Work Orders Decomposition Tree</h2>
       <div class="sub">Drill down: Open Work Orders &rarr; Priority &rarr; Asset / Location &rarr; Work Order Details</div>
     </div>
-    <button type="button" onclick="fetchOpenWorkOrders()">&#8635; Refresh MaintainX Data</button>
+    <div class="btn-group">
+      <button type="button" onclick="fetchOpenWorkOrders()">&#8635; Refresh MaintainX Data</button>
+      <button type="button" class="close-btn" onclick="window.parent.postMessage({ type: 'CLOSE_TRAINING_MATRIX' }, '*')">&#10005; Close</button>
+    </div>
   </div>
+
 
   <div id="statusMsg" class="status-bar">Connecting to MaintainX via Power Automate...</div>
 
