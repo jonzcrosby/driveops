@@ -314,11 +314,13 @@
 
     <script>
       var allWOs = [];
-      var assetMap = {};
-      var assetLocationMap = {};
-      var locationMap = {};
-      var selPriority = null;
-      var selAsset = null;
+var assetMap = {};
+var assetLocationMap = {};
+var locationMap = {};
+var selPriority = "ALL";
+var selLocation = "ALL";
+var selAsset = "ALL";
+
       window.addEventListener("DOMContentLoaded", fetchOpenWorkOrders);
       async function fetchOpenWorkOrders() {
         var statusMsg = document.getElementById("statusMsg");
