@@ -1,495 +1,492 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rapid Dispatch — Open Work Orders Decomposition Tree | DRIVOPS</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 18px 20px;
-      background: #11161D;
-      color: #F3F4F6;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    }
-    .top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-    h2 { margin: 0; font-size: 19px; color: #FFF; }
-    .sub { font-size: 12px; color: #9CA3AF; margin-top: 2px; }
-    button {
-      background: #F59E0B;
-      color: #0B0D10;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-weight: 800;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .status-bar {
-      font-size: 12px;
-      color: #9CA3AF;
-      margin-bottom: 12px;
-    }
-    .tree-board {
-      display: grid;
-      grid-template-columns: 0.85fr 1fr 1.15fr 1.6fr;
-      gap: 12px;
-      align-items: start;
-      width: 100%;
-    }
-    @media (max-width: 980px) {
-      .tree-board { grid-template-columns: 1fr 1fr; }
-    }
-    .col {
-      background: #161B24;
-      border: 1px solid #2B3342;
-      border-radius: 8px;
-      padding: 12px;
-      min-height: 360px;
-      max-height: calc(100vh - 135px);
-      overflow-y: auto;
-    }
-    .col-title {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: #F59E0B;
-      margin-bottom: 10px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid #2B3342;
-    }
-    .node {
-      background: #1B222C;
-      border: 1px solid #374151;
-      border-left: 4px solid #6B7280;
-      border-radius: 6px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-      cursor: pointer;
-      transition: border-color 0.15s, background-color 0.15s;
-    }
-    .node:hover { background: #222B38; }
-    .node.active {
-      border-color: #F59E0B;
-      border-left-width: 5px;
-      background: #232830;
-    }
-    .node-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      font-weight: 700;
-      color: #FFF;
-      margin-bottom: 6px;
-      gap: 6px;
-    }
-    .bar-bg {
-      width: 100%;
-      height: 6px;
-      background: #0B0D10;
-      border-radius: 4px;
-      overflow: hidden;
-    }
-    .bar-fill {
-      height: 100%;
-      background: #F59E0B;
-      border-radius: 4px;
-    }
-    .p-high { border-left-color: #EF4444; }
-    .p-high .bar-fill { background: #EF4444; }
-    .p-med { border-left-color: #F59E0B; }
-    .p-low { border-left-color: #10B981; }
-    .p-low .bar-fill { background: #10B981; }
-    .wo-card {
-      background: #1B222C;
-      border: 1px solid #2B3342;
-      border-radius: 6px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-    }
-    .wo-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: #FFF;
-      text-decoration: none;
-    }
-    .wo-title:hover { color: #F59E0B; text-decoration: underline; }
-    .wo-meta {
-      font-size: 11px;
-      color: #9CA3AF;
-      margin-top: 4px;
-    }
-        .btn-group {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-    .close-btn {
-      background: #1F2937;
-      color: #F3F4F6;
-      border: 1px solid #374151;
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .close-btn:hover {
-      background: #374151;
-      color: #FFFFFF;
-    }
-    .col-controls {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-    .col-controls input,
-    .col-controls select {
-      background: #1B222C;
-      border: 1px solid #374151;
-      color: #F3F4F6;
-      padding: 6px 8px;
-      border-radius: 5px;
-      font-size: 12px;
-    }
-    .col-controls input {
-      flex: 1 1 auto;
-      min-width: 0;
-    }
-    .col-controls select {
-      flex: 0 0 auto;
-      cursor: pointer;
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rapid Dispatch — Open Work Orders Decomposition Tree | DRIVOPS</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
 
-  </style>
-</head>
-<body>
+      body {
+        margin: 0;
+        padding: 18px 20px;
+        background: #11161D;
+        color: #F3F4F6;
+        font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      }
 
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 19px;
+        color: #FFF;
+      }
+
+      .sub {
+        font-size: 12px;
+        color: #9CA3AF;
+        margin-top: 2px;
+      }
+
+      button {
+        background: #F59E0B;
+        color: #0B0D10;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 6px;
+        font-weight: 800;
+        font-size: 13px;
+        cursor: pointer;
+      }
+
+      .status-bar {
+        font-size: 12px;
+        color: #9CA3AF;
+        margin-bottom: 12px;
+      }
+
+      .tree-board {
+        display: grid;
+        grid-template-columns: 0.85fr 1fr 1.15fr 1.6fr;
+        gap: 12px;
+        align-items: start;
+        width: 100%;
+      }
+
+      @media (max-width: 980px) {
+        .tree-board {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .col {
+        background: #161B24;
+        border: 1px solid #2B3342;
+        border-radius: 8px;
+        padding: 12px;
+        min-height: 360px;
+        max-height: calc(100vh - 135px);
+        overflow-y: auto;
+      }
+
+      .col-title {
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: #F59E0B;
+        margin-bottom: 10px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid #2B3342;
+      }
+
+      .node {
+        background: #1B222C;
+        border: 1px solid #374151;
+        border-left: 4px solid #6B7280;
+        border-radius: 6px;
+        padding: 10px 12px;
+        margin-bottom: 8px;
+        cursor: pointer;
+        transition: border-color 0.15s, background-color 0.15s;
+      }
+
+      .node:hover {
+        background: #222B38;
+      }
+
+      .node.active {
+        border-color: #F59E0B;
+        border-left-width: 5px;
+        background: #232830;
+      }
+
+      .node-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+        font-weight: 700;
+        color: #FFF;
+        margin-bottom: 6px;
+        gap: 6px;
+      }
+
+      .bar-bg {
+        width: 100%;
+        height: 6px;
+        background: #0B0D10;
+        border-radius: 4px;
+        overflow: hidden;
+      }
+
+      .bar-fill {
+        height: 100%;
+        background: #F59E0B;
+        border-radius: 4px;
+      }
+
+      .p-high {
+        border-left-color: #EF4444;
+      }
+
+      .p-high .bar-fill {
+        background: #EF4444;
+      }
+
+      .p-med {
+        border-left-color: #F59E0B;
+      }
+
+      .p-low {
+        border-left-color: #10B981;
+      }
+
+      .p-low .bar-fill {
+        background: #10B981;
+      }
+
+      .wo-card {
+        background: #1B222C;
+        border: 1px solid #2B3342;
+        border-radius: 6px;
+        padding: 10px 12px;
+        margin-bottom: 8px;
+      }
+
+      .wo-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: #FFF;
+        text-decoration: none;
+      }
+
+      .wo-title:hover {
+        color: #F59E0B;
+        text-decoration: underline;
+      }
+
+      .wo-meta {
+        font-size: 11px;
+        color: #9CA3AF;
+        margin-top: 4px;
+      }
+
+      .btn-group {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .close-btn {
+        background: #1F2937;
+        color: #F3F4F6;
+        border: 1px solid #374151;
+        padding: 8px 14px;
+        border-radius: 6px;
+        font-weight: 700;
+        font-size: 13px;
+        cursor: pointer;
+      }
+
+      .close-btn:hover {
+        background: #374151;
+        color: #FFFFFF;
+      }
+
+      .col-controls {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+
+      .col-controls input,
+      .col-controls select {
+        background: #1B222C;
+        border: 1px solid #374151;
+        color: #F3F4F6;
+        padding: 6px 8px;
+        border-radius: 5px;
+        font-size: 12px;
+      }
+
+      .col-controls input {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      .col-controls select {
+        flex: 0 0 auto;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
     <div class="top">
-    <div>
-      <h2>Rapid Dispatch — Open Work Orders Decomposition Tree</h2>
-      <div class="sub">Drill down: Open Work Orders &rarr; Priority &rarr; Asset / Location &rarr; Work Order Details</div>
-    </div>
-    <div class="btn-group">
-      <button type="button" onclick="fetchOpenWorkOrders()">&#8635; Refresh MaintainX Data</button>
-      <button type="button" class="close-btn" onclick="window.parent.postMessage({ type: 'CLOSE_TRAINING_MATRIX' }, '*')">&#10005; Close</button>
-    </div>
-  </div>
-
-
-  <div id="statusMsg" class="status-bar">Connecting to MaintainX via Power Automate...</div>
-
-  <div class="tree-board">
-    <div class="col">
-      <div class="col-title">1. Root Metric</div>
-      <div id="colRoot"></div>
-    </div>
-    <div class="col">
-      <div class="col-title">2. By Priority</div>
-      <div id="colPriority"></div>
-    </div>
-        <div class="col">
-      <div class="col-title">3. By Asset / Location</div>
-      <div class="col-controls">
-        <input type="text" id="assetSearch" onkeyup="renderTree()" placeholder="Filter asset or loc..." />
-        <select id="assetSort" onchange="renderTree()">
-          <option value="count_desc">Most WOs</option>
-          <option value="count_asc">Fewest WOs</option>
-          <option value="name_asc">Name A–Z</option>
-          <option value="name_desc">Name Z–A</option>
-        </select>
+      <div>
+        <h2>Rapid Dispatch — Open Work Orders Decomposition Tree</h2>
+        <div class="sub">Drill down: Open Work Orders &rarr; Priority &rarr; Asset / Location &rarr; Work Order Details</div>
       </div>
-      <div id="colAsset"></div>
-    </div>
-
-    <div class="col">
-      <div class="col-title">4. Open Work Orders</div>
-      <div class="col-controls">
-        <input type="text" id="woSearch" onkeyup="renderTree()" placeholder="Filter WO# or title..." />
-        <select id="woSort" onchange="renderTree()">
-          <option value="id_desc">Newest First</option>
-          <option value="id_asc">Oldest First</option>
-          <option value="due_asc">Due Soonest</option>
-          <option value="status_asc">Status</option>
-          <option value="title_asc">Title A–Z</option>
-        </select>
+      <div class="btn-group">
+        <button type="button" onclick="fetchOpenWorkOrders()">&#8635; Refresh MaintainX Data</button>
+        <button type="button" class="close-btn" onclick="window.parent.postMessage({ type: 'CLOSE_TRAINING_MATRIX' }, '*')">&#10005; Close</button>
       </div>
-      <div id="colList"></div>
     </div>
-
-  </div>
-
+    <div id="statusMsg" class="status-bar">Connecting to MaintainX via Power Automate...</div>
+    <div class="tree-board">
+      <div class="col">
+        <div class="col-title">1. Root Metric</div>
+        <div id="colRoot"></div>
+      </div>
+      <div class="col">
+        <div class="col-title">2. By Priority</div>
+        <div id="colPriority"></div>
+      </div>
+      <div class="col">
+        <div class="col-title">3. By Asset / Location</div>
+        <div class="col-controls">
+          <input type="text" id="assetSearch" onkeyup="renderTree()" placeholder="Filter asset or loc..." />
+          <select id="assetSort" onchange="renderTree()">
+            <option value="count_desc">Most WOs</option>
+            <option value="count_asc">Fewest WOs</option>
+            <option value="name_asc">Name A–Z</option>
+            <option value="name_desc">Name Z–A</option>
+          </select>
+        </div>
+        <div id="colAsset"></div>
+      </div>
+      <div class="col">
+        <div class="col-title">4. Open Work Orders</div>
+        <div class="col-controls">
+          <input type="text" id="woSearch" onkeyup="renderTree()" placeholder="Filter WO# or title..." />
+          <select id="woSort" onchange="renderTree()">
+            <option value="id_desc">Newest First</option>
+            <option value="id_asc">Oldest First</option>
+            <option value="due_asc">Due Soonest</option>
+            <option value="status_asc">Status</option>
+            <option value="title_asc">Title A–Z</option>
+          </select>
+        </div>
+        <div id="colList"></div>
+      </div>
+    </div>
     <script>
-    var allWOs = [];
-    var assetMap = {};
-    var assetLocationMap = {};
-    var locationMap = {};
-    var selPriority = null;
-    var selAsset = null;
-
-
-    window.addEventListener("DOMContentLoaded", fetchOpenWorkOrders);
-
-    async function fetchOpenWorkOrders() {
-      var statusMsg = document.getElementById("statusMsg");
-      statusMsg.textContent = "Fetching live open work orders & asset names...";
-      var bust = "?t=" + Date.now();
-
-      try {
-        var results = await Promise.all([
-          fetch("workorders.json" + bust),
-          fetch("assets.json" + bust).catch(function () { return null; }),
-          fetch("locations.json" + bust).catch(function () { return null; })
-        ]);
-
-        if (!results[0].ok) throw new Error("workorders.json HTTP " + results[0].status);
-        var woData = await results[0].json();
-        allWOs = woData.workOrders || woData.data || (Array.isArray(woData) ? woData : []);
-
-                assetMap = {};
-        assetLocationMap = {};
-        if (results[1] && results[1].ok) {
-          var astData = await results[1].json();
-          var astList = astData.assets || astData.data || (Array.isArray(astData) ? astData : []);
-          astList.forEach(function (a) {
-            if (a && a.id) {
-              assetMap[String(a.id)] = a.name || ("Asset #" + a.id);
-              if (a.locationId) {
-                assetLocationMap[String(a.id)] = String(a.locationId);
+      var allWOs = [];
+      var assetMap = {};
+      var assetLocationMap = {};
+      var locationMap = {};
+      var selPriority = null;
+      var selAsset = null;
+      window.addEventListener("DOMContentLoaded", fetchOpenWorkOrders);
+      async function fetchOpenWorkOrders() {
+        var statusMsg = document.getElementById("statusMsg");
+        statusMsg.textContent = "Fetching live open work orders & asset names...";
+        var bust = "?t=" + Date.now();
+        try {
+          var results = await Promise.all([
+            fetch("workorders.json" + bust),
+            fetch("assets.json" + bust).catch(function() {
+              return null;
+            }),
+            fetch("locations.json" + bust).catch(function() {
+              return null;
+            })
+          ]);
+          if (!results[0].ok) throw new Error("workorders.json HTTP " + results[0].status);
+          var woData = await results[0].json();
+          allWOs = woData.workOrders || woData.data || (Array.isArray(woData) ? woData : []);
+          assetMap = {};
+          assetLocationMap = {};
+          if (results[1] && results[1].ok) {
+            var astData = await results[1].json();
+            var astList = astData.assets || astData.data || (Array.isArray(astData) ? astData : []);
+            astList.forEach(function(a) {
+              if (a && a.id) {
+                assetMap[String(a.id)] = a.name || ("Asset #" + a.id);
+                if (a.locationId) {
+                  assetLocationMap[String(a.id)] = String(a.locationId);
+                }
               }
+            });
+          }
+          locationMap = {};
+          if (results[2] && results[2].ok) {
+            var locData = await results[2].json();
+            var locList = locData.locations || locData.data || (Array.isArray(locData) ? locData : []);
+            locList.forEach(function(l) {
+              if (l && l.id) locationMap[String(l.id)] = l.name || ("Location #" + l.id);
+            });
+          }
+          selPriority = null;
+          selAsset = null;
+          renderTree();
+          statusMsg.textContent = "Loaded " + allWOs.length + " open work orders • Last synced: " + new Date().toLocaleTimeString();
+        } catch (err) {
+          statusMsg.textContent = "Error loading MaintainX data: " + err.message;
+        }
+      }
+
+      function groupCounts(items, keyFn) {
+        var map = {};
+        items.forEach(function(w) {
+          var k = keyFn(w);
+          map[k] = (map[k] || 0) + 1;
+        });
+        return Object.entries(map).sort(function(a, b) {
+          return b[1] - a[1];
+        });
+      }
+
+      function getPriorityName(w) {
+        return (w.priority || "NONE").toUpperCase();
+      }
+
+      function getGroupLocation(w) {
+        if (w.location && w.location.name) return w.location.name;
+        if (w.locationId && locationMap[String(w.locationId)]) return locationMap[String(w.locationId)];
+        if (w.assetId && assetLocationMap[String(w.assetId)]) {
+          var parentLocId = assetLocationMap[String(w.assetId)];
+          if (locationMap[parentLocId]) return locationMap[parentLocId];
+        }
+        if (w.locationId) return "Location #" + w.locationId;
+        return "Unassigned Location";
+      }
+
+      function getMachineLabel(w) {
+        if (w.asset && w.asset.name) return w.asset.name;
+        if (w.assetId && assetMap[String(w.assetId)]) return assetMap[String(w.assetId)];
+        if (w.assetId) return "Asset #" + w.assetId;
+        return "";
+      }
+
+      function pClass(p) {
+        if (p === "HIGH") return "p-high";
+        if (p === "MEDIUM") return "p-med";
+        if (p === "LOW") return "p-low";
+        return "";
+      }
+
+      function esc(str) {
+        return String(str || "").replace(/&/g, "&amp;").replace(/ < /g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+
+        function renderTree() {
+          var colRoot = document.getElementById("colRoot");
+          var colPriority = document.getElementById("colPriority");
+          var colAsset = document.getElementById("colAsset");
+          var colList = document.getElementById("colList");
+          if (allWOs.length === 0) {
+            colRoot.innerHTML = "";
+            colPriority.innerHTML = "";
+            colAsset.innerHTML = "";
+            colList.innerHTML = "";
+            return;
+          }
+          colRoot.innerHTML = '\x3Cdiv class="node active" onclick="selectPriority(\'ALL\')">' + '\x3Cdiv class="node-head">\x3Cspan>All Open WOs\x3C/span>\x3Cspan>' + allWOs.length + '\x3C/span>\x3C/div>' + '\x3Cdiv class="bar-bg">\x3Cdiv class="bar-fill" style="width:100%">\x3C/div>\x3C/div>' + '\x3C/div>';
+          var prioGroups = groupCounts(allWOs, getPriorityName);
+          if (!selPriority) {
+            selPriority = "ALL";
+          }
+          var allPrioCard = '\x3Cdiv class="node ' + (selPriority === "ALL" ? 'active' : '') + '" onclick="selectPriority(\'ALL\')">' + '\x3Cdiv class="node-head">\x3Cspan>ALL PRIORITIES\x3C/span>\x3Cspan>' + allWOs.length + ' (100%)\x3C/span>\x3C/div>' + '\x3Cdiv class="bar-bg">\x3Cdiv class="bar-fill" style="width:100%">\x3C/div>\x3C/div>' + '\x3C/div>';
+          colPriority.innerHTML = allPrioCard + prioGroups.map(function(pair) {
+            var name = pair[0];
+            var count = pair[1];
+            var pct = Math.round((count / allWOs.length) * 100);
+            return '\x3Cdiv class="node ' + pClass(name) + ' ' + (selPriority === name ? 'active' : '') + '" onclick="selectPriority(\'' + esc(name) + '\')">' + '\x3Cdiv class="node-head">\x3Cspan>' + esc(name) + '\x3C/span>\x3Cspan>' + count + ' (' + pct + '%)\x3C/span>\x3C/div>' + '\x3Cdiv class="bar-bg">\x3Cdiv class="bar-fill" style="width:' + pct + '%">\x3C/div>\x3C/div>' + '\x3C/div>';
+          }).join("");
+          var filteredByPrio = (selPriority === "ALL") ? allWOs : allWOs.filter(function(w) {
+            return getPriorityName(w) === selPriority;
+          });
+          var assetGroups = groupCounts(filteredByPrio, getGroupLocation);
+          // Filter & Sort Column 3 (Assets / Locations)
+          var aQuery = (document.getElementById("assetSearch").value || "").toLowerCase();
+          var aSort = document.getElementById("assetSort").value;
+          if (aQuery) {
+            assetGroups = assetGroups.filter(function(g) {
+              return g[0].toLowerCase().indexOf(aQuery) !== -1;
+            });
+          }
+          assetGroups.sort(function(a, b) {
+            if (aSort === "count_asc") return a[1] - b[1];
+            if (aSort === "name_asc") return a[0].localeCompare(b[0]);
+            if (aSort === "name_desc") return b[0].localeCompare(a[0]);
+            return b[1] - a[1];
+          });
+          if (!selAsset) {
+            selAsset = "ALL";
+          } else if (selAsset !== "ALL" && !assetGroups.some(function(g) {
+              return g[0] === selAsset;
+            })) {
+            selAsset = assetGroups.length > 0 ? assetGroups[0][0] : "ALL";
+          }
+          var allAssetCard = !aQuery ? '\x3Cdiv class="node ' + (selAsset === "ALL" ? 'active' : '') + '" onclick="selectAsset(\'ALL\')">' + '\x3Cdiv class="node-head">\x3Cspan>ALL ASSETS / LOCATIONS\x3C/span>\x3Cspan>' + filteredByPrio.length + '\x3C/span>\x3C/div>' + '\x3Cdiv class="bar-bg">\x3Cdiv class="bar-fill" style="width:100%">\x3C/div>\x3C/div>' + '\x3C/div>' : "";
+          if (assetGroups.length === 0 && aQuery) {
+            colAsset.innerHTML = '\x3Cdiv class="wo-meta" style="padding:8px;">No matching assets or locations.\x3C/div>';
+            colList.innerHTML = "";
+            return;
+          }
+          colAsset.innerHTML = allAssetCard + assetGroups.map(function(pair) {
+            var name = pair[0];
+            var count = pair[1];
+            var pct = Math.round((count / Math.max(filteredByPrio.length, 1)) * 100);
+            return '\x3Cdiv class="node ' + (selAsset === name ? 'active' : '') + '" onclick="selectAsset(\'' + esc(name) + '\')">' + '\x3Cdiv class="node-head">\x3Cspan>' + esc(name) + '\x3C/span>\x3Cspan>' + count + '\x3C/span>\x3C/div>' + '\x3Cdiv class="bar-bg">\x3Cdiv class="bar-fill" style="width:' + pct + '%">\x3C/div>\x3C/div>' + '\x3C/div>';
+          }).join("");
+          // Filter & Sort Column 4 (Work Orders)
+          var finalWOs = (selAsset === "ALL") ? filteredByPrio.slice() : filteredByPrio.filter(function(w) {
+            return getGroupLocation(w) === selAsset;
+          });
+          var wQuery = (document.getElementById("woSearch").value || "").toLowerCase();
+          var wSort = document.getElementById("woSort").value;
+          if (wQuery) {
+            finalWOs = finalWOs.filter(function(w) {
+              var text = (String(w.id) + " " + (w.title || "") + " " + (w.status || "") + " " + getGroupLocation(w) + " " + getMachineLabel(w)).toLowerCase();
+              return text.indexOf(wQuery) !== -1;
+            });
+          }
+          finalWOs.sort(function(a, b) {
+            if (wSort === "id_asc") return Number(a.id) - Number(b.id);
+            if (wSort === "due_asc") {
+              var da = a.dueDate ? new Date(a.dueDate).getTime() : Infinity;
+              var db = b.dueDate ? new Date(b.dueDate).getTime() : Infinity;
+              return da - db;
             }
+            if (wSort === "status_asc") return (a.status || "").localeCompare(b.status || "");
+            if (wSort === "title_asc") return (a.title || "").localeCompare(b.title || "");
+            return Number(b.id) - Number(a.id);
           });
-        }
-
-
-        locationMap = {};
-        if (results[2] && results[2].ok) {
-          var locData = await results[2].json();
-          var locList = locData.locations || locData.data || (Array.isArray(locData) ? locData : []);
-          locList.forEach(function (l) {
-            if (l && l.id) locationMap[String(l.id)] = l.name || ("Location #" + l.id);
-          });
-        }
-
-        selPriority = null;
-        selAsset = null;
-        renderTree();
-        statusMsg.textContent = "Loaded " + allWOs.length + " open work orders • Last synced: " + new Date().toLocaleTimeString();
-      } catch (err) {
-        statusMsg.textContent = "Error loading MaintainX data: " + err.message;
-      }
-    }
-
-    function groupCounts(items, keyFn) {
-      var map = {};
-      items.forEach(function (w) {
-        var k = keyFn(w);
-        map[k] = (map[k] || 0) + 1;
-      });
-      return Object.entries(map).sort(function (a, b) { return b[1] - a[1]; });
-    }
-
-    function getPriorityName(w) {
-      return (w.priority || "NONE").toUpperCase();
-    }
-
-        function getGroupLocation(w) {
-      if (w.location && w.location.name) return w.location.name;
-      if (w.locationId && locationMap[String(w.locationId)]) return locationMap[String(w.locationId)];
-      if (w.assetId && assetLocationMap[String(w.assetId)]) {
-        var parentLocId = assetLocationMap[String(w.assetId)];
-        if (locationMap[parentLocId]) return locationMap[parentLocId];
-      }
-      if (w.locationId) return "Location #" + w.locationId;
-      return "Unassigned Location";
-    }
-
-    function getMachineLabel(w) {
-      if (w.asset && w.asset.name) return w.asset.name;
-      if (w.assetId && assetMap[String(w.assetId)]) return assetMap[String(w.assetId)];
-      if (w.assetId) return "Asset #" + w.assetId;
-      return "";
-    }
-
-
-    function pClass(p) {
-      if (p === "HIGH") return "p-high";
-      if (p === "MEDIUM") return "p-med";
-      if (p === "LOW") return "p-low";
-      return "";
-    }
-
-    function esc(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-       function renderTree() {
-      var colRoot = document.getElementById("colRoot");
-      var colPriority = document.getElementById("colPriority");
-      var colAsset = document.getElementById("colAsset");
-      var colList = document.getElementById("colList");
-
-      if (allWOs.length === 0) {
-        colRoot.innerHTML = "";
-        colPriority.innerHTML = "";
-        colAsset.innerHTML = "";
-        colList.innerHTML = "";
-        return;
-      }
-
-      colRoot.innerHTML =
-        '\x3Cdiv class="node active" onclick="selectPriority(\'ALL\')">' +
-          '\x3Cdiv class="node-head">\x3Cspan>All Open WOs\x3C/span>\x3Cspan>' + allWOs.length + '\x3C/span>\x3C/div>' +
-          '\x3Cdiv class="bar-bg">\x3Cdiv class="bar-fill" style="width:100%">\x3C/div>\x3C/div>' +
-        '\x3C/div>';
-
-      var prioGroups = groupCounts(allWOs, getPriorityName);
-      if (!selPriority) {
-        selPriority = "ALL";
-      }
-
-      var allPrioCard =
-        '\x3Cdiv class="node ' + (selPriority === "ALL" ? 'active' : '') + '" onclick="selectPriority(\'ALL\')">' +
-          '\x3Cdiv class="node-head">\x3Cspan>ALL PRIORITIES\x3C/span>\x3Cspan>' + allWOs.length + ' (100%)\x3C/span>\x3C/div>' +
-          '\x3Cdiv class="bar-bg">\x3Cdiv class="bar-fill" style="width:100%">\x3C/div>\x3C/div>' +
-        '\x3C/div>';
-
-      colPriority.innerHTML = allPrioCard + prioGroups.map(function (pair) {
-        var name = pair[0];
-        var count = pair[1];
-        var pct = Math.round((count / allWOs.length) * 100);
-        return '\x3Cdiv class="node ' + pClass(name) + ' ' + (selPriority === name ? 'active' : '') + '" onclick="selectPriority(\'' + esc(name) + '\')">' +
-          '\x3Cdiv class="node-head">\x3Cspan>' + esc(name) + '\x3C/span>\x3Cspan>' + count + ' (' + pct + '%)\x3C/span>\x3C/div>' +
-          '\x3Cdiv class="bar-bg">\x3Cdiv class="bar-fill" style="width:' + pct + '%">\x3C/div>\x3C/div>' +
-        '\x3C/div>';
-      }).join("");
-
-      var filteredByPrio = (selPriority === "ALL")
-        ? allWOs
-        : allWOs.filter(function (w) { return getPriorityName(w) === selPriority; });
-
-      var assetGroups = groupCounts(filteredByPrio, getGroupLocation);
-
-
-      // Filter & Sort Column 3 (Assets / Locations)
-      var aQuery = (document.getElementById("assetSearch").value || "").toLowerCase();
-      var aSort = document.getElementById("assetSort").value;
-
-      if (aQuery) {
-        assetGroups = assetGroups.filter(function (g) {
-          return g[0].toLowerCase().indexOf(aQuery) !== -1;
-        });
-      }
-
-      assetGroups.sort(function (a, b) {
-        if (aSort === "count_asc") return a[1] - b[1];
-        if (aSort === "name_asc") return a[0].localeCompare(b[0]);
-        if (aSort === "name_desc") return b[0].localeCompare(a[0]);
-        return b[1] - a[1];
-      });
-
-      if (!selAsset) {
-        selAsset = "ALL";
-      } else if (selAsset !== "ALL" && !assetGroups.some(function (g) { return g[0] === selAsset; })) {
-        selAsset = assetGroups.length > 0 ? assetGroups[0][0] : "ALL";
-      }
-
-      var allAssetCard = !aQuery
-        ? '\x3Cdiv class="node ' + (selAsset === "ALL" ? 'active' : '') + '" onclick="selectAsset(\'ALL\')">' +
-            '\x3Cdiv class="node-head">\x3Cspan>ALL ASSETS / LOCATIONS\x3C/span>\x3Cspan>' + filteredByPrio.length + '\x3C/span>\x3C/div>' +
-            '\x3Cdiv class="bar-bg">\x3Cdiv class="bar-fill" style="width:100%">\x3C/div>\x3C/div>' +
-          '\x3C/div>'
-        : "";
-
-      if (assetGroups.length === 0 && aQuery) {
-        colAsset.innerHTML = '\x3Cdiv class="wo-meta" style="padding:8px;">No matching assets or locations.\x3C/div>';
-        colList.innerHTML = "";
-        return;
-      }
-
-      colAsset.innerHTML = allAssetCard + assetGroups.map(function (pair) {
-        var name = pair[0];
-        var count = pair[1];
-        var pct = Math.round((count / Math.max(filteredByPrio.length, 1)) * 100);
-        return '\x3Cdiv class="node ' + (selAsset === name ? 'active' : '') + '" onclick="selectAsset(\'' + esc(name) + '\')">' +
-          '\x3Cdiv class="node-head">\x3Cspan>' + esc(name) + '\x3C/span>\x3Cspan>' + count + '\x3C/span>\x3C/div>' +
-          '\x3Cdiv class="bar-bg">\x3Cdiv class="bar-fill" style="width:' + pct + '%">\x3C/div>\x3C/div>' +
-        '\x3C/div>';
-      }).join("");
-
-      // Filter & Sort Column 4 (Work Orders)
-      var finalWOs = (selAsset === "ALL")
-  ? filteredByPrio.slice()
-  : filteredByPrio.filter(function (w) { return getGroupLocation(w) === selAsset; });
-
-
-      var wQuery = (document.getElementById("woSearch").value || "").toLowerCase();
-      var wSort = document.getElementById("woSort").value;
-
-      if (wQuery) {
-        finalWOs = finalWOs.filter(function (w) {
-          var text = (String(w.id) + " " + (w.title || "") + " " + (w.status || "") + " " + getGroupLocation(w) + " " + getMachineLabel(w)).toLowerCase();
-
-          return text.indexOf(wQuery) !== -1;
-        });
-      }
-
-      finalWOs.sort(function (a, b) {
-        if (wSort === "id_asc") return Number(a.id) - Number(b.id);
-        if (wSort === "due_asc") {
-          var da = a.dueDate ? new Date(a.dueDate).getTime() : Infinity;
-          var db = b.dueDate ? new Date(b.dueDate).getTime() : Infinity;
-          return da - db;
-        }
-        if (wSort === "status_asc") return (a.status || "").localeCompare(b.status || "");
-        if (wSort === "title_asc") return (a.title || "").localeCompare(b.title || "");
-        return Number(b.id) - Number(a.id);
-      });
-
-      if (finalWOs.length === 0) {
-        colList.innerHTML = '\x3Cdiv class="wo-meta" style="padding:8px;">No matching work orders.\x3C/div>';
-        return;
-      }
-
-      colList.innerHTML = finalWOs.map(function (w) {
-  var woUrl = "https://getmaintainx.com" + encodeURIComponent(w.id);
-  var due = w.dueDate ? " • Due " + new Date(w.dueDate).toLocaleDateString() : "";
-  var machine = getMachineLabel(w);
-  var assetLabel = machine ? " • Asset: " + esc(machine) : "";
-  var locLabel = (selAsset === "ALL") ? " • Loc: " + esc(getGroupLocation(w)) : "";
-  return '\x3Cdiv class="wo-card">' +
-    '\x3Ca class="wo-title" href="' + woUrl + '" target="_blank" rel="noopener">#' + esc(w.id) + ' — ' + esc(w.title || "Untitled Work Order") + ' &#8599;\x3C/a>' +
-    '\x3Cdiv class="wo-meta">Status: ' + esc(w.status) + ' • Priority: ' + esc(getPriorityName(w)) + assetLabel + locLabel + esc(due) + '\x3C/div>' +
-  '\x3C/div>';
-}).join("");
-
+          if (finalWOs.length === 0) {
+            colList.innerHTML = '\x3Cdiv class="wo-meta" style="padding:8px;">No matching work orders.\x3C/div>';
+            return;
+          }
+          colList.innerHTML = finalWOs.map(function(w) {
+            var woUrl = "https://getmaintainx.com" + encodeURIComponent(w.id);
+            var due = w.dueDate ? " • Due " + new Date(w.dueDate).toLocaleDateString() : "";
+            var machine = getMachineLabel(w);
+            var assetLabel = machine ? " • Asset: " + esc(machine) : "";
+            var locLabel = (selAsset === "ALL") ? " • Loc: " + esc(getGroupLocation(w)) : "";
+            return '\x3Cdiv class="wo-card">' + '\x3Ca class="wo-title" href="' + woUrl + '" target="_blank" rel="noopener">#' + esc(w.id) + ' — ' + esc(w.title || "Untitled Work Order") + ' &#8599;\x3C/a>' + '\x3Cdiv class="wo-meta">Status: ' + esc(w.status) + ' • Priority: ' + esc(getPriorityName(w)) + assetLabel + locLabel + esc(due) + '\x3C/div>' + '\x3C/div>';
+          }).join("");
 
           function selectPriority(p) {
-      selPriority = p;
-      selAsset = null;
-      renderTree();
-    }
+            selPriority = p;
+            selAsset = null;
+            renderTree();
+          }
 
-    function selectAsset(a) {
-      selAsset = a;
-      renderTree();
-    }
-  </script>
-
-
-</body>
+          function selectAsset(a) {
+            selAsset = a;
+            renderTree();
+          }
+    </script>
+  </body>undefined
 </html>
-
