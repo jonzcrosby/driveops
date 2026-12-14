@@ -198,14 +198,35 @@
       <div class="col-title">2. By Priority</div>
       <div id="colPriority"></div>
     </div>
-    <div class="col">
+        <div class="col">
       <div class="col-title">3. By Asset / Location</div>
+      <div class="col-controls">
+        <input type="text" id="assetSearch" onkeyup="renderTree()" placeholder="Filter asset or loc..." />
+        <select id="assetSort" onchange="renderTree()">
+          <option value="count_desc">Most WOs</option>
+          <option value="count_asc">Fewest WOs</option>
+          <option value="name_asc">Name A–Z</option>
+          <option value="name_desc">Name Z–A</option>
+        </select>
+      </div>
       <div id="colAsset"></div>
     </div>
+
     <div class="col">
       <div class="col-title">4. Open Work Orders</div>
+      <div class="col-controls">
+        <input type="text" id="woSearch" onkeyup="renderTree()" placeholder="Filter WO# or title..." />
+        <select id="woSort" onchange="renderTree()">
+          <option value="id_desc">Newest First</option>
+          <option value="id_asc">Oldest First</option>
+          <option value="due_asc">Due Soonest</option>
+          <option value="status_asc">Status</option>
+          <option value="title_asc">Title A–Z</option>
+        </select>
+      </div>
       <div id="colList"></div>
     </div>
+
   </div>
 
     <script>
