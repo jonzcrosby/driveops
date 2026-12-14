@@ -15,42 +15,65 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Fetch MaintainX Work Orders, Assets & Locations
+      - name: Fetch All MaintainX Open Work Orders (Paginated)
         env:
           MAINTAINX_TOKEN: ${{ secrets.MAINTAINX_TOKEN }}
         run: |
-          if [ -z "$MAINTAINX_TOKEN" ]; then
-            echo "ERROR: MAINTAINX_TOKEN secret is empty or missing!"
-            exit 1
-          fi
+          python3 - << 'EOF'
+          import os, json, urllib.request, urllib.parse, sys
 
-          HTTP_WO=$(curl -s -L --location-trusted -w "%{http_code}" \
-               -H "Authorization: Bearer $MAINTAINX_TOKEN" \
-               -H "Accept: application/json" \
-               "https://api.getmaintainx.com/v1/workorders?statuses=IN_PROGRESS&statuses=ON_HOLD&statuses=OPEN&limit=200" \
-               -o workorders.json)
-          echo "Work Orders HTTP: $HTTP_WO"
-          [ "$HTTP_WO" = "200" ] || { cat workorders.json; exit 1; }
+          token = os.environ.get("MAINTAINX_TOKEN", "").strip()
+          if not token:
+              print("ERROR: MAINTAINX_TOKEN secret is missing!")
+              sys.exit(1)
 
-          HTTP_AST=$(curl -s -L --location-trusted -w "%{http_code}" \
-               -H "Authorization: Bearer $MAINTAINX_TOKEN" \
-               -H "Accept: application/json" \
-               "https://api.getmaintainx.com/v1/assets" \
-               -o assets.json)
-          echo "Assets HTTP: $HTTP_AST"
-          [ "$HTTP_AST" = "200" ] || echo '{"assets":[]}' > assets.json
+          headers = {
+              "Authorization": f"Bearer {token}",
+              "Accept": "application/json"
+          }
 
-          HTTP_LOC=$(curl -s -L --location-trusted -w "%{http_code}" \
-               -H "Authorization: Bearer $MAINTAINX_TOKEN" \
-               -H "Accept: application/json" \
-               "https://api.getmaintainx.com/v1/locations" \
-               -o locations.json)
-          echo "Locations HTTP: $HTTP_LOC"
-          [ "$HTTP_LOC" = "200" ] || echo '{"locations":[]}' > locations.json
+          def fetch_all(endpoint, list_key, extra_params):
+              items = []
+              cursor = None
+              while True:
+                  params = list(extra_params)
+                  if cursor:
+                      params.append(("cursor", cursor))
+                  url = f"https://getmaintainx.com{endpoint}?" + urllib.parse.urlencode(params)
+                  req = urllib.request.Request(url, headers=headers)
+                  with urllib.request.urlopen(req) as resp:
+                      data = json.loads(resp.read().decode("utf-8"))
+                  batch = data.get(list_key) or data.get("data") or []
+                  items.extend(batch)
+                  cursor = data.get("nextCursor")
+                  if not cursor:
+                      break
+              return items
+
+          wos = fetch_all("workorders", "workOrders", [
+              ("statuses", "OPEN"),
+              ("statuses", "IN_PROGRESS"),
+              ("statuses", "ON_HOLD"),
+              ("expand", "asset"),
+              ("expand", "location"),
+              ("limit", "200")
+          ])
+          assets = fetch_all("assets", "assets", [("limit", "200")])
+          locations = fetch_all("locations", "locations", [("limit", "200")])
+
+          print(f"Fetched {len(wos)} open work orders, {len(assets)} assets, {len(locations)} locations.")
+
+          with open("workorders.json", "w", encoding="utf-8") as f:
+              json.dump({"workOrders": wos}, f)
+          with open("assets.json", "w", encoding="utf-8") as f:
+              json.dump({"assets": assets}, f)
+          with open("locations.json", "w", encoding="utf-8") as f:
+              json.dump({"locations": locations}, f)
+          EOF
 
       - name: Commit updated MaintainX JSON files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
           git add workorders.json assets.json locations.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Sync MaintainX work orders, assets, and locations" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Sync all paginated MaintainX records" && git push)
