@@ -444,7 +444,7 @@
       }
 
       colList.innerHTML = finalWOs.map(function (w) {
-        var woUrl = "https://getmaintainx.com" + encodeURIComponent(w.id);
+        var woUrl = "https://app.getmaintainx.com/workorders/" + encodeURIComponent(w.id);
         var due = w.dueDate ? " • Due " + new Date(w.dueDate).toLocaleDateString() : "";
         var assetLabel = (selAsset === "ALL") ? " • " + esc(getAssetName(w)) : "";
         return '\x3Cdiv class="wo-card">' +
