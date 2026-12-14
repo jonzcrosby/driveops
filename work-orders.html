@@ -318,7 +318,6 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
-
     function renderTree() {
       var colRoot = document.getElementById("colRoot");
       var colPriority = document.getElementById("colPriority");
@@ -354,6 +353,86 @@
         '\x3C/div>';
       }).join("");
 
+      var filteredByPrio = allWOs.filter(function (w) { return getPriorityName(w) === selPriority; });
+      var assetGroups = groupCounts(filteredByPrio, getAssetName);
+
+      // Filter & Sort Column 3 (Assets / Locations)
+      var aQuery = (document.getElementById("assetSearch").value || "").toLowerCase();
+      var aSort = document.getElementById("assetSort").value;
+
+      if (aQuery) {
+        assetGroups = assetGroups.filter(function (g) {
+          return g[0].toLowerCase().indexOf(aQuery) !== -1;
+        });
+      }
+
+      assetGroups.sort(function (a, b) {
+        if (aSort === "count_asc") return a[1] - b[1];
+        if (aSort === "name_asc") return a[0].localeCompare(b[0]);
+        if (aSort === "name_desc") return b[0].localeCompare(a[0]);
+        return b[1] - a[1]; // count_desc default
+      });
+
+      if ((!selAsset || !assetGroups.some(function (g) { return g[0] === selAsset; })) && assetGroups.length > 0) {
+        selAsset = assetGroups[0][0];
+      }
+
+      if (assetGroups.length === 0) {
+        colAsset.innerHTML = '\x3Cdiv class="wo-meta" style="padding:8px;">No matching assets or locations.\x3C/div>';
+        colList.innerHTML = "";
+        return;
+      }
+
+      colAsset.innerHTML = assetGroups.map(function (pair) {
+        var name = pair[0];
+        var count = pair[1];
+        var pct = Math.round((count / Math.max(filteredByPrio.length, 1)) * 100);
+        return '\x3Cdiv class="node ' + (selAsset === name ? 'active' : '') + '" onclick="selectAsset(\'' + esc(name) + '\')">' +
+          '\x3Cdiv class="node-head">\x3Cspan>' + esc(name) + '\x3C/span>\x3Cspan>' + count + '\x3C/span>\x3C/div>' +
+          '\x3Cdiv class="bar-bg">\x3Cdiv class="bar-fill" style="width:' + pct + '%">\x3C/div>\x3C/div>' +
+        '\x3C/div>';
+      }).join("");
+
+      // Filter & Sort Column 4 (Work Orders)
+      var finalWOs = filteredByPrio.filter(function (w) { return getAssetName(w) === selAsset; });
+      var wQuery = (document.getElementById("woSearch").value || "").toLowerCase();
+      var wSort = document.getElementById("woSort").value;
+
+      if (wQuery) {
+        finalWOs = finalWOs.filter(function (w) {
+          var text = (String(w.id) + " " + (w.title || "") + " " + (w.status || "")).toLowerCase();
+          return text.indexOf(wQuery) !== -1;
+        });
+      }
+
+      finalWOs.sort(function (a, b) {
+        if (wSort === "id_asc") return Number(a.id) - Number(b.id);
+        if (wSort === "due_asc") {
+          var da = a.dueDate ? new Date(a.dueDate).getTime() : Infinity;
+          var db = b.dueDate ? new Date(b.dueDate).getTime() : Infinity;
+          return da - db;
+        }
+        if (wSort === "status_asc") return (a.status || "").localeCompare(b.status || "");
+        if (wSort === "title_asc") return (a.title || "").localeCompare(b.title || "");
+        return Number(b.id) - Number(a.id); // id_desc default
+      });
+
+      if (finalWOs.length === 0) {
+        colList.innerHTML = '\x3Cdiv class="wo-meta" style="padding:8px;">No matching work orders.\x3C/div>';
+        return;
+      }
+
+      colList.innerHTML = finalWOs.map(function (w) {
+        var woUrl = "https://getmaintainx.com" + encodeURIComponent(w.id);
+        var due = w.dueDate ? " • Due " + new Date(w.dueDate).toLocaleDateString() : "";
+        return '\x3Cdiv class="wo-card">' +
+          '\x3Ca class="wo-title" href="' + woUrl + '" target="_blank" rel="noopener">#' + esc(w.id) + ' — ' + esc(w.title || "Untitled Work Order") + ' &#8599;\x3C/a>' +
+          '\x3Cdiv class="wo-meta">Status: ' + esc(w.status) + ' • Priority: ' + esc(getPriorityName(w)) + esc(due) + '\x3C/div>' +
+        '\x3C/div>';
+      }).join("");
+    }
+
+    
       var filteredByPrio = allWOs.filter(function (w) { return getPriorityName(w) === selPriority; });
       var assetGroups = groupCounts(filteredByPrio, getAssetName);
       if ((!selAsset || !assetGroups.some(function (g) { return g[0] === selAsset; })) && assetGroups.length > 0) {
