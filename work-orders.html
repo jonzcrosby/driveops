@@ -476,7 +476,7 @@
             var locLabel = (selAsset === "ALL") ? " • Loc: " + esc(getGroupLocation(w)) : "";
             return '\x3Cdiv class="wo-card">' + '\x3Ca class="wo-title" href="' + woUrl + '" target="_blank" rel="noopener">#' + esc(w.id) + ' — ' + esc(w.title || "Untitled Work Order") + ' &#8599;\x3C/a>' + '\x3Cdiv class="wo-meta">Status: ' + esc(w.status) + ' • Priority: ' + esc(getPriorityName(w)) + assetLabel + locLabel + esc(due) + '\x3C/div>' + '\x3C/div>';
           }).join("");
-
+        }
           function selectPriority(p) {
             selPriority = p;
             selAsset = null;
