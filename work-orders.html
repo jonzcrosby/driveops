@@ -318,7 +318,8 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
-    function renderTree() {
+   
+          function renderTree() {
       var colRoot = document.getElementById("colRoot");
       var colPriority = document.getElementById("colPriority");
       var colAsset = document.getElementById("colAsset");
@@ -432,35 +433,7 @@
       }).join("");
     }
 
-    
-      var filteredByPrio = allWOs.filter(function (w) { return getPriorityName(w) === selPriority; });
-      var assetGroups = groupCounts(filteredByPrio, getAssetName);
-      if ((!selAsset || !assetGroups.some(function (g) { return g[0] === selAsset; })) && assetGroups.length > 0) {
-        selAsset = assetGroups[0][0];
-      }
-
-      colAsset.innerHTML = assetGroups.map(function (pair) {
-        var name = pair[0];
-        var count = pair[1];
-        var pct = Math.round((count / Math.max(filteredByPrio.length, 1)) * 100);
-        return '\x3Cdiv class="node ' + (selAsset === name ? 'active' : '') + '" onclick="selectAsset(\'' + esc(name) + '\')">' +
-          '\x3Cdiv class="node-head">\x3Cspan>' + esc(name) + '\x3C/span>\x3Cspan>' + count + '\x3C/span>\x3C/div>' +
-          '\x3Cdiv class="bar-bg">\x3Cdiv class="bar-fill" style="width:' + pct + '%">\x3C/div>\x3C/div>' +
-        '\x3C/div>';
-      }).join("");
-
-      var finalWOs = filteredByPrio.filter(function (w) { return getAssetName(w) === selAsset; });
-      colList.innerHTML = finalWOs.map(function (w) {
-        var woUrl = "https://getmaintainx.com" + encodeURIComponent(w.id);
-        var due = w.dueDate ? " • Due " + new Date(w.dueDate).toLocaleDateString() : "";
-        return '\x3Cdiv class="wo-card">' +
-          '\x3Ca class="wo-title" href="' + woUrl + '" target="_blank" rel="noopener">#' + esc(w.id) + ' — ' + esc(w.title || "Untitled Work Order") + ' &#8599;\x3C/a>' +
-          '\x3Cdiv class="wo-meta">Status: ' + esc(w.status) + ' • Priority: ' + esc(getPriorityName(w)) + esc(due) + '\x3C/div>' +
-        '\x3C/div>';
-      }).join("");
-    }
-
-    function selectPriority(p) {
+      function selectPriority(p) {
       selPriority = p;
       selAsset = null;
       renderTree();
