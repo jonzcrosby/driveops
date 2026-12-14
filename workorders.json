@@ -454,6 +454,7 @@
       "description": "Recurring work order for Harshaw Faults and Issues across all shifts.",
       "dueDate": "2026-12-20T17:00:00.000Z",
       "externalId": null,
+      "lastMessageSentAt": "2026-12-14T22:09:14.967Z",
       "locationId": 2720036,
       "maintenancePlanId": null,
       "organizationId": 307550,
@@ -469,10 +470,10 @@
         ]
       },
       "startDate": "2026-12-14T10:00:00.000Z",
-      "status": "OPEN",
+      "status": "IN_PROGRESS",
       "title": "Harshaw All Shifts Faults and Issues",
       "type": "PREVENTIVE",
-      "updatedAt": "2026-12-14T03:14:34.010Z",
+      "updatedAt": "2026-12-14T22:08:45.656Z",
       "workOrderSummary": null,
       "asset": {
         "id": 9712110,
