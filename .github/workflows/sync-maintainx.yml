@@ -40,7 +40,7 @@ jobs:
                   params = list(extra_params)
                   if cursor:
                       params.append(("cursor", cursor))
-                  url = "https://api." + f"https://getmaintainx.com/{endpoint}?" + urllib.parse.urlencode(params)
+                  url = "https://api." + f"https://getmaintainx.com/v1/{endpoint}?" + urllib.parse.urlencode(params)
 
 
                   req = urllib.request.Request(url, headers=headers)
