@@ -469,7 +469,7 @@
             return;
           }
           colList.innerHTML = finalWOs.map(function(w) {
-            var woUrl = "https://getmaintainx.com" + encodeURIComponent(w.id);
+            var woUrl = "https://app.getmaintainx.com/workorders/" + encodeURIComponent(w.id);
             var due = w.dueDate ? " • Due " + new Date(w.dueDate).toLocaleDateString() : "";
             var machine = getMachineLabel(w);
             var assetLabel = machine ? " • Asset: " + esc(machine) : "";
