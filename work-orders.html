@@ -419,7 +419,6 @@
       }
 
       function renderTree() {
-        var colRoot = document.getElementById("colRoot");
         var colPriority = document.getElementById("colPriority");
         var colAsset = document.getElementById("colAsset");
         var colList = document.getElementById("colList");
@@ -430,14 +429,7 @@
           colList.innerHTML = "";
           return;
         }
-        colRoot.innerHTML =
-          '\x3Cdiv class="node active" onclick="selectPriority(\'ALL\')">' +
-          '\x3Cdiv class="node-head">\x3Cspan>All Open WOs\x3C/span>\x3Cspan>' +
-          allWOs.length +
-          "\x3C/span>\x3C/div>" +
-          '\x3Cdiv class="bar-bg">\x3Cdiv class="bar-fill" style="width:100%">\x3C/div>\x3C/div>' +
-          "\x3C/div>";
-        var prioGroups = groupCounts(allWOs, getPriorityName);
+                var prioGroups = groupCounts(allWOs, getPriorityName);
         if (!selPriority) {
           selPriority = "ALL";
         }
