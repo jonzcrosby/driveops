@@ -186,10 +186,10 @@
     </div>
   </div>
 
-  <script>
-    // PASTE YOUR POWER AUTOMATE HTTP GET URL BELOW:
-    var FLOW_URL = "workorders.json?t=" + Date.now();
+    <script>
     var allWOs = [];
+    var assetMap = {};
+    var locationMap = {};
     var selPriority = null;
     var selAsset = null;
 
@@ -197,18 +197,38 @@
 
     async function fetchOpenWorkOrders() {
       var statusMsg = document.getElementById("statusMsg");
-      if (FLOW_URL.indexOf("PASTE_YOUR") !== -1) {
-        statusMsg.textContent = "Paste your Power Automate HTTP GET URL into FLOW_URL in work-orders.html.";
-        return;
-      }
+      statusMsg.textContent = "Fetching live open work orders & asset names...";
+      var bust = "?t=" + Date.now();
 
-      statusMsg.textContent = "Fetching live open work orders from MaintainX...";
       try {
-        var res = await fetch(FLOW_URL);
-        if (!res.ok) throw new Error("HTTP " + res.status);
+        var results = await Promise.all([
+          fetch("workorders.json" + bust),
+          fetch("assets.json" + bust).catch(function () { return null; }),
+          fetch("locations.json" + bust).catch(function () { return null; })
+        ]);
 
-        var data = await res.json();
-        allWOs = data.workOrders || data.data || (Array.isArray(data) ? data : []);
+        if (!results[0].ok) throw new Error("workorders.json HTTP " + results[0].status);
+        var woData = await results[0].json();
+        allWOs = woData.workOrders || woData.data || (Array.isArray(woData) ? woData : []);
+
+        assetMap = {};
+        if (results[1] && results[1].ok) {
+          var astData = await results[1].json();
+          var astList = astData.assets || astData.data || (Array.isArray(astData) ? astData : []);
+          astList.forEach(function (a) {
+            if (a && a.id) assetMap[String(a.id)] = a.name || ("Asset #" + a.id);
+          });
+        }
+
+        locationMap = {};
+        if (results[2] && results[2].ok) {
+          var locData = await results[2].json();
+          var locList = locData.locations || locData.data || (Array.isArray(locData) ? locData : []);
+          locList.forEach(function (l) {
+            if (l && l.id) locationMap[String(l.id)] = l.name || ("Location #" + l.id);
+          });
+        }
+
         selPriority = null;
         selAsset = null;
         renderTree();
@@ -233,8 +253,11 @@
 
     function getAssetName(w) {
       if (w.asset && w.asset.name) return w.asset.name;
+      if (w.assetId && assetMap[String(w.assetId)]) return assetMap[String(w.assetId)];
       if (w.location && w.location.name) return "Loc: " + w.location.name;
+      if (w.locationId && locationMap[String(w.locationId)]) return "Loc: " + locationMap[String(w.locationId)];
       if (w.assetId) return "Asset #" + w.assetId;
+      if (w.locationId) return "Location #" + w.locationId;
       return "Unassigned Asset";
     }
 
@@ -326,6 +349,7 @@
       renderTree();
     }
   </script>
+
 
 </body>
 </html>
