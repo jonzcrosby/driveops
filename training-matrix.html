@@ -539,6 +539,8 @@
         </select>
 
         <button class="btn-dark" onclick="openAddSkillModal()">+ Add New Skill</button>
+		  <button type="button" id="ghSaveBtn" onclick="saveAllToGitHub()">&#9729; Save to GitHub</button>
+
         <button class="btn-gold" onclick="exportExcelReport()">&#8681; Export Excel Report (.xlsx)</button>
         <button class="btn-gold" onclick="openVisualDashboardReport()">Visual Dashboard / PDF</button>
 		  <button class="btn-dark" onclick="resetTree()">&#8634; Reset Tree</button>
@@ -775,7 +777,7 @@
       return rec ? Number(rec.level) : 0;
     }
 
-    function setScore(empId, skillId, level) {
+        function setScore(empId, skillId, level) {
       const idx = employeeSkills.findIndex(r => r.employee_id === empId && r.skill_id === skillId);
       const today = new Date().toISOString().slice(0, 10);
       if (level === 0) {
@@ -788,7 +790,69 @@
       }
       renderView();
       if (activeDrawerSkillId === skillId) renderDrawerList();
+
+      const btn = document.getElementById("ghSaveBtn");
+      if (btn) btn.textContent = "☁ Save to GitHub *";
     }
+
+    async function pushJsonToGitHub(repoPath, jsonData, token) {
+      const apiUrl = "https://" + "https://github.com" + repoPath;
+      const headers = {
+        "Authorization": "Bearer " + token,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      };
+
+      const getRes = await fetch(apiUrl, { headers: headers });
+      if (!getRes.ok) throw new Error("Failed reading " + repoPath + " (HTTP " + getRes.status + ")");
+      const fileInfo = await getRes.json();
+
+      const contentText = JSON.stringify(jsonData, null, 2);
+      const base64Content = btoa(unescape(encodeURIComponent(contentText)));
+
+      const putRes = await fetch(apiUrl, {
+        method: "PUT",
+        headers: headers,
+        body: JSON.stringify({
+          message: "Update " + repoPath + " from DRIVOPS web UI",
+          content: base64Content,
+          sha: fileInfo.sha
+        })
+      });
+      if (!putRes.ok) throw new Error("Failed saving " + repoPath + " (HTTP " + putRes.status + ")");
+    }
+
+    async function saveAllToGitHub() {
+      let token = localStorage.getItem("DRIVOPS_GH_TOKEN");
+      if (!token) {
+        token = prompt("Paste your GitHub Fine-Grained Token (Contents: Read & Write) for jonzcrosby/driveops:");
+        if (!token) return;
+        localStorage.setItem("DRIVOPS_GH_TOKEN", token.trim());
+      }
+
+      const btn = document.getElementById("ghSaveBtn");
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Saving...";
+      }
+
+      try {
+        if (typeof skills !== "undefined" && Array.isArray(skills)) {
+          await pushJsonToGitHub("data/skills.json", skills, token);
+        }
+        await pushJsonToGitHub("data/employee_skills.json", employeeSkills, token);
+        if (btn) btn.textContent = "✓ Saved to GitHub";
+      } catch (err) {
+        alert("Save error: " + err.message);
+        if (btn) btn.textContent = "☁ Save to GitHub";
+        if (err.message.indexOf("401") !== -1 || err.message.indexOf("403") !== -1) {
+          localStorage.removeItem("DRIVOPS_GH_TOKEN");
+        }
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
 
     function setViewMode(mode) {
       viewMode = mode;
