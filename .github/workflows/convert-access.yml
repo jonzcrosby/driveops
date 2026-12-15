@@ -3,7 +3,7 @@ name: Convert Access Training Matrix to JSON
 on:
   push:
     paths:
-      - 'training.accdb'
+      - 'data/training.accdb'
   workflow_dispatch:
 
 permissions:
@@ -19,14 +19,14 @@ jobs:
       - name: Install mdbtools
         run: sudo apt-get update && sudo apt-get install -y mdbtools
 
-      - name: Export Access tables to employees.json, skills.json, and employee_skills.json
+      - name: Export Access tables to data/*.json
         run: |
           python3 - << 'EOF'
           import subprocess, json, csv, io, os, sys
 
-          db_file = "training.accdb"
+          db_file = "data/training.accdb"
           if not os.path.exists(db_file):
-              print("ERROR: training.accdb not found in repository root.")
+              print("ERROR: data/training.accdb not found.")
               sys.exit(1)
 
           available_tables = [
@@ -35,11 +35,10 @@ jobs:
           ]
           print("Tables found in Access DB:", available_tables)
 
-          # Map Access table names (case-insensitive) to output JSON files
           table_map = {
-              "employees": "employees.json",
-              "skills": "skills.json",
-              "employee_skills": "employee_skills.json"
+              "employees": "data/employees.json",
+              "skills": "data/skills.json",
+              "employee_skills": "data/employee_skills.json"
           }
 
           int_fields = {"shift_code", "target_min_qualified", "level"}
@@ -80,5 +79,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
-          git add employees.json skills.json employee_skills.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Sync training JSON files from Access DB" && git push)
+          git add data/employees.json data/skills.json data/employee_skills.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Sync training JSON files in data/ from Access DB" && git push)
