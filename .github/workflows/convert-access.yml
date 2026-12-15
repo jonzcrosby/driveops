@@ -19,36 +19,66 @@ jobs:
       - name: Install mdbtools
         run: sudo apt-get update && sudo apt-get install -y mdbtools
 
-      - name: Export Access tables to training.json
+      - name: Export Access tables to employees.json, skills.json, and employee_skills.json
         run: |
           python3 - << 'EOF'
           import subprocess, json, csv, io, os, sys
 
           db_file = "training.accdb"
           if not os.path.exists(db_file):
-              print("training.accdb not found.")
+              print("ERROR: training.accdb not found in repository root.")
               sys.exit(1)
 
-          tables = subprocess.check_output(["mdb-tables", "-1", db_file]).decode("utf-8").splitlines()
-          output = {}
+          available_tables = [
+              t.strip() for t in subprocess.check_output(["mdb-tables", "-1", db_file]).decode("utf-8").splitlines()
+              if t.strip() and not t.strip().startswith("MSys")
+          ]
+          print("Tables found in Access DB:", available_tables)
 
-          for table in tables:
-              table = table.strip()
-              if not table or table.startswith("MSys"):
-                  continue
-              raw_csv = subprocess.check_output(["mdb-export", db_file, table]).decode("utf-8")
-              reader = csv.DictReader(io.StringIO(raw_csv))
-              output[table] = list(reader)
+          # Map Access table names (case-insensitive) to output JSON files
+          table_map = {
+              "employees": "employees.json",
+              "skills": "skills.json",
+              "employee_skills": "employee_skills.json"
+          }
 
-          with open("training.json", "w", encoding="utf-8") as f:
-              json.dump(output, f, indent=2)
+          int_fields = {"shift_code", "target_min_qualified", "level"}
+          bool_fields = {"active"}
 
-          print(f"Exported {len(output)} tables to training.json: {list(output.keys())}")
+          def clean_row(row):
+              cleaned = {}
+              for k, v in row.items():
+                  key = k.strip()
+                  val = v.strip() if isinstance(v, str) else v
+                  if key in int_fields:
+                      cleaned[key] = int(val) if val not in ("", None) else 0
+                  elif key in bool_fields:
+                      cleaned[key] = str(val).lower() in ("1", "true", "yes", "-1")
+                  else:
+                      cleaned[key] = val
+              return cleaned
+
+          exported_files = []
+          for tbl in available_tables:
+              norm = tbl.lower().replace(" ", "_")
+              if norm in table_map:
+                  out_name = table_map[norm]
+                  raw_csv = subprocess.check_output(["mdb-export", db_file, tbl]).decode("utf-8")
+                  reader = csv.DictReader(io.StringIO(raw_csv))
+                  rows = [clean_row(r) for r in reader]
+                  with open(out_name, "w", encoding="utf-8") as f:
+                      json.dump(rows, f, indent=2)
+                  exported_files.append(out_name)
+                  print(f"Wrote {len(rows)} records to {out_name}")
+
+          if not exported_files:
+              print("ERROR: None of Employees, Skills, or Employee_Skills tables were found.")
+              sys.exit(1)
           EOF
 
-      - name: Commit training.json
+      - name: Commit updated JSON files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
-          git add training.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update training.json from Access DB" && git push)
+          git add employees.json skills.json employee_skills.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Sync training JSON files from Access DB" && git push)
