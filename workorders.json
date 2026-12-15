@@ -543,58 +543,6 @@
       }
     },
     {
-      "id": 133775057,
-      "sequentialId": 72615,
-      "assetId": 8127743,
-      "createdAt": "2026-12-14T01:12:49.849Z",
-      "creatorId": 885296,
-      "customerId": null,
-      "description": "Follow and check off the procedures to complete Prab PM",
-      "dueDate": "2026-12-18T17:00:00.000Z",
-      "externalId": null,
-      "locationId": 2720039,
-      "maintenancePlanId": null,
-      "organizationId": 307550,
-      "partStatus": "NO_PARTS",
-      "previousId": 129222721,
-      "priority": "HIGH",
-      "recurrenceInfo": {
-        "type": "WEEKLY",
-        "interval": 1,
-        "days": [
-          "FRIDAY"
-        ]
-      },
-      "startDate": "2026-12-14T13:12:49.804Z",
-      "status": "OPEN",
-      "title": "Weekly Prab Pm",
-      "type": "PREVENTIVE",
-      "updatedAt": "2026-12-14T01:12:49.904Z",
-      "workOrderSummary": null,
-      "asset": {
-        "id": 8127743,
-        "name": "PRAB CHIP PROCESSING SYSTEM",
-        "description": "PRAB CHIP PROCESSING SYSTEM",
-        "locationId": 2720039,
-        "parentId": null,
-        "creatorId": 1337,
-        "createdAt": "2025-01-17T17:55:03.328Z",
-        "updatedAt": "2026-11-11T19:10:44.608Z",
-        "serialNumber": null,
-        "criticalityId": 1504295
-      },
-      "location": {
-        "id": 2720039,
-        "name": "E109 - Utility",
-        "address": null,
-        "description": "Utility",
-        "parentId": 2720029,
-        "externalId": null,
-        "createdAt": "2025-01-13T18:26:13.241Z",
-        "updatedAt": "2025-02-21T15:19:10.331Z"
-      }
-    },
-    {
       "id": 133759782,
       "sequentialId": 72613,
       "assetId": 10010467,
@@ -10410,49 +10358,6 @@
         "externalId": null,
         "createdAt": "2025-01-13T18:26:13.241Z",
         "updatedAt": "2025-02-21T15:19:10.792Z"
-      }
-    },
-    {
-      "id": 111717417,
-      "sequentialId": 70707,
-      "assetId": 8127257,
-      "createdAt": "2026-07-30T13:20:53.895Z",
-      "creatorId": 736103,
-      "customerId": null,
-      "description": "the load assist does not flip up on its own, and the bracket that holds the cylinder is loose.",
-      "externalId": null,
-      "locationId": 2720042,
-      "maintenancePlanId": null,
-      "organizationId": 307550,
-      "partStatus": "NO_PARTS",
-      "priority": "MEDIUM",
-      "requesterId": 1112044,
-      "status": "OPEN",
-      "title": "A24- load assist",
-      "type": "REACTIVE",
-      "updatedAt": "2026-10-30T02:30:14.715Z",
-      "workOrderSummary": null,
-      "asset": {
-        "id": 8127257,
-        "name": "A24 1-1/4\" RA-6 NOCAM  (NC-19)",
-        "description": "1-1/4\" RA-6 ACME SCREW NOCAM (NC019) SAFETY GUARDING ASSET # 0000560003",
-        "locationId": 2720042,
-        "parentId": null,
-        "creatorId": 1337,
-        "createdAt": "2025-01-17T17:55:03.328Z",
-        "updatedAt": "2026-07-07T12:08:39.018Z",
-        "serialNumber": "71607-A",
-        "criticalityId": 1504294
-      },
-      "location": {
-        "id": 2720042,
-        "name": "E123 - Automatics- NoCam",
-        "address": null,
-        "description": "Automatics- NoCam",
-        "parentId": 2720029,
-        "externalId": null,
-        "createdAt": "2025-01-13T18:26:13.241Z",
-        "updatedAt": "2025-02-21T15:19:10.675Z"
       }
     },
     {
