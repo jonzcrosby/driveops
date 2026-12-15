@@ -1,0 +1,54 @@
+name: Convert Access Training Matrix to JSON
+
+on:
+  push:
+    paths:
+      - 'training.accdb'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install mdbtools
+        run: sudo apt-get update && sudo apt-get install -y mdbtools
+
+      - name: Export Access tables to training.json
+        run: |
+          python3 - << 'EOF'
+          import subprocess, json, csv, io, os, sys
+
+          db_file = "training.accdb"
+          if not os.path.exists(db_file):
+              print("training.accdb not found.")
+              sys.exit(1)
+
+          tables = subprocess.check_output(["mdb-tables", "-1", db_file]).decode("utf-8").splitlines()
+          output = {}
+
+          for table in tables:
+              table = table.strip()
+              if not table or table.startswith("MSys"):
+                  continue
+              raw_csv = subprocess.check_output(["mdb-export", db_file, table]).decode("utf-8")
+              reader = csv.DictReader(io.StringIO(raw_csv))
+              output[table] = list(reader)
+
+          with open("training.json", "w", encoding="utf-8") as f:
+              json.dump(output, f, indent=2)
+
+          print(f"Exported {len(output)} tables to training.json: {list(output.keys())}")
+          EOF
+
+      - name: Commit training.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add training.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update training.json from Access DB" && git push)
