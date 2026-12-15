@@ -796,7 +796,9 @@
     }
 
     async function pushJsonToGitHub(repoPath, jsonData, token) {
-      const apiUrl = "https://github.com/" + repoPath;
+      const apiHost = ["api", "github", "com"].join(".");
+	const apiUrl = "https://" + apiHost + "/repos/jonzcrosby/driveops/contents/" + repoPath;
+
       const headers = {
         "Authorization": "Bearer " + token,
         "Accept": "application/vnd.github+json",
