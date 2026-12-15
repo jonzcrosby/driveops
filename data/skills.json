@@ -1243,7 +1243,7 @@
     "skill_id": "SKL-156",
     "asset": "Hydromat",
     "discipline": "Electrical / Controls",
-    "task": "9. Electrical Schematics - 3-Phase Power (Sheets 1–3)",
+    "task": "9. Electrical Schematics - 3-Phase Power (Sheets 1???3)",
     "target_min_qualified": 1,
     "active": true
   },
@@ -1275,7 +1275,7 @@
     "skill_id": "SKL-160",
     "asset": "Hydromat",
     "discipline": "Electrical / Controls",
-    "task": "9. Electrical Schematics - 120 VAC Outputs (Sheets 1–3)",
+    "task": "9. Electrical Schematics - 120 VAC Outputs (Sheets 1???3)",
     "target_min_qualified": 1,
     "active": true
   },
