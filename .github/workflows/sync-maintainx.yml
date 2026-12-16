@@ -66,6 +66,13 @@ jobs:
           ])
           assets = fetch_all("assets", "assets", [("limit", "200")])
           locations = fetch_all("locations", "locations", [("limit", "200")])
+parts = fetch_all("parts", "parts", [
+    ("expand", "location"),
+    ("expand", "assets"),
+    ("limit", "200")
+])
+
+print(f"Fetched {len(wos)} open work orders, {len(assets)} assets, {len(locations)} locations, {len(parts)} parts.")
 
           print(f"Fetched {len(wos)} open work orders, {len(assets)} assets, {len(locations)} locations.")
 
