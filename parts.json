@@ -7385,7 +7385,7 @@
       "description": "DAVENPORT CHUCK BARREL STARTING CLUTCH",
       "unitCost": 35450,
       "createdAt": "2025-02-20T20:52:56.363Z",
-      "updatedAt": "2026-10-20T13:42:14.171Z",
+      "updatedAt": "2026-12-16T14:38:24.625Z",
       "assetIds": [],
       "partTypes": [],
       "locationId": 2813828,
@@ -7393,7 +7393,7 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 4,
+          "availableQuantity": 3,
           "minimumQuantity": 1,
           "reservedQuantity": 0,
           "area": "3-116",
@@ -7407,8 +7407,8 @@
         }
       ],
       "barcode": "3L8QH5NHEXXM9",
-      "availableQuantity": 4,
-      "inStockQuantity": 4,
+      "availableQuantity": 3,
+      "inStockQuantity": 3,
       "minimumQuantity": 1,
       "orderedQuantity": 0,
       "reservedQuantity": 0,
@@ -11468,7 +11468,7 @@
       "description": "SK10298 AND/OR 5080-388 *[13-79-D] [NEWEST #, (11-5-25)\n\nDAV, BEARING SK10298 AND/OR 5080-388.",
       "unitCost": 5825,
       "createdAt": "2025-02-20T20:50:08.208Z",
-      "updatedAt": "2026-12-11T14:15:46.349Z",
+      "updatedAt": "2026-12-16T14:39:15.357Z",
       "assetIds": [
         8127244,
         8127246,
@@ -11488,7 +11488,7 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 5,
+          "availableQuantity": 4,
           "minimumQuantity": 10,
           "reservedQuantity": 0,
           "area": "7-136",
@@ -11502,8 +11502,8 @@
         }
       ],
       "barcode": "1RVZH7WB3AQGD",
-      "availableQuantity": 5,
-      "inStockQuantity": 5,
+      "availableQuantity": 4,
+      "inStockQuantity": 4,
       "minimumQuantity": 10,
       "orderedQuantity": 0,
       "reservedQuantity": 0,
@@ -200114,7 +200114,7 @@
       "description": "RAYMOND, TIRE POLY LOAD",
       "unitCost": 8567,
       "createdAt": "2025-02-20T20:51:44.101Z",
-      "updatedAt": "2025-07-10T16:26:37.594Z",
+      "updatedAt": "2026-12-16T14:41:09.733Z",
       "assetIds": [
         8127701,
         8128348
@@ -200125,7 +200125,7 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 3,
+          "availableQuantity": 2,
           "minimumQuantity": 1,
           "reservedQuantity": 0,
           "area": "WHEELRAC",
@@ -200139,8 +200139,8 @@
         }
       ],
       "barcode": "1QTF3EUGULFLM",
-      "availableQuantity": 3,
-      "inStockQuantity": 3,
+      "availableQuantity": 2,
+      "inStockQuantity": 2,
       "minimumQuantity": 1,
       "orderedQuantity": 0,
       "reservedQuantity": 0,
@@ -263475,7 +263475,7 @@
       "availableQuantity": 0,
       "inStockQuantity": 0,
       "minimumQuantity": 0,
-      "orderedQuantity": 0,
+      "orderedQuantity": 5,
       "reservedQuantity": 0,
       "area": "15-2-3",
       "maximumQuantity": null,
@@ -307664,7 +307664,7 @@
       "description": "ACME, PLATE STOCK FEED SLIDE -FIBER PART NUMBER ACM4419-3",
       "unitCost": 1169,
       "createdAt": "2025-02-20T20:52:49.638Z",
-      "updatedAt": "2026-12-11T14:07:43.663Z",
+      "updatedAt": "2026-12-16T14:39:46.390Z",
       "assetIds": [
         8127241,
         8127251,
@@ -307689,7 +307689,7 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 54,
+          "availableQuantity": 50,
           "minimumQuantity": 20,
           "reservedQuantity": 0,
           "area": "4-3",
@@ -307703,8 +307703,8 @@
         }
       ],
       "barcode": "1YVVLWTDUCWUK",
-      "availableQuantity": 54,
-      "inStockQuantity": 54,
+      "availableQuantity": 50,
+      "inStockQuantity": 50,
       "minimumQuantity": 20,
       "orderedQuantity": 0,
       "reservedQuantity": 0,
@@ -345433,7 +345433,7 @@
       "description": "DAV, SPINDLE OVERSIZE INNER. NOTE: KEYS ARE NOW BEING WELDED IN MAINTENANCE DEPT. E-104",
       "unitCost": 12682,
       "createdAt": "2025-02-20T20:53:10.315Z",
-      "updatedAt": "2026-12-11T14:14:58.654Z",
+      "updatedAt": "2026-12-16T14:39:01.473Z",
       "assetIds": [
         8127244,
         8127246,
@@ -345453,7 +345453,7 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 5,
+          "availableQuantity": 4,
           "minimumQuantity": 5,
           "reservedQuantity": 0,
           "area": "3-4-5",
@@ -345467,8 +345467,8 @@
         }
       ],
       "barcode": "2EUROXPBJ8FKX",
-      "availableQuantity": 5,
-      "inStockQuantity": 5,
+      "availableQuantity": 4,
+      "inStockQuantity": 4,
       "minimumQuantity": 5,
       "orderedQuantity": 0,
       "reservedQuantity": 0,
