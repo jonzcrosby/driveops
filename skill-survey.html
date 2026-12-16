@@ -1012,18 +1012,22 @@
         status.textContent = "No DRIVOPS_GH_TOKEN found in browser storage. Use Export CSV or open Training Matrix to set token.";
         return;
       }
-
       status.textContent = "Saving to jonzcrosby/driveops...";
       var apiUrl = "https://github.com";
 
       try {
         var existing = [];
         var sha = null;
-        var getRes = await fetch(apiUrl, { headers: { Authorization: "Bearer " + token } });
+        var getRes = await fetch(apiUrl, {
+          headers: {
+            Authorization: "Bearer " + token,
+            Accept: "application/vnd.github+json"
+          }
+        });
         if (getRes.ok) {
           var fileData = await getRes.json();
           sha = fileData.sha;
-          existing = JSON.parse(decodeURIComponent(escape(atob(fileData.content))));
+          existing = JSON.parse(decodeURIComponent(escape(atob(fileData.content.replace(/\s/g, "")))));
         }
 
         existing.push(payload);
@@ -1037,18 +1041,14 @@
           method: "PUT",
           headers: {
             Authorization: "Bearer " + token,
+            Accept: "application/vnd.github+json",
             "Content-Type": "application/json"
           },
           body: JSON.stringify(bodyObj)
         });
 
-        if (!putRes.ok) throw new Error("GitHub API " + putRes.status);
-        localStorage.removeItem(getDraftKey());
-        status.textContent = "Saved feedback for " + payload.employee + " to data/feedback.json";
-      } catch (err) {
-        status.textContent = "Save failed: " + err.message + ". Try Export CSV instead.";
-      }
-    }
+      
+        
 
     function exportCSV() {
       var payload = buildPayload();
