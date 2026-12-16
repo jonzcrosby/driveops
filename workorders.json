@@ -14,10 +14,11 @@
       "organizationId": 307550,
       "partStatus": "NO_PARTS",
       "priority": "HIGH",
-      "status": "OPEN",
+      "status": "IN_PROGRESS",
+      "timeToCompleteSec": 2909,
       "title": "H16 saw unit won't start or cycle",
       "type": "REACTIVE",
-      "updatedAt": "2026-12-16T01:24:49.907Z",
+      "updatedAt": "2026-12-16T02:13:19.654Z",
       "workOrderSummary": null,
       "asset": {
         "id": 17724946,
