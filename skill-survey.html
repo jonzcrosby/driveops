@@ -723,12 +723,12 @@
         task: "Safety & Multi-Source LOTO"
       }];
       
-    let ratings = JSON.parse(localStorage.getItem("DRIVOPS_SURVEY_DRAFT") || "{}");
+        let ratings = JSON.parse(localStorage.getItem("DRIVOPS_SURVEY_DRAFT") || "{}");
 
     function init() {
       const select = document.getElementById("disciplineFilter");
-      const disciplines = [...new Set(TASKS.map(t => t.discipline))];
-      disciplines.forEach(d => {
+      const disciplines = Array.from(new Set(TASKS.map(function(t) { return t.discipline; })));
+      disciplines.forEach(function(d) {
         const opt = document.createElement("option");
         opt.value = d;
         opt.textContent = d;
@@ -761,149 +761,167 @@
       container.innerHTML = "";
 
       const grouped = {};
-      TASKS.forEach((item, idx) => {
+      TASKS.forEach(function(item, idx) {
         if (filterDisc !== "ALL" && item.discipline !== filterDisc) return;
-        if (query && !item.task.toLowerCase().includes(query) && !item.discipline.toLowerCase().includes(query)) return;
-        if (!grouped[item.discipline]) grouped[item.discipline] = [];
-        grouped[item.discipline].push({ ...item, idx });
+        if (query && item.task.toLowerCase().indexOf(query) === -1 && item.discipline.toLowerCase().indexOf(query) === -1) return;
+        if (!grouped[item.discipline]) {
+          grouped[item.discipline] = new Array();
+        }
+        grouped[item.discipline].push({ asset: item.asset, discipline: item.discipline, task: item.task, idx: idx });
       });
 
-      Object.entries(grouped).forEach(([disc, items]) => {
-        const ratedInGroup = items.filter(i => ratings[i.idx]).length;
+      Object.keys(grouped).forEach(function(disc) {
+        const items = grouped[disc];
+        const ratedInGroup = items.filter(function(i) { return Boolean(ratings[i.idx]); }).length;
         const sec = document.createElement("div");
         sec.className = "section";
 
         const header = document.createElement("div");
         header.className = "section-header";
-        header.innerHTML = ` < h2 > $ {
-        disc
-      } < /h2> < span class = "section-count" > $ {
-        ratedInGroup
-      }
-      / ${items.length} rated</span > `;
+
+        const h2 = document.createElement("h2");
+        h2.textContent = disc;
+
+        const countSpan = document.createElement("span");
+        countSpan.className = "section-count";
+        countSpan.textContent = ratedInGroup + " / " + items.length + " rated";
+
+        header.appendChild(h2);
+        header.appendChild(countSpan);
         sec.appendChild(header);
 
         const list = document.createElement("div");
-        items.forEach(item => {
+        items.forEach(function(item) {
           const row = document.createElement("div");
           row.className = "task-row";
 
           const info = document.createElement("div");
           info.className = "task-info";
-          info.innerHTML = ` < span class = "task-asset" > $ {
-        item.asset
-      } < /span> < span class = "task-title" > $ {
-        item.task
-      } < /span>`;
-      const btnGroup = document.createElement("div");
-      btnGroup.className = "rating-group";
-      [1, 2, 3].forEach(n => {
-        const btn = document.createElement("button");
-        btn.className = "rate-btn" + (ratings[item.idx] === n ? " active" : "");
-        btn.textContent = n;
-        btn.onclick = () => setRating(item.idx, n);
-        btnGroup.appendChild(btn);
-      });
-      row.appendChild(info);
-      row.appendChild(btnGroup);
-      list.appendChild(row);
-      });
-      sec.appendChild(list);
-      container.appendChild(sec);
-      });
-      const totalRated = Object.keys(ratings).length;
-      document.getElementById("progressText").textContent = `${totalRated} / ${TASKS.length} Rated`;
-      document.getElementById("progressBar").style.width = `${(totalRated / TASKS.length) * 100}%`;
-      }
 
-      function buildPayload() {
-        const employee = document.getElementById("empName").value.trim();
-        if (!employee) {
-          alert("Please enter your Employee Name or Badge # first.");
-          return null;
-        }
-        return {
-          employee,
-          submittedAt: new Date().toISOString(),
-          responses: TASKS.map((t, idx) => ({
+          const assetSpan = document.createElement("span");
+          assetSpan.className = "task-asset";
+          assetSpan.textContent = item.asset;
+
+          const titleSpan = document.createElement("span");
+          titleSpan.className = "task-title";
+          titleSpan.textContent = item.task;
+
+          info.appendChild(assetSpan);
+          info.appendChild(titleSpan);
+
+          const btnGroup = document.createElement("div");
+          btnGroup.className = "rating-group";
+
+          new Array(1, 2, 3).forEach(function(n) {
+            const btn = document.createElement("button");
+            btn.className = "rate-btn" + (ratings[item.idx] === n ? " active" : "");
+            btn.textContent = String(n);
+            btn.onclick = function() { setRating(item.idx, n); };
+            btnGroup.appendChild(btn);
+          });
+
+          row.appendChild(info);
+          row.appendChild(btnGroup);
+          list.appendChild(row);
+        });
+
+        sec.appendChild(list);
+        container.appendChild(sec);
+      });
+
+      const totalRated = Object.keys(ratings).length;
+      document.getElementById("progressText").textContent = totalRated + " / " + TASKS.length + " Rated";
+      document.getElementById("progressBar").style.width = ((totalRated / TASKS.length) * 100) + "%";
+    }
+
+    function buildPayload() {
+      const employee = document.getElementById("empName").value.trim();
+      if (!employee) {
+        alert("Please enter your Employee Name or Badge # first.");
+        return null;
+      }
+      return {
+        employee: employee,
+        submittedAt: new Date().toISOString(),
+        responses: TASKS.map(function(t, idx) {
+          return {
             asset: t.asset,
             discipline: t.discipline,
             task: t.task,
             rating: ratings[idx] || null
-          }))
+          };
+        })
+      };
+    }
+
+    async function submitToGitHub() {
+      const payload = buildPayload();
+      if (!payload) return;
+
+      const token = localStorage.getItem("DRIVOPS_GH_TOKEN");
+      const status = document.getElementById("statusMsg");
+      if (!token) {
+        status.textContent = "No DRIVOPS_GH_TOKEN found in browser storage. Use Export CSV or open Training Matrix to set token.";
+        return;
+      }
+
+      status.textContent = "Saving to jonzcrosby/driveops...";
+      const apiUrl = "https://github.com";
+
+      try {
+        let existing = new Array();
+        let sha = null;
+        const getRes = await fetch(apiUrl, { headers: { Authorization: "Bearer " + token } });
+        if (getRes.ok) {
+          const fileData = await getRes.json();
+          sha = fileData.sha;
+          existing = JSON.parse(decodeURIComponent(escape(atob(fileData.content))));
+        }
+
+        existing.push(payload);
+        const bodyObj = {
+          message: "Add skill feedback from " + payload.employee,
+          content: btoa(unescape(encodeURIComponent(JSON.stringify(existing, null, 2))))
         };
-      }
-      async function submitToGitHub() {
-        const payload = buildPayload();
-        if (!payload) return;
-        const token = localStorage.getItem("DRIVOPS_GH_TOKEN");
-        const status = document.getElementById("statusMsg");
-        if (!token) {
-          status.textContent = "No DRIVOPS_GH_TOKEN found in browser storage. Use Export CSV or open Training Matrix to set token.";
-          return;
-        }
-        status.textContent = "Saving to jonzcrosby/driveops...";
-        const apiUrl = "https://api.github.com/repos/jonzcrosby/driveops/contents/data/feedback.json";
-        try {
-          let existing = [];
-          let sha = null;
-          const getRes = await fetch(apiUrl, {
-            headers: {
-              Authorization: `Bearer ${token}`
-            }
-          });
-          if (getRes.ok) {
-            const fileData = await getRes.json();
-            sha = fileData.sha;
-            existing = JSON.parse(decodeURIComponent(escape(atob(fileData.content))));
-          }
-          existing.push(payload);
-          const putRes = await fetch(apiUrl, {
-            method: "PUT",
-            headers: {
-              Authorization: `Bearer ${token}`,
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-              message: `Add skill feedback from ${payload.employee}`,
-              content: btoa(unescape(encodeURIComponent(JSON.stringify(existing, null, 2)))),
-              ...(sha ? {
-                sha
-              } : {})
-            })
-          });
-          if (!putRes.ok) throw new Error(`GitHub API ${putRes.status}`);
-          localStorage.removeItem("DRIVOPS_SURVEY_DRAFT");
-          status.textContent = `✓ Saved feedback for ${payload.employee} to data/feedback.json`;
-        } catch (err) {
-          status.textContent = `Save failed: ${err.message}. Try Export CSV instead.`;
-        }
-      }
+        if (sha) bodyObj.sha = sha;
 
-      function exportCSV() {
-        const payload = buildPayload();
-        if (!payload) return;
-        const rows = [
-          ["Employee", "SubmittedAt", "Asset", "Discipline", "Task", "Rating"]
-        ];
-        payload.responses.forEach(r => {
-          rows.push([payload.employee, payload.submittedAt, r.asset, r.discipline, `"${r.task}"`, r.rating ?? ""]);
+        const putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers: {
+            Authorization: "Bearer " + token,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(bodyObj)
         });
-        const blob = new Blob([rows.map(r => r.join(",")).join("\n")], {
-          type: "text/csv"
-        });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = `DRIVOPS_Feedback_${payload.employee.replace(/\s+/g, "_")}.csv`;
-        a.click();
-      }
 
-      function closeFrame() {
-        window.parent.postMessage({
-          type: "CLOSE_TRAINING_MATRIX"
-        }, "*");
+        if (!putRes.ok) throw new Error("GitHub API " + putRes.status);
+        localStorage.removeItem("DRIVOPS_SURVEY_DRAFT");
+        status.textContent = "Saved feedback for " + payload.employee + " to data/feedback.json";
+      } catch (err) {
+        status.textContent = "Save failed: " + err.message + ". Try Export CSV instead.";
       }
-      init();
-    </script>
-  </body>
+    }
+
+    function exportCSV() {
+      const payload = buildPayload();
+      if (!payload) return;
+      const rows = new Array(new Array("Employee", "SubmittedAt", "Asset", "Discipline", "Task", "Rating"));
+      payload.responses.forEach(function(r) {
+        rows.push(new Array(payload.employee, payload.submittedAt, r.asset, r.discipline, '"' + r.task + '"', r.rating || ""));
+      });
+      const csvString = rows.map(function(r) { return r.join(","); }).join("\n");
+      const blob = new Blob(new Array(csvString), { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "DRIVOPS_Feedback_" + payload.employee.replace(/\s+/g, "_") + ".csv";
+      a.click();
+    }
+
+    function closeFrame() {
+      window.parent.postMessage({ type: "CLOSE_TRAINING_MATRIX" }, "*");
+    }
+
+    init();
+  </script>
+</body>
 </html>
