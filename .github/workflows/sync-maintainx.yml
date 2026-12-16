@@ -66,15 +66,6 @@ jobs:
           ])
           assets = fetch_all("assets", "assets", [("limit", "200")])
           locations = fetch_all("locations", "locations", [("limit", "200")])
-parts = fetch_all("parts", "parts", [
-    ("expand", "location"),
-    ("expand", "assets"),
-    ("limit", "200")
-])
-with open("parts.json", "w", encoding="utf-8") as f:
-    json.dump({"parts": parts}, f)
-
-print(f"Fetched {len(wos)} open work orders, {len(assets)} assets, {len(locations)} locations, {len(parts)} parts.")
 
           print(f"Fetched {len(wos)} open work orders, {len(assets)} assets, {len(locations)} locations.")
 
@@ -97,4 +88,3 @@ print(f"Fetched {len(wos)} open work orders, {len(assets)} assets, {len(location
           else
             echo "No changes to commit."
           fi
-
