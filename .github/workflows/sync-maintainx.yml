@@ -76,6 +76,8 @@ jobs:
               json.dump({"assets": assets}, f, indent=2)
           with open("locations.json", "w", encoding="utf-8") as f:
               json.dump({"locations": locations}, f, indent=2)
+          with open("parts.json", "w", encoding="utf-8") as f:
+              json.dump({"parts": parts}, f, indent=2)
           EOF
 
       - name: Commit and push changes
