@@ -16141,14 +16141,14 @@
           "name": "02 - MAINTENANCE CRIB",
           "availableQuantity": 40,
           "minimumQuantity": 10,
-          "reservedQuantity": 0,
+          "reservedQuantity": 10,
           "area": "16-282",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 0,
+          "assignedQuantity": 10,
           "maximumQuantity": null
         }
       ],
@@ -16157,7 +16157,7 @@
       "inStockQuantity": 40,
       "minimumQuantity": 10,
       "orderedQuantity": 0,
-      "reservedQuantity": 0,
+      "reservedQuantity": 10,
       "area": "16-282",
       "maximumQuantity": null,
       "committedQuantities": {
@@ -16165,7 +16165,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 0,
+      "assignedQuantity": 10,
       "leadTime": null,
       "externalId": null
     },
@@ -162893,14 +162893,14 @@
           "name": "02 - MAINTENANCE CRIB",
           "availableQuantity": 25,
           "minimumQuantity": 25,
-          "reservedQuantity": 0,
+          "reservedQuantity": 14,
           "area": "16-9",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 0,
+          "assignedQuantity": 14,
           "maximumQuantity": null
         }
       ],
@@ -162909,7 +162909,7 @@
       "inStockQuantity": 25,
       "minimumQuantity": 25,
       "orderedQuantity": 0,
-      "reservedQuantity": 0,
+      "reservedQuantity": 14,
       "area": "16-9",
       "maximumQuantity": null,
       "committedQuantities": {
@@ -162917,7 +162917,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 0,
+      "assignedQuantity": 14,
       "leadTime": null,
       "externalId": null
     },
@@ -162943,14 +162943,14 @@
           "name": "02 - MAINTENANCE CRIB",
           "availableQuantity": 84,
           "minimumQuantity": 10,
-          "reservedQuantity": 0,
+          "reservedQuantity": 9,
           "area": "16-9",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 0,
+          "assignedQuantity": 9,
           "maximumQuantity": null
         }
       ],
@@ -162959,7 +162959,7 @@
       "inStockQuantity": 84,
       "minimumQuantity": 10,
       "orderedQuantity": 0,
-      "reservedQuantity": 0,
+      "reservedQuantity": 9,
       "area": "16-9",
       "maximumQuantity": null,
       "committedQuantities": {
@@ -162967,7 +162967,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 0,
+      "assignedQuantity": 9,
       "leadTime": null,
       "externalId": null
     },
