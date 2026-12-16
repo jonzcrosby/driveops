@@ -71,6 +71,8 @@ parts = fetch_all("parts", "parts", [
     ("expand", "assets"),
     ("limit", "200")
 ])
+with open("parts.json", "w", encoding="utf-8") as f:
+    json.dump({"parts": parts}, f)
 
 print(f"Fetched {len(wos)} open work orders, {len(assets)} assets, {len(locations)} locations, {len(parts)} parts.")
 
