@@ -87039,9 +87039,9 @@
       "id": 14457466,
       "name": "DAVENPORT (SHORT) CHUCKING EXTENSIONS [DAV NP-MB-635-13]",
       "description": null,
-      "unitCost": 895,
+      "unitCost": 985,
       "createdAt": "2025-12-30T12:58:34.131Z",
-      "updatedAt": "2025-12-30T12:58:34.151Z",
+      "updatedAt": "2026-12-16T13:51:00.319Z",
       "assetIds": [],
       "partTypes": [],
       "locationId": 2813828,
@@ -87049,7 +87049,7 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 0,
+          "availableQuantity": 15,
           "minimumQuantity": 1,
           "reservedQuantity": 0,
           "area": null,
@@ -87063,10 +87063,10 @@
         }
       ],
       "barcode": "10QMPE8JVHF56",
-      "availableQuantity": 0,
-      "inStockQuantity": 0,
+      "availableQuantity": 15,
+      "inStockQuantity": 15,
       "minimumQuantity": 1,
-      "orderedQuantity": 45,
+      "orderedQuantity": 30,
       "reservedQuantity": 0,
       "area": null,
       "maximumQuantity": null,
@@ -233383,7 +233383,7 @@
       "description": "HA S SOL 24 VDC (on M-25 equipment 14186 this is used on station 19 when valve is used on a regulator the gasket needs flipped over with the x showing)",
       "unitCost": 8554,
       "createdAt": "2025-02-20T20:52:07.520Z",
-      "updatedAt": "2026-12-14T17:47:11.155Z",
+      "updatedAt": "2026-12-16T13:42:31.896Z",
       "assetIds": [
         8127732,
         8128205
@@ -233394,7 +233394,7 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 5,
+          "availableQuantity": 8,
           "minimumQuantity": 2,
           "reservedQuantity": 0,
           "area": "18-181",
@@ -233408,10 +233408,10 @@
         }
       ],
       "barcode": "26CLHCX6FT7RX",
-      "availableQuantity": 5,
-      "inStockQuantity": 5,
+      "availableQuantity": 8,
+      "inStockQuantity": 8,
       "minimumQuantity": 2,
-      "orderedQuantity": 3,
+      "orderedQuantity": 0,
       "reservedQuantity": 0,
       "area": "18-181",
       "maximumQuantity": null,
@@ -260935,6 +260935,50 @@
       "orderedQuantity": 0,
       "reservedQuantity": 0,
       "area": "",
+      "maximumQuantity": null,
+      "committedQuantities": {
+        "kitted": 0,
+        "reserved": 0,
+        "staged": 0
+      },
+      "assignedQuantity": 0,
+      "leadTime": null,
+      "externalId": null
+    },
+    {
+      "id": 21309067,
+      "name": "Replacement Grooved Rollers (Harshaw)",
+      "description": "These are replacement rollers for the harshaw.",
+      "unitCost": null,
+      "createdAt": "2026-12-16T14:19:01.865Z",
+      "updatedAt": "2026-12-16T14:19:01.896Z",
+      "assetIds": [],
+      "partTypes": [],
+      "locationId": 2813828,
+      "locations": [
+        {
+          "locationId": 2813828,
+          "name": "02 - MAINTENANCE CRIB",
+          "availableQuantity": 15,
+          "minimumQuantity": 1,
+          "reservedQuantity": 0,
+          "area": "HARSHAW CAB",
+          "committedQuantities": {
+            "kitted": 0,
+            "reserved": 0,
+            "staged": 0
+          },
+          "assignedQuantity": 0,
+          "maximumQuantity": null
+        }
+      ],
+      "barcode": "OLQJVQY7AM71",
+      "availableQuantity": 15,
+      "inStockQuantity": 15,
+      "minimumQuantity": 1,
+      "orderedQuantity": 0,
+      "reservedQuantity": 0,
+      "area": "HARSHAW CAB",
       "maximumQuantity": null,
       "committedQuantities": {
         "kitted": 0,
@@ -319729,7 +319773,7 @@
       "availableQuantity": 7,
       "inStockQuantity": 7,
       "minimumQuantity": 2,
-      "orderedQuantity": 0,
+      "orderedQuantity": 10,
       "reservedQuantity": 0,
       "area": "3-163",
       "maximumQuantity": null,
@@ -339064,9 +339108,9 @@
       "id": 8543736,
       "name": "SD01-02058 - DAV, CAM CHUCK & FEED USE: 5180-2 ROLL; 5080-166-3 STUD; 5080-166-2 NUT",
       "description": "DAV, CAM CHUCK & FEED USE: 5180-2 ROLL; 5080-166-3 STUD; 5080-166-2 NUT",
-      "unitCost": 237981,
+      "unitCost": 0,
       "createdAt": "2025-02-20T20:53:06.528Z",
-      "updatedAt": "2026-12-02T15:27:55.108Z",
+      "updatedAt": "2026-12-16T13:51:00.298Z",
       "assetIds": [
         8127249,
         8127255
