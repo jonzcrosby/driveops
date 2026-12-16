@@ -241868,9 +241868,9 @@
       "id": 8543934,
       "name": "NG6 34\" LONG - HYDROMAT, NG6 HOSE 34\" LONG",
       "description": "HYDROMAT, HOSE 34\" LONG",
-      "unitCost": 2600,
+      "unitCost": 3300,
       "createdAt": "2025-02-20T20:53:12.941Z",
-      "updatedAt": "2026-05-30T17:50:52.456Z",
+      "updatedAt": "2026-12-16T12:55:33.700Z",
       "assetIds": [
         8128041
       ],
@@ -241880,7 +241880,7 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 0,
+          "availableQuantity": 24,
           "minimumQuantity": 1,
           "reservedQuantity": 0,
           "area": "1-1-5",
@@ -241894,10 +241894,10 @@
         }
       ],
       "barcode": "1DMEZWPMZBH29",
-      "availableQuantity": 0,
-      "inStockQuantity": 0,
+      "availableQuantity": 24,
+      "inStockQuantity": 24,
       "minimumQuantity": 1,
-      "orderedQuantity": 24,
+      "orderedQuantity": 0,
       "reservedQuantity": 0,
       "area": "1-1-5",
       "maximumQuantity": null,
