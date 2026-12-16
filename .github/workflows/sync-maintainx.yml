@@ -1,28 +1,27 @@
 name: Sync MaintainX Work Orders
-
-on:
+'on':
   schedule:
     - cron: '*/15 * * * *'
-  workflow_dispatch:
-
+  workflow_dispatch: null
 permissions:
   contents: write
-
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
       - name: Fetch All MaintainX Open Work Orders (Paginated)
         env:
-          MAINTAINX_TOKEN: ${{ secrets.MAINTAINX_TOKEN }}
-        run: |
+          MAINTAINX_TOKEN: '${{ secrets.MAINTAINX_TOKEN }}'
+        run: >
           python3 - << 'EOF'
+
           import os, json, urllib.request, urllib.parse, urllib.error, sys
 
+
           token = os.environ.get("MAINTAINX_TOKEN", "").strip()
+
           if not token:
               print("ERROR: MAINTAINX_TOKEN secret is missing!")
               sys.exit(1)
@@ -32,6 +31,7 @@ jobs:
               "Accept": "application/json",
               "User-Agent": "DrivOps-Sync/1.0"
           }
+
 
           def fetch_all(endpoint, list_key, extra_params):
               items = []
@@ -64,11 +64,18 @@ jobs:
               ("expand", "location"),
               ("limit", "200")
           ])
-          assets = fetch_all("assets", "assets", [("limit", "200")])
-          locations = fetch_all("locations", "locations", [("limit", "200")])
-          parts = fetch_all("parts", "parts", [("expand", "location"),("expand", "assets"),("limit", "200")])
 
-          print(f"Fetched {len(wos)} open work orders, {len(assets)} assets, {len(locations)} locations, {len(parts)} parts.")
+          assets = fetch_all("assets", "assets", [("limit", "200")])
+
+          locations = fetch_all("locations", "locations", [("limit", "200")])
+
+          parts = fetch_all("parts", "parts", [("expand", "location"),("expand",
+          "assets"),("limit", "200")])
+
+
+          print(f"Fetched {len(wos)} open work orders, {len(assets)} assets,
+          {len(locations)} locations, {len(parts)} parts.")
+
 
 
           with open("workorders.json", "w", encoding="utf-8") as f:
@@ -80,12 +87,15 @@ jobs:
           with open("parts.json", "w", encoding="utf-8") as f:
               json.dump({"parts": parts}, f)
           EOF
-
       - name: Commit and push changes
-        run: |
+        run: >
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@https://github.com"
+
+          git config user.email
+          "41898282+github-actions[bot]@https://github.com"
+
           git add workorders.json assets.json locations.json parts.json
+
           if ! git diff --staged --quiet; then
             git commit -m "Sync MaintainX data"
             git push
