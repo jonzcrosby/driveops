@@ -2,8 +2,8 @@
   {
     "employee_id": "EMP-11477",
     "skill_id": "SKL-001",
-    "level": 2,
-    "updated_at": "2026-12-08",
+    "level": 3,
+    "updated_at": "2026-12-16",
     "ID": "1"
   },
   {
@@ -3176,5 +3176,17 @@
     "level": 3,
     "updated_at": "2026-12-08",
     "ID": "451"
+  },
+  {
+    "employee_id": "EMP-24869",
+    "skill_id": "SKL-001",
+    "level": 3,
+    "updated_at": "2026-12-16"
+  },
+  {
+    "employee_id": "EMP-31819",
+    "skill_id": "SKL-001",
+    "level": 3,
+    "updated_at": "2026-12-16"
   }
 ]
