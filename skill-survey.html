@@ -724,36 +724,35 @@
         discipline: "Safety & LOTO",
         task: "Safety & Multi-Source LOTO"
       }];
-      
-            function getDraftKey() {
-      const empSelect = document.getElementById("empName");
-      const name = empSelect ? empSelect.value.trim() : "";
+          function getDraftKey() {
+      var empSelect = document.getElementById("empName");
+      var name = empSelect ? empSelect.value.trim() : "";
       return name ? "DRIVOPS_SURVEY_DRAFT_" + name : "DRIVOPS_SURVEY_DRAFT_UNASSIGNED";
     }
 
-    let ratings = {};
+    var ratings = {};
 
     async function loadEmployees() {
-      const empSelect = document.getElementById("empName");
+      var empSelect = document.getElementById("empName");
       try {
-        const res = await fetch("data/employees.json?t=" + Date.now());
+        var res = await fetch("data/employees.json?t=" + Date.now());
         if (!res.ok) throw new Error("HTTP " + res.status);
-        const data = await res.json();
-        const list = Array.isArray(data) ? data : (data.employees || new Array());
+        var data = await res.json();
+        var list = Array.isArray(data) ? data : (data.employees || []);
 
         empSelect.innerHTML = "";
-        const defaultOpt = document.createElement("option");
+        var defaultOpt = document.createElement("option");
         defaultOpt.value = "";
         defaultOpt.textContent = "-- Select Employee --";
         empSelect.appendChild(defaultOpt);
 
         list.forEach(function(emp) {
-          const opt = document.createElement("option");
+          var opt = document.createElement("option");
           if (typeof emp === "string") {
             opt.value = emp;
             opt.textContent = emp;
           } else {
-            const label = emp.name || emp.fullName || emp.employeeName ||
+            var label = emp.name || emp.fullName || emp.employeeName ||
               ((emp.firstName || "") + " " + (emp.lastName || "")).trim() ||
               String(emp.id || "Unknown");
             opt.value = label;
@@ -764,19 +763,19 @@
         });
       } catch (err) {
         empSelect.innerHTML = "";
-        const errOpt = document.createElement("option");
+        var errOpt = document.createElement("option");
         errOpt.value = "";
-        errOpt.textContent = "Error loading employees.json";
+        errOpt.textContent = "Error: " + err.message;
         empSelect.appendChild(errOpt);
       }
     }
 
     async function onEmployeeChange() {
-      const empSelect = document.getElementById("empName");
-      const employeeName = empSelect.value.trim();
-      const selectedOpt = empSelect.options[empSelect.selectedIndex];
-      const employeeId = selectedOpt && selectedOpt.dataset.empId ? selectedOpt.dataset.empId : null;
-      const status = document.getElementById("statusMsg");
+      var empSelect = document.getElementById("empName");
+      var employeeName = empSelect.value.trim();
+      var selectedOpt = empSelect.options[empSelect.selectedIndex];
+      var employeeId = selectedOpt && selectedOpt.dataset.empId ? selectedOpt.dataset.empId : null;
+      var status = document.getElementById("statusMsg");
 
       ratings = {};
       if (!employeeName) {
@@ -786,43 +785,37 @@
       }
 
       status.textContent = "Checking existing ratings for " + employeeName + "...";
-      const loadedRatings = {};
-      let sourceNote = "";
+      var loadedRatings = {};
+      var sourceNote = "";
 
       if (employeeId) {
         try {
-          const skillsRes = await fetch("data/skills.json?t=" + Date.now());
-          const empSkillsRes = await fetch("data/employee_skills.json?t=" + Date.now());
+          var skillsRes = await fetch("data/skills.json?t=" + Date.now());
+          var empSkillsRes = await fetch("data/employee_skills.json?t=" + Date.now());
           if (skillsRes.ok && empSkillsRes.ok) {
-            const skillsData = await skillsRes.json();
-            const empSkillsData = await empSkillsRes.json();
-            const skillsList = Array.isArray(skillsData) ? skillsData : (skillsData.skills || new Array());
-            const empSkillsList = Array.isArray(empSkillsData) ? empSkillsData : (empSkillsData.employee_skills || empSkillsData.employeeSkills || new Array());
+            var skillsData = await skillsRes.json();
+            var empSkillsData = await empSkillsRes.json();
+            var skillsList = Array.isArray(skillsData) ? skillsData : (skillsData.skills || []);
+            var empSkillsList = Array.isArray(empSkillsData) ? empSkillsData : (empSkillsData.employee_skills || empSkillsData.employeeSkills || []);
 
-            const skillIdByTask = {};
+            var skillIdByTask = {};
             skillsList.forEach(function(s) {
-              const title = (s.task || s.skill || s.name || s.competency || "").toLowerCase().trim();
-              const sid = s.id || s.skill_id || s.skillId;
-              if (title && sid !== undefined) {
-                skillIdByTask[title] = String(sid);
-              }
+              var title = (s.task || s.skill || s.name || s.competency || "").toLowerCase().trim();
+              var sid = s.id || s.skill_id || s.skillId;
+              if (title && sid !== undefined) skillIdByTask[title] = String(sid);
             });
 
-            const levelBySkillId = {};
+            var levelBySkillId = {};
             empSkillsList.forEach(function(es) {
-              const eid = String(es.employee_id || es.employeeId || es.emp_id || "");
-              const sid = String(es.skill_id || es.skillId || "");
-              const lvl = Number(es.level !== undefined ? es.level : es.rating);
-              if (eid === String(employeeId) && sid && lvl >= 1 && lvl <= 3) {
-                levelBySkillId[sid] = lvl;
-              }
+              var eid = String(es.employee_id || es.employeeId || es.emp_id || "");
+              var sid = String(es.skill_id || es.skillId || "");
+              var lvl = Number(es.level !== undefined ? es.level : es.rating);
+              if (eid === String(employeeId) && sid && lvl >= 1 && lvl <= 3) levelBySkillId[sid] = lvl;
             });
 
             TASKS.forEach(function(t, idx) {
-              const sid = skillIdByTask[t.task.toLowerCase().trim()];
-              if (sid && levelBySkillId[sid]) {
-                loadedRatings[idx] = levelBySkillId[sid];
-              }
+              var sid = skillIdByTask[t.task.toLowerCase().trim()];
+              if (sid && levelBySkillId[sid]) loadedRatings[idx] = levelBySkillId[sid];
             });
 
             if (Object.keys(loadedRatings).length > 0) {
@@ -833,27 +826,25 @@
       }
 
       try {
-        const fbRes = await fetch("data/feedback.json?t=" + Date.now());
+        var fbRes = await fetch("data/feedback.json?t=" + Date.now());
         if (fbRes.ok) {
-          const fbList = await fbRes.json();
+          var fbList = await fbRes.json();
           if (Array.isArray(fbList)) {
-            const matches = fbList.filter(function(entry) {
-              const idMatch = employeeId && entry.employeeId && String(entry.employeeId) === String(employeeId);
-              const nameMatch = entry.employee && entry.employee.toLowerCase().trim() === employeeName.toLowerCase().trim();
+            var matches = fbList.filter(function(entry) {
+              var idMatch = employeeId && entry.employeeId && String(entry.employeeId) === String(employeeId);
+              var nameMatch = entry.employee && entry.employee.toLowerCase().trim() === employeeName.toLowerCase().trim();
               return idMatch || nameMatch;
             });
 
             if (matches.length > 0) {
-              const latest = matches[matches.length - 1];
+              var latest = matches[matches.length - 1];
               if (Array.isArray(latest.responses)) {
                 latest.responses.forEach(function(r) {
                   if (r.rating >= 1 && r.rating <= 3) {
-                    const taskIdx = TASKS.findIndex(function(t) {
+                    var taskIdx = TASKS.findIndex(function(t) {
                       return t.task.toLowerCase().trim() === String(r.task || "").toLowerCase().trim();
                     });
-                    if (taskIdx !== -1) {
-                      loadedRatings[taskIdx] = Number(r.rating);
-                    }
+                    if (taskIdx !== -1) loadedRatings[taskIdx] = Number(r.rating);
                   }
                 });
                 sourceNote = "Loaded previous submission from " + new Date(latest.submittedAt).toLocaleDateString() + ".";
@@ -863,13 +854,11 @@
         }
       } catch (e) {}
 
-      const savedDraft = localStorage.getItem(getDraftKey());
+      var savedDraft = localStorage.getItem(getDraftKey());
       if (savedDraft) {
-        const parsedDraft = JSON.parse(savedDraft);
+        var parsedDraft = JSON.parse(savedDraft);
         if (Object.keys(parsedDraft).length > 0) {
-          Object.keys(parsedDraft).forEach(function(k) {
-            loadedRatings[k] = parsedDraft[k];
-          });
+          Object.keys(parsedDraft).forEach(function(k) { loadedRatings[k] = parsedDraft[k]; });
           sourceNote = "Restored unsaved local edits for " + employeeName + ".";
         }
       }
@@ -880,12 +869,11 @@
         ? sourceNote
         : "No prior ratings found for " + employeeName + ". Ready to begin.";
     }
-
     function init() {
-      const select = document.getElementById("disciplineFilter");
-      const disciplines = Array.from(new Set(TASKS.map(function(t) { return t.discipline; })));
+      var select = document.getElementById("disciplineFilter");
+      var disciplines = Array.from(new Set(TASKS.map(function(t) { return t.discipline; })));
       disciplines.forEach(function(d) {
-        const opt = document.createElement("option");
+        var opt = document.createElement("option");
         opt.value = d;
         opt.textContent = d;
         select.appendChild(opt);
@@ -912,34 +900,32 @@
     }
 
     function renderTasks() {
-      const filterDisc = document.getElementById("disciplineFilter").value;
-      const query = document.getElementById("searchBox").value.toLowerCase();
-      const container = document.getElementById("taskContainer");
+      var filterDisc = document.getElementById("disciplineFilter").value;
+      var query = document.getElementById("searchBox").value.toLowerCase();
+      var container = document.getElementById("taskContainer");
       container.innerHTML = "";
 
-      const grouped = {};
+      var grouped = {};
       TASKS.forEach(function(item, idx) {
         if (filterDisc !== "ALL" && item.discipline !== filterDisc) return;
         if (query && item.task.toLowerCase().indexOf(query) === -1 && item.discipline.toLowerCase().indexOf(query) === -1) return;
-        if (!grouped[item.discipline]) {
-          grouped[item.discipline] = new Array();
-        }
+        if (!grouped[item.discipline]) grouped[item.discipline] = [];
         grouped[item.discipline].push({ asset: item.asset, discipline: item.discipline, task: item.task, idx: idx });
       });
 
       Object.keys(grouped).forEach(function(disc) {
-        const items = grouped[disc];
-        const ratedInGroup = items.filter(function(i) { return Boolean(ratings[i.idx]); }).length;
-        const sec = document.createElement("div");
+        var items = grouped[disc];
+        var ratedInGroup = items.filter(function(i) { return Boolean(ratings[i.idx]); }).length;
+        var sec = document.createElement("div");
         sec.className = "section";
 
-        const header = document.createElement("div");
+        var header = document.createElement("div");
         header.className = "section-header";
 
-        const h2 = document.createElement("h2");
+        var h2 = document.createElement("h2");
         h2.textContent = disc;
 
-        const countSpan = document.createElement("span");
+        var countSpan = document.createElement("span");
         countSpan.className = "section-count";
         countSpan.textContent = ratedInGroup + " / " + items.length + " rated";
 
@@ -947,127 +933,145 @@
         header.appendChild(countSpan);
         sec.appendChild(header);
 
-        const list = document.createElement("div");
+        var list = document.createElement("div");
         items.forEach(function(item) {
-          const row = document.createElement("div");
+          var row = document.createElement("div");
           row.className = "task-row";
 
-          const info = document.createElement("div");
+          var info = document.createElement("div");
           info.className = "task-info";
 
-          const assetSpan = document.createElement("span");
+          var assetSpan = document.createElement("span");
           assetSpan.className = "task-asset";
           assetSpan.textContent = item.asset;
 
-          const titleSpan = document.createElement("span");
+          var titleSpan = document.createElement("span");
           titleSpan.className = "task-title";
           titleSpan.textContent = item.task;
 
           info.appendChild(assetSpan);
           info.appendChild(titleSpan);
 
-          const btnGroup = document.createElement("div");
+          var btnGroup = document.createElement("div");
           btnGroup.className = "rating-group";
 
-          new Array(1, 2, 3).forEach(function(n) {
-            const btn = document.createElement("button");
+          [1, 2, 3].forEach(function(n) {
+            var btn = document.createElement("button");
             btn.className = "rate-btn" + (ratings[item.idx] === n ? " active" : "");
             btn.textContent = String(n);
             btn.onclick = function() { setRating(item.idx, n); };
             btnGroup.appendChild(btn);
+          });
 
-});
-row.appendChild(info);
-row.appendChild(btnGroup);
-list.appendChild(row);
-});
-sec.appendChild(list);
-container.appendChild(sec);
-});
-const totalRated = Object.keys(ratings).length;
-document.getElementById("progressText").textContent = totalRated + " / " + TASKS.length + " Rated";
-document.getElementById("progressBar").style.width = ((totalRated / TASKS.length) * 100) + "%";
-}
-function buildPayload() {
-const empSelect = document.getElementById("empName");
-const employee = empSelect.value.trim();
-if (!employee) {
-alert("Please select your name from the Employee dropdown first.");
-return null;
-}
-const selectedOpt = empSelect.options[empSelect.selectedIndex];
-const employeeId = selectedOpt && selectedOpt.dataset.empId ? selectedOpt.dataset.empId : null;
-return {
-employee: employee,
-employeeId: employeeId,
-submittedAt: new Date().toISOString(),
-responses: TASKS.map(function(t, idx) {
-return {
-asset: t.asset,
-discipline: t.discipline,
-task: t.task,
-rating: ratings[idx] || null
-};
-})
-};
-}
-async function submitToGitHub() {
-const payload = buildPayload();
-if (!payload) return;
-const token = localStorage.getItem("DRIVOPS_GH_TOKEN");
-const status = document.getElementById("statusMsg");
-if (!token) {
-status.textContent = "No DRIVOPS_GH_TOKEN found in browser storage. Use Export CSV or open Training Matrix to set token.";
-return;
-}
-status.textContent = "Saving to jonzcrosby/driveops...";
-const apiUrl = "github.com";
-try {
-let existing = new Array();
-let sha = null;
-const getRes = await fetch(apiUrl, { headers: { Authorization: "Bearer " + token } });
-if (getRes.ok) {
-const fileData = await getRes.json();
-sha = fileData.sha;
-existing = JSON.parse(decodeURIComponent(escape(atob(fileData.content))));
-}
-existing.push(payload);
-const bodyObj = {
-message: "Add skill feedback from " + payload.employee,
-content: btoa(unescape(encodeURIComponent(JSON.stringify(existing, null, 2))))
-};
-if (sha) bodyObj.sha = sha;
-const putRes = await fetch(apiUrl, {
-method: "PUT",
-headers: {
-Authorization: "Bearer " + token,
-"Content-Type": "application/json"
-},
-body: JSON.stringify(bodyObj)
-});
-if (!putRes.ok) throw new Error("GitHub API " + putRes.status);
-localStorage.removeItem(getDraftKey());
-status.textContent = "Saved feedback for " + payload.employee + " to data/feedback.json";
-} catch (err) {
-status.textContent = "Save failed: " + err.message + ". Try Export CSV instead.";
-}
-}
-function exportCSV() {
-const payload = buildPayload();
-if (!payload) return;
-const rows = new Array(new Array("Employee", "SubmittedAt", "Asset", "Discipline", "Task", "Rating"));
-payload.responses.forEach(function(r) {
-rows.push(new Array(payload.employee, payload.submittedAt, r.asset, r.discipline, '"' + r.task + '"', r.rating || ""));
-});
-const csvString = rows.map(function(r) { return r.join(","); }).join("\n");
-const blob = new Blob(new Array(csvString), { type: "text/csv" });
-const a = document.createElement("a");
-a.href = URL.createObjectURL(blob);
-a.download = "DRIVOPS_Feedback_" + payload.employee.replace(/\s+/g, "_") + ".csv";
-a.click();
-}
-function closeFrame() {
-window.parent.postMessage({ type: "CLOSE_TRAINING_MATRIX" }, "*");
-}
-init();
+          row.appendChild(info);
+          row.appendChild(btnGroup);
+          list.appendChild(row);
+        });
+
+        sec.appendChild(list);
+        container.appendChild(sec);
+      });
+
+      var totalRated = Object.keys(ratings).length;
+      document.getElementById("progressText").textContent = totalRated + " / " + TASKS.length + " Rated";
+      document.getElementById("progressBar").style.width = ((totalRated / TASKS.length) * 100) + "%";
+    }
+
+    function buildPayload() {
+      var empSelect = document.getElementById("empName");
+      var employee = empSelect.value.trim();
+      if (!employee) {
+        alert("Please select your name from the Employee dropdown first.");
+        return null;
+      }
+      var selectedOpt = empSelect.options[empSelect.selectedIndex];
+      var employeeId = selectedOpt && selectedOpt.dataset.empId ? selectedOpt.dataset.empId : null;
+
+      return {
+        employee: employee,
+        employeeId: employeeId,
+        submittedAt: new Date().toISOString(),
+        responses: TASKS.map(function(t, idx) {
+          return {
+            asset: t.asset,
+            discipline: t.discipline,
+            task: t.task,
+            rating: ratings[idx] || null
+          };
+        })
+      };
+    }
+
+    async function submitToGitHub() {
+      var payload = buildPayload();
+      if (!payload) return;
+
+      var token = localStorage.getItem("DRIVOPS_GH_TOKEN");
+      var status = document.getElementById("statusMsg");
+      if (!token) {
+        status.textContent = "No DRIVOPS_GH_TOKEN found in browser storage. Use Export CSV or open Training Matrix to set token.";
+        return;
+      }
+
+      status.textContent = "Saving to jonzcrosby/driveops...";
+      var apiUrl = "https://github.com";
+
+      try {
+        var existing = [];
+        var sha = null;
+        var getRes = await fetch(apiUrl, { headers: { Authorization: "Bearer " + token } });
+        if (getRes.ok) {
+          var fileData = await getRes.json();
+          sha = fileData.sha;
+          existing = JSON.parse(decodeURIComponent(escape(atob(fileData.content))));
+        }
+
+        existing.push(payload);
+        var bodyObj = {
+          message: "Add skill feedback from " + payload.employee,
+          content: btoa(unescape(encodeURIComponent(JSON.stringify(existing, null, 2))))
+        };
+        if (sha) bodyObj.sha = sha;
+
+        var putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers: {
+            Authorization: "Bearer " + token,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(bodyObj)
+        });
+
+        if (!putRes.ok) throw new Error("GitHub API " + putRes.status);
+        localStorage.removeItem(getDraftKey());
+        status.textContent = "Saved feedback for " + payload.employee + " to data/feedback.json";
+      } catch (err) {
+        status.textContent = "Save failed: " + err.message + ". Try Export CSV instead.";
+      }
+    }
+
+    function exportCSV() {
+      var payload = buildPayload();
+      if (!payload) return;
+      var rows = [["Employee", "SubmittedAt", "Asset", "Discipline", "Task", "Rating"]];
+      payload.responses.forEach(function(r) {
+        rows.push([payload.employee, payload.submittedAt, r.asset, r.discipline, '"' + r.task + '"', r.rating || ""]);
+      });
+      var csvString = rows.map(function(r) { return r.join(","); }).join("\n");
+      var blob = new Blob([csvString], { type: "text/csv" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "DRIVOPS_Feedback_" + payload.employee.replace(/\s+/g, "_") + ".csv";
+      a.click();
+    }
+
+    function closeFrame() {
+      window.parent.postMessage({ type: "CLOSE_TRAINING_MATRIX" }, "*");
+    }
+
+    init();
+  </script>
+</body>
 </html>
+
+      
