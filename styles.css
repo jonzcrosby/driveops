@@ -1,0 +1,261 @@
+:root {
+  color-scheme: dark;
+  --background: #0B0D10;
+  --panel: #151921;
+  --border: #2B3342;
+  --text: #F3F4F6;
+  --muted: #9CA3AF;
+  --accent: #F59E0B;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.app-shell {
+  display: flex;
+  height: 100vh;
+  flex-direction: column;
+}
+
+.top-nav {
+  flex: 0 0 auto;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+}
+
+.top-nav nav {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.brand-name {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.brand-name span {
+  color: var(--accent);
+}
+
+.quick-links,
+.sp-link {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.diamond-stage {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--background);
+  background-image:
+    linear-gradient(rgba(11, 13, 16, 0.30), rgba(11, 13, 16, 0.50)),
+    url("diamond-plate.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.frame-box {
+  display: none;
+  width: 100%;
+  flex: 1 1 auto;
+  flex-direction: column;
+  overflow: hidden;
+  border-top: 1px solid #374151;
+  background: var(--panel);
+}
+
+.frame-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 42px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border);
+  background: #080A0D;
+}
+
+.frame-bar strong {
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.frame-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sp-link {
+  display: none;
+}
+
+.sp-link:not([hidden]) {
+  display: inline-block;
+}
+
+.close-button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+#middleFrame {
+  width: 100%;
+  flex: 1 1 auto;
+  border: 0;
+  background: #11161D;
+}
+
+.icon-dock {
+  flex: 0 0 auto;
+  padding: 10px 24px 12px;
+  background: var(--background);
+}
+
+.icon-grid {
+  display: grid;
+  max-width: 1220px;
+  margin: 0 auto;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+
+.tile {
+  display: block;
+  height: 76px;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.inner,
+.front {
+  width: 100%;
+  height: 100%;
+}
+
+.front {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.front svg {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  transform: translateY(10px);
+  transition: transform 0.25s ease, stroke 0.25s ease;
+}
+
+.lbl {
+  margin-top: 8px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 800;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+.tile:hover .front svg,
+.tile:focus-visible .front svg {
+  stroke: #FFFFFF;
+  transform: translateY(0);
+}
+
+.tile:hover .lbl,
+.tile:focus-visible .lbl {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.brand:focus-visible,
+.quick-links:focus-visible,
+.tile:focus-visible,
+.sp-link:focus-visible,
+.close-button:focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 3px;
+}
+
+@media (max-width: 960px) {
+  .icon-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 540px) {
+  .top-nav {
+    padding-inline: 16px;
+  }
+
+  .diamond-stage {
+    padding-inline: 12px;
+  }
+
+  .icon-dock {
+    padding-inline: 12px;
+  }
+
+  .icon-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .lbl {
+    opacity: 1;
+    transform: none;
+  }
+
+  .front svg {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .front svg,
+  .lbl {
+    transition: none;
+  }
+}
