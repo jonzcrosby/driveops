@@ -1012,8 +1012,11 @@
         status.textContent = "No DRIVOPS_GH_TOKEN found in browser storage. Use Export CSV or open Training Matrix to set token.";
         return;
       }
+      
       status.textContent = "Saving to jonzcrosby/driveops...";
-      var apiUrl = "https://github.com";
+      var ghHost = "https://github.com";
+      var apiUrl = "https://" + ghHost + "/repos/jonzcrosby/driveops/contents/data/feedback.json";
+
 
       try {
         var existing = [];
