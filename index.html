@@ -1,11 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-	<meta charset="UTF-8">
-	<meta content="width=device-width, initial-scale=1.0" name="viewport">
-	<title>DrivOps | Otsego Maintenance &amp; Machine Repair Hub</title>
-	
-<style>
+	<head>
+		<meta charset="UTF-8">
+			<meta content="width=device-width, initial-scale=1.0" name="viewport">
+				<title>DrivOps | Otsego Maintenance &amp; Machine Repair Hub</title>
+				<style>
 	      * { box-sizing: border-box; }
 	      html, body {
 	        margin: 0;
@@ -140,7 +139,7 @@
         }
       }
     </style>
-    <script>
+				<script>
       function openFrame(title, spUrl, hideTopBar) {
         document.getElementById("frameTitle").textContent = title;
         const spBtn = document.getElementById("spLink");
@@ -175,35 +174,36 @@
         }
       });
     </script>
-  </head>
-  <body>
-    <div class="app-shell">
-      <!-- 1. TOP NAV -->
-      <div style="background-color:#0B0D10; border-bottom:1px solid #2B3342; padding:12px 24px; flex:0 0 auto;">
-        <div style="width:100%; display:flex; align-items:center; justify-content:space-between;">
-          <a href="javascript:void(0)" onclick="closeFrame()" style="display:flex; align-items:center; gap:12px; text-decoration:none;">
-            <svg width="38" height="38" viewBox="0 0 64 64">
-              <polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="#181D26" stroke="#F59E0B" stroke-width="3.5" />
-              <circle cx="32" cy="32" r="10" fill="#0B0D10" stroke="#FFFFFF" stroke-width="3" />
-              <path d="M32 15 V21 M32 43 V49 M15 32 H21 M43 32 H49" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round" />
-            </svg>
-            <span style="font-size:22px; font-weight:800; letter-spacing:1.5px; color:#FFFFFF;">DRIV<span style="color:#F59E0B;">OPS</span></span>
-          </a>
-          <a href="quick-links.html" target="middleFrame" onclick="openFrame('Parker Quick Links', '')" style="font-size:14px; font-weight:700; color:#F59E0B; text-decoration:none;">Quick Links</a>
-          
-        </div>
-      </div>
-      <!-- 2. MIDDLE DIAMOND-PLATE SCREEN -->
-      <div class="diamond-stage" id="diamondStage">
-        <div class="frame-box" id="frameBox">
-          <div class="frame-bar">
-            <strong id="frameTitle" style="font-size: 13px; color: #F59E0B;"> Module View </strong>
-            <div style="
+			</head>
+			<body>
+				<div class="app-shell">
+					<!-- 1. TOP NAV -->
+					<div style="background-color:#0B0D10; border-bottom:1px solid #2B3342; padding:12px 24px; flex:0 0 auto;">
+						<div style="width:100%; display:flex; align-items:center; justify-content:space-between;">
+							<a href="javascript:void(0)" onclick="closeFrame()" style="display:flex; align-items:center; gap:12px; text-decoration:none;">
+								<svg width="38" height="38" viewBox="0 0 64 64">
+									<polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="#181D26" stroke="#F59E0B" stroke-width="3.5" />
+									<circle cx="32" cy="32" r="10" fill="#0B0D10" stroke="#FFFFFF" stroke-width="3" />
+									<path d="M32 15 V21 M32 43 V49 M15 32 H21 M43 32 H49" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round" />
+								</svg>
+								<span style="font-size:22px; font-weight:800; letter-spacing:1.5px; color:#FFFFFF;">DRIV
+									<span style="color:#F59E0B;">OPS</span>
+								</span>
+							</a>
+							<a href="quick-links.html" target="middleFrame" onclick="openFrame('Parker Quick Links', '')" style="font-size:14px; font-weight:700; color:#F59E0B; text-decoration:none;">Quick Links</a>
+						</div>
+					</div>
+					<!-- 2. MIDDLE DIAMOND-PLATE SCREEN -->
+					<div class="diamond-stage" id="diamondStage">
+						<div class="frame-box" id="frameBox">
+							<div class="frame-bar">
+								<strong id="frameTitle" style="font-size: 13px; color: #F59E0B;"> Module View </strong>
+								<div style="
             display: flex;
             align-items: center;
             gap: 14px;
           ">
-              <a id="spLink" href="https://sharepoint.com" target="sharepointFrame" style="
+									<a id="spLink" href="https://sharepoint.com" target="sharepointFrame" style="
                 padding: 4px 10px;
                 border-radius: 4px;
                 background: #F59E0B;
@@ -212,128 +212,119 @@
                 font-weight: 800;
                 text-decoration: none;
               "> Open in SharePoint </a>
-              <button type="button" onclick="closeFrame()" style="
+									<button type="button" onclick="closeFrame()" style="
                 border: 0;
                 background: transparent;
                 color: #9CA3AF;
                 font-size: 12px;
                 cursor: pointer;
               "> Ã¢Å“â€¢ Close </button>
-            </div>
-          </div>
-          <iframe id="middleFrame" name="middleFrame" src="about:blank" style="
+								</div>
+							</div>
+							<iframe id="middleFrame" name="middleFrame" src="about:blank" style="
             width: 100%;
             flex: 1 1 auto;
             border: none;
             background-color: #11161D;
           "></iframe>
-        </div>
-      </div>
-      <!-- 3. LOWER DARK STRIP WITH ALL 6 REVOLVING ICONS -->
-      <div class="icon-dock" id="iconDock" style="display: block;">
-  <div class="icon-grid">
-    <a class="tile" target="middleFrame" href="work-orders.html" onclick="openFrame('', '', true)">
-
-      <div class="inner">
-        <div class="front">
-          <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
-  <circle cx="12" cy="12" r="3"></circle>
-</svg>
-
-
-          <span class="lbl">Maintenance OPs</span>
-        </div>
-        <div class="back">
-          <span class="sub">Work Orders &amp; QR</span>
-          <span class="btn">Load Here â†’</span>
-        </div>
-      </div>
-    </a>
-
-          
-          <a class="tile" href="training-matrix.html" target="middleFrame" onclick="openFrame('Employees Ã¢â‚¬â€ Team Skills Matrix (Dept E104)', '', true)">
-            <div class="inner">
-              <div class="front">
-                <svg width="50" height="50" viewBox="0 0 24 24">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="9" cy="7" r="4"></circle>
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                </svg>
-                <span class="lbl">Employee OPs</span>
-              </div>
-              
-            </div>
-          </a>
-          
-          <a class="tile" href="assets.html" target="middleFrame" onclick="openFrame('Asset Tree Ã¢â‚¬â€ Machines &amp; Manuals', 'https://sharepoint.com')">
-            <div class="inner">
-              <div class="front">
-                <svg width="50" height="50" viewBox="0 0 24 24">
-                  <rect x="3" y="3" width="7" height="7"></rect>
-                  <rect x="14" y="3" width="7" height="7"></rect>
-                  <rect x="14" y="14" width="7" height="7"></rect>
-                  <rect x="3" y="14" width="7" height="7"></rect>
-                </svg>
-                <span class="lbl">Asset Tree</span>
-              </div>
-              <div class="back">
-                <span class="sub">Machines &amp; Manuals</span>
-                <span class="btn">Load Here &rarr;</span>
-              </div>
-            </div>
-          </a>
-          <a class="tile" href="skill-survey.html" target="middleFrame" onclick="openFrame('Meter PMs Ã¢â‚¬â€ Runtime Schedules', 'https://sharepoint.com')">
-            <div class="inner">
-              <div class="front">
-                <svg width="50" height="50" viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <polyline points="12 6 12 12 16 14"></polyline>
-                </svg>
-                <span class="lbl">Survey PMs</span>
-              </div>
-              <div class="back">
-                <span class="sub">Runtime Schedules</span>
-                <span class="btn">Load Here &rarr;</span>
-              </div>
-            </div>
-          </a>
-          <a class="tile" href="parts.html" target="middleFrame" onclick="openFrame('MRO Parts Ã¢â‚¬â€ Spare Parts Crib', 'https://sharepoint.com')">
-            <div class="inner">
-              <div class="front">
-                <svg width="50" height="50" viewBox="0 0 24 24">
-                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
-                </svg>
-                <span class="lbl">MRO Parts</span>
-              </div>
-              <div class="back">
-                <span class="sub">Spare Parts Crib</span>
-                <span class="btn">Load Here &rarr;</span>
-              </div>
-            </div>
-          </a>
-          <a class="tile" target="middleFrame" href="map.html" onclick="openFrame('', '', true)">
-            <div class="inner">
-              <div class="front">
-                <svg width="50" height="50" viewBox="0 0 24 24">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                  <polyline points="9 12 11 14 15 10"></polyline>
-                </svg>
-                <span class="lbl">Safety</span>
-              </div>
-              <div class="back">
-                <span class="sub">Lockout Procedures</span>
-                <span class="btn">Load Here &rarr;</span>
-              </div>
-            </div>
-          </a>
-          
-          
-        </div>
-      </div>
-    </div>
-  </body>
-</html>
+						</div>
+					</div>
+					<!-- 3. LOWER DARK STRIP WITH ALL 6 REVOLVING ICONS -->
+					<div class="icon-dock" id="iconDock" style="display: block;">
+						<div class="icon-grid">
+							<a class="tile" target="middleFrame" href="work-orders.html" onclick="openFrame('', '', true)">
+								<div class="inner">
+									<div class="front">
+										<svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+											<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+											<circle cx="12" cy="12" r="3"></circle>
+										</svg>
+										<span class="lbl">Maintenance OPs</span>
+									</div>
+									<div class="back">
+										<span class="sub">Work Orders &amp; QR</span>
+										<span class="btn">Load Here â†’</span>
+									</div>
+								</div>
+							</a>
+							<a class="tile" href="training-matrix.html" target="middleFrame" onclick="openFrame('Employees Ã¢â‚¬â€ Team Skills Matrix (Dept E104)', '', true)">
+								<div class="inner">
+									<div class="front">
+										<svg width="50" height="50" viewBox="0 0 24 24">
+											<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+											<circle cx="9" cy="7" r="4"></circle>
+											<path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+											<path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+										</svg>
+										<span class="lbl">Employee OPs</span>
+									</div>
+								</div>
+							</a>
+							<a class="tile" href="assets.html" target="middleFrame" onclick="openFrame('Asset Tree Ã¢â‚¬â€ Machines &amp; Manuals', 'https://sharepoint.com')">
+								<div class="inner">
+									<div class="front">
+										<svg width="50" height="50" viewBox="0 0 24 24">
+											<rect x="3" y="3" width="7" height="7"></rect>
+											<rect x="14" y="3" width="7" height="7"></rect>
+											<rect x="14" y="14" width="7" height="7"></rect>
+											<rect x="3" y="14" width="7" height="7"></rect>
+										</svg>
+										<span class="lbl">Asset Tree</span>
+									</div>
+									<div class="back">
+										<span class="sub">Machines &amp; Manuals</span>
+										<span class="btn">Load Here &rarr;</span>
+									</div>
+								</div>
+							</a>
+							<a class="tile" href="skill-survey.html" target="middleFrame" onclick="openFrame('Meter PMs Ã¢â‚¬â€ Runtime Schedules', 'https://sharepoint.com')">
+								<div class="inner">
+									<div class="front">
+										<svg width="50" height="50" viewBox="0 0 24 24">
+											<circle cx="12" cy="12" r="10"></circle>
+											<polyline points="12 6 12 12 16 14"></polyline>
+										</svg>
+										<span class="lbl">Survey PMs</span>
+									</div>
+									<div class="back">
+										<span class="sub">Runtime Schedules</span>
+										<span class="btn">Load Here &rarr;</span>
+									</div>
+								</div>
+							</a>
+							<a class="tile" href="parts.html" target="middleFrame" onclick="openFrame('MRO Parts Ã¢â‚¬â€ Spare Parts Crib', 'https://sharepoint.com')">
+								<div class="inner">
+									<div class="front">
+										<svg width="50" height="50" viewBox="0 0 24 24">
+											<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+											<polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+											<line x1="12" y1="22.08" x2="12" y2="12"></line>
+										</svg>
+										<span class="lbl">MRO Parts</span>
+									</div>
+									<div class="back">
+										<span class="sub">Spare Parts Crib</span>
+										<span class="btn">Load Here &rarr;</span>
+									</div>
+								</div>
+							</a>
+							<a class="tile" target="middleFrame" href="map.html" onclick="openFrame('', '', true)">
+								<div class="inner">
+									<div class="front">
+										<svg width="50" height="50" viewBox="0 0 24 24">
+											<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+											<polyline points="9 12 11 14 15 10"></polyline>
+										</svg>
+										<span class="lbl">Safety</span>
+									</div>
+									<div class="back">
+										<span class="sub">Lockout Procedures</span>
+										<span class="btn">Load Here &rarr;</span>
+									</div>
+								</div>
+							</a>
+						</div>
+					</div>
+				</div>
+			</body>
+		</html>
