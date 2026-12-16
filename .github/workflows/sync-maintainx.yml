@@ -64,7 +64,6 @@ jobs:
               ("expand", "location"),
               ("limit", "200")
           ])
-
           assets = fetch_all("assets", "assets", [("limit", "200")])
              
           locations = fetch_all("locations", "locations", [("limit", "200")])
