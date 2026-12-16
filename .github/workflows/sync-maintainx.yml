@@ -66,7 +66,8 @@ jobs:
           ])
           assets = fetch_all("assets", "assets", [("limit", "200")])
           locations = fetch_all("locations", "locations", [("limit", "200")])
-
+          parts = fetch_all("parts", "parts", [("expand", "asset_ids"), ("limit", "200")])
+          
           print(f"Fetched {len(wos)} open work orders, {len(assets)} assets, {len(locations)} locations.")
 
           with open("workorders.json", "w", encoding="utf-8") as f:
@@ -81,7 +82,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
-          git add workorders.json assets.json locations.json
+          git add workorders.json assets.json locations.json parts.json
           if ! git diff --staged --quiet; then
             git commit -m "Sync MaintainX data"
             git push
