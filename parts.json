@@ -100387,7 +100387,7 @@
       "description": "A-B, DEVICENET TERMINAL CHAMBER MICRO QD -FEMALE. FIELD CONNECTOR",
       "unitCost": 4533,
       "createdAt": "2025-02-20T20:50:37.095Z",
-      "updatedAt": "2026-12-12T06:13:42.621Z",
+      "updatedAt": "2026-12-16T05:47:32.228Z",
       "assetIds": [
         8127268,
         8127272,
@@ -100399,7 +100399,8 @@
         8128015,
         8128019,
         8128029,
-        8127845
+        8127845,
+        8128021
       ],
       "partTypes": [],
       "locationId": 2813828,
@@ -100407,25 +100408,25 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 15,
+          "availableQuantity": 14,
           "minimumQuantity": 2,
-          "reservedQuantity": 1,
+          "reservedQuantity": 0,
           "area": "11-20",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 1,
+          "assignedQuantity": 0,
           "maximumQuantity": null
         }
       ],
       "barcode": "2LF1S7CMYMTDI",
-      "availableQuantity": 15,
-      "inStockQuantity": 15,
+      "availableQuantity": 14,
+      "inStockQuantity": 14,
       "minimumQuantity": 2,
       "orderedQuantity": 0,
-      "reservedQuantity": 1,
+      "reservedQuantity": 0,
       "area": "11-20",
       "maximumQuantity": null,
       "committedQuantities": {
@@ -100433,7 +100434,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 1,
+      "assignedQuantity": 0,
       "leadTime": null,
       "externalId": null
     },
@@ -100443,7 +100444,7 @@
       "description": "A-B, DEVICENET TERMINAL CHAMBER MICRO QD -MALE. FIELD CONNECTOR.",
       "unitCost": 4533,
       "createdAt": "2025-02-20T20:50:37.150Z",
-      "updatedAt": "2026-12-12T06:13:42.597Z",
+      "updatedAt": "2026-12-16T05:47:32.209Z",
       "assetIds": [
         8127284,
         8127286,
@@ -100454,7 +100455,8 @@
         8128014,
         8128015,
         8128019,
-        8127845
+        8127845,
+        8128021
       ],
       "partTypes": [],
       "locationId": 2813828,
@@ -100462,25 +100464,25 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 21,
+          "availableQuantity": 20,
           "minimumQuantity": 2,
-          "reservedQuantity": 1,
+          "reservedQuantity": 0,
           "area": "11-21",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 1,
+          "assignedQuantity": 0,
           "maximumQuantity": null
         }
       ],
       "barcode": "2FI8485XEDKQ3",
-      "availableQuantity": 21,
-      "inStockQuantity": 21,
+      "availableQuantity": 20,
+      "inStockQuantity": 20,
       "minimumQuantity": 2,
       "orderedQuantity": 0,
-      "reservedQuantity": 1,
+      "reservedQuantity": 0,
       "area": "11-21",
       "maximumQuantity": null,
       "committedQuantities": {
@@ -100488,7 +100490,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 1,
+      "assignedQuantity": 0,
       "leadTime": null,
       "externalId": null
     },
@@ -101996,7 +101998,7 @@
       "description": "PARKER, COIL 120V/60HZ DIN PLUG CONNECTION. Obsolete. New part has been updated to match the standards and is now CK1860462-21-Y-UL",
       "unitCost": 11028,
       "createdAt": "2025-02-20T20:50:38.617Z",
-      "updatedAt": "2026-11-05T16:16:03.966Z",
+      "updatedAt": "2026-12-16T05:47:32.189Z",
       "assetIds": [
         8128021,
         8128019
@@ -102007,25 +102009,25 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 6,
+          "availableQuantity": 5,
           "minimumQuantity": 2,
-          "reservedQuantity": 1,
+          "reservedQuantity": 0,
           "area": "18-89",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 1,
+          "assignedQuantity": 0,
           "maximumQuantity": 4
         }
       ],
       "barcode": "31YOGSJ0BV486",
-      "availableQuantity": 6,
-      "inStockQuantity": 6,
+      "availableQuantity": 5,
+      "inStockQuantity": 5,
       "minimumQuantity": 2,
       "orderedQuantity": 0,
-      "reservedQuantity": 1,
+      "reservedQuantity": 0,
       "area": "18-89",
       "maximumQuantity": 4,
       "committedQuantities": {
@@ -102033,7 +102035,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 1,
+      "assignedQuantity": 0,
       "leadTime": null,
       "externalId": null
     },
@@ -156227,7 +156229,7 @@
       "description": "FTCE1B10Q PARKER FILTER ELEMENT, REPLACES G02082 & G02017",
       "unitCost": 11800,
       "createdAt": "2025-02-20T20:51:27.945Z",
-      "updatedAt": "2026-12-06T05:45:45.670Z",
+      "updatedAt": "2026-12-16T05:47:32.168Z",
       "assetIds": [
         8128023,
         8128024,
@@ -156243,25 +156245,25 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 11,
+          "availableQuantity": 10,
           "minimumQuantity": 2,
-          "reservedQuantity": 1,
+          "reservedQuantity": 0,
           "area": "1-3-2",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 1,
+          "assignedQuantity": 0,
           "maximumQuantity": null
         }
       ],
       "barcode": "1VQUPCP54M837",
-      "availableQuantity": 11,
-      "inStockQuantity": 11,
+      "availableQuantity": 10,
+      "inStockQuantity": 10,
       "minimumQuantity": 2,
       "orderedQuantity": 0,
-      "reservedQuantity": 1,
+      "reservedQuantity": 0,
       "area": "1-3-2",
       "maximumQuantity": null,
       "committedQuantities": {
@@ -156269,7 +156271,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 1,
+      "assignedQuantity": 0,
       "leadTime": null,
       "externalId": null
     },
