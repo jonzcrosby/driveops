@@ -5516,7 +5516,7 @@
       "createdAt": "2026-11-14T00:05:08.733Z",
       "creatorId": 899011,
       "customerId": null,
-      "description": "A-50 the new power cable is being crushed by a guard that is not attached to anything. Need the guard repaired and reattached please.",
+      "description": "A-50 the new power cable is being crushed by a guard that is not attached to anything. Need the guard repaired and reattached please. https://app.getmaintainx.com/purchaseorders/1492685",
       "externalId": null,
       "lastMessageSentAt": "2026-11-17T14:12:36.909Z",
       "locationId": 2720040,
@@ -5529,7 +5529,7 @@
       "timeToCompleteSec": 309031,
       "title": "A50 power cable",
       "type": "REACTIVE",
-      "updatedAt": "2026-11-17T14:13:13.318Z",
+      "updatedAt": "2026-12-16T15:29:53.015Z",
       "workOrderSummary": null,
       "asset": {
         "id": 8127280,
