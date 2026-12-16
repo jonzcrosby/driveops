@@ -310,7 +310,9 @@
     </div>
     <div class="controls">
       <div class="control-group">
-        <input type="text" id="empName" placeholder="Employee Name or Badge #..." />
+        <select id="empName">
+          <option value="">Loading employees...</option>
+        </select>
         <select id="disciplineFilter" onchange="renderTasks()">
           <option value="ALL">All Disciplines (95 Tasks)</option>
         </select>
@@ -725,6 +727,44 @@
       
         let ratings = JSON.parse(localStorage.getItem("DRIVOPS_SURVEY_DRAFT") || "{}");
 
+        async function loadEmployees() {
+      const empSelect = document.getElementById("empName");
+      try {
+        const res = await fetch("data/employees.json?t=" + Date.now());
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        const list = Array.isArray(data) ? data : (data.employees || new Array());
+
+        empSelect.innerHTML = "";
+        const defaultOpt = document.createElement("option");
+        defaultOpt.value = "";
+        defaultOpt.textContent = "-- Select Employee --";
+        empSelect.appendChild(defaultOpt);
+
+        list.forEach(function(emp) {
+          const opt = document.createElement("option");
+          if (typeof emp === "string") {
+            opt.value = emp;
+            opt.textContent = emp;
+          } else {
+            const label = emp.name || emp.fullName || emp.employeeName ||
+              ((emp.firstName || "") + " " + (emp.lastName || "")).trim() ||
+              String(emp.id || "Unknown");
+            opt.value = label;
+            opt.textContent = emp.badge ? label + " (#" + emp.badge + ")" : label;
+            if (emp.id !== undefined) opt.dataset.empId = String(emp.id);
+          }
+          empSelect.appendChild(opt);
+        });
+      } catch (err) {
+        empSelect.innerHTML = "";
+        const errOpt = document.createElement("option");
+        errOpt.value = "";
+        errOpt.textContent = "Error loading employees.json";
+        empSelect.appendChild(errOpt);
+      }
+    }
+
     function init() {
       const select = document.getElementById("disciplineFilter");
       const disciplines = Array.from(new Set(TASKS.map(function(t) { return t.discipline; })));
@@ -734,8 +774,35 @@
         opt.textContent = d;
         select.appendChild(opt);
       });
+      loadEmployees();
       renderTasks();
     }
+
+    function buildPayload() {
+      const empSelect = document.getElementById("empName");
+      const employee = empSelect.value.trim();
+      if (!employee) {
+        alert("Please select your name from the Employee dropdown first.");
+        return null;
+      }
+      const selectedOpt = empSelect.options[empSelect.selectedIndex];
+      const employeeId = selectedOpt && selectedOpt.dataset.empId ? selectedOpt.dataset.empId : null;
+
+      return {
+        employee: employee,
+        employeeId: employeeId,
+        submittedAt: new Date().toISOString(),
+        responses: TASKS.map(function(t, idx) {
+          return {
+            asset: t.asset,
+            discipline: t.discipline,
+            task: t.task,
+            rating: ratings[idx] || null
+          };
+        })
+      };
+    }
+
 
     function setRating(idx, val) {
       if (ratings[idx] === val) {
@@ -834,25 +901,7 @@
       document.getElementById("progressBar").style.width = ((totalRated / TASKS.length) * 100) + "%";
     }
 
-    function buildPayload() {
-      const employee = document.getElementById("empName").value.trim();
-      if (!employee) {
-        alert("Please enter your Employee Name or Badge # first.");
-        return null;
-      }
-      return {
-        employee: employee,
-        submittedAt: new Date().toISOString(),
-        responses: TASKS.map(function(t, idx) {
-          return {
-            asset: t.asset,
-            discipline: t.discipline,
-            task: t.task,
-            rating: ratings[idx] || null
-          };
-        })
-      };
-    }
+    
 
     async function submitToGitHub() {
       const payload = buildPayload();
