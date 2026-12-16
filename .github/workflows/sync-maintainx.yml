@@ -77,13 +77,15 @@ jobs:
               json.dump({"assets": assets}, f, indent=2)
           with open("locations.json", "w", encoding="utf-8") as f:
               json.dump({"locations": locations}, f, indent=2)
+          with open("parts.json", "w", encoding="utf-8") as f:
+              json.dump({"parts": parts}, f)
           EOF
 
       - name: Commit and push changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
-          git add workorders.json assets.json locations.json
+          git add workorders.json assets.json locations.json parts.json
           if ! git diff --staged --quiet; then
             git commit -m "Sync MaintainX data"
             git push
