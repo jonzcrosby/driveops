@@ -66,10 +66,9 @@ jobs:
           ])
 
           assets = fetch_all("assets", "assets", [("limit", "200")])
-
           locations = fetch_all("locations", "locations", [("limit", "200")])
-
           parts = fetch_all("parts", "parts", ["expand", "asset_ids"),("limit", "200")])
+          
           print(f"Fetched {len(wos)} open work orders, {len(assets)} assets,
           {len(locations)} locations, {len(parts)} parts.")
           with open("workorders.json", "w", encoding="utf-8") as f:
@@ -79,7 +78,7 @@ jobs:
           with open("locations.json", "w", encoding="utf-8") as f:
               json.dump({"locations": locations}, f, indent=2)
           with open("parts.json", "w", encoding="utf-8") as f:
-              json.dump({"parts": parts}, f)
+              json.dump({"parts": parts}, f, indent=2)
           EOF
       - name: Commit and push changes
         run: >
