@@ -1,6 +1,48 @@
 {
   "workOrders": [
     {
+      "id": 134195138,
+      "sequentialId": 72638,
+      "assetId": 8128017,
+      "createdAt": "2026-12-16T06:34:07.364Z",
+      "creatorId": 885309,
+      "customerId": null,
+      "description": "Make 1/4 inch X 34\" long inverting hoses and 22\" unit whips\nusing 1CA43-10-5 FITTINGS WITH 8MM OR 5/16 HOSE FOR 22\"\nAND 1CA43-6-4 FITTINGS FOR 6.3MM OR 1/4 INCH HOSE 34\"",
+      "externalId": null,
+      "locationId": 2720047,
+      "maintenancePlanId": null,
+      "organizationId": 307550,
+      "partStatus": "NO_PARTS",
+      "priority": "MEDIUM",
+      "status": "OPEN",
+      "title": "Hydromat Hose Whips",
+      "type": "REACTIVE",
+      "updatedAt": "2026-12-16T06:34:07.364Z",
+      "workOrderSummary": null,
+      "asset": {
+        "id": 8128017,
+        "name": "H1 HYDROMAT HW25 ROTARY TRANSFER MACHINE",
+        "description": "HYDROMAT HW25 ROTARY TRANSFER MACHINE AFE #96-4882-120",
+        "locationId": 2720047,
+        "parentId": null,
+        "creatorId": 1337,
+        "createdAt": "2025-01-17T17:55:03.328Z",
+        "updatedAt": "2025-11-06T17:41:10.019Z",
+        "serialNumber": "210284-147",
+        "criticalityId": 1504294
+      },
+      "location": {
+        "id": 2720047,
+        "name": "E128 - Hydromats",
+        "address": null,
+        "description": "Hydromats",
+        "parentId": 2720029,
+        "externalId": null,
+        "createdAt": "2025-01-13T18:26:13.241Z",
+        "updatedAt": "2025-02-21T15:19:12.366Z"
+      }
+    },
+    {
       "id": 134174230,
       "sequentialId": 72636,
       "assetId": 17724946,
@@ -16,10 +58,10 @@
       "partStatus": "NO_PARTS",
       "priority": "HIGH",
       "status": "IN_PROGRESS",
-      "timeToCompleteSec": 2909,
+      "timeToCompleteSec": 17682,
       "title": "H16 saw unit won't start or cycle",
       "type": "REACTIVE",
-      "updatedAt": "2026-12-16T02:13:19.654Z",
+      "updatedAt": "2026-12-16T06:19:33.786Z",
       "workOrderSummary": null,
       "asset": {
         "id": 17724946,
@@ -2060,50 +2102,6 @@
         "externalId": null,
         "createdAt": "2025-01-13T18:26:13.241Z",
         "updatedAt": "2025-02-21T15:19:09.908Z"
-      }
-    },
-    {
-      "id": 132452460,
-      "sequentialId": 72508,
-      "assetId": 8127260,
-      "createdAt": "2026-12-05T02:48:42.352Z",
-      "creatorId": 1435362,
-      "customerId": null,
-      "description": "A17-thread spindle limit switch is self-triggering. Basically, has a hair trigger when spindle returns to home, switches into low speed and then toggles back to high speed as spindle begins forward motion causing tap to not thread into part.",
-      "externalId": null,
-      "lastMessageSentAt": "2026-12-05T02:49:16.639Z",
-      "locationId": 2720043,
-      "maintenancePlanId": null,
-      "organizationId": 307550,
-      "partStatus": "NO_PARTS",
-      "priority": "MEDIUM",
-      "requesterId": 898973,
-      "status": "OPEN",
-      "title": "A17-Thread spindle limit switch needs replaced",
-      "type": "REACTIVE",
-      "updatedAt": "2026-12-05T02:49:26.212Z",
-      "workOrderSummary": null,
-      "asset": {
-        "id": 8127260,
-        "name": "A17 1-1/4\" RB-8 ACME",
-        "description": "1 1/4\" RB-8 ACME SCREW MACHINE RAC CELL ADDED GAURDING ASSET # 11/13/2020",
-        "locationId": 2720043,
-        "parentId": null,
-        "creatorId": 1337,
-        "createdAt": "2025-01-17T17:55:03.328Z",
-        "updatedAt": "2026-07-07T12:09:21.142Z",
-        "serialNumber": "AM-40484",
-        "criticalityId": 1504294
-      },
-      "location": {
-        "id": 2720043,
-        "name": "E124 - Automatics- Acme",
-        "address": null,
-        "description": "Automatics- Acme",
-        "parentId": 2720029,
-        "externalId": null,
-        "createdAt": "2025-01-13T18:26:13.241Z",
-        "updatedAt": "2025-02-21T15:19:10.792Z"
       }
     },
     {
