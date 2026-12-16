@@ -1628,7 +1628,7 @@
       "availableQuantity": 1,
       "inStockQuantity": 1,
       "minimumQuantity": 1,
-      "orderedQuantity": 0,
+      "orderedQuantity": 1,
       "reservedQuantity": 0,
       "area": null,
       "maximumQuantity": null,
