@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRIVOPS | Hydromat Skills & Task Assessment</title>
+  <style>
+    :root {
+      --bg-main: #11161D;
+      --bg-panel: #161B24;
+      --bg-hover: #1E2532;
+      --border: #262F3F;
+      --amber: #F59E0B;
+      --amber-dim: rgba(245, 158, 11, 0.15);
+      --text-main: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --green: #10B981;
+      --red: #EF4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg-main); color: var(--text-main); padding: 16px; }
+
+    /* Header */
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--bg-panel); border: 1px solid var(--border);
+      border-radius: 8px; padding: 12px 18px; margin-bottom: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      background: var(--amber); color: #11161D; font-weight: 800;
+      padding: 4px 10px; border-radius: 4px; letter-spacing: 0.08em; font-size: 13px;
+    }
+    .brand h1 { font-size: 16px; font-weight: 600; letter-spacing: 0.02em; }
+    .close-btn {
+      background: transparent; border: 1px solid var(--border); color: var(--text-muted);
+      padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 13px;
+    }
+    .close-btn:hover { border-color: var(--amber); color: var(--text-main); }
+
+    /* Controls Bar */
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+      background: var(--bg-panel); border: 1px solid var(--border);
+      border-radius: 8px; padding: 14px 18px; margin-bottom: 16px;
+    }
+    .control-group { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    input[type="text"], select {
+      background: var(--bg-main); border: 1px solid var(--border); color: var(--text-main);
+      padding: 8px 12px; border-radius: 6px; font-size: 13px; min-width: 210px;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--amber); }
+
+    .legend { font-size: 12px; color: var(--text-muted); display: flex; gap: 14px; }
+    .legend span strong { color: var(--amber); }
+
+    /* Progress Bar */
+    .progress-wrap {
+      background: var(--bg-panel); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 18px; margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .bar-bg { flex: 1; height: 8px; background: var(--bg-main); border-radius: 4px; overflow: hidden; }
+    .bar-fill { height: 100%; width: 0%; background: var(--amber); transition: width 0.2s ease; }
+    .progress-text { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+
+    /* Discipline Sections */
+    .section {
+      background: var(--bg-panel); border: 1px solid var(--border);
+      border-radius: 8px; margin-bottom: 12px; overflow: hidden;
+    }
+    .section-header {
+      padding: 12px 18px; background: #1A202C; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); user-select: none;
+    }
+    .section-header h2 { font-size: 14px; color: var(--amber); font-weight: 600; }
+    .section-count { font-size: 12px; color: var(--text-muted); }
+
+    .task-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 10px 18px; border-bottom: 1px solid var(--border);
+    }
+    .task-row:last-child { border-bottom: none; }
+    .task-row:hover { background: var(--bg-hover); }
+    .task-title { font-size: 13px; color: var(--text-main); }
+    .task-asset { font-size: 11px; color: var(--text-muted); margin-right: 8px; }
+
+    /* 1-3 Rating Buttons */
+    .rating-group { display: flex; gap: 6px; flex-shrink: 0; }
+    .rate-btn {
+      width: 36px; height: 32px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--bg-main); color: var(--text-muted); font-weight: 700;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .rate-btn:hover { border-color: var(--amber); color: var(--text-main); }
+    .rate-btn.active {
+      background: var(--amber); color: #11161D; border-color: var(--amber);
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.35);
+    }
+
+    /* Footer Actions */
+    .actions {
+      position: sticky; bottom: 12px; background: var(--bg-panel);
+      border: 1px solid var(--border); border-radius: 8px; padding: 12px 18px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+    .btn {
+      padding: 9px 16px; border-radius: 6px; font-size: 13px; font-weight: 600;
+      cursor: pointer; border: 1px solid var(--border); background: var(--bg-main); color: var(--text-main);
+    }
+    .btn-primary { background: var(--amber); color: #11161D; border-color: var(--amber); }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .status-msg { font-size: 12px; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand-badge">DRIVOPS</span>
+      <h1>Hydromat Technician Self-Assessment &amp; Feedback</h1>
+    </div>
+    <button class="close-btn" onclick="closeFrame()">✕ Close</button>
+  </div>
+
+  <div class="controls">
+    <div class="control-group">
+      <input type="text" id="empName" placeholder="Employee Name or Badge #..." />
+      <select id="disciplineFilter" onchange="renderTasks()">
+        <option value="ALL">All Disciplines (83 Tasks)</option>
+      </select>
+      <input type="text" id="searchBox" placeholder="Filter tasks..." oninput="renderTasks()" />
+    </div>
+    <div class="legend">
+      <span><strong>1</strong> = Need Training</span>
+      <span><strong>2</strong> = Assisted / Familiar</span>
+      <span><strong>3</strong> = Independent / Can Train</span>
+    </div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="bar-bg"><div class="bar-fill" id="progressBar"></div></div>
+    <div class="progress-text" id="progressText">0 / 83 Rated</div>
+  </div>
+
+  <div id="taskContainer"></div>
+
+  <div class="actions">
+    <span class="status-msg" id="statusMsg">Ready. Ratings are saved locally until submitted.</span>
+    <div style="display:flex; gap:8px;">
+      <button class="btn" onclick="exportCSV()">⬇ Export CSV</button>
+      <button class="btn btn-primary" onclick="submitToGitHub()">☁ Save to GitHub</button>
+    </div>
+  </div>
+
+  <script>
+    const TASKS = [
+      // Electrical / Controls
+      { asset: "Hydromat", discipline: "Electrical / Controls", task: "Table of Contents & Basic Layout" },
+      { asset: "Hydromat", discipline: "Electrical / Controls", task: "3-Phase Power" },
+      { asset: "Hydromat", discipline: "Electrical / Controls", task: "Control Voltage & Utility Plugs" },
+      { asset: "Hydromat", discipline: "Electrical / Controls", task: "24 VDC & 120 VAC I/O" },
+      { asset: "Hydromat", discipline: "Electrical / Controls", task: "Barfeeder Inputs & Controls" },
+      { asset: "Hydromat", discipline: "Electrical / Controls", task: "HS Counter / Encoder" },
+      { asset: "Hydromat", discipline: "Electrical / Controls", task: "Frequency Drive (VFD)" },
+      { asset: "Hydromat", discipline: "Electrical / Controls", task: "Touch Screen & Pendant Layout" },
+      { asset: "Hydromat", discipline: "Electrical / Controls", task: "Distributor & Chip Conveyor Layout" },
+      { asset: "Hydromat", discipline: "Electrical / Controls", task: "Modem Connections & Machine J-boxes" },
+      { asset: "Hydromat", discipline: "Electrical / Controls", task: "Cabinet Views, Main Enclosure & Terminal Blocks" },
+
+      // Hydraulics / Air
+      { asset: "Hydromat", discipline: "Hydraulics / Air", task: "Understanding Fluid Pressure" },
+      { asset: "Hydromat", discipline: "Hydraulics / Air", task: "Control Valves" },
+      { asset: "Hydromat", discipline: "Hydraulics / Air", task: "Pumps & Power Packs" },
+      { asset: "Hydromat", discipline: "Hydraulics / Air", task: "Seals & Segment Plates" },
+      { asset: "Hydromat", discipline: "Hydraulics / Air", task: "Pressure Switches & ST2 Pressure Switch Blocks" },
+      { asset: "Hydromat", discipline: "Hydraulics / Air", task: "Troubleshooting & Accumulator Repair" },
+      { asset: "Hydromat", discipline: "Hydraulics / Air", task: "Solenoids" },
+      { asset: "Hydromat", discipline: "Hydraulics / Air", task: "Control Valve & Calibrating Feed Throttle" },
+      { asset: "Hydromat", discipline: "Hydraulics / Air", task: "Infinite Approach Control Valve" },
+      { asset: "Hydromat", discipline: "Hydraulics / Air", task: "Loading Valve & Inverting Valve" },
+      { asset: "Hydromat", discipline: "Hydraulics / Air", task: "Table Index Valve & Half Index Valve" },
+      { asset: "Hydromat", discipline: "Hydraulics / Air", task: "Woodpecker Valve, Chip Breaker Valve & Multi-Step Valve" },
+      { asset: "Hydromat", discipline: "Hydraulics / Air", task: "Hydraulic Mechanisms & Table Manifold Hose" },
+
+      // Major Rebuilds & Overhauls
+      { asset: "Hydromat", discipline: "Major Rebuilds & Overhauls", task: "Valve Repair" },
+      { asset: "Hydromat", discipline: "Major Rebuilds & Overhauls", task: "Full Machine Rebuild" },
+      { asset: "Hydromat", discipline: "Major Rebuilds & Overhauls", task: "Infinity Valve Rebuild" },
+      { asset: "Hydromat", discipline: "Major Rebuilds & Overhauls", task: "Inverting Valve Rebuild" },
+      { asset: "Hydromat", discipline: "Major Rebuilds & Overhauls", task: "Inverting Unit Rebuild" },
+      { asset: "Hydromat", discipline: "Major Rebuilds & Overhauls", task: "Test Stand Operation & Validation" },
+      { asset: "Hydromat", discipline: "Major Rebuilds & Overhauls", task: "35/60 Unit Rebuild" },
+{ asset: "Hydromat", discipline: "Major Rebuilds & Overhauls", task: "40/80 Unit Rebuild" },
+{ asset: "Hydromat", discipline: "Major Rebuilds & Overhauls", task: "Saw Unit Rebuild" },
+{ asset: "Hydromat", discipline: "Major Rebuilds & Overhauls", task: "Recess Unit Rebuild" },
+{ asset: "Hydromat", discipline: "Major Rebuilds & Overhauls", task: "Table Rebuild" },
+{ asset: "Hydromat", discipline: "Major Rebuilds & Overhauls", task: "Threading Unit Rebuild" },
+// Mechanical
+{ asset: "Hydromat", discipline: "Mechanical", task: "Index Tables - Index Table Overview" },
+{ asset: "Hydromat", discipline: "Mechanical", task: "Index Tables - Table Down" },
+{ asset: "Hydromat", discipline: "Mechanical", task: "Index Tables - Control Pivot (HW25-12 & HB32/45)" },
+{ asset: "Hydromat", discipline: "Mechanical", task: "Index Tables - Collet Replacement (HW25-12 & HB32/45)" },
+{ asset: "Hydromat", discipline: "Mechanical", task: "Index Tables - Index Table Mechanism & Drive Rack" },
+{ asset: "Hydromat", discipline: "Mechanical", task: "Toolspindle Units - Description of Toolspindle Units & Assembly" },
+{ asset: "Hydromat", discipline: "Mechanical", task: "Toolspindle Units - Unit Operation" },
+{ asset: "Hydromat", discipline: "Mechanical", task: "Toolspindle Units - Cut-Off Saw & Drive" },
+{ asset: "Hydromat", discipline: "Mechanical", task: "Toolspindle Units - Changing Pulleys" },
+{ asset: "Hydromat", discipline: "Mechanical", task: "Toolspindle Units - Spacer Rings" },
+{ asset: "Hydromat", discipline: "Mechanical", task: "Toolspindle Units - Setting the Stroke" },
+{ asset: "Hydromat", discipline: "Mechanical", task: "Toolspindle Units - Standard Unit" },
+{ asset: "Hydromat", discipline: "Mechanical", task: "Toolspindle Units - Recess Unit" },
+{ asset: "Hydromat", discipline: "Mechanical", task: "Toolspindle Units - Recess Turn Unit" },
+{ asset: "Hydromat", discipline: "Mechanical", task: "Toolspindle Units - Threading Unit" },
+{ asset: "Hydromat", discipline: "Mechanical", task: "Toolspindle Units - Threading Rolling Unit" },
+{ asset: "Hydromat", discipline: "Mechanical", task: "Toolspindle Units - Inverting Unit" },
+{ asset: "Hydromat", discipline: "Mechanical", task: "Feeding Systems - Bar Change Cycle & Sequence" },
+{ asset: "Hydromat", discipline: "Mechanical", task: "Feeding Systems - Barfeeder Components" },
+{ asset: "Hydromat", discipline: "Mechanical", task: "Feeding Systems - Feeding Troubleshooting" },
+{ asset: "Hydromat", discipline: "Mechanical", task: "Feeding Systems - Collet / Ejector Loading Option" },
+{ asset: "Hydromat", discipline: "Mechanical", task: "Feeding Systems - Bundle Loaders" },
+{ asset: "Hydromat", discipline: "Mechanical", task: "Feeding Systems - Belt Tension Adjustment" },
+{ asset: "Hydromat", discipline: "Mechanical", task: "Chip Conveyors - Recommendations & Troubleshooting" },
+{ asset: "Hydromat", discipline: "Mechanical", task: "Chip Conveyors - Coolant Oil Single & Double Bag Filter Systems" },
+{ asset: "Hydromat", discipline: "Mechanical", task: "Chip Conveyors - High Pressure Coolant & VRF Pumps" },
+{ asset: "Hydromat", discipline: "Mechanical", task: "Chip Conveyors - Centrifugal, Magnetic, Vacuum & Rotation Filters" },
+{ asset: "Hydromat", discipline: "Mechanical", task: "Chip Conveyors - VRF Chip Conveyor & Turmoil Cooler" },
+// Operation & HMI
+{ asset: "Hydromat", discipline: "Operation & HMI", task: "Tooling Overview" },
+{ asset: "Hydromat", discipline: "Operation & HMI", task: "Units Overview" },
+{ asset: "Hydromat", discipline: "Operation & HMI", task: "Feeding / Loading Systems Overview" },
+{ asset: "Hydromat", discipline: "Operation & HMI", task: "Pendant Controls - Main Screen Navigation" },
+{ asset: "Hydromat", discipline: "Operation & HMI", task: "Pendant Controls - Quickpanel Keyboard" },
+{ asset: "Hydromat", discipline: "Operation & HMI", task: "Pendant Controls - Main Menu" },
+{ asset: "Hydromat", discipline: "Operation & HMI", task: "Pendant Controls - Spindle I/O" },
+{ asset: "Hydromat", discipline: "Operation & HMI", task: "Pendant Controls - Diagnostics" },
+{ asset: "Hydromat", discipline: "Operation & HMI", task: "Pendant Controls - Status" },
+{ asset: "Hydromat", discipline: "Operation & HMI", task: "Pendant Controls - Chip Conveyor" },
+{ asset: "Hydromat", discipline: "Operation & HMI", task: "Pendant Controls - Barfeeder" },
+{ asset: "Hydromat", discipline: "Operation & HMI", task: "Pendant Controls - Inverter Control" },
+{ asset: "Hydromat", discipline: "Operation & HMI", task: "Pendant Controls - Tools Menu" },
+{ asset: "Hydromat", discipline: "Operation & HMI", task: "Pendant Controls - Misc I/O" },
+{ asset: "Hydromat", discipline: "Operation & HMI", task: "Pendant Controls - Set-Up Mode" },
+{ asset: "Hydromat", discipline: "Operation & HMI", task: "Pendant Controls - Collet Loading" },
+{ asset: "Hydromat", discipline: "Operation & HMI", task: "Pendant Controls - Pendant Light Indications" },
+{ asset: "Hydromat", discipline: "Operation & HMI", task: "Pendant Controls - Control Push Buttons" },
+// Preventative Maintenance (PMs)
+{ asset: "Hydromat", discipline: "Preventative Maintenance (PMs)", task: "Periodic Machine Safety Checks" },
+{ asset: "Hydromat", discipline: "Preventative Maintenance (PMs)", task: "Overview & Reference" },
+{ asset: "Hydromat", discipline: "Preventative Maintenance (PMs)", task: "Grease & Oil Specifications" },
+{ asset: "Hydromat", discipline: "Preventative Maintenance (PMs)", task: "Threading Unit Lubrication" },
+{ asset: "Hydromat", discipline: "Preventative Maintenance (PMs)", task: "Recess Unit Head Maintenance" },
+{ asset: "Hydromat", discipline: "Preventative Maintenance (PMs)", task: "Cross & Drill Head Lubrication" },
+{ asset: "Hydromat", discipline: "Preventative Maintenance (PMs)", task: "Cut-Off Unit Maintenance" },
+{ asset: "Hydromat", discipline: "Preventative Maintenance (PMs)", task: "Chip Conveyor / Coolant Tank PM" },
+{ asset: "Hydromat", discipline: "Preventative Maintenance (PMs)", task: "Hydraulic Control Valves PM" },
+{ asset: "Hydromat", discipline: "Preventative Maintenance (PMs)", task: "Bar Feeding & Loading PM" },
+{ asset: "Hydromat", discipline: "Preventative Maintenance (PMs)", task: "Bar Feeder Encoder Coupling Check" },
+// Safety & LOTO
+{ asset: "Hydromat", discipline: "Safety & LOTO", task: "Customer Support & Documentation" },
+{ asset: "Hydromat", discipline: "Safety & LOTO", task: "Safety & Multi-Source LOTO" }
+];
+const ratings = JSON.parse(localStorage.getItem("DRIVOPS_SURVEY_DRAFT") || "{}");
+function init() {
+const select = document.getElementById("disciplineFilter");
+const disciplines = [...new Set(TASKS.map(t => t.discipline))];
+disciplines.forEach(d => {
+const opt = document.createElement("option");
+opt.value = d; opt.textContent = d;
+select.appendChild(opt);
+});
+renderTasks();
+}
+function setRating(idx, val) {
+ratings[idx] = val;
+localStorage.setItem("DRIVOPS_SURVEY_DRAFT", JSON.stringify(ratings));
+renderTasks();
+}
+function renderTasks() {
+const filterDisc = document.getElementById("disciplineFilter").value;
+const query = document.getElementById("searchBox").value.toLowerCase();
+const container = document.getElementById("taskContainer");
+container.innerHTML = "";
+const grouped = {};
+TASKS.forEach((item, idx) => {
+if (filterDisc !== "ALL" && item.discipline !== filterDisc) return;
+if (query && !item.task.toLowerCase().includes(query) && !item.discipline.toLowerCase().includes(query)) return;
+if (!grouped[item.discipline]) grouped[item.discipline] = [];
+grouped[item.discipline].push({ ...item, idx });
+});
+Object.entries(grouped).forEach(([disc, items]) => {
+const ratedInGroup = items.filter(i => ratings[i.idx]).length;
+const sec = document.createElement("div");
+sec.className = "section";
+sec.innerHTML = <div class="section-header"> <h2>${disc}</h2> <span class="section-count">${ratedInGroup} / ${items.length} rated</span> </div> <div> ${items.map(item =>
+
+
+[${item.asset}]
+${item.task}
+
+
+${[1, 2, 3].map(n => <button class="rate-btn ${ratings[item.idx] === n ? 'active' : ''}" onclick="setRating(${item.idx}, ${n})">${n}</button>).join("")}
+
+
+).join("")} </div> ;
+container.appendChild(sec);
+});
+const totalRated = Object.keys(ratings).length;
+document.getElementById("progressText").textContent = ${totalRated} / ${TASKS.length} Rated;
+document.getElementById("progressBar").style.width = ${(totalRated / TASKS.length) * 100}%;
+}
+function buildPayload() {
+const employee = document.getElementById("empName").value.trim();
+if (!employee) { alert("Please enter your Employee Name or Badge # first."); return null; }
+return {
+employee,
+submittedAt: new Date().toISOString(),
+responses: TASKS.map((t, idx) => ({
+asset: t.asset,
+discipline: t.discipline,
+task: t.task,
+rating: ratings[idx] || null
+}))
+};
+}
+async function submitToGitHub() {
+const payload = buildPayload();
+if (!payload) return;
+const token = localStorage.getItem("DRIVOPS_GH_TOKEN");
+const status = document.getElementById("statusMsg");
+if (!token) {
+status.textContent = "No DRIVOPS_GH_TOKEN found in browser storage. Use Export CSV or open Training Matrix to set token.";
+return;
+}
+status.textContent = "Saving to jonzcrosby/driveops...";
+const path = "data/feedback.json";
+const apiUrl = https://github.com{path};
+try {
+let existing = [];
+let sha = null;
+const getRes = await fetch(apiUrl, { headers: { Authorization: Bearer ${token} } });
+if (getRes.ok) {
+const fileData = await getRes.json();
+sha = fileData.sha;
+existing = JSON.parse(atob(fileData.content));
+}
+existing.push(payload);
+const putRes = await fetch(apiUrl, {
+method: "PUT",
+headers: {
+Authorization: Bearer ${token},
+"Content-Type": "application/json"
+},
+body: JSON.stringify({
+message: Add skill feedback from ${payload.employee},
+content: btoa(unescape(encodeURIComponent(JSON.stringify(existing, null, 2)))),
+...(sha ? { sha } : {})
+})
+});
+if (!putRes.ok) throw new Error(GitHub API ${putRes.status});
+localStorage.removeItem("DRIVOPS_SURVEY_DRAFT");
+status.textContent = ✓ Saved feedback for ${payload.employee} to data/feedback.json;
+} catch (err) {
+status.textContent = Save failed: ${err.message}. Try Export CSV instead.;
+}
+}
+function exportCSV() {
+const payload = buildPayload();
+if (!payload) return;
+const rows = [["Employee", "SubmittedAt", "Asset", "Discipline", "Task", "Rating"]];
+payload.responses.forEach(r => {
+rows.push([payload.employee, payload.submittedAt, r.asset, r.discipline, "${r.task}", r.rating ?? ""]);
+});
+const blob = new Blob([rows.map(r => r.join(",")).join("\n")], { type: "text/csv" });
+const a = document.createElement("a");
+a.href = URL.createObjectURL(blob);
+a.download = DRIVOPS_Feedback_${payload.employee.replace(/\s+/g, "_")}.csv;
+a.click();
+}
+function closeFrame() {
+window.parent.postMessage({ type: "CLOSE_TRAINING_MATRIX" }, "*");
+}
+init();
