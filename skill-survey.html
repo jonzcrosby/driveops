@@ -804,6 +804,8 @@
         status.textContent = "Select an employee to load or enter ratings.";
         return;
       }
+      var box = document.getElementById("empComments");
+      if (box) box.value = localStorage.getItem(getCommentsKey()) || "";
 
       status.textContent = "Checking existing ratings for " + employeeName + "...";
       var loadedRatings = {};
@@ -943,6 +945,16 @@
             Ratings_Report: lines.join("\n"),
             JSON_Backup: JSON.stringify({ employee: payload.employee, employeeId: payload.employeeId, ratings: compactRatings })
           })
+          Progress: ratedItems.length + " of " + TASKS.length + " tasks rated",
+            Comments_And_Requests: payload.comments || "(None)",
+            Ratings_Report: lines.join("\n"),
+            JSON_Backup: JSON.stringify({
+              employee: payload.employee,
+              employeeId: payload.employeeId,
+              comments: payload.comments,
+              ratings: compactRatings
+            })
+
         });
 
         var result = await res.json();
@@ -959,6 +971,8 @@
         status.style.color = "#10B981";
         status.textContent = "✓ Submitted! Thank you, " + payload.employee + " — your ratings have been sent.";
         btn.textContent = "✓ Submitted";
+                    localStorage.removeItem(getCommentsKey());
+
       } catch (err) {
         status.style.color = "#EF4444";
         status.textContent = "Submission failed (" + err.message + "). Please check Wi-Fi and try again.";
@@ -1078,20 +1092,14 @@
       document.getElementById("progressBar").style.width = ((totalRated / TASKS.length) * 100) + "%";
     }
 
-    function buildPayload() {
-      var empSelect = document.getElementById("empName");
-      var employee = empSelect.value.trim();
-      if (!employee) {
-        alert("Please select your name from the Employee dropdown first.");
-        return null;
-      }
-      var selectedOpt = empSelect.options[empSelect.selectedIndex];
-      var employeeId = selectedOpt && selectedOpt.dataset.empId ? selectedOpt.dataset.empId : null;
+          var commentsBox = document.getElementById("empComments");
+      var comments = commentsBox ? commentsBox.value.trim() : "";
 
       return {
         employee: employee,
         employeeId: employeeId,
         submittedAt: new Date().toISOString(),
+        comments: comments,
         responses: TASKS.map(function(t, idx) {
           return {
             asset: t.asset,
@@ -1101,7 +1109,7 @@
           };
         })
       };
-    }
+
 
       async function submitToGitHub() {
       var payload = buildPayload();
@@ -1179,7 +1187,7 @@
 
     init();
       
-       function getCommentsKey() {
+   function getCommentsKey() {
       var empSelect = document.getElementById("empName");
       var name = empSelect ? empSelect.value.trim() : "";
       return name ? "DRIVOPS_SURVEY_NOTES_" + name : "DRIVOPS_SURVEY_NOTES_UNASSIGNED";
