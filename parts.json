@@ -72723,7 +72723,7 @@
       "description": "*BULK *PRICE PER GALLON. [8065-14111]",
       "unitCost": 875,
       "createdAt": "2026-02-25T17:07:29.608Z",
-      "updatedAt": "2026-11-13T15:38:33.412Z",
+      "updatedAt": "2026-12-17T16:51:55.298Z",
       "assetIds": [],
       "partTypes": [
         "Critical",
@@ -72734,7 +72734,7 @@
         {
           "locationId": 3328453,
           "name": "General Storage",
-          "availableQuantity": 2591,
+          "availableQuantity": 3201,
           "minimumQuantity": 1,
           "reservedQuantity": 0,
           "area": null,
@@ -72748,10 +72748,10 @@
         }
       ],
       "barcode": "1UOH0S54I6J5Y",
-      "availableQuantity": 2591,
-      "inStockQuantity": 2591,
+      "availableQuantity": 3201,
+      "inStockQuantity": 3201,
       "minimumQuantity": 1,
-      "orderedQuantity": 610,
+      "orderedQuantity": 0,
       "reservedQuantity": 0,
       "area": null,
       "maximumQuantity": null,

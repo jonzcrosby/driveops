@@ -1,6 +1,49 @@
 {
   "workOrders": [
     {
+      "id": 134515190,
+      "sequentialId": 72674,
+      "assetId": 8128325,
+      "createdAt": "2026-12-17T16:43:50.474Z",
+      "creatorId": 736103,
+      "customerId": null,
+      "description": "Review machine components for reuse in future projects. \nRemove and store any materials that are usable on other machines. \nDisconnect all utilities. \nWithout creating obstructions to normal business breakdown machine to the extent possible.",
+      "externalId": null,
+      "locationId": 2720047,
+      "maintenancePlanId": null,
+      "organizationId": 307550,
+      "partStatus": "NO_PARTS",
+      "priority": "NONE",
+      "status": "IN_PROGRESS",
+      "timeToCompleteSec": 584,
+      "title": "Disassemble H14 for scrapping",
+      "type": "OTHER",
+      "updatedAt": "2026-12-17T16:53:34.938Z",
+      "workOrderSummary": null,
+      "asset": {
+        "id": 8128325,
+        "name": "H14 BUFFOLI PTC COLLET (X2 AT A TIME) (REQUIRES X5 BELTS)",
+        "description": "BUFFOLI PTC COLLET (2 AT A TIME) SECOND ASSET # 0031472901",
+        "locationId": 2720047,
+        "parentId": null,
+        "creatorId": 1337,
+        "createdAt": "2025-01-17T17:55:03.328Z",
+        "updatedAt": "2025-11-06T17:53:32.222Z",
+        "serialNumber": "631",
+        "criticalityId": 1504293
+      },
+      "location": {
+        "id": 2720047,
+        "name": "E128 - Hydromats",
+        "address": null,
+        "description": "Hydromats",
+        "parentId": 2720029,
+        "externalId": null,
+        "createdAt": "2025-01-13T18:26:13.241Z",
+        "updatedAt": "2025-02-21T15:19:12.366Z"
+      }
+    },
+    {
       "id": 134444980,
       "sequentialId": 72653,
       "assetId": 8127732,
@@ -1281,7 +1324,7 @@
         "parentId": null,
         "creatorId": 1337,
         "createdAt": "2025-01-17T17:55:03.328Z",
-        "updatedAt": "2026-08-07T10:44:25.314Z",
+        "updatedAt": "2026-12-17T16:44:40.564Z",
         "serialNumber": "21.343",
         "criticalityId": 1504294
       },
@@ -7513,7 +7556,7 @@
         "parentId": null,
         "creatorId": 1337,
         "createdAt": "2025-01-17T17:55:03.328Z",
-        "updatedAt": "2026-08-07T10:44:25.314Z",
+        "updatedAt": "2026-12-17T16:44:40.564Z",
         "serialNumber": "21.343",
         "criticalityId": 1504294
       },
@@ -9833,7 +9876,7 @@
         "parentId": null,
         "creatorId": 1337,
         "createdAt": "2025-01-17T17:55:03.328Z",
-        "updatedAt": "2026-08-07T10:44:25.314Z",
+        "updatedAt": "2026-12-17T16:44:40.564Z",
         "serialNumber": "21.343",
         "criticalityId": 1504294
       },
@@ -12383,7 +12426,7 @@
         "parentId": null,
         "creatorId": 1337,
         "createdAt": "2025-01-17T17:55:03.328Z",
-        "updatedAt": "2026-08-07T10:44:25.314Z",
+        "updatedAt": "2026-12-17T16:44:40.564Z",
         "serialNumber": "21.343",
         "criticalityId": 1504294
       },
