@@ -1015,7 +1015,8 @@
 
       status.textContent = "Saving to jonzcrosby/driveops...";
       var ghHost = "https://github.com";
-      var apiUrl = ghHost + "/repos/jonzcrosby/driveops/contents/data/feedback.json";
+      var apiUrl = "https://" + ghHost + "/repos/jonzcrosby/driveops/contents/data/feedback.json";
+
 
       try {
         var existing = [];
