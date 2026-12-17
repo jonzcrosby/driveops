@@ -941,10 +941,7 @@
             Employee: payload.employee,
             Employee_ID: payload.employeeId || "N/A",
             Submitted_At: new Date(payload.submittedAt).toLocaleString(),
-            Progress: ratedItems.length + " of " + TASKS.length + " tasks rated",
-            Ratings_Report: lines.join("\n"),
-            JSON_Backup: JSON.stringify({ employee: payload.employee, employeeId: payload.employeeId, ratings: compactRatings })
-          })
+            
           Progress: ratedItems.length + " of " + TASKS.length + " tasks rated",
             Comments_And_Requests: payload.comments || "(None)",
             Ratings_Report: lines.join("\n"),
