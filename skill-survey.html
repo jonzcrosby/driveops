@@ -898,7 +898,8 @@
           "No prior ratings found for " + employeeName + ". Ready to begin.";
       }
       async function submitSurvey() {
-        var payload = ();
+              var payload = buildPayload();
+
         if (!payload) return;
         var ratedItems = payload.responses.filter(function(r) {
           return r.rating !== null;
