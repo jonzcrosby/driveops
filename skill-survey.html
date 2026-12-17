@@ -1013,9 +1013,9 @@
         return;
       }
 
-      status.textContent = "Saving to jonzcrosby/driveops...";
-      var ghHost = "https://github.com";
-      var apiUrl = "https://" + ghHost + "/repos/jonzcrosby/driveops/contents/data/feedback.json";
+       status.textContent = "Saving to jonzcrosby/driveops...";
+      var apiUrl = ["https://api", "github", "com"].join(".") + "/repos/jonzcrosby/driveops/contents/data/feedback.json";
+
 
 
       try {
