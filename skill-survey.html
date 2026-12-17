@@ -298,22 +298,40 @@
         font-size: 12px;
         color: var(--text-muted);
       }
-          .notes-card {
-      background: var(--bg-panel); border: 1px solid var(--border);
-      border-radius: 8px; padding: 14px 18px; margin-top: 16px;
-    }
-    .notes-card label {
-      display: block; font-size: 13px; font-weight: 600;
-      color: var(--amber); margin-bottom: 8px;
-    }
-    .notes-card textarea {
-      width: 100%; min-height: 84px; resize: vertical;
-      background: var(--bg-main); border: 1px solid var(--border);
-      color: var(--text-main); border-radius: 6px; padding: 10px 12px;
-      font-size: 13px; line-height: 1.4;
-    }
-    .notes-card textarea:focus { outline: none; border-color: var(--amber); }
 
+      .notes-card {
+        background: var(--bg-panel);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 14px 18px;
+        margin-top: 16px;
+      }
+
+      .notes-card label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--amber);
+        margin-bottom: 8px;
+      }
+
+      .notes-card textarea {
+        width: 100%;
+        min-height: 84px;
+        resize: vertical;
+        background: var(--bg-main);
+        border: 1px solid var(--border);
+        color: var(--text-main);
+        border-radius: 6px;
+        padding: 10px 12px;
+        font-size: 13px;
+        line-height: 1.4;
+      }
+
+      .notes-card textarea:focus {
+        outline: none;
+        border-color: var(--amber);
+      }
     </style>
   </head>
   <body>
@@ -350,18 +368,18 @@
       <div class="progress-text" id="progressText">0 / 95 Rated</div>
     </div>
     <div id="taskContainer"></div>
-        <div class="notes-card">
-    <label for="empComments">Comments / Specific Training Requests (Optional)</label>
-    <textarea id="empComments" placeholder="List any specific Hydromat units, troubleshooting areas, or hands-on training you would like scheduled..." oninput="saveCommentsDraft()"></textarea>
-  </div>
+    <div class="notes-card">
+      <label for="empComments">Comments / Specific Training Requests (Optional)</label>
+      <textarea id="empComments" placeholder="List any specific Hydromat units, troubleshooting areas, or hands-on training you would like scheduled..." oninput="saveCommentsDraft()"></textarea>
+    </div>
 
     <div class="actions">
-    <span class="status-msg" id="statusMsg">Select your name, rate your tasks (1–3), and click Submit Survey.</span>
-    <div style="display:flex; gap:8px;">
-      <button class="btn" onclick="clearDraft()">↺ Reset</button>
-      <button class="btn btn-primary" id="submitBtn" onclick="submitSurvey()">✉ Submit Survey</button>
+      <span class="status-msg" id="statusMsg">Select your name, rate your tasks (1–3), and click Submit Survey.</span>
+      <div style="display:flex; gap:8px;">
+        <button class="btn" onclick="clearDraft()">↺ Reset</button>
+        <button class="btn btn-primary" id="submitBtn" onclick="submitSurvey()">✉ Submit Survey</button>
+      </div>
     </div>
-  </div>
 
     <script>
       const TASKS = [{
@@ -745,353 +763,326 @@
         discipline: "Safety & LOTO",
         task: "Safety & Multi-Source LOTO"
       }];
-          function getDraftKey() {
-      var empSelect = document.getElementById("empName");
-      var name = empSelect ? empSelect.value.trim() : "";
-      return name ? "DRIVOPS_SURVEY_DRAFT_" + name : "DRIVOPS_SURVEY_DRAFT_UNASSIGNED";
-    }
 
-    var ratings = {};
-
-    async function loadEmployees() {
-      var empSelect = document.getElementById("empName");
-      try {
-        var res = await fetch("data/employees.json?t=" + Date.now());
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        var data = await res.json();
-        var list = Array.isArray(data) ? data : (data.employees || []);
-
-        empSelect.innerHTML = "";
-        var defaultOpt = document.createElement("option");
-        defaultOpt.value = "";
-        defaultOpt.textContent = "-- Select Employee --";
-        empSelect.appendChild(defaultOpt);
-
-        list.forEach(function(emp) {
-          var opt = document.createElement("option");
-          if (typeof emp === "string") {
-            opt.value = emp;
-            opt.textContent = emp;
-          } else {
-            var label = emp.name || emp.fullName || emp.employeeName ||
-              ((emp.firstName || "") + " " + (emp.lastName || "")).trim() ||
-              String(emp.id || "Unknown");
-            opt.value = label;
-            opt.textContent = emp.badge ? label + " (#" + emp.badge + ")" : label;
-            if (emp.id !== undefined) opt.dataset.empId = String(emp.id);
-          }
-          empSelect.appendChild(opt);
-        });
-      } catch (err) {
-        empSelect.innerHTML = "";
-        var errOpt = document.createElement("option");
-        errOpt.value = "";
-        errOpt.textContent = "Error: " + err.message;
-        empSelect.appendChild(errOpt);
+      function getDraftKey() {
+        var empSelect = document.getElementById("empName");
+        var name = empSelect ? empSelect.value.trim() : "";
+        return name ? "DRIVOPS_SURVEY_DRAFT_" + name : "DRIVOPS_SURVEY_DRAFT_UNASSIGNED";
       }
-    }
-
-    async function onEmployeeChange() {
-      var empSelect = document.getElementById("empName");
-      var employeeName = empSelect.value.trim();
-      var selectedOpt = empSelect.options[empSelect.selectedIndex];
-      var employeeId = selectedOpt && selectedOpt.dataset.empId ? selectedOpt.dataset.empId : null;
-      var status = document.getElementById("statusMsg");
-
-      ratings = {};
-      if (!employeeName) {
-        renderTasks();
-        status.textContent = "Select an employee to load or enter ratings.";
-        return;
-      }
-      var box = document.getElementById("empComments");
-      if (box) box.value = localStorage.getItem(getCommentsKey()) || "";
-
-      status.textContent = "Checking existing ratings for " + employeeName + "...";
-      var loadedRatings = {};
-      var sourceNote = "";
-
-      if (employeeId) {
+      var ratings = {};
+      async function loadEmployees() {
+        var empSelect = document.getElementById("empName");
         try {
-          var skillsRes = await fetch("data/skills.json?t=" + Date.now());
-          var empSkillsRes = await fetch("data/employee_skills.json?t=" + Date.now());
-          if (skillsRes.ok && empSkillsRes.ok) {
-            var skillsData = await skillsRes.json();
-            var empSkillsData = await empSkillsRes.json();
-            var skillsList = Array.isArray(skillsData) ? skillsData : (skillsData.skills || []);
-            var empSkillsList = Array.isArray(empSkillsData) ? empSkillsData : (empSkillsData.employee_skills || empSkillsData.employeeSkills || []);
-
-            var skillIdByTask = {};
-            skillsList.forEach(function(s) {
-              var title = (s.task || s.skill || s.name || s.competency || "").toLowerCase().trim();
-              var sid = s.id || s.skill_id || s.skillId;
-              if (title && sid !== undefined) skillIdByTask[title] = String(sid);
-            });
-
-            var levelBySkillId = {};
-            empSkillsList.forEach(function(es) {
-              var eid = String(es.employee_id || es.employeeId || es.emp_id || "");
-              var sid = String(es.skill_id || es.skillId || "");
-              var lvl = Number(es.level !== undefined ? es.level : es.rating);
-              if (eid === String(employeeId) && sid && lvl >= 1 && lvl <= 3) levelBySkillId[sid] = lvl;
-            });
-
-            TASKS.forEach(function(t, idx) {
-              var sid = skillIdByTask[t.task.toLowerCase().trim()];
-              if (sid && levelBySkillId[sid]) loadedRatings[idx] = levelBySkillId[sid];
-            });
-
-            if (Object.keys(loadedRatings).length > 0) {
-              sourceNote = "Loaded baseline ratings from Training Matrix.";
+          var res = await fetch("data/employees.json?t=" + Date.now());
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          var data = await res.json();
+          var list = Array.isArray(data) ? data : (data.employees || []);
+          empSelect.innerHTML = "";
+          var defaultOpt = document.createElement("option");
+          defaultOpt.value = "";
+          defaultOpt.textContent = "-- Select Employee --";
+          empSelect.appendChild(defaultOpt);
+          list.forEach(function(emp) {
+            var opt = document.createElement("option");
+            if (typeof emp === "string") {
+              opt.value = emp;
+              opt.textContent = emp;
+            } else {
+              var label = emp.name || emp.fullName || emp.employeeName ||
+                ((emp.firstName || "") + " " + (emp.lastName || "")).trim() ||
+                String(emp.id || "Unknown");
+              opt.value = label;
+              opt.textContent = emp.badge ? label + " (#" + emp.badge + ")" : label;
+              if (emp.id !== undefined) opt.dataset.empId = String(emp.id);
             }
-          }
-        } catch (e) {}
+            empSelect.appendChild(opt);
+          });
+        } catch (err) {
+          empSelect.innerHTML = "";
+          var errOpt = document.createElement("option");
+          errOpt.value = "";
+          errOpt.textContent = "Error: " + err.message;
+          empSelect.appendChild(errOpt);
+        }
       }
-
-      try {
-        var fbRes = await fetch("data/feedback.json?t=" + Date.now());
-        if (fbRes.ok) {
-          var fbList = await fbRes.json();
-          if (Array.isArray(fbList)) {
-            var matches = fbList.filter(function(entry) {
-              var idMatch = employeeId && entry.employeeId && String(entry.employeeId) === String(employeeId);
-              var nameMatch = entry.employee && entry.employee.toLowerCase().trim() === employeeName.toLowerCase().trim();
-              return idMatch || nameMatch;
-            });
-
-            if (matches.length > 0) {
-              var latest = matches[matches.length - 1];
-              if (Array.isArray(latest.responses)) {
-                latest.responses.forEach(function(r) {
-                  if (r.rating >= 1 && r.rating <= 3) {
-                    var taskIdx = TASKS.findIndex(function(t) {
-                      return t.task.toLowerCase().trim() === String(r.task || "").toLowerCase().trim();
-                    });
-                    if (taskIdx !== -1) loadedRatings[taskIdx] = Number(r.rating);
-                  }
-                });
-                sourceNote = "Loaded previous submission from " + new Date(latest.submittedAt).toLocaleDateString() + ".";
+      async function onEmployeeChange() {
+        var empSelect = document.getElementById("empName");
+        var employeeName = empSelect.value.trim();
+        var selectedOpt = empSelect.options[empSelect.selectedIndex];
+        var employeeId = selectedOpt && selectedOpt.dataset.empId ? selectedOpt.dataset.empId : null;
+        var status = document.getElementById("statusMsg");
+        ratings = {};
+        if (!employeeName) {
+          renderTasks();
+          status.textContent = "Select an employee to load or enter ratings.";
+          return;
+        }
+        var box = document.getElementById("empComments");
+        if (box) box.value = localStorage.getItem(getCommentsKey()) || "";
+        status.textContent = "Checking existing ratings for " + employeeName + "...";
+        var loadedRatings = {};
+        var sourceNote = "";
+        if (employeeId) {
+          try {
+            var skillsRes = await fetch("data/skills.json?t=" + Date.now());
+            var empSkillsRes = await fetch("data/employee_skills.json?t=" + Date.now());
+            if (skillsRes.ok && empSkillsRes.ok) {
+              var skillsData = await skillsRes.json();
+              var empSkillsData = await empSkillsRes.json();
+              var skillsList = Array.isArray(skillsData) ? skillsData : (skillsData.skills || []);
+              var empSkillsList = Array.isArray(empSkillsData) ? empSkillsData : (empSkillsData.employee_skills || empSkillsData.employeeSkills || []);
+              var skillIdByTask = {};
+              skillsList.forEach(function(s) {
+                var title = (s.task || s.skill || s.name || s.competency || "").toLowerCase().trim();
+                var sid = s.id || s.skill_id || s.skillId;
+                if (title && sid !== undefined) skillIdByTask[title] = String(sid);
+              });
+              var levelBySkillId = {};
+              empSkillsList.forEach(function(es) {
+                var eid = String(es.employee_id || es.employeeId || es.emp_id || "");
+                var sid = String(es.skill_id || es.skillId || "");
+                var lvl = Number(es.level !== undefined ? es.level : es.rating);
+                if (eid === String(employeeId) && sid && lvl >= 1 && lvl <= 3) levelBySkillId[sid] = lvl;
+              });
+              TASKS.forEach(function(t, idx) {
+                var sid = skillIdByTask[t.task.toLowerCase().trim()];
+                if (sid && levelBySkillId[sid]) loadedRatings[idx] = levelBySkillId[sid];
+              });
+              if (Object.keys(loadedRatings).length > 0) {
+                sourceNote = "Loaded baseline ratings from Training Matrix.";
+              }
+            }
+          } catch (e) {}
+        }
+        try {
+          var fbRes = await fetch("data/feedback.json?t=" + Date.now());
+          if (fbRes.ok) {
+            var fbList = await fbRes.json();
+            if (Array.isArray(fbList)) {
+              var matches = fbList.filter(function(entry) {
+                var idMatch = employeeId && entry.employeeId && String(entry.employeeId) === String(employeeId);
+                var nameMatch = entry.employee && entry.employee.toLowerCase().trim() === employeeName.toLowerCase().trim();
+                return idMatch || nameMatch;
+              });
+              if (matches.length > 0) {
+                var latest = matches[matches.length - 1];
+                if (Array.isArray(latest.responses)) {
+                  latest.responses.forEach(function(r) {
+                    if (r.rating >= 1 && r.rating <= 3) {
+                      var taskIdx = TASKS.findIndex(function(t) {
+                        return t.task.toLowerCase().trim() === String(r.task || "").toLowerCase().trim();
+                      });
+                      if (taskIdx !== -1) loadedRatings[taskIdx] = Number(r.rating);
+                    }
+                  });
+                  sourceNote = "Loaded previous submission from " + new Date(latest.submittedAt).toLocaleDateString() + ".";
+                }
               }
             }
           }
+        } catch (e) {}
+        var savedDraft = localStorage.getItem(getDraftKey());
+        if (savedDraft) {
+          var parsedDraft = JSON.parse(savedDraft);
+          if (Object.keys(parsedDraft).length > 0) {
+            Object.keys(parsedDraft).forEach(function(k) {
+              loadedRatings[k] = parsedDraft[k];
+            });
+            sourceNote = "Restored unsaved local edits for " + employeeName + ".";
+          }
         }
-      } catch (e) {}
-
-      var savedDraft = localStorage.getItem(getDraftKey());
-      if (savedDraft) {
-        var parsedDraft = JSON.parse(savedDraft);
-        if (Object.keys(parsedDraft).length > 0) {
-          Object.keys(parsedDraft).forEach(function(k) { loadedRatings[k] = parsedDraft[k]; });
-          sourceNote = "Restored unsaved local edits for " + employeeName + ".";
-        }
+        ratings = loadedRatings;
+        renderTasks();
+        status.textContent = Object.keys(ratings).length > 0 ?
+          sourceNote :
+          "No prior ratings found for " + employeeName + ". Ready to begin.";
       }
-
-      ratings = loadedRatings;
-      renderTasks();
-      status.textContent = Object.keys(ratings).length > 0
-        ? sourceNote
-        : "No prior ratings found for " + employeeName + ". Ready to begin.";
-    }
-          async function submitSurvey() {
-      var payload = buildPayload();
-      if (!payload) return;
-
-      var ratedItems = payload.responses.filter(function(r) { return r.rating !== null; });
-      if (ratedItems.length === 0) {
-        alert("Please rate at least one task before submitting.");
-        return;
-      }
-
-      var status = document.getElementById("statusMsg");
-      var btn = document.getElementById("submitBtn");
-      var WEB3FORMS_KEY = "a8f8a7ea-d9c3-43d9-a8a3-c66d89846cde";
-
-      btn.disabled = true;
-      btn.textContent = "Sending...";
-      status.textContent = "Submitting survey for " + payload.employee + "...";
-
-      // Group rated tasks cleanly by discipline for an easy-to-read email
-      var lines = [];
-      var currentDisc = "";
-      ratedItems.forEach(function(r) {
-        if (r.discipline !== currentDisc) {
-          currentDisc = r.discipline;
-          lines.push("\n=== " + currentDisc.toUpperCase() + " ===");
+      async function submitSurvey() {
+        var payload = buildPayload();
+        if (!payload) return;
+        var ratedItems = payload.responses.filter(function(r) {
+          return r.rating !== null;
+        });
+        if (ratedItems.length === 0) {
+          alert("Please rate at least one task before submitting.");
+          return;
         }
-        lines.push("[" + r.rating + " / 3]  " + r.task);
-      });
-
-      // Also include compact JSON at the bottom in case you want to import it later
-      var compactRatings = {};
-      ratedItems.forEach(function(r) { compactRatings[r.task] = r.rating; });
-
-      var endpoint = ["https://api", "web3forms", "com"].join(".") + "/submit";
-
-      try {
-        var res = await fetch(endpoint, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-          },
-          body: JSON.stringify({
-            access_key: WEB3FORMS_KEY,
-            subject: "DRIVOPS Skill Survey - " + payload.employee + " (" + ratedItems.length + "/" + TASKS.length + " rated)",
-            from_name: "DRIVOPS Training Portal",
-            Employee: payload.employee,
-            Employee_ID: payload.employeeId || "N/A",
-            Submitted_At: new Date(payload.submittedAt).toLocaleString(),
-            
-          Progress: ratedItems.length + " of " + TASKS.length + " tasks rated",
-            Comments_And_Requests: payload.comments || "(None)",
-            Ratings_Report: lines.join("\n"),
-            JSON_Backup: JSON.stringify({
-              employee: payload.employee,
-              employeeId: payload.employeeId,
-              comments: payload.comments,
-              ratings: compactRatings
+        var status = document.getElementById("statusMsg");
+        var btn = document.getElementById("submitBtn");
+        var WEB3FORMS_KEY = "a8f8a7ea-d9c3-43d9-a8a3-c66d89846cde";
+        btn.disabled = true;
+        btn.textContent = "Sending...";
+        status.textContent = "Submitting survey for " + payload.employee + "...";
+        // Group rated tasks cleanly by discipline for an easy-to-read email
+        var lines = [];
+        var currentDisc = "";
+        ratedItems.forEach(function(r) {
+          if (r.discipline !== currentDisc) {
+            currentDisc = r.discipline;
+            lines.push("\n=== " + currentDisc.toUpperCase() + " ===");
+          }
+          lines.push("[" + r.rating + " / 3]  " + r.task);
+        });
+        // Also include compact JSON at the bottom in case you want to import it later
+        var compactRatings = {};
+        ratedItems.forEach(function(r) {
+          compactRatings[r.task] = r.rating;
+        });
+        var endpoint = ["https://api", "web3forms", "com"].join(".") + "/submit";
+        try {
+          var res = await fetch(endpoint, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({
+              access_key: WEB3FORMS_KEY,
+              subject: "DRIVOPS Skill Survey - " + payload.employee,
+              from_name: "DRIVOPS Training Portal",
+              Employee: payload.employee,
+              Employee_ID: payload.employeeId || "N/A",
+              Submitted_At: new Date(payload.submittedAt).toLocaleString(),
+              Progress: ratedItems.length + " of " + TASKS.length + " tasks rated",
+              Comments_And_Requests: payload.comments || "(None)",
+              Ratings_Report: lines.join("\n"),
+              JSON_Backup: JSON.stringify({
+                employee: payload.employee,
+                employeeId: payload.employeeId,
+                comments: payload.comments,
+                ratings: compactRatings
+              })
             })
-
-        });
-
-        var result = await res.json();
-        if (!res.ok || !result.success) {
-          throw new Error(result.message || "HTTP " + res.status);
-        }
-
-        // If you also open this on your own PC with DRIVOPS_GH_TOKEN saved, sync to GitHub too
-        if (localStorage.getItem("DRIVOPS_GH_TOKEN") && typeof submitToGitHub === "function") {
-          try { await submitToGitHub(); } catch (e) {}
-        }
-
-        localStorage.removeItem(getDraftKey());
-        status.style.color = "#10B981";
-        status.textContent = "✓ Submitted! Thank you, " + payload.employee + " — your ratings have been sent.";
-        btn.textContent = "✓ Submitted";
-                    localStorage.removeItem(getCommentsKey());
-
-      } catch (err) {
-        status.style.color = "#EF4444";
-        status.textContent = "Submission failed (" + err.message + "). Please check Wi-Fi and try again.";
-        btn.disabled = false;
-        btn.textContent = "✉ Submit Survey";
-      }
-    }
-
-    function init() {
-      var select = document.getElementById("disciplineFilter");
-      var disciplines = Array.from(new Set(TASKS.map(function(t) { return t.discipline; })));
-      disciplines.forEach(function(d) {
-        var opt = document.createElement("option");
-        opt.value = d;
-        opt.textContent = d;
-        select.appendChild(opt);
-      });
-      loadEmployees();
-      renderTasks();
-    }
-
-    function setRating(idx, val) {
-      if (ratings[idx] === val) {
-        delete ratings[idx];
-      } else {
-        ratings[idx] = val;
-      }
-      localStorage.setItem(getDraftKey(), JSON.stringify(ratings));
-      renderTasks();
-    }
-
-    function clearDraft() {
-      if (!confirm("Clear all selected ratings for this employee?")) return;
-      ratings = {};
-            localStorage.removeItem(getCommentsKey());
-      var box = document.getElementById("empComments");
-      if (box) box.value = "";
-
-      renderTasks();
-    }
-
-    function renderTasks() {
-      var filterDisc = document.getElementById("disciplineFilter").value;
-      var query = document.getElementById("searchBox").value.toLowerCase();
-      var container = document.getElementById("taskContainer");
-      container.innerHTML = "";
-
-      var grouped = {};
-      TASKS.forEach(function(item, idx) {
-        if (filterDisc !== "ALL" && item.discipline !== filterDisc) return;
-        if (query && item.task.toLowerCase().indexOf(query) === -1 && item.discipline.toLowerCase().indexOf(query) === -1) return;
-        if (!grouped[item.discipline]) grouped[item.discipline] = [];
-        grouped[item.discipline].push({ asset: item.asset, discipline: item.discipline, task: item.task, idx: idx });
-      });
-
-      Object.keys(grouped).forEach(function(disc) {
-        var items = grouped[disc];
-        var ratedInGroup = items.filter(function(i) { return Boolean(ratings[i.idx]); }).length;
-        var sec = document.createElement("div");
-        sec.className = "section";
-
-        var header = document.createElement("div");
-        header.className = "section-header";
-
-        var h2 = document.createElement("h2");
-        h2.textContent = disc;
-
-        var countSpan = document.createElement("span");
-        countSpan.className = "section-count";
-        countSpan.textContent = ratedInGroup + " / " + items.length + " rated";
-
-        header.appendChild(h2);
-        header.appendChild(countSpan);
-        sec.appendChild(header);
-
-        var list = document.createElement("div");
-        items.forEach(function(item) {
-          var row = document.createElement("div");
-          row.className = "task-row";
-
-          var info = document.createElement("div");
-          info.className = "task-info";
-
-          var assetSpan = document.createElement("span");
-          assetSpan.className = "task-asset";
-          assetSpan.textContent = item.asset;
-
-          var titleSpan = document.createElement("span");
-          titleSpan.className = "task-title";
-          titleSpan.textContent = item.task;
-
-          info.appendChild(assetSpan);
-          info.appendChild(titleSpan);
-
-          var btnGroup = document.createElement("div");
-          btnGroup.className = "rating-group";
-
-          [1, 2, 3].forEach(function(n) {
-            var btn = document.createElement("button");
-            btn.className = "rate-btn" + (ratings[item.idx] === n ? " active" : "");
-            btn.textContent = String(n);
-            btn.onclick = function() { setRating(item.idx, n); };
-            btnGroup.appendChild(btn);
           });
+          var result = await res.json();
+          if (!res.ok || !result.success) {
+            throw new Error(result.message || "HTTP " + res.status);
+          }
+          // If you also open this on your own PC with DRIVOPS_GH_TOKEN saved, sync to GitHub too
+          if (localStorage.getItem("DRIVOPS_GH_TOKEN") && typeof submitToGitHub === "function") {
+            try {
+              await submitToGitHub();
+            } catch (e) {}
+          }
+          localStorage.removeItem(getDraftKey());
+          status.style.color = "#10B981";
+          status.textContent = "✓ Submitted! Thank you, " + payload.employee + " — your ratings have been sent.";
+          btn.textContent = "✓ Submitted";
+          localStorage.removeItem(getCommentsKey());
+        } catch (err) {
+          status.style.color = "#EF4444";
+          status.textContent = "Submission failed (" + err.message + "). Please check Wi-Fi and try again.";
+          btn.disabled = false;
+          btn.textContent = "✉ Submit Survey";
+        }
+      }
 
-          row.appendChild(info);
-          row.appendChild(btnGroup);
-          list.appendChild(row);
+      function init() {
+        var select = document.getElementById("disciplineFilter");
+        var disciplines = Array.from(new Set(TASKS.map(function(t) {
+          return t.discipline;
+        })));
+        disciplines.forEach(function(d) {
+          var opt = document.createElement("option");
+          opt.value = d;
+          opt.textContent = d;
+          select.appendChild(opt);
         });
+        loadEmployees();
+        renderTasks();
+      }
 
-        sec.appendChild(list);
-        container.appendChild(sec);
-      });
+      function setRating(idx, val) {
+        if (ratings[idx] === val) {
+          delete ratings[idx];
+        } else {
+          ratings[idx] = val;
+        }
+        localStorage.setItem(getDraftKey(), JSON.stringify(ratings));
+        renderTasks();
+      }
 
-      var totalRated = Object.keys(ratings).length;
-      document.getElementById("progressText").textContent = totalRated + " / " + TASKS.length + " Rated";
-      document.getElementById("progressBar").style.width = ((totalRated / TASKS.length) * 100) + "%";
-    }
+      function clearDraft() {
+        if (!confirm("Clear all selected ratings for this employee?")) return;
+        ratings = {};
+        localStorage.removeItem(getCommentsKey());
+        var box = document.getElementById("empComments");
+        if (box) box.value = "";
+        renderTasks();
+      }
 
-          var commentsBox = document.getElementById("empComments");
+      function renderTasks() {
+        var filterDisc = document.getElementById("disciplineFilter").value;
+        var query = document.getElementById("searchBox").value.toLowerCase();
+        var container = document.getElementById("taskContainer");
+        container.innerHTML = "";
+        var grouped = {};
+        TASKS.forEach(function(item, idx) {
+          if (filterDisc !== "ALL" && item.discipline !== filterDisc) return;
+          if (query && item.task.toLowerCase().indexOf(query) === -1 && item.discipline.toLowerCase().indexOf(query) === -1) return;
+          if (!grouped[item.discipline]) grouped[item.discipline] = [];
+          grouped[item.discipline].push({
+            asset: item.asset,
+            discipline: item.discipline,
+            task: item.task,
+            idx: idx
+          });
+        });
+        Object.keys(grouped).forEach(function(disc) {
+          var items = grouped[disc];
+          var ratedInGroup = items.filter(function(i) {
+            return Boolean(ratings[i.idx]);
+          }).length;
+          var sec = document.createElement("div");
+          sec.className = "section";
+          var header = document.createElement("div");
+          header.className = "section-header";
+          var h2 = document.createElement("h2");
+          h2.textContent = disc;
+          var countSpan = document.createElement("span");
+          countSpan.className = "section-count";
+          countSpan.textContent = ratedInGroup + " / " + items.length + " rated";
+          header.appendChild(h2);
+          header.appendChild(countSpan);
+          sec.appendChild(header);
+          var list = document.createElement("div");
+          items.forEach(function(item) {
+            var row = document.createElement("div");
+            row.className = "task-row";
+            var info = document.createElement("div");
+            info.className = "task-info";
+            var assetSpan = document.createElement("span");
+            assetSpan.className = "task-asset";
+            assetSpan.textContent = item.asset;
+            var titleSpan = document.createElement("span");
+            titleSpan.className = "task-title";
+            titleSpan.textContent = item.task;
+            info.appendChild(assetSpan);
+            info.appendChild(titleSpan);
+            var btnGroup = document.createElement("div");
+            btnGroup.className = "rating-group";
+            [1, 2, 3].forEach(function(n) {
+              var btn = document.createElement("button");
+              btn.className = "rate-btn" + (ratings[item.idx] === n ? " active" : "");
+              btn.textContent = String(n);
+              btn.onclick = function() {
+                setRating(item.idx, n);
+              };
+              btnGroup.appendChild(btn);
+            });
+            row.appendChild(info);
+            row.appendChild(btnGroup);
+            list.appendChild(row);
+          });
+          sec.appendChild(list);
+          container.appendChild(sec);
+        });
+        var totalRated = Object.keys(ratings).length;
+        document.getElementById("progressText").textContent = totalRated + " / " + TASKS.length + " Rated";
+        document.getElementById("progressBar").style.width = ((totalRated / TASKS.length) * 100) + "%";
+      }
+      var commentsBox = document.getElementById("empComments");
       var comments = commentsBox ? commentsBox.value.trim() : "";
-
       return {
         employee: employee,
         employeeId: employeeId,
@@ -1106,97 +1097,92 @@
           };
         })
       };
-
-
       async function submitToGitHub() {
-      var payload = buildPayload();
-      if (!payload) return;
-
-      var token = localStorage.getItem("DRIVOPS_GH_TOKEN");
-      var status = document.getElementById("statusMsg");
-      if (!token) {
-        status.textContent = "No DRIVOPS_GH_TOKEN found in browser storage. Use Export CSV or open Training Matrix to set token.";
-        return;
-      }
-
-       status.textContent = "Saving to jonzcrosby/driveops...";
-      var apiUrl = ["https://api", "github", "com"].join(".") + "/repos/jonzcrosby/driveops/contents/data/feedback.json";
-
-
-
-      try {
-        var existing = [];
-        var sha = null;
-        var getRes = await fetch(apiUrl, {
-          headers: {
-            Authorization: "Bearer " + token,
-            Accept: "application/vnd.github+json"
-          }
-        });
-        if (getRes.ok) {
-          var fileData = await getRes.json();
-          sha = fileData.sha;
-          existing = JSON.parse(decodeURIComponent(escape(atob(fileData.content.replace(/\s/g, "")))));
+        var payload = buildPayload();
+        if (!payload) return;
+        var token = localStorage.getItem("DRIVOPS_GH_TOKEN");
+        var status = document.getElementById("statusMsg");
+        if (!token) {
+          status.textContent = "No DRIVOPS_GH_TOKEN found in browser storage. Use Export CSV or open Training Matrix to set token.";
+          return;
         }
-
-        existing.push(payload);
-        var bodyObj = {
-          message: "Add skill feedback from " + payload.employee,
-          content: btoa(unescape(encodeURIComponent(JSON.stringify(existing, null, 2))))
-        };
-        if (sha) bodyObj.sha = sha;
-
-        var putRes = await fetch(apiUrl, {
-          method: "PUT",
-          headers: {
-            Authorization: "Bearer " + token,
-            Accept: "application/vnd.github+json",
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify(bodyObj)
-        });
-
-        if (!putRes.ok) throw new Error("GitHub API " + putRes.status);
-        localStorage.removeItem(getDraftKey());
-        status.textContent = "Saved feedback for " + payload.employee + " to data/feedback.json";
-      } catch (err) {
-        status.textContent = "Save failed: " + err.message + ". Try Export CSV instead.";
+        status.textContent = "Saving to jonzcrosby/driveops...";
+        var apiUrl = ["https://api", "github", "com"].join(".") + "/repos/jonzcrosby/driveops/contents/data/feedback.json";
+        try {
+          var existing = [];
+          var sha = null;
+          var getRes = await fetch(apiUrl, {
+            headers: {
+              Authorization: "Bearer " + token,
+              Accept: "application/vnd.github+json"
+            }
+          });
+          if (getRes.ok) {
+            var fileData = await getRes.json();
+            sha = fileData.sha;
+            existing = JSON.parse(decodeURIComponent(escape(atob(fileData.content.replace(/\s/g, "")))));
+          }
+          existing.push(payload);
+          var bodyObj = {
+            message: "Add skill feedback from " + payload.employee,
+            content: btoa(unescape(encodeURIComponent(JSON.stringify(existing, null, 2))))
+          };
+          if (sha) bodyObj.sha = sha;
+          var putRes = await fetch(apiUrl, {
+            method: "PUT",
+            headers: {
+              Authorization: "Bearer " + token,
+              Accept: "application/vnd.github+json",
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify(bodyObj)
+          });
+          if (!putRes.ok) throw new Error("GitHub API " + putRes.status);
+          localStorage.removeItem(getDraftKey());
+          status.textContent = "Saved feedback for " + payload.employee + " to data/feedback.json";
+        } catch (err) {
+          status.textContent = "Save failed: " + err.message + ". Try Export CSV instead.";
+        }
       }
-    }
-    function exportCSV() {
-      var payload = buildPayload();
-      if (!payload) return;
-      var rows = [["Employee", "SubmittedAt", "Asset", "Discipline", "Task", "Rating"]];
-      payload.responses.forEach(function(r) {
-        rows.push([payload.employee, payload.submittedAt, r.asset, r.discipline, '"' + r.task + '"', r.rating || ""]);
-      });
-      var csvString = rows.map(function(r) { return r.join(","); }).join("\n");
-      var blob = new Blob([csvString], { type: "text/csv" });
-      var a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "DRIVOPS_Feedback_" + payload.employee.replace(/\s+/g, "_") + ".csv";
-      a.click();
-    }
 
-    function closeFrame() {
-      window.parent.postMessage({ type: "CLOSE_TRAINING_MATRIX" }, "*");
-    }
+      function exportCSV() {
+        var payload = buildPayload();
+        if (!payload) return;
+        var rows = [
+          ["Employee", "SubmittedAt", "Asset", "Discipline", "Task", "Rating"]
+        ];
+        payload.responses.forEach(function(r) {
+          rows.push([payload.employee, payload.submittedAt, r.asset, r.discipline, '"' + r.task + '"', r.rating || ""]);
+        });
+        var csvString = rows.map(function(r) {
+          return r.join(",");
+        }).join("\n");
+        var blob = new Blob([csvString], {
+          type: "text/csv"
+        });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "DRIVOPS_Feedback_" + payload.employee.replace(/\s+/g, "_") + ".csv";
+        a.click();
+      }
 
-    init();
-      
-   function getCommentsKey() {
-      var empSelect = document.getElementById("empName");
-      var name = empSelect ? empSelect.value.trim() : "";
-      return name ? "DRIVOPS_SURVEY_NOTES_" + name : "DRIVOPS_SURVEY_NOTES_UNASSIGNED";
-    }
+      function closeFrame() {
+        window.parent.postMessage({
+          type: "CLOSE_TRAINING_MATRIX"
+        }, "*");
+      }
+      init();
 
-    function saveCommentsDraft() {
-      var box = document.getElementById("empComments");
-      if (box) localStorage.setItem(getCommentsKey(), box.value);
-    }
-   
-  </script>
-</body>
+      function getCommentsKey() {
+        var empSelect = document.getElementById("empName");
+        var name = empSelect ? empSelect.value.trim() : "";
+        return name ? "DRIVOPS_SURVEY_NOTES_" + name : "DRIVOPS_SURVEY_NOTES_UNASSIGNED";
+      }
+
+      function saveCommentsDraft() {
+        var box = document.getElementById("empComments");
+        if (box) localStorage.setItem(getCommentsKey(), box.value);
+      }
+    </script>
+  </body>
 </html>
-
-      
