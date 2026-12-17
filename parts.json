@@ -13082,7 +13082,7 @@
       "description": "PARKER AIRLINE REGULATOR, 1/4\" 0-15 PSI WITHOUT GAUGE",
       "unitCost": 0,
       "createdAt": "2026-09-09T16:31:14.241Z",
-      "updatedAt": "2026-09-09T16:31:14.264Z",
+      "updatedAt": "2026-12-17T19:43:52.395Z",
       "assetIds": [],
       "partTypes": [],
       "locationId": 2813828,
@@ -13090,7 +13090,7 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 1,
+          "availableQuantity": 0,
           "minimumQuantity": 1,
           "reservedQuantity": 0,
           "area": "MODBOX 29",
@@ -13104,8 +13104,8 @@
         }
       ],
       "barcode": "2GBCKRF907QKC",
-      "availableQuantity": 1,
-      "inStockQuantity": 1,
+      "availableQuantity": 0,
+      "inStockQuantity": 0,
       "minimumQuantity": 1,
       "orderedQuantity": 0,
       "reservedQuantity": 0,
@@ -186625,7 +186625,7 @@
       "description": "PARKER AIR GAUGE, 160 PSI, Dial: 1.5\", NPT: 1/8\", 0-160 PSI",
       "unitCost": 1866,
       "createdAt": "2025-02-20T20:52:06.256Z",
-      "updatedAt": "2026-09-09T13:47:44.963Z",
+      "updatedAt": "2026-12-17T19:45:26.052Z",
       "assetIds": [
         8127241,
         8127257,
@@ -186656,7 +186656,7 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 1,
+          "availableQuantity": 0,
           "minimumQuantity": 2,
           "reservedQuantity": 0,
           "area": "MODBOX 34",
@@ -186670,8 +186670,8 @@
         }
       ],
       "barcode": "2R8NLQ46T8EJD",
-      "availableQuantity": 1,
-      "inStockQuantity": 1,
+      "availableQuantity": 0,
+      "inStockQuantity": 0,
       "minimumQuantity": 2,
       "orderedQuantity": 0,
       "reservedQuantity": 0,
