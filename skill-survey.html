@@ -1165,7 +1165,6 @@
         a.download = "DRIVOPS_Feedback_" + payload.employee.replace(/\s+/g, "_") + ".csv";
         a.click();
       }
-
       function closeFrame() {
         window.parent.postMessage({
           type: "CLOSE_TRAINING_MATRIX"
