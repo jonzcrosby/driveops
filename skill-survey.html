@@ -1036,13 +1036,18 @@ function buildPayload() {
       }
 
       function clearDraft() {
-        if (!confirm("Clear all selected ratings for this employee?")) return;
-        ratings = {};
-        localStorage.removeItem(getCommentsKey());
-        var box = document.getElementById("empComments");
-        if (box) box.value = "";
-        renderTasks();
-      }
+  if (!confirm("Clear all selected ratings for this employee?")) return;
+
+  ratings = {};
+  localStorage.removeItem(getDraftKey());
+  localStorage.removeItem(getCommentsKey());
+
+  var box = document.getElementById("empComments");
+  if (box) box.value = "";
+
+  renderTasks();
+}
+
 
       function renderTasks() {
         var filterDisc = document.getElementById("disciplineFilter").value;
