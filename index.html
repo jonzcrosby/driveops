@@ -267,16 +267,33 @@
         </div>
       </div>
       <!-- 2. MIDDLE DIAMOND-PLATE SCREEN -->
-      <div class="diamond-stage" id="diamondStage">
+      <div class="diamond-stage" id="diamondStage" style="position: relative;">
+        <div id="drivopsSplash">
+          <div class="splash-logo-row">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+              <circle cx="12" cy="12" r="3"></circle>
+              <line x1="12" y1="2" x2="12" y2="9"></line>
+              <line x1="12" y1="15" x2="12" y2="22"></line>
+              <line x1="3" y1="7" x2="9.4" y2="10.5"></line>
+              <line x1="14.6" y1="13.5" x2="21" y2="17"></line>
+              <line x1="21" y1="7" x2="14.6" y2="10.5"></line>
+              <line x1="9.4" y1="13.5" x2="3" y2="17"></line>
+            </svg>
+            <div class="splash-title">DRIV<span>OPS</span></div>
+          </div>
+          <div class="splash-credit">Developed by Jon Crosby with Google AI</div>
+        </div>
+
         <div class="frame-box" id="frameBox">
           <div class="frame-bar">
             <strong id="frameTitle" style="font-size: 13px; color: #F59E0B;"> Module View </strong>
             <div style="
-            display: flex;
-             position: relative; 
-            align-items: center;
-            gap: 14px;
-          ">
+              display: flex;
+              position: relative; 
+              align-items: center;
+              gap: 14px;
+            ">
               <button type="button" onclick="closeFrame()" style="
                 border: 0;
                 background: transparent;
@@ -287,24 +304,6 @@
             </div>
           </div>
           <iframe id="middleFrame" name="middleFrame" src="about:blank" style="
-              <div id="drivopsSplash">
-    <div class="splash-logo-row">
-      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
-        <circle cx="12" cy="12" r="3"></circle>
-        <line x1="12" y1="2" x2="12" y2="9"></line>
-        <line x1="12" y1="15" x2="12" y2="22"></line>
-        <line x1="3" y1="7" x2="9.4" y2="10.5"></line>
-        <line x1="14.6" y1="13.5" x2="21" y2="17"></line>
-        <line x1="21" y1="7" x2="14.6" y2="10.5"></line>
-        <line x1="9.4" y1="13.5" x2="3" y2="17"></line>
-      </svg>
-      <div class="splash-title">DRIV<span>OPS</span></div>
-    </div>
-    <div class="splash-credit">Developed by Jon Crosby with Google AI</div>
-  </div>
-
-            
             width: 100%;
             flex: 1 1 auto;
             border: none;
@@ -312,6 +311,7 @@
           "></iframe>
         </div>
       </div>
+
       <!-- 3. LOWER DARK STRIP WITH ALL 6 REVOLVING ICONS -->
       <div class="icon-dock" id="iconDock" style="display: block;">
         <div class="icon-grid">
