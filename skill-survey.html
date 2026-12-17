@@ -993,7 +993,10 @@
     function clearDraft() {
       if (!confirm("Clear all selected ratings for this employee?")) return;
       ratings = {};
-      localStorage.removeItem(getDraftKey());
+            localStorage.removeItem(getCommentsKey());
+      var box = document.getElementById("empComments");
+      if (box) box.value = "";
+
       renderTasks();
     }
 
@@ -1175,6 +1178,18 @@
     }
 
     init();
+      
+       function getCommentsKey() {
+      var empSelect = document.getElementById("empName");
+      var name = empSelect ? empSelect.value.trim() : "";
+      return name ? "DRIVOPS_SURVEY_NOTES_" + name : "DRIVOPS_SURVEY_NOTES_UNASSIGNED";
+    }
+
+    function saveCommentsDraft() {
+      var box = document.getElementById("empComments");
+      if (box) localStorage.setItem(getCommentsKey(), box.value);
+    }
+   
   </script>
 </body>
 </html>
