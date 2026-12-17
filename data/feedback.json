@@ -1152,5 +1152,582 @@
         "rating": null
       }
     ]
+  },
+  {
+    "employee": "Rusty Schmidt",
+    "employeeId": null,
+    "submittedAt": "2026-12-17T01:29:29.402Z",
+    "responses": [
+      {
+        "asset": "Hydromat",
+        "discipline": "Electrical / Controls",
+        "task": "Table of Contents & Basic Layout",
+        "rating": 1
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Electrical / Controls",
+        "task": "3-Phase Power",
+        "rating": 1
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Electrical / Controls",
+        "task": "Control Voltage & Utility Plugs",
+        "rating": 1
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Electrical / Controls",
+        "task": "24 VDC & 120 VAC I/O",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Electrical / Controls",
+        "task": "Barfeeder Inputs & Controls",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Electrical / Controls",
+        "task": "HS Counter / Encoder",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Electrical / Controls",
+        "task": "Frequency Drive (VFD)",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Electrical / Controls",
+        "task": "Touch Screen & Pendant Layout",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Electrical / Controls",
+        "task": "Distributor & Chip Conveyor Layout",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Electrical / Controls",
+        "task": "Modem Connections & Machine J-boxes",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Electrical / Controls",
+        "task": "Cabinet Views, Main Enclosure & Terminal Blocks",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Hydraulics / Air",
+        "task": "Understanding Fluid Pressure",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Hydraulics / Air",
+        "task": "Control Valves",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Hydraulics / Air",
+        "task": "Pumps & Power Packs",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Hydraulics / Air",
+        "task": "Seals & Segment Plates",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Hydraulics / Air",
+        "task": "Pressure Switches & ST2 Pressure Switch Blocks",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Hydraulics / Air",
+        "task": "Troubleshooting & Accumulator Repair",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Hydraulics / Air",
+        "task": "Solenoids",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Hydraulics / Air",
+        "task": "Control Valve & Calibrating Feed Throttle",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Hydraulics / Air",
+        "task": "Infinite Approach Control Valve",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Hydraulics / Air",
+        "task": "Loading Valve & Inverting Valve",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Hydraulics / Air",
+        "task": "Table Index Valve & Half Index Valve",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Hydraulics / Air",
+        "task": "Woodpecker Valve, Chip Breaker Valve & Multi-Step Valve",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Hydraulics / Air",
+        "task": "Hydraulic Mechanisms & Table Manifold Hose",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Major Rebuilds & Overhauls",
+        "task": "Valve Repair",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Major Rebuilds & Overhauls",
+        "task": "Full Machine Rebuild",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Major Rebuilds & Overhauls",
+        "task": "Infinity Valve Rebuild",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Major Rebuilds & Overhauls",
+        "task": "Inverting Valve Rebuild",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Major Rebuilds & Overhauls",
+        "task": "Inverting Unit Rebuild",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Major Rebuilds & Overhauls",
+        "task": "Test Stand Operation & Validation",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Major Rebuilds & Overhauls",
+        "task": "35/60 Unit Rebuild",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Major Rebuilds & Overhauls",
+        "task": "40/80 Unit Rebuild",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Major Rebuilds & Overhauls",
+        "task": "Saw Unit Rebuild",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Major Rebuilds & Overhauls",
+        "task": "Recess Unit Rebuild",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Major Rebuilds & Overhauls",
+        "task": "Table Rebuild",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Major Rebuilds & Overhauls",
+        "task": "Threading Unit Rebuild",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Mechanical",
+        "task": "Index Tables - Index Table Overview",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Mechanical",
+        "task": "Index Tables - Table Down",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Mechanical",
+        "task": "Index Tables - Control Pivot (HW25-12 & HB32/45)",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Mechanical",
+        "task": "Index Tables - Collet Replacement (HW25-12 & HB32/45)",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Mechanical",
+        "task": "Index Tables - Index Table Mechanism & Drive Rack",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Mechanical",
+        "task": "Toolspindle Units - Description of Toolspindle Units & Assembly",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Mechanical",
+        "task": "Toolspindle Units - Unit Operation",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Mechanical",
+        "task": "Toolspindle Units - Cut-Off Saw & Drive",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Mechanical",
+        "task": "Toolspindle Units - Changing Pulleys",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Mechanical",
+        "task": "Toolspindle Units - Spacer Rings",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Mechanical",
+        "task": "Toolspindle Units - Setting the Stroke",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Mechanical",
+        "task": "Toolspindle Units - Standard Unit",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Mechanical",
+        "task": "Toolspindle Units - Recess Unit",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Mechanical",
+        "task": "Toolspindle Units - Recess Turn Unit",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Mechanical",
+        "task": "Toolspindle Units - Threading Unit",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Mechanical",
+        "task": "Toolspindle Units - Threading Rolling Unit",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Mechanical",
+        "task": "Toolspindle Units - Inverting Unit",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Mechanical",
+        "task": "Feeding Systems - Bar Change Cycle & Sequence",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Mechanical",
+        "task": "Feeding Systems - Barfeeder Components",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Mechanical",
+        "task": "Feeding Systems - Feeding Troubleshooting",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Mechanical",
+        "task": "Feeding Systems - Collet / Ejector Loading Option",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Mechanical",
+        "task": "Feeding Systems - Bundle Loaders",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Mechanical",
+        "task": "Feeding Systems - Belt Tension Adjustment",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Mechanical",
+        "task": "Chip Conveyors - Recommendations & Troubleshooting",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Mechanical",
+        "task": "Chip Conveyors - Coolant Oil Single & Double Bag Filter Systems",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Mechanical",
+        "task": "Chip Conveyors - High Pressure Coolant & VRF Pumps",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Mechanical",
+        "task": "Chip Conveyors - Centrifugal, Magnetic, Vacuum & Rotation Filters",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Mechanical",
+        "task": "Chip Conveyors - VRF Chip Conveyor & Turmoil Cooler",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Operation & HMI",
+        "task": "Tooling Overview",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Operation & HMI",
+        "task": "Units Overview",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Operation & HMI",
+        "task": "Feeding / Loading Systems Overview",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Operation & HMI",
+        "task": "Pendant Controls - Main Screen Navigation",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Operation & HMI",
+        "task": "Pendant Controls - Quickpanel Keyboard",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Operation & HMI",
+        "task": "Pendant Controls - Main Menu",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Operation & HMI",
+        "task": "Pendant Controls - Spindle I/O",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Operation & HMI",
+        "task": "Pendant Controls - Diagnostics",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Operation & HMI",
+        "task": "Pendant Controls - Status",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Operation & HMI",
+        "task": "Pendant Controls - Chip Conveyor",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Operation & HMI",
+        "task": "Pendant Controls - Barfeeder",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Operation & HMI",
+        "task": "Pendant Controls - Inverter Control",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Operation & HMI",
+        "task": "Pendant Controls - Tools Menu",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Operation & HMI",
+        "task": "Pendant Controls - Misc I/O",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Operation & HMI",
+        "task": "Pendant Controls - Set-Up Mode",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Operation & HMI",
+        "task": "Pendant Controls - Collet Loading",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Operation & HMI",
+        "task": "Pendant Controls - Pendant Light Indications",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Operation & HMI",
+        "task": "Pendant Controls - Control Push Buttons",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Preventative Maintenance (PMs)",
+        "task": "Periodic Machine Safety Checks",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Preventative Maintenance (PMs)",
+        "task": "Overview & Reference",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Preventative Maintenance (PMs)",
+        "task": "Grease & Oil Specifications",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Preventative Maintenance (PMs)",
+        "task": "Threading Unit Lubrication",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Preventative Maintenance (PMs)",
+        "task": "Recess Unit Head Maintenance",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Preventative Maintenance (PMs)",
+        "task": "Cross & Drill Head Lubrication",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Preventative Maintenance (PMs)",
+        "task": "Cut-Off Unit Maintenance",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Preventative Maintenance (PMs)",
+        "task": "Chip Conveyor / Coolant Tank PM",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Preventative Maintenance (PMs)",
+        "task": "Hydraulic Control Valves PM",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Preventative Maintenance (PMs)",
+        "task": "Bar Feeding & Loading PM",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Preventative Maintenance (PMs)",
+        "task": "Bar Feeder Encoder Coupling Check",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Safety & LOTO",
+        "task": "Customer Support & Documentation",
+        "rating": null
+      },
+      {
+        "asset": "Hydromat",
+        "discipline": "Safety & LOTO",
+        "task": "Safety & Multi-Source LOTO",
+        "rating": null
+      }
+    ]
   }
 ]
