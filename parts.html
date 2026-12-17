@@ -1,50 +1,32 @@
-< !DOCTYPE html >
-    <
-    html lang = "en" >
-    <
-    head >
-    <
-    meta charset = "UTF-8" / >
-    <
-    meta name = "viewport"
-content = "width=device-width, initial-scale=1.0" / >
-    <
-    title > Parts & amp;
-Spare Inventory | DRIVOPS < /title> <
-    style >
-    *
-    {
-        box - sizing: border - box;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parts &amp; Spare Inventory | DRIVOPS</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 18px 20px;
+      background: #11161D;
+      color: #F3F4F6;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
-body {
-    margin: 0;
-    padding: 18 px 20 px;
-    background: #11161D;
-      color: # F3F4F6;
-    font - family: 'Segoe UI',
-    Roboto,
-    Helvetica,
-    Arial,
-    sans - serif;
-}
-.top {
-    display: flex;
-    justify - content: space - between;
-    align - items: center;
-    gap: 12 px;
-    flex - wrap: wrap;
-    margin - bottom: 12 px;
-}
-h2 {
-    margin: 0;font - size: 19 px;color: #FFF;
-}
-.sub {
-    font - size: 12 px;
-    color: #9CA3AF; margin-top: 2px; }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    h2 { margin: 0; font-size: 19px; color: #FFF; }
+    .sub { font-size: 12px; color: #9CA3AF; margin-top: 2px; }
     .btn-group { display: flex; gap: 8px; align-items: center; }
     button {
-      background: # F59E0B;
-    color: #0B0D10;
+      background: #F59E0B;
+      color: #0B0D10;
       border: none;
       padding: 8px 14px;
       border-radius: 6px;
@@ -53,9 +35,9 @@ h2 {
       cursor: pointer;
     }
     button.sec {
-      background: # 1 F2937;
-    color: #F3F4F6;
-    border: 1 px solid #374151;
+      background: #1F2937;
+      color: #F3F4F6;
+      border: 1px solid #374151;
       font-weight: 700;
     }
     .toolbar {
@@ -63,66 +45,59 @@ h2 {
       gap: 10px;
       flex-wrap: wrap;
       margin-bottom: 14px;
-      background: # 161 B24;
-    border: 1 px solid #2B3342;
+      background: #161B24;
+      border: 1px solid #2B3342;
       padding: 10px 12px;
       border-radius: 8px;
     }
     .toolbar input,
     .toolbar select {
-      background: # 1 B222C;
-    border: 1 px solid #374151;
-      color: # F3F4F6;
-    padding: 8 px 10 px;
-    border - radius: 6 px;
-    font - size: 13 px;
-}
-.toolbar input {
-    flex: 1 1 280 px;
-}
-.table - wrap {
-    background: #161B24;
-      border: 1px solid # 2 B3342;
-    border - radius: 8 px;
-    overflow: auto;
-    max - height: calc(100 vh - 165 px);
-}
-table {
-    width: 100 % ;
-    border - collapse: collapse;
-    font - size: 13 px;
-}
-th {
-    position: sticky;
-    top: 0;
-    background: #1B222C;
-      color: # F59E0B;
-    text - align: left;
-    padding: 10 px 12 px;
-    font - size: 11 px;
-    text - transform: uppercase;
-    letter - spacing: 0.6 px;
-    border - bottom: 1 px solid #2B3342;
+      background: #1B222C;
+      border: 1px solid #374151;
+      color: #F3F4F6;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .toolbar input { flex: 1 1 280px; }
+    .table-wrap {
+      background: #161B24;
+      border: 1px solid #2B3342;
+      border-radius: 8px;
+      overflow: auto;
+      max-height: calc(100vh - 165px);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      background: #1B222C;
+      color: #F59E0B;
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      border-bottom: 1px solid #2B3342;
       z-index: 2;
     }
     td {
       padding: 10px 12px;
-      border-bottom: 1px solid # 222936;
-    vertical - align: top;
-}
-tr: hover td {
-        background: #1D2430; }
+      border-bottom: 1px solid #222936;
+      vertical-align: top;
+    }
+    tr:hover td { background: #1D2430; }
     .part-link {
-      color: # FFF;
-        font - weight: 700;
-        text - decoration: none;
+      color: #FFF;
+      font-weight: 700;
+      text-decoration: none;
     }
-    .part - link: hover {
-        color: #F59E0B;text - decoration: underline;
-    }
-    .part - desc {
-        font - size: 11 px;
-        color: #9CA3AF; margin-top: 3px; }
+    .part-link:hover { color: #F59E0B; text-decoration: underline; }
+    .part-desc { font-size: 11px; color: #9CA3AF; margin-top: 3px; }
     .badge {
       display: inline-block;
       padding: 2px 8px;
@@ -130,42 +105,37 @@ tr: hover td {
       font-size: 11px;
       font-weight: 800;
     }
-    .qty-ok { background: # 064E3 B;
-        color: #6EE7B7; }
-    .qty-low { background: # 78350 F;
-        color: #FDE68A;
-    }
-    .qty - zero {
-        background: #7F1D1D; color: # FCA5A5;
-    }
+    .qty-ok { background: #064E3B; color: #6EE7B7; }
+    .qty-low { background: #78350F; color: #FDE68A; }
+    .qty-zero { background: #7F1D1D; color: #FCA5A5; }
     .tag {
-        display: inline - block;
-        background: #11161D;
-      border: 1px solid # 374151;
-        color: #D1D5DB;
-        padding: 2 px 6 px;
-        border - radius: 4 px;
-        font - size: 11 px;
-        margin: 2 px 4 px 2 px 0;
+      display: inline-block;
+      background: #11161D;
+      border: 1px solid #374151;
+      color: #D1D5DB;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      margin: 2px 4px 2px 0;
     }
-    .topbar {
-        display: flex;
-        justify - content: space - between;
-        align - items: center;
-        background: #161B24;
-      border: 1px solid # 262 F3F;
-        border - radius: 8 px;
-        padding: 12 px 18 px;
-        margin: 16 px 16 px 0 16 px;
+          .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #161B24;
+      border: 1px solid #262F3F;
+      border-radius: 8px;
+      padding: 12px 18px;
+      margin: 16px 16px 0 16px;
     }
     .brand {
-        display: flex;
-        align - items: center;
-        gap: 12 px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
-    .brand - badge {
-        background: #F59E0B;
-        color: #11161D;
+    .brand-badge {
+      background: #F59E0B;
+      color: #11161D;
       font-weight: 800;
       padding: 4px 10px;
       border-radius: 4px;
@@ -176,130 +146,96 @@ tr: hover td {
       font-size: 16px;
       font-weight: 600;
       letter-spacing: 0.02em;
-      color: # F3F4F6;
-        margin: 0;
+      color: #F3F4F6;
+      margin: 0;
     }
-    .close - btn {
-        background: transparent;
-        border: 1 px solid #262F3F;
-      color: # 9 CA3AF;
-        padding: 6 px 12 px;
-        border - radius: 6 px;
-        cursor: pointer;
-        font - size: 13 px;
+    .close-btn {
+      background: transparent;
+      border: 1px solid #262F3F;
+      color: #9CA3AF;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
     }
-    .close - btn: hover {
-        border - color: #F59E0B;
-        color: #F3F4F6;
+    .close-btn:hover {
+      border-color: #F59E0B;
+      color: #F3F4F6;
     }
 
-    <
-    /style> <
-    /head> <
-    body >
+  </style>
+</head>
+<body>
 
-    <
-    div class = "topbar" >
-    <
-    div class = "brand" >
-    <
-    span class = "brand-badge" > DRIVOPS < /span> <
-    h1 > MRO Parts & amp;
-Spare Parts Crib < /h1> <
-    /div> <
-    button class = "close-btn"
-onclick = "closeParts()" > & #10005; Close</button>
+    <div class="topbar">
+    <div class="brand">
+      <span class="brand-badge">DRIVOPS</span>
+      <h1>MRO Parts &amp; Spare Parts Crib</h1>
+    </div>
+    <button class="close-btn" onclick="closeParts()">&#10005; Close</button>
   </div>
 
 
-  <div class= "toolbar" >
-    <
-    input type = "text"
-id = "searchBox"
-onkeyup = "renderParts()"
-placeholder = "Search part name, part #, barcode, location, or machine..." / >
-    <
-    select id = "stockFilter"
-onchange = "renderParts()" >
-    <
-    option value = "ALL" > All Stock Levels < /option> <
-    option value = "IN_STOCK" > In Stock( & gt; 0) < /option> <
-    option value = "LOW" > Low / Below Min Qty < /option> <
-    option value = "OUT" > Out of Stock(0) < /option> <
-    /select> <
-    select id = "locFilter"
-onchange = "renderParts()" >
-    <
-    option value = "ALL" > All Locations < /option> <
-    /select> <
-    select id = "sortBy"
-onchange = "renderParts()" >
-    <
-    option value = "name_asc" > Name A & ndash;
-Z < /option> <
-    option value = "qty_asc" > Quantity(Lowest First) < /option> <
-    option value = "qty_desc" > Quantity(Highest First) < /option> <
-    option value = "part_asc" > Part # A & ndash;
-Z < /option> <
-    /select> <
-    /div>
+  <div class="toolbar">
+    <input type="text" id="searchBox" onkeyup="renderParts()" placeholder="Search part name, part #, barcode, location, or machine..." />
+    <select id="stockFilter" onchange="renderParts()">
+      <option value="ALL">All Stock Levels</option>
+      <option value="IN_STOCK">In Stock (&gt; 0)</option>
+      <option value="LOW">Low / Below Min Qty</option>
+      <option value="OUT">Out of Stock (0)</option>
+    </select>
+    <select id="locFilter" onchange="renderParts()">
+      <option value="ALL">All Locations</option>
+    </select>
+    <select id="sortBy" onchange="renderParts()">
+      <option value="name_asc">Name A&ndash;Z</option>
+      <option value="qty_asc">Quantity (Lowest First)</option>
+      <option value="qty_desc">Quantity (Highest First)</option>
+      <option value="part_asc">Part # A&ndash;Z</option>
+    </select>
+  </div>
 
-    <
-    div class = "table-wrap" >
-    <
-    table >
-    <
-    thead >
-    <
-    tr >
-    <
-    th > Part Name & amp;
-Description < /th> <
-    th > Part # / Barcode < /th> <
-    th > On Hand < /th> <
-    th > Min Qty < /th> <
-    th > Location / Bin < /th> <
-    th > Assigned Assets < /th> <
-    /tr> <
-    /thead> <
-    tbody id = "partsBody" > < /tbody> <
-    /table> <
-    /div>
-
-
-    <
-    script >
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Part Name &amp; Description</th>
+          <th>Part # / Barcode</th>
+          <th>On Hand</th>
+          <th>Min Qty</th>
+          <th>Location / Bin</th>
+          <th>Assigned Assets</th>
+        </tr>
+      </thead>
+      <tbody id="partsBody"></tbody>
+    </table>
+  </div>
+  <script>
     var ALL_PARTS = new Array();
-var LOCATION_MAP = {};
-var ASSET_MAP = {};
+    var LOCATION_MAP = {};
+    var ASSET_MAP = {};
 
-function closeParts() {
-    window.parent.postMessage({
-        type: "CLOSE_TRAINING_MATRIX"
-    }, "*");
-}
+    function closeParts() {
+      window.parent.postMessage({ type: "CLOSE_TRAINING_MATRIX" }, "*");
+    }
 
-function unwrapList(data, key) {
-    if (Array.isArray(data)) return data;
-    if (data && Array.isArray(data[key])) return data[key];
-    if (data && Array.isArray(data.data)) return data.data;
-    return new Array();
-}
+    function unwrapList(data, key) {
+      if (Array.isArray(data)) return data;
+      if (data && Array.isArray(data[key])) return data[key];
+      if (data && Array.isArray(data.data)) return data.data;
+      return new Array();
+    }
 
-async function loadParts() {
-    var tbody = document.querySelector("tbody") || document.getElementById("partsBody");
-    var subtitle = document.getElementById("partsSubtitle") || document.querySelector("p");
-    if (subtitle) subtitle.textContent = "Loading MaintainX parts inventory...";
+    async function loadParts() {
+      var tbody = document.querySelector("tbody") || document.getElementById("partsBody");
+      var subtitle = document.getElementById("partsSubtitle") || document.querySelector("p");
+      if (subtitle) subtitle.textContent = "Loading MaintainX parts inventory...";
 
-    try {
+      try {
         var results = await Promise.all([
-            fetch("parts.json?t=" + Date.now()),
-            fetch("locations.json?t=" + Date.now()).catch(function() {
-                return null;
-            }),
-            fetch("assets.json?t=" + Date.now()).catch(function() {
-                return null;
-            })
+          fetch("parts.json?t=" + Date.now()),
+          fetch("locations.json?t=" + Date.now()).catch(function() { return null; }),
+          fetch("assets.json?t=" + Date.now()).catch(function() { return null; })
         ]);
 
         if (!results[0].ok) throw new Error("Could not load parts.json (HTTP " + results[0].status + ")");
@@ -308,18 +244,18 @@ async function loadParts() {
 
         LOCATION_MAP = {};
         if (results[1] && results[1].ok) {
-            var locs = unwrapList(await results[1].json(), "locations");
-            locs.forEach(function(loc) {
-                if (loc && loc.id !== undefined) LOCATION_MAP[String(loc.id)] = loc.name || String(loc.id);
-            });
+          var locs = unwrapList(await results[1].json(), "locations");
+          locs.forEach(function(loc) {
+            if (loc && loc.id !== undefined) LOCATION_MAP[String(loc.id)] = loc.name || String(loc.id);
+          });
         }
 
         ASSET_MAP = {};
         if (results[2] && results[2].ok) {
-            var assets = unwrapList(await results[2].json(), "assets");
-            assets.forEach(function(a) {
-                if (a && a.id !== undefined) ASSET_MAP[String(a.id)] = a.name || String(a.id);
-            });
+          var assets = unwrapList(await results[2].json(), "assets");
+          assets.forEach(function(a) {
+            if (a && a.id !== undefined) ASSET_MAP[String(a.id)] = a.name || String(a.id);
+          });
         }
 
         populateLocationFilter();
@@ -327,106 +263,106 @@ async function loadParts() {
         renderParts();
 
         if (subtitle) {
-            subtitle.textContent = "Showing " + ALL_PARTS.length + " MaintainX parts & spare inventory items.";
+          subtitle.textContent = "Showing " + ALL_PARTS.length + " MaintainX parts & spare inventory items.";
         }
-    } catch (err) {
+      } catch (err) {
         if (subtitle) subtitle.textContent = "Error: " + err.message;
         if (tbody) {
-            tbody.innerHTML = '<tr><td colspan="6" style="padding:20px;color:#EF4444;">Failed to load parts.json: ' + err.message + '</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="6" style="padding:20px;color:#EF4444;">Failed to load parts.json: ' + err.message + '</td></tr>';
         }
+      }
     }
-}
 
-function getPartLocationName(part) {
-    if (part.location && typeof part.location === "object" && part.location.name) return part.location.name;
-    if (typeof part.location === "string" && part.location.trim()) return part.location.trim();
-    var locId = part.locationId || part.location_id;
-    if (locId !== undefined && locId !== null && LOCATION_MAP[String(locId)]) {
+    function getPartLocationName(part) {
+      if (part.location && typeof part.location === "object" && part.location.name) return part.location.name;
+      if (typeof part.location === "string" && part.location.trim()) return part.location.trim();
+      var locId = part.locationId || part.location_id;
+      if (locId !== undefined && locId !== null && LOCATION_MAP[String(locId)]) {
         return LOCATION_MAP[String(locId)];
-    }
-    if (Array.isArray(part.locations) && part.locations.length > 0) {
+      }
+      if (Array.isArray(part.locations) && part.locations.length > 0) {
         var first = part.locations[0];
         if (typeof first === "object" && first.name) return first.name;
         if (LOCATION_MAP[String(first)]) return LOCATION_MAP[String(first)];
+      }
+      return part.bin || part.area || "Unassigned";
     }
-    return part.bin || part.area || "Unassigned";
-}
 
-function getPartAssets(part) {
-    var names = new Array();
-    if (Array.isArray(part.assets)) {
+    function getPartAssets(part) {
+      var names = new Array();
+      if (Array.isArray(part.assets)) {
         part.assets.forEach(function(a) {
-            if (typeof a === "object" && a.name) names.push(a.name);
-            else if (ASSET_MAP[String(a)]) names.push(ASSET_MAP[String(a)]);
+          if (typeof a === "object" && a.name) names.push(a.name);
+          else if (ASSET_MAP[String(a)]) names.push(ASSET_MAP[String(a)]);
         });
-    }
-    var ids = part.assetIds || part.asset_ids;
-    if (names.length === 0 && Array.isArray(ids)) {
+      }
+      var ids = part.assetIds || part.asset_ids;
+      if (names.length === 0 && Array.isArray(ids)) {
         ids.forEach(function(id) {
-            if (typeof id === "object" && id.name) names.push(id.name);
-            else if (ASSET_MAP[String(id)]) names.push(ASSET_MAP[String(id)]);
-            else names.push("#" + id);
+          if (typeof id === "object" && id.name) names.push(id.name);
+          else if (ASSET_MAP[String(id)]) names.push(ASSET_MAP[String(id)]);
+          else names.push("#" + id);
         });
+      }
+      return names;
     }
-    return names;
-}
 
-function getStockStatus(onHand, minQty) {
-    if (onHand <= 0) return "OUT";
-    if (minQty > 0 && onHand <= minQty) return "LOW";
-    return "IN_STOCK";
-}
+    function getStockStatus(onHand, minQty) {
+      if (onHand <= 0) return "OUT";
+      if (minQty > 0 && onHand <= minQty) return "LOW";
+      return "IN_STOCK";
+    }
 
-function populateLocationFilter() {
-    var selects = document.querySelectorAll("select");
-    var locSelect = selects.length >= 2 ? selects[1] : null;
-    if (!locSelect) return;
+    function populateLocationFilter() {
+      var selects = document.querySelectorAll("select");
+      var locSelect = selects.length >= 2 ? selects[1] : null;
+      if (!locSelect) return;
 
-    var currentVal = locSelect.value;
-    var locSet = {};
-    ALL_PARTS.forEach(function(p) {
+      var currentVal = locSelect.value;
+      var locSet = {};
+      ALL_PARTS.forEach(function(p) {
         var name = getPartLocationName(p);
         if (name && name !== "Unassigned") locSet[name] = true;
-    });
+      });
 
-    locSelect.innerHTML = '<option value="ALL">All Locations</option>';
-    Object.keys(locSet).sort().forEach(function(locName) {
+      locSelect.innerHTML = '<option value="ALL">All Locations</option>';
+      Object.keys(locSet).sort().forEach(function(locName) {
         var opt = document.createElement("option");
         opt.value = locName;
         opt.textContent = locName;
         locSelect.appendChild(opt);
-    });
-    if (currentVal) locSelect.value = currentVal;
-}
+      });
+      if (currentVal) locSelect.value = currentVal;
+    }
 
-function bindFilterEvents() {
-    var searchInput = document.querySelector('input[type="text"], input[type="search"], input');
-    if (searchInput && !searchInput.dataset.bound) {
+    function bindFilterEvents() {
+      var searchInput = document.querySelector('input[type="text"], input[type="search"], input');
+      if (searchInput && !searchInput.dataset.bound) {
         searchInput.dataset.bound = "1";
         searchInput.addEventListener("input", renderParts);
-    }
-    var selects = document.querySelectorAll("select");
-    selects.forEach(function(sel) {
+      }
+      var selects = document.querySelectorAll("select");
+      selects.forEach(function(sel) {
         if (!sel.dataset.bound) {
-            sel.dataset.bound = "1";
-            sel.addEventListener("change", renderParts);
+          sel.dataset.bound = "1";
+          sel.addEventListener("change", renderParts);
         }
-    });
-}
+      });
+    }
 
-function renderParts() {
-    var tbody = document.querySelector("tbody") || document.getElementById("partsBody");
-    if (!tbody) return;
+    function renderParts() {
+      var tbody = document.querySelector("tbody") || document.getElementById("partsBody");
+      if (!tbody) return;
 
-    var searchInput = document.querySelector('input[type="text"], input[type="search"], input');
-    var query = searchInput ? searchInput.value.toLowerCase().trim() : "";
+      var searchInput = document.querySelector('input[type="text"], input[type="search"], input');
+      var query = searchInput ? searchInput.value.toLowerCase().trim() : "";
 
-    var selects = document.querySelectorAll("select");
-    var stockFilter = selects[0] ? selects[0].value : "ALL";
-    var locFilter = selects[1] ? selects[1].value : "ALL";
-    var sortMode = selects[2] ? selects[2].value : "NAME_ASC";
+      var selects = document.querySelectorAll("select");
+      var stockFilter = selects[0] ? selects[0].value : "ALL";
+      var locFilter = selects[1] ? selects[1].value : "ALL";
+      var sortMode = selects[2] ? selects[2].value : "NAME_ASC";
 
-    var filtered = ALL_PARTS.filter(function(p) {
+      var filtered = ALL_PARTS.filter(function(p) {
         var name = String(p.name || p.title || "");
         var desc = String(p.description || "");
         var partNum = String(p.partNumber || p.part_number || p.sku || p.barcode || "");
@@ -440,13 +376,13 @@ function renderParts() {
         if (locFilter !== "ALL" && locFilter !== "" && locName !== locFilter) return false;
 
         if (query) {
-            var haystack = (name + " " + desc + " " + partNum + " " + locName + " " + assetNames.join(" ")).toLowerCase();
-            if (haystack.indexOf(query) === -1) return false;
+          var haystack = (name + " " + desc + " " + partNum + " " + locName + " " + assetNames.join(" ")).toLowerCase();
+          if (haystack.indexOf(query) === -1) return false;
         }
         return true;
-    });
+      });
 
-    filtered.sort(function(a, b) {
+      filtered.sort(function(a, b) {
         var nameA = String(a.name || a.title || "").toLowerCase();
         var nameB = String(b.name || b.title || "").toLowerCase();
         var qtyA = Number(a.availableQuantity !== undefined ? a.availableQuantity : (a.quantity || 0));
@@ -456,20 +392,20 @@ function renderParts() {
         if (sortMode.indexOf("LOW") !== -1 || sortMode === "QTY_ASC") return qtyA - qtyB;
         if (sortMode.indexOf("HIGH") !== -1 || sortMode === "QTY_DESC") return qtyB - qtyA;
         return nameA.localeCompare(nameB);
-    });
+      });
 
-    var subtitle = document.getElementById("partsSubtitle") || document.querySelector("p");
-    if (subtitle) {
+      var subtitle = document.getElementById("partsSubtitle") || document.querySelector("p");
+      if (subtitle) {
         subtitle.textContent = "Showing " + filtered.length + " of " + ALL_PARTS.length + " parts";
-    }
+      }
 
-    tbody.innerHTML = "";
-    if (filtered.length === 0) {
+      tbody.innerHTML = "";
+      if (filtered.length === 0) {
         tbody.innerHTML = '<tr><td colspan="6" style="padding:20px;text-align:center;color:#9CA3AF;">No matching parts found.</td></tr>';
         return;
-    }
+      }
 
-    filtered.forEach(function(p) {
+      filtered.forEach(function(p) {
         var name = p.name || p.title || "Unnamed Part";
         var desc = p.description || "";
         var partNum = p.partNumber || p.part_number || p.sku || "—";
@@ -488,55 +424,55 @@ function renderParts() {
         var tdName = document.createElement("td");
         tdName.style.padding = "12px 16px";
         tdName.innerHTML = '<div style="font-weight:600;color:#F3F4F6;">' + escapeHtml(name) + '</div>' +
-            (desc ? '<div style="font-size:12px;color:#9CA3AF;margin-top:2px;">' + escapeHtml(desc) + '</div>' : '');
+          (desc ? '<div style="font-size:12px;color:#9CA3AF;margin-top:2px;">' + escapeHtml(desc) + '</div>' : '');
 
         var tdPart = document.createElement("td");
         tdPart.style.padding = "12px 16px";
         tdPart.style.color = "#D1D5DB";
         tdPart.innerHTML = '<div>' + escapeHtml(String(partNum)) + '</div>' +
-            (barcode && barcode !== partNum ? '<div style="font-size:11px;color:#9CA3AF;">Barcode: ' + escapeHtml(String(barcode)) + '</div>' : '');
+          (barcode && barcode !== partNum ? '<div style="font-size:11px;color:#9CA3AF;">Barcode: ' + escapeHtml(String(barcode)) + '</div>' : '');
 
         var tdOnHand = document.createElement("td");
         tdOnHand.style.padding = "12px 16px";
-        tdOnHand.innerHTML = '' + onHand + '';
-        var tdMin = document.createElement("td");
-        tdMin.style.padding = "12px 16px";
-        tdMin.style.color = "#9CA3AF";
-        tdMin.textContent = String(minQty);
-        var tdLoc = document.createElement("td");
-        tdLoc.style.padding = "12px 16px";
-        tdLoc.style.color = "#D1D5DB";
-        tdLoc.textContent = bin ? locName + " / " + bin : locName;
-        var tdAssets = document.createElement("td");
-        tdAssets.style.padding = "12px 16px";
-        if (assetNames.length > 0) {
-            assetNames.forEach(function(aName) {
-                var tag = document.createElement("span");
-                tag.style.cssText = "display:inline-block;background:rgba(245,158,11,0.15);color:#F59E0B;border:1px solid rgba(245,158,11,0.35);border-radius:4px;padding:2px 7px;font-size:11px;margin:2px 4px 2px 0;";
-                tag.textContent = aName;
-                tdAssets.appendChild(tag);
-            });
-        } else {
-            tdAssets.style.color = "#6B7280";
-            tdAssets.textContent = "—";
-        }
-        tr.appendChild(tdName);
-        tr.appendChild(tdPart);
-        tr.appendChild(tdOnHand);
-        tr.appendChild(tdMin);
-        tr.appendChild(tdLoc);
-        tr.appendChild(tdAssets);
-        tbody.appendChild(tr);
-    });
+tdOnHand.innerHTML = '' + onHand + '';
+var tdMin = document.createElement("td");
+tdMin.style.padding = "12px 16px";
+tdMin.style.color = "#9CA3AF";
+tdMin.textContent = String(minQty);
+var tdLoc = document.createElement("td");
+tdLoc.style.padding = "12px 16px";
+tdLoc.style.color = "#D1D5DB";
+tdLoc.textContent = bin ? locName + " / " + bin : locName;
+var tdAssets = document.createElement("td");
+tdAssets.style.padding = "12px 16px";
+if (assetNames.length > 0) {
+assetNames.forEach(function(aName) {
+var tag = document.createElement("span");
+tag.style.cssText = "display:inline-block;background:rgba(245,158,11,0.15);color:#F59E0B;border:1px solid rgba(245,158,11,0.35);border-radius:4px;padding:2px 7px;font-size:11px;margin:2px 4px 2px 0;";
+tag.textContent = aName;
+tdAssets.appendChild(tag);
+});
+} else {
+tdAssets.style.color = "#6B7280";
+tdAssets.textContent = "—";
 }
-
-function escapeHtml(str) {
-    return String(str)
+tr.appendChild(tdName);
+tr.appendChild(tdPart);
+tr.appendChild(tdOnHand);
+tr.appendChild(tdMin);
+tr.appendChild(tdLoc);
+tr.appendChild(tdAssets);
+tbody.appendChild(tr);
+});
+}
+    function escapeHtml(str) {
+      return String(str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
-}
+    }
 
-loadParts(); <
-/script>
+loadParts();
+  </script>
+  
