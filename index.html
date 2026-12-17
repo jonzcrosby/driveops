@@ -22,34 +22,64 @@
     }
 
     /* Centered Middle-Frame Splash Overlay */
-        #drivopsSplash {
+          #drivopsSplash {
       position: absolute;
       inset: 0;
       z-index: 50;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .shutter-door {
+      position: absolute;
+      inset: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       padding: 24px;
-      background: radial-gradient(circle at center, rgba(22, 27, 36, 0.88) 0%, rgba(17, 22, 29, 0.94) 100%);
-      backdrop-filter: blur(8px);
-      pointer-events: none;
-      transition: background 0.65s ease, backdrop-filter 0.65s ease, opacity 0.45s ease 0.35s;
+      /* Ribbed industrial steel slat texture */
+      background-color: #11161D;
+      background-image:
+        radial-gradient(circle at center, rgba(22, 27, 36, 0.35) 0%, rgba(11, 15, 20, 0.88) 100%),
+        repeating-linear-gradient(
+          to bottom,
+          #161B24 0px,
+          #161B24 22px,
+          #0E1218 23px,
+          #1E2532 25px,
+          #161B24 26px
+        );
+      border-bottom: 6px solid #F59E0B;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+      transform: translateY(0%);
+      transition: transform 0.85s cubic-bezier(0.65, 0, 0.35, 1);
+      will-change: transform;
     }
-    #drivopsSplash.docking {
-      background: transparent;
-      backdrop-filter: blur(0px);
-      opacity: 0;
+    /* Diagonal caution hazard stripe along the bottom edge of the bay door */
+    .shutter-door::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 10px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #F59E0B,
+        #F59E0B 14px,
+        #11161D 14px,
+        #11161D 28px
+      );
+    }
+    #drivopsSplash.open .shutter-door {
+      transform: translateY(-102%);
     }
     .splash-logo-row {
       display: flex;
       align-items: center;
       gap: 22px;
       margin-bottom: 18px;
-      transform-origin: top left;
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease 0.45s;
-      will-change: transform;
     }
     .splash-logo-row svg {
       width: 92px;
@@ -65,7 +95,7 @@
       letter-spacing: 0.1em;
       color: #F3F4F6;
       line-height: 1;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.75);
     }
     .splash-title span {
       color: #F59E0B;
@@ -75,17 +105,13 @@
       font-weight: 500;
       letter-spacing: 0.04em;
       color: #D1D5DB;
-      background: rgba(22, 27, 36, 0.85);
-      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: rgba(17, 22, 29, 0.9);
+      border: 1px solid rgba(245, 158, 11, 0.45);
       padding: 8px 18px;
       border-radius: 999px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
     }
-    #drivopsSplash.docking .splash-credit {
-      opacity: 0;
-      transform: translateY(10px);
-    }
+
 
 
       html,
@@ -306,25 +332,29 @@
             border: none;
             background-color: #11161D;
           "></iframe>
-            
-  </div>
-<div id="drivopsSplash">
-    <div class="splash-logo-row">
-      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
-        <circle cx="12" cy="12" r="3"></circle>
-        <line x1="12" y1="2" x2="12" y2="9"></line>
-        <line x1="12" y1="15" x2="12" y2="22"></line>
-        <line x1="3" y1="7" x2="9.4" y2="10.5"></line>
-        <line x1="14.6" y1="13.5" x2="21" y2="17"></line>
-        <line x1="21" y1="7" x2="14.6" y2="10.5"></line>
-        <line x1="9.4" y1="13.5" x2="3" y2="17"></line>
-      </svg>
-      <div class="splash-title">DRIV<span>OPS</span></div>
-    </div>
-    <div class="splash-credit">Developed by Jon Crosby with Google AI</div>
+           
+    </div>  
+    <div id="drivopsSplash">
+          <div class="shutter-door">
+            <div class="splash-logo-row">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+                <circle cx="12" cy="12" r="3"></circle>
+                <line x1="12" y1="2" x2="12" y2="9"></line>
+                <line x1="12" y1="15" x2="12" y2="22"></line>
+                <line x1="3" y1="7" x2="9.4" y2="10.5"></line>
+                <line x1="14.6" y1="13.5" x2="21" y2="17"></line>
+                <line x1="21" y1="7" x2="14.6" y2="10.5"></line>
+                <line x1="9.4" y1="13.5" x2="3" y2="17"></line>
+              </svg>
+              <div class="splash-title">DRIV<span>OPS</span></div>
+            </div>
+            <div class="splash-credit">Developed by Jon Crosby with Google AI</div>
+          </div>
         </div>
-      </div>
+    </div>
+
+     
       <!-- 3. LOWER DARK STRIP WITH ALL 6 REVOLVING ICONS -->
       <div class="icon-dock" id="iconDock" style="display: block;">
         <div class="icon-grid">
@@ -420,50 +450,37 @@
         </div>
       </div>
     </div>
-       <script>
+         <script>
     (function() {
       var splash = document.getElementById("drivopsSplash");
-      var logoRow = splash ? splash.querySelector(".splash-logo-row") : null;
       var topBrand = document.getElementById("topBrand");
       if (!splash) return;
 
       if (topBrand) topBrand.classList.add("header-brand-hidden");
 
-      function dismissSplash() {
-        if (!splash || splash.classList.contains("docking")) return;
-
-        if (logoRow && topBrand) {
-          var startRect = logoRow.getBoundingClientRect();
-          var endRect = topBrand.getBoundingClientRect();
-          var deltaX = endRect.left - startRect.left;
-          var deltaY = endRect.top - startRect.top;
-          var scale = endRect.height && startRect.height ? (endRect.height / startRect.height) : 0.35;
-
-          logoRow.style.transform = "translate(" + deltaX + "px, " + deltaY + "px) scale(" + scale + ")";
-        }
-
-        splash.classList.add("docking");
+      function openShutter() {
+        if (!splash || splash.classList.contains("open")) return;
+        splash.classList.add("open");
 
         setTimeout(function() {
           if (topBrand) {
             topBrand.classList.remove("header-brand-hidden");
             topBrand.classList.add("header-brand-visible");
           }
-        }, 420);
+        }, 450);
 
         setTimeout(function() {
           if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
-        }, 850);
+        }, 950);
       }
 
-      setTimeout(dismissSplash, 2000);
+      setTimeout(openShutter, 2000);
 
       document.addEventListener("click", function(e) {
-        if (e.target.closest("a, button")) dismissSplash();
+        if (e.target.closest("a, button")) openShutter();
       });
     })();
   </script>
-
 
   </body>
 </html>
