@@ -19,14 +19,22 @@
         font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       }
     /* Hide header brand briefly until splash finishes (optional) */
+        #topBrand {
+      display: inline-flex;
+      align-items: center;
+      margin-right: auto;
+    }
     .header-brand-hidden {
       opacity: 0;
-      transition: opacity 0.6s ease;
+      visibility: hidden;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
     }
     .header-brand-visible {
       opacity: 1;
-      transition: opacity 0.6s ease;
+      visibility: visible;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
     }
+
 
     /* Centered Middle-Frame Splash Overlay */
     #drivopsSplash {
