@@ -1002,7 +1002,7 @@
       };
     }
 
-    async function submitToGitHub() {
+        async function submitToGitHub() {
       var payload = buildPayload();
       if (!payload) return;
 
@@ -1012,11 +1012,10 @@
         status.textContent = "No DRIVOPS_GH_TOKEN found in browser storage. Use Export CSV or open Training Matrix to set token.";
         return;
       }
-      
+
       status.textContent = "Saving to jonzcrosby/driveops...";
       var ghHost = "https://github.com";
-      var apiUrl = ghHost + "/repos/jonzcrosby/driveops/contents/data/feedback.json";
-
+      var apiUrl = "https://" + ghHost + "/repos/jonzcrosby/driveops/contents/data/feedback.json";
 
       try {
         var existing = [];
@@ -1049,10 +1048,14 @@
           },
           body: JSON.stringify(bodyObj)
         });
-      }
-      
-        
 
+        if (!putRes.ok) throw new Error("GitHub API " + putRes.status);
+        localStorage.removeItem(getDraftKey());
+        status.textContent = "Saved feedback for " + payload.employee + " to data/feedback.json";
+      } catch (err) {
+        status.textContent = "Save failed: " + err.message + ". Try Export CSV instead.";
+      }
+    }
     function exportCSV() {
       var payload = buildPayload();
       if (!payload) return;
