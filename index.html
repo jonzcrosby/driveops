@@ -22,7 +22,7 @@
     }
 
     /* Centered Middle-Frame Splash Overlay */
-    #drivopsSplash {
+        #drivopsSplash {
       position: absolute;
       inset: 0;
       z-index: 50;
@@ -32,21 +32,24 @@
       justify-content: center;
       text-align: center;
       padding: 24px;
-      background: rgba(17, 22, 29, 0.78);
-      backdrop-filter: blur(4px);
+      background: radial-gradient(circle at center, rgba(22, 27, 36, 0.88) 0%, rgba(17, 22, 29, 0.94) 100%);
+      backdrop-filter: blur(8px);
       pointer-events: none;
-      opacity: 1;
-      transition: opacity 0.7s ease, transform 0.7s ease;
+      transition: background 0.65s ease, backdrop-filter 0.65s ease, opacity 0.45s ease 0.35s;
     }
-    #drivopsSplash.fade-out {
+    #drivopsSplash.docking {
+      background: transparent;
+      backdrop-filter: blur(0px);
       opacity: 0;
-      transform: scale(0.96);
     }
-        .splash-logo-row {
+    .splash-logo-row {
       display: flex;
       align-items: center;
-      gap: 0px;
-      margin-bottom: 0px;
+      gap: 22px;
+      margin-bottom: 18px;
+      transform-origin: top left;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease 0.45s;
+      will-change: transform;
     }
     .splash-logo-row svg {
       width: 92px;
@@ -64,7 +67,6 @@
       line-height: 1;
       text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
     }
-
     .splash-title span {
       color: #F59E0B;
     }
@@ -78,7 +80,13 @@
       padding: 8px 18px;
       border-radius: 999px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.35s ease, transform 0.35s ease;
     }
+    #drivopsSplash.docking .splash-credit {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
 
       html,
       body {
@@ -412,35 +420,50 @@
         </div>
       </div>
     </div>
-      <script>
+       <script>
     (function() {
       var splash = document.getElementById("drivopsSplash");
+      var logoRow = splash ? splash.querySelector(".splash-logo-row") : null;
       var topBrand = document.getElementById("topBrand");
       if (!splash) return;
 
       if (topBrand) topBrand.classList.add("header-brand-hidden");
 
-            function dismissSplash() {
-        if (!splash || splash.classList.contains("fade-out")) return;
-        splash.classList.add("fade-out");
-        if (topBrand) {
-          topBrand.classList.remove("header-brand-hidden");
-          topBrand.classList.add("header-brand-visible");
+      function dismissSplash() {
+        if (!splash || splash.classList.contains("docking")) return;
+
+        if (logoRow && topBrand) {
+          var startRect = logoRow.getBoundingClientRect();
+          var endRect = topBrand.getBoundingClientRect();
+          var deltaX = endRect.left - startRect.left;
+          var deltaY = endRect.top - startRect.top;
+          var scale = endRect.height && startRect.height ? (endRect.height / startRect.height) : 0.35;
+
+          logoRow.style.transform = "translate(" + deltaX + "px, " + deltaY + "px) scale(" + scale + ")";
         }
+
+        splash.classList.add("docking");
+
+        setTimeout(function() {
+          if (topBrand) {
+            topBrand.classList.remove("header-brand-hidden");
+            topBrand.classList.add("header-brand-visible");
+          }
+        }, 420);
+
         setTimeout(function() {
           if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
-        }, 750);
+        }, 850);
       }
 
-      // Auto-dismiss after 2.5 seconds
-      setTimeout(dismissSplash, 2500);
+      setTimeout(dismissSplash, 2000);
 
-      // Also dismiss immediately if user clicks any dock icon or link
       document.addEventListener("click", function(e) {
         if (e.target.closest("a, button")) dismissSplash();
       });
     })();
   </script>
+
 
   </body>
 </html>
