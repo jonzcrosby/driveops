@@ -991,7 +991,40 @@
         loadEmployees();
         renderTasks();
       }
+function buildPayload() {
+  var empSelect = document.getElementById("empName");
+  var employee = empSelect ? empSelect.value.trim() : "";
 
+  if (!employee) {
+    document.getElementById("statusMsg").textContent =
+      "Please select an employee before submitting.";
+    return null;
+  }
+
+  var selectedOpt = empSelect.options[empSelect.selectedIndex];
+  var employeeId =
+    selectedOpt && selectedOpt.dataset.empId
+      ? selectedOpt.dataset.empId
+      : null;
+
+  var commentsBox = document.getElementById("empComments");
+  var comments = commentsBox ? commentsBox.value.trim() : "";
+
+  return {
+    employee: employee,
+    employeeId: employeeId,
+    submittedAt: new Date().toISOString(),
+    comments: comments,
+    responses: TASKS.map(function (t, idx) {
+      return {
+        asset: t.asset,
+        discipline: t.discipline,
+        task: t.task,
+        rating: ratings[idx] || null
+      };
+    })
+  };
+}
       function setRating(idx, val) {
         if (ratings[idx] === val) {
           delete ratings[idx];
