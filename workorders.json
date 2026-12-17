@@ -1,6 +1,50 @@
 {
   "workOrders": [
     {
+      "id": 134435963,
+      "sequentialId": 72652,
+      "assetId": 8127284,
+      "createdAt": "2026-12-17T07:37:49.975Z",
+      "creatorId": 1435362,
+      "customerId": null,
+      "description": "the main coolant hose blew",
+      "externalId": null,
+      "lastMessageSentAt": "2026-12-17T07:41:12.584Z",
+      "locationId": 2720040,
+      "maintenancePlanId": null,
+      "organizationId": 307550,
+      "partStatus": "NO_PARTS",
+      "priority": "MEDIUM",
+      "requesterId": 1112044,
+      "status": "OPEN",
+      "title": "A52- main coolant hose",
+      "type": "REACTIVE",
+      "updatedAt": "2026-12-17T07:41:27.923Z",
+      "workOrderSummary": null,
+      "asset": {
+        "id": 8127284,
+        "name": "A52 TSUGAMI SWISS TURN LATHE",
+        "description": "TSUGAMI SWISSTURN LATHE W/FMB LOADER TURBO 3-36/3800/A/D S/N 48-260873/R:681613",
+        "locationId": 2720040,
+        "parentId": null,
+        "creatorId": 1337,
+        "createdAt": "2025-01-17T17:55:03.328Z",
+        "updatedAt": "2026-07-06T15:10:35.622Z",
+        "serialNumber": "110",
+        "criticalityId": 1504294
+      },
+      "location": {
+        "id": 2720040,
+        "name": "E121 - Automatics- Single Spindle",
+        "address": null,
+        "description": "Automatics- Single Spindle",
+        "parentId": 2720029,
+        "externalId": null,
+        "createdAt": "2025-01-13T18:26:13.241Z",
+        "updatedAt": "2025-02-21T15:19:10.446Z"
+      }
+    },
+    {
       "id": 134319819,
       "sequentialId": 72647,
       "assetId": 8127246,
