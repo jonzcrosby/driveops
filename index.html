@@ -254,6 +254,11 @@
       <!-- 1. TOP NAV -->
       <div style="background-color:#0B0D10; border-bottom:1px solid #2B3342; padding:12px 24px; flex:0 0 auto;">
         <div style="width:100%; display:flex; align-items:center; justify-content:space-between;">
+          
+<a id="topBrand" class="brand header-brand-hidden" href="index.html">
+ 
+</a>
+
           <a href="javascript:void(0)" onclick="closeFrame()" style="display:flex; align-items:center; gap:12px; text-decoration:none;">
             <svg width="38" height="38" viewBox="0 0 64 64">
               <polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="#181D26" stroke="#F59E0B" stroke-width="3.5" />
@@ -415,7 +420,7 @@
 
       if (topBrand) topBrand.classList.add("header-brand-hidden");
 
-      function dismissSplash() {
+            function dismissSplash() {
         if (!splash || splash.classList.contains("fade-out")) return;
         splash.classList.add("fade-out");
         if (topBrand) {
@@ -426,6 +431,7 @@
           if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
         }, 750);
       }
+
 
       // Auto-dismiss after 2.5 seconds
       setTimeout(dismissSplash, 2500);
