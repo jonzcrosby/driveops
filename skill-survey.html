@@ -298,6 +298,22 @@
         font-size: 12px;
         color: var(--text-muted);
       }
+          .notes-card {
+      background: var(--bg-panel); border: 1px solid var(--border);
+      border-radius: 8px; padding: 14px 18px; margin-top: 16px;
+    }
+    .notes-card label {
+      display: block; font-size: 13px; font-weight: 600;
+      color: var(--amber); margin-bottom: 8px;
+    }
+    .notes-card textarea {
+      width: 100%; min-height: 84px; resize: vertical;
+      background: var(--bg-main); border: 1px solid var(--border);
+      color: var(--text-main); border-radius: 6px; padding: 10px 12px;
+      font-size: 13px; line-height: 1.4;
+    }
+    .notes-card textarea:focus { outline: none; border-color: var(--amber); }
+
     </style>
   </head>
   <body>
