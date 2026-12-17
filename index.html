@@ -18,6 +18,73 @@
         color: #F3F4F6;
         font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       }
+    /* Hide header brand briefly until splash finishes (optional) */
+    .header-brand-hidden {
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    .header-brand-visible {
+      opacity: 1;
+      transition: opacity 0.6s ease;
+    }
+
+    /* Centered Middle-Frame Splash Overlay */
+    #drivopsSplash {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      background: rgba(17, 22, 29, 0.78);
+      backdrop-filter: blur(4px);
+      pointer-events: none;
+      opacity: 1;
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    #drivopsSplash.fade-out {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    .splash-logo-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+    .splash-logo-row svg {
+      width: 68px;
+      height: 68px;
+      stroke: #F59E0B;
+      fill: none;
+      stroke-width: 1.8;
+      filter: drop-shadow(0 0 18px rgba(245, 158, 11, 0.35));
+    }
+    .splash-title {
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      color: #F3F4F6;
+      line-height: 1;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+    }
+    .splash-title span {
+      color: #F59E0B;
+    }
+    .splash-credit {
+      font-size: clamp(14px, 1.6vw, 18px);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: #D1D5DB;
+      background: rgba(22, 27, 36, 0.85);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 8px 18px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
 
       .app-shell {
         display: flex;
@@ -206,6 +273,7 @@
             <strong id="frameTitle" style="font-size: 13px; color: #F59E0B;"> Module View </strong>
             <div style="
             display: flex;
+             position: relative; 
             align-items: center;
             gap: 14px;
           ">
@@ -219,6 +287,24 @@
             </div>
           </div>
           <iframe id="middleFrame" name="middleFrame" src="about:blank" style="
+              <div id="drivopsSplash">
+    <div class="splash-logo-row">
+      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+        <circle cx="12" cy="12" r="3"></circle>
+        <line x1="12" y1="2" x2="12" y2="9"></line>
+        <line x1="12" y1="15" x2="12" y2="22"></line>
+        <line x1="3" y1="7" x2="9.4" y2="10.5"></line>
+        <line x1="14.6" y1="13.5" x2="21" y2="17"></line>
+        <line x1="21" y1="7" x2="14.6" y2="10.5"></line>
+        <line x1="9.4" y1="13.5" x2="3" y2="17"></line>
+      </svg>
+      <div class="splash-title">DRIV<span>OPS</span></div>
+    </div>
+    <div class="splash-credit">Developed by Jon Crosby with Google AI</div>
+  </div>
+
+            
             width: 100%;
             flex: 1 1 auto;
             border: none;
@@ -321,5 +407,35 @@
         </div>
       </div>
     </div>
+      <script>
+    (function() {
+      var splash = document.getElementById("drivopsSplash");
+      var topBrand = document.getElementById("topBrand");
+      if (!splash) return;
+
+      if (topBrand) topBrand.classList.add("header-brand-hidden");
+
+      function dismissSplash() {
+        if (!splash || splash.classList.contains("fade-out")) return;
+        splash.classList.add("fade-out");
+        if (topBrand) {
+          topBrand.classList.remove("header-brand-hidden");
+          topBrand.classList.add("header-brand-visible");
+        }
+        setTimeout(function() {
+          if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+        }, 750);
+      }
+
+      // Auto-dismiss after 2.5 seconds
+      setTimeout(dismissSplash, 2500);
+
+      // Also dismiss immediately if user clicks any dock icon or link
+      document.addEventListener("click", function(e) {
+        if (e.target.closest("a, button")) dismissSplash();
+      });
+    })();
+  </script>
+
   </body>
 </html>
