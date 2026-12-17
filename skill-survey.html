@@ -334,14 +334,14 @@
       <div class="progress-text" id="progressText">0 / 95 Rated</div>
     </div>
     <div id="taskContainer"></div>
-    <div class="actions">
-      <span class="status-msg" id="statusMsg">Ready. Ratings are saved locally until submitted.</span>
-      <div style="display:flex; gap:8px;">
-        <button class="btn" onclick="clearDraft()">↺ Reset</button>
-        <button class="btn" onclick="exportCSV()">⬇ Export CSV</button>
-        <button class="btn btn-primary" onclick="submitToGitHub()">☁ Save to GitHub</button>
-      </div>
+      <div class="actions">
+    <span class="status-msg" id="statusMsg">Select your name, rate your tasks (1–3), and click Submit Survey.</span>
+    <div style="display:flex; gap:8px;">
+      <button class="btn" onclick="clearDraft()">↺ Reset</button>
+      <button class="btn btn-primary" id="submitBtn" onclick="submitSurvey()">✉ Submit Survey</button>
     </div>
+  </div>
+
     <script>
       const TASKS = [{
         asset: "Hydromat",
@@ -869,6 +869,83 @@
         ? sourceNote
         : "No prior ratings found for " + employeeName + ". Ready to begin.";
     }
+          async function submitSurvey() {
+      var payload = buildPayload();
+      if (!payload) return;
+
+      var ratedItems = payload.responses.filter(function(r) { return r.rating !== null; });
+      if (ratedItems.length === 0) {
+        alert("Please rate at least one task before submitting.");
+        return;
+      }
+
+      var status = document.getElementById("statusMsg");
+      var btn = document.getElementById("submitBtn");
+      var WEB3FORMS_KEY = "PASTE_YOUR_WEB3FORMS_KEY_HERE";
+
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+      status.textContent = "Submitting survey for " + payload.employee + "...";
+
+      // Group rated tasks cleanly by discipline for an easy-to-read email
+      var lines = [];
+      var currentDisc = "";
+      ratedItems.forEach(function(r) {
+        if (r.discipline !== currentDisc) {
+          currentDisc = r.discipline;
+          lines.push("\n=== " + currentDisc.toUpperCase() + " ===");
+        }
+        lines.push("[" + r.rating + " / 3]  " + r.task);
+      });
+
+      // Also include compact JSON at the bottom in case you want to import it later
+      var compactRatings = {};
+      ratedItems.forEach(function(r) { compactRatings[r.task] = r.rating; });
+
+      var endpoint = ["https://api", "web3forms", "com"].join(".") + "/submit";
+
+      try {
+        var res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject: "DRIVOPS Skill Survey - " + payload.employee + " (" + ratedItems.length + "/" + TASKS.length + " rated)",
+            from_name: "DRIVOPS Training Portal",
+            Employee: payload.employee,
+            Employee_ID: payload.employeeId || "N/A",
+            Submitted_At: new Date(payload.submittedAt).toLocaleString(),
+            Progress: ratedItems.length + " of " + TASKS.length + " tasks rated",
+            Ratings_Report: lines.join("\n"),
+            JSON_Backup: JSON.stringify({ employee: payload.employee, employeeId: payload.employeeId, ratings: compactRatings })
+          })
+        });
+
+        var result = await res.json();
+        if (!res.ok || !result.success) {
+          throw new Error(result.message || "HTTP " + res.status);
+        }
+
+        // If you also open this on your own PC with DRIVOPS_GH_TOKEN saved, sync to GitHub too
+        if (localStorage.getItem("DRIVOPS_GH_TOKEN") && typeof submitToGitHub === "function") {
+          try { await submitToGitHub(); } catch (e) {}
+        }
+
+        localStorage.removeItem(getDraftKey());
+        status.style.color = "#10B981";
+        status.textContent = "✓ Submitted! Thank you, " + payload.employee + " — your ratings have been sent.";
+        btn.textContent = "✓ Submitted";
+      } catch (err) {
+        status.style.color = "#EF4444";
+        status.textContent = "Submission failed (" + err.message + "). Please check Wi-Fi and try again.";
+        btn.disabled = false;
+        btn.textContent = "✉ Submit Survey";
+      }
+    }
+
     function init() {
       var select = document.getElementById("disciplineFilter");
       var disciplines = Array.from(new Set(TASKS.map(function(t) { return t.discipline; })));
