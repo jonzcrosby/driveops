@@ -237904,7 +237904,7 @@
       "description": "PARKER, FILTER AIR LINE STANDARD 3/4\" W/METAL BOWL GUARD",
       "unitCost": 13116,
       "createdAt": "2025-02-20T20:52:10.815Z",
-      "updatedAt": "2026-12-08T17:37:53.553Z",
+      "updatedAt": "2026-12-17T18:08:06.569Z",
       "assetIds": [
         8127272,
         8128172
@@ -237915,7 +237915,7 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 1,
+          "availableQuantity": 0,
           "minimumQuantity": 0,
           "reservedQuantity": 0,
           "area": "14-60",
@@ -237929,8 +237929,8 @@
         }
       ],
       "barcode": "SCM1ZXA7D33L",
-      "availableQuantity": 1,
-      "inStockQuantity": 1,
+      "availableQuantity": 0,
+      "inStockQuantity": 0,
       "minimumQuantity": 0,
       "orderedQuantity": 0,
       "reservedQuantity": 0,
