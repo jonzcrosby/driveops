@@ -8,14 +8,17 @@
       * {
         box-sizing: border-box;
       }
+    
     /* Hide header brand briefly until splash finishes (optional) */
-    .header-brand-hidden {
+        .header-brand-hidden {
       opacity: 0;
-      transition: opacity 0.6s ease;
+      visibility: hidden;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
     }
     .header-brand-visible {
       opacity: 1;
-      transition: opacity 0.6s ease;
+      visibility: visible;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
     }
 
     /* Centered Middle-Frame Splash Overlay */
@@ -265,6 +268,9 @@
           </a>
           <a href="quick-links.html" target="middleFrame" onclick="openFrame('Parker Quick Links', '')" style="font-size:14px; font-weight:700; color:#F59E0B; text-decoration:none;">Quick Links</a>
         </div>
+        <a id="topBrand" class="brand header-brand-hidden" href="index.html">
+  <!-- your existing hexagon SVG and DRIVOPS text stay right inside here -->
+</a>
       </div>
       <!-- 2. MIDDLE DIAMOND-PLATE SCREEN -->
       <div class="diamond-stage" id="diamondStage">
@@ -413,7 +419,7 @@
 
       if (topBrand) topBrand.classList.add("header-brand-hidden");
 
-      function dismissSplash() {
+            function dismissSplash() {
         if (!splash || splash.classList.contains("fade-out")) return;
         splash.classList.add("fade-out");
         if (topBrand) {
