@@ -73856,9 +73856,10 @@
       "description": "*USED ON ZX COMPUMOTOR DRIVES. ZX IS USED FOR POSITIONS WITHOUT \"FOLLOWING\" INTERLOCK. ZXF AUSED ON THE SAME DRIVES BUT UTILIZE THE \"FOLLOWING\" INTERLOCK BETWEEN DRIVES.",
       "unitCost": 45000,
       "createdAt": "2025-11-18T16:15:00.332Z",
-      "updatedAt": "2026-05-14T13:52:54.089Z",
+      "updatedAt": "2026-12-18T23:44:12.147Z",
       "assetIds": [
-        8127272
+        8127272,
+        8127273
       ],
       "partTypes": [],
       "locationId": 2813828,
@@ -73866,25 +73867,25 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 9,
+          "availableQuantity": 8,
           "minimumQuantity": 1,
-          "reservedQuantity": 1,
+          "reservedQuantity": 0,
           "area": "NOCAM-2",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 1,
+          "assignedQuantity": 0,
           "maximumQuantity": null
         }
       ],
       "barcode": "WMYB8HGK708C",
-      "availableQuantity": 9,
-      "inStockQuantity": 9,
+      "availableQuantity": 8,
+      "inStockQuantity": 8,
       "minimumQuantity": 1,
       "orderedQuantity": 0,
-      "reservedQuantity": 1,
+      "reservedQuantity": 0,
       "area": "NOCAM-2",
       "maximumQuantity": null,
       "committedQuantities": {
@@ -73892,7 +73893,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 1,
+      "assignedQuantity": 0,
       "leadTime": null,
       "externalId": null
     },
