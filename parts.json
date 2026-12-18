@@ -213732,7 +213732,7 @@
       "description": "FABCO, CYLINDER PANCAKE AIR",
       "unitCost": 26800,
       "createdAt": "2025-02-20T20:51:53.722Z",
-      "updatedAt": "2026-08-29T13:17:51.362Z",
+      "updatedAt": "2026-12-18T01:28:31.978Z",
       "assetIds": [
         9712110
       ],
@@ -213742,7 +213742,7 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 0,
+          "availableQuantity": -1,
           "minimumQuantity": 1,
           "reservedQuantity": 0,
           "area": "27-28",
@@ -213756,8 +213756,8 @@
         }
       ],
       "barcode": "P4OIHNBZMAUK",
-      "availableQuantity": 0,
-      "inStockQuantity": 0,
+      "availableQuantity": -1,
+      "inStockQuantity": -1,
       "minimumQuantity": 1,
       "orderedQuantity": 0,
       "reservedQuantity": 0,

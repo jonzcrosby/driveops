@@ -1,51 +1,6 @@
 {
   "workOrders": [
     {
-      "id": 134555058,
-      "sequentialId": 72676,
-      "assetId": 8127782,
-      "createdAt": "2026-12-17T20:31:38.013Z",
-      "creatorId": 898984,
-      "customerId": null,
-      "description": "Gate after stairs will go up but will not come back down all the way and then will not go back up enough to let any baskets through.",
-      "externalId": null,
-      "lastMessageSentAt": "2026-12-17T23:20:41.030Z",
-      "locationId": 2720051,
-      "maintenancePlanId": null,
-      "organizationId": 307550,
-      "partStatus": "NO_PARTS",
-      "priority": "MEDIUM",
-      "startDate": "2026-12-17T05:00:00.000Z",
-      "status": "IN_PROGRESS",
-      "timeToCompleteSec": 10147,
-      "title": "asrs",
-      "type": "REACTIVE",
-      "updatedAt": "2026-12-18T00:17:48.207Z",
-      "workOrderSummary": null,
-      "asset": {
-        "id": 8127782,
-        "name": "VERSA CONVEYOR SYSTEM, FROM HARSHAW TO DUMP STATION",
-        "description": "VERSA CONVEYOR SYSTEM, BY AS/RS & HARSHAW CONVEYOR SYSTEM FROM HARSHAW TO PALLETIZER",
-        "locationId": 2720051,
-        "parentId": 8127783,
-        "creatorId": 1337,
-        "createdAt": "2025-01-17T17:55:03.328Z",
-        "updatedAt": "2026-12-17T21:44:22.791Z",
-        "serialNumber": null,
-        "criticalityId": 1504295
-      },
-      "location": {
-        "id": 2720051,
-        "name": "E158 - Packaging/Deburr",
-        "address": null,
-        "description": "Packaging/Deburr",
-        "parentId": 2720029,
-        "externalId": null,
-        "createdAt": "2025-01-13T18:26:13.241Z",
-        "updatedAt": "2025-02-21T15:19:13.093Z"
-      }
-    },
-    {
       "id": 134531981,
       "sequentialId": 72675,
       "assetId": 9723312,
@@ -2384,7 +2339,7 @@
       "timeToCompleteSec": 1605,
       "title": "K17 5th horz. unit to cycle.",
       "type": "REACTIVE",
-      "updatedAt": "2026-12-18T01:02:00.373Z",
+      "updatedAt": "2026-12-18T01:27:31.998Z",
       "workOrderSummary": null,
       "asset": {
         "id": 8127338,
