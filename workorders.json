@@ -1079,10 +1079,11 @@
       "organizationId": 307550,
       "partStatus": "NO_PARTS",
       "priority": "MEDIUM",
-      "status": "OPEN",
+      "status": "IN_PROGRESS",
+      "timeToCompleteSec": 65328,
       "title": "Palletizer Stuck",
       "type": "REACTIVE",
-      "updatedAt": "2026-12-17T10:10:06.549Z",
+      "updatedAt": "2026-12-18T04:18:54.739Z",
       "workOrderSummary": null,
       "asset": {
         "id": 8127732,
@@ -1894,10 +1895,11 @@
       "partsAvailability": "PARTIAL_PARTS",
       "partStatus": "ASSIGNED",
       "priority": "HIGH",
-      "status": "OPEN",
+      "status": "IN_PROGRESS",
+      "timeToCompleteSec": 327250,
       "title": "H1 Saw Unit Binding",
       "type": "REACTIVE",
-      "updatedAt": "2026-12-17T20:43:42.457Z",
+      "updatedAt": "2026-12-18T04:18:59.853Z",
       "workOrderSummary": null,
       "asset": {
         "id": 8128017,
@@ -1984,7 +1986,7 @@
       "description": null,
       "dueDate": "2026-12-22T04:00:00.000Z",
       "externalId": null,
-      "lastMessageSentAt": "2026-12-18T03:39:43.382Z",
+      "lastMessageSentAt": "2026-12-18T04:11:24.011Z",
       "locationId": 2720030,
       "maintenancePlanId": null,
       "organizationId": 307550,
@@ -6175,58 +6177,6 @@
         "externalId": null,
         "createdAt": "2025-01-13T18:26:12.949Z",
         "updatedAt": "2025-10-09T19:38:14.322Z"
-      }
-    },
-    {
-      "id": 127102922,
-      "sequentialId": 72088,
-      "assetId": 8127697,
-      "createdAt": "2026-11-03T03:55:37.743Z",
-      "creatorId": 777702,
-      "customerId": null,
-      "description": "Check the oil level weekly by raising the lift, making sure the unit is powered off, removing the cap and using flashlight to see oil level. Add oil to the reservoir as needed.",
-      "dueDate": "2026-11-09T17:00:00.000Z",
-      "externalId": null,
-      "locationId": 2720051,
-      "maintenancePlanId": null,
-      "organizationId": 307550,
-      "partStatus": "NO_PARTS",
-      "previousId": 125131855,
-      "priority": "NONE",
-      "recurrenceInfo": {
-        "type": "WEEKLY",
-        "interval": 1,
-        "days": [
-          "MONDAY"
-        ]
-      },
-      "startDate": "2026-11-03T15:55:37.652Z",
-      "status": "OPEN",
-      "title": "Palletizer Weekly Oil PM",
-      "type": "PREVENTIVE",
-      "updatedAt": "2026-11-03T03:55:37.743Z",
-      "workOrderSummary": null,
-      "asset": {
-        "id": 8127697,
-        "name": "WAREHOUSE PALLETIZER IN-FLOOR",
-        "description": "WAREHOUSE PALLETIZER IN-FLOOR",
-        "locationId": 2720051,
-        "parentId": 8127783,
-        "creatorId": 1337,
-        "createdAt": "2025-01-17T17:55:03.328Z",
-        "updatedAt": "2026-07-06T12:46:18.511Z",
-        "serialNumber": "71992-1",
-        "criticalityId": null
-      },
-      "location": {
-        "id": 2720051,
-        "name": "E158 - Packaging/Deburr",
-        "address": null,
-        "description": "Packaging/Deburr",
-        "parentId": 2720029,
-        "externalId": null,
-        "createdAt": "2025-01-13T18:26:13.241Z",
-        "updatedAt": "2025-02-21T15:19:13.093Z"
       }
     },
     {
@@ -13549,7 +13499,7 @@
       "status": "OPEN",
       "title": "A06-1Y-PM",
       "type": "PREVENTIVE",
-      "updatedAt": "2026-09-25T19:07:35.762Z",
+      "updatedAt": "2026-12-18T04:17:04.228Z",
       "workOrderSummary": null,
       "asset": {
         "id": 8127248,
