@@ -1,6 +1,49 @@
 {
   "workOrders": [
     {
+      "id": 134691168,
+      "sequentialId": 72680,
+      "assetId": 8128020,
+      "createdAt": "2026-12-18T15:18:20.068Z",
+      "creatorId": 736103,
+      "customerId": null,
+      "description": "Please inspect crane hook for wear.",
+      "externalId": null,
+      "locationId": 2720030,
+      "maintenancePlanId": null,
+      "organizationId": 307550,
+      "partStatus": "NO_PARTS",
+      "priority": "HIGH",
+      "requesterId": 899337,
+      "status": "OPEN",
+      "title": "Crane hook",
+      "type": "REACTIVE",
+      "updatedAt": "2026-12-18T15:18:20.068Z",
+      "workOrderSummary": null,
+      "asset": {
+        "id": 8128020,
+        "name": "HYDROMAT CRANE- SHAW BOX 2 TON BRIDGE CRANE",
+        "description": "SHAW-BOX 2 TON BRIDGE CRANE HOIST S/N 97G28845 AFE #96-4301-120",
+        "locationId": 2720030,
+        "parentId": null,
+        "creatorId": 1337,
+        "createdAt": "2025-01-17T17:55:03.328Z",
+        "updatedAt": "2026-07-06T14:31:10.944Z",
+        "serialNumber": "911545",
+        "criticalityId": 1504294
+      },
+      "location": {
+        "id": 2720030,
+        "name": "E100 - Building",
+        "address": null,
+        "description": "Building",
+        "parentId": 2720029,
+        "externalId": null,
+        "createdAt": "2025-01-13T18:26:13.241Z",
+        "updatedAt": "2025-02-21T15:19:09.161Z"
+      }
+    },
+    {
       "id": 134645895,
       "sequentialId": 72679,
       "assetId": 8127273,
@@ -1119,7 +1162,7 @@
       "customerId": null,
       "description": "the main coolant hose blew",
       "externalId": null,
-      "lastMessageSentAt": "2026-12-17T07:41:12.584Z",
+      "lastMessageSentAt": "2026-12-18T14:49:48.739Z",
       "locationId": 2720040,
       "maintenancePlanId": null,
       "organizationId": 307550,
@@ -1129,7 +1172,7 @@
       "status": "OPEN",
       "title": "A52- main coolant hose",
       "type": "REACTIVE",
-      "updatedAt": "2026-12-17T07:41:27.923Z",
+      "updatedAt": "2026-12-18T14:50:31.518Z",
       "workOrderSummary": null,
       "asset": {
         "id": 8127284,
