@@ -53754,6 +53754,50 @@
       "externalId": null
     },
     {
+      "id": 21377575,
+      "name": "Amphenol connectors various",
+      "description": null,
+      "unitCost": 0,
+      "createdAt": "2026-12-18T14:37:45.801Z",
+      "updatedAt": "2026-12-18T14:37:46.091Z",
+      "assetIds": [],
+      "partTypes": [],
+      "locationId": 3328453,
+      "locations": [
+        {
+          "locationId": 3328453,
+          "name": "General Storage",
+          "availableQuantity": 3,
+          "minimumQuantity": 1,
+          "reservedQuantity": 0,
+          "area": "Acme shelf",
+          "committedQuantities": {
+            "kitted": 0,
+            "reserved": 0,
+            "staged": 0
+          },
+          "assignedQuantity": 0,
+          "maximumQuantity": null
+        }
+      ],
+      "barcode": "36JD5QNYY2VIA",
+      "availableQuantity": 3,
+      "inStockQuantity": 3,
+      "minimumQuantity": 1,
+      "orderedQuantity": 0,
+      "reservedQuantity": 0,
+      "area": "Acme shelf",
+      "maximumQuantity": null,
+      "committedQuantities": {
+        "kitted": 0,
+        "reserved": 0,
+        "staged": 0
+      },
+      "assignedQuantity": 0,
+      "leadTime": null,
+      "externalId": null
+    },
+    {
       "id": 11068160,
       "name": "AO6B-0854-B1903000",
       "description": "AC SPNDL MDL A6,FLANGE,KEY,REAR",
@@ -73824,14 +73868,14 @@
           "name": "02 - MAINTENANCE CRIB",
           "availableQuantity": 9,
           "minimumQuantity": 1,
-          "reservedQuantity": 0,
+          "reservedQuantity": 1,
           "area": "NOCAM-2",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 0,
+          "assignedQuantity": 1,
           "maximumQuantity": null
         }
       ],
@@ -73840,7 +73884,7 @@
       "inStockQuantity": 9,
       "minimumQuantity": 1,
       "orderedQuantity": 0,
-      "reservedQuantity": 0,
+      "reservedQuantity": 1,
       "area": "NOCAM-2",
       "maximumQuantity": null,
       "committedQuantities": {
@@ -73848,7 +73892,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 0,
+      "assignedQuantity": 1,
       "leadTime": null,
       "externalId": null
     },
