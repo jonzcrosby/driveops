@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRIVOPS | Shift Schedule &amp; Time-Off Portal</title>
+  <style>
+    :root {
+      --bg-main: #11161D;
+      --bg-panel: #161B24;
+      --bg-hover: #1E2532;
+      --border: #262F3F;
+      --amber: #F59E0B;
+      --amber-dim: rgba(245, 158, 11, 0.15);
+      --text-main: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --green: #10B981;
+      --green-dim: rgba(16, 185, 129, 0.16);
+      --red: #EF4444;
+      --red-dim: rgba(239, 68, 68, 0.18);
+      --blue: #3B82F6;
+      --blue-dim: rgba(59, 130, 246, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg-main); color: var(--text-main); padding: 16px; }
+
+    /* Standard DRIVOPS Topbar */
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--bg-panel); border: 1px solid var(--border);
+      border-radius: 8px; padding: 12px 18px; margin-bottom: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      background: var(--amber); color: #11161D; font-weight: 800;
+      padding: 4px 10px; border-radius: 4px; letter-spacing: 0.08em; font-size: 13px;
+    }
+    .brand h1 { font-size: 16px; font-weight: 600; letter-spacing: 0.02em; }
+    .close-btn {
+      background: transparent; border: 1px solid var(--border); color: var(--text-muted);
+      padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 13px;
+    }
+    .close-btn:hover { border-color: var(--amber); color: var(--text-main); }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      background: var(--bg-panel); border: 1px solid var(--border);
+      border-radius: 8px; padding: 12px 16px; margin-bottom: 14px;
+    }
+    .nav-group, .filter-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      padding: 7px 13px; border-radius: 6px; font-size: 13px; font-weight: 600;
+      cursor: pointer; border: 1px solid var(--border); background: var(--bg-main); color: var(--text-main);
+    }
+    .btn:hover { border-color: var(--amber); }
+    .btn-primary { background: var(--amber); color: #11161D; border-color: var(--amber); }
+    .btn-primary:hover { filter: brightness(1.08); }
+    select, input[type="date"], input[type="text"], textarea {
+      background: var(--bg-main); border: 1px solid var(--border); color: var(--text-main);
+      padding: 7px 11px; border-radius: 6px; font-size: 13px;
+    }
+    select:focus, input:focus, textarea:focus { outline: none; border-color: var(--amber); }
+    .week-label { font-size: 14px; font-weight: 700; color: var(--text-main); min-width: 195px; text-align: center; }
+
+    /* Coverage Matrix Table */
+    .grid-wrap {
+      background: var(--bg-panel); border: 1px solid var(--border);
+      border-radius: 8px; overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 860px; }
+    th, td { border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); padding: 9px 10px; text-align: center; font-size: 12px; }
+    th:last-child, td:last-child { border-right: none; }
+    thead th { background: #1A202C; color: var(--text-muted); font-weight: 600; }
+    thead th.today-col { background: rgba(245, 158, 11, 0.14); color: var(--amber); }
+    .col-emp { text-align: left; min-width: 190px; position: sticky; left: 0; background: var(--bg-panel); z-index: 2; }
+    thead .col-emp { background: #1A202C; z-index: 3; }
+
+    /* Shift Group Header Row */
+    .shift-banner td {
+      background: #1C2331; text-align: left; font-weight: 700; font-size: 13px;
+      color: var(--amber); padding: 8px 12px;
+    }
+    .shift-banner td.ratio-cell { text-align: center; }
+    .ratio-pill {
+      display: inline-block; padding: 2px 8px; border-radius: 4px; font-weight: 700; font-size: 11px;
+    }
+    .ratio-ok { background: var(--green-dim); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.35); }
+    .ratio-low { background: var(--red-dim); color: var(--red); border: 1px solid rgba(239, 68, 68, 0.45); }
+
+    /* Cell Status Badges */
+    .emp-name { font-weight: 600; color: var(--text-main); font-size: 13px; }
+    .emp-meta { font-size: 11px; color: var(--text-muted); }
+    .cell-on { color: var(--green); background: rgba(16, 185, 129, 0.06); font-weight: 600; }
+    .cell-off { color: var(--text-muted); background: rgba(255, 255, 255, 0.015); }
+    .cell-pto { background: var(--red-dim); color: var(--red); font-weight: 700; }
+    .cell-pending { background: var(--amber-dim); color: var(--amber); font-weight: 700; }
+    .cell-train { background: var(--blue-dim); color: var(--blue); font-weight: 700; }
+
+    /* Request Time-Off Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
+      display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px;
+      width: 100%; max-width: 460px; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+    }
+    .modal h2 { font-size: 16px; color: var(--amber); margin-bottom: 14px; }
+    .form-row { margin-bottom: 12px; }
+    .form-row label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 5px; }
+    .form-row select, .form-row input, .form-row textarea { width: 100%; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+    .status-banner { font-size: 12px; color: var(--text-muted); margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand-badge">DRIVOPS</span>
+      <h1>Shift Schedule &amp; Time-Off Portal</h1>
+    </div>
+    <button class="close-btn" onclick="closeFrame()">&#10005; Close</button>
+  </div>
+
+  <div class="toolbar">
+    <div class="nav-group">
+      <button class="btn" onclick="shiftWeek(-7)">&#9664; Prev Week</button>
+      <button class="btn" onclick="goToday()">Today</button>
+      <button class="btn" onclick="shiftWeek(7)">Next Week &#9654;</button>
+      <span class="week-label" id="weekLabel">Loading week...</span>
+    </div>
+    <div class="filter-group">
+      <select id="shiftFilter" onchange="renderGrid()">
+        <option value="ALL">All Shifts (1, 2, 3)</option>
+        <option value="1">Shift 1 (Day)</option>
+        <option value="2">Shift 2 (Afternoon)</option>
+        <option value="3">Shift 3 (Night)</option>
+      </select>
+      <button class="btn btn-primary" onclick="openModal()">+ Request Time Off</button>
+    </div>
+  </div>
+
+  <div class="grid-wrap">
+    <table>
+      <thead id="gridHead"></thead>
+      <tbody id="gridBody"></tbody>
+    </table>
+  </div>
+
+  <!-- Request Time Off Modal -->
+  <div class="modal-backdrop" id="reqModal">
+    <div class="modal">
+      <h2>Request Day Off / Schedule Change</h2>
+      <div class="form-row">
+        <label for="reqEmp">Employee Name</label>
+        <select id="reqEmp"><option value="">Loading employees...</option></select>
+      </div>
+      <div class="two-col">
+        <div class="form-row">
+          <label for="reqStart">Start Date</label>
+          <input type="date" id="reqStart" />
+        </div>
+        <div class="form-row">
+          <label for="reqEnd">End Date</label>
+          <input type="date" id="reqEnd" />
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="reqType">Request Type</label>
+        <select id="reqType">
+          <option value="PTO">PTO / Vacation</option>
+          <option value="PERSONAL">Personal / Sick Day</option>
+          <option value="TRAINING">Off-Site Training</option>
+          <option value="SWAP">Shift Swap</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="reqNotes">Notes / Coverage Plan (Optional)</label>
+        <textarea id="reqNotes" rows="3" placeholder="e.g., Half day after 11:00 AM, or swapping with..."></textarea>
+      </div>
+      <div class="status-banner" id="reqStatus">Requests are emailed immediately to your supervisor and logged on the schedule.</div>
+      <div class="modal-actions">
+        <button class="btn" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-primary" id="reqSubmitBtn" onclick="submitTimeOff()">Submit Request</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    var EMPLOYEES = new Array();
+    var TIMEOFF_LIST = new Array();
+    var weekStart = getSunday(new Date());
+
+    function getSunday(d) {
+      var date = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      date.setDate(date.getDate() - date.getDay());
+      return date;
+    }
+
+    function toISO(d) {
+      var m = String(d.getMonth() + 1).padStart(2, "0");
+      var day = String(d.getDate()).padStart(2, "0");
+      return d.getFullYear() + "-" + m + "-" + day;
+    }
+
+    function shiftWeek(days) {
+      weekStart.setDate(weekStart.getDate() + days);
+      renderGrid();
+    }
+
+    function goToday() {
+      weekStart = getSunday(new Date());
+      renderGrid();
+    }
+
+    function openModal() {
+      var todayStr = toISO(new Date());
+      document.getElementById("reqStart").value = todayStr;
+      document.getElementById("reqEnd").value = todayStr;
+      document.getElementById("reqModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("reqModal").classList.remove("open");
+    }
+
+    function closeFrame() {
+      window.parent.postMessage({ type: "CLOSE_TRAINING_MATRIX" }, "*");
+    }
+
+    function normalizeShift(raw) {
+      var s = String(raw || "1").toUpperCase();
+      if (s.indexOf("2") !== -1 || s.indexOf("SECOND") !== -1 || s.indexOf("AFTERNOON") !== -1) return "2";
+      if (s.indexOf("3") !== -1 || s.indexOf("THIRD") !== -1 || s.indexOf("NIGHT") !== -1) return "3";
+      return "1";
+    }
+
+    async function loadScheduleData() {
+      try {
+        var empRes = await fetch("data/employees.json?t=" + Date.now());
+        if (empRes.ok) {
+          var empData = await empRes.json();
+          var rawList = Array.isArray(empData) ? empData : (empData.employees || new Array());
+          EMPLOYEES = rawList.filter(function(e) {
+            return e && e.active !== false;
+          }).map(function(e) {
+            var label = e.name || ((e.first_name || e.firstName || "") + " " + (e.last_name || e.lastName || "")).trim() || String(e.id || "Unknown");
+            return {
+              id: String(e.employee_id || e.id || label),
+              name: label,
+              shift: normalizeShift(e.shift || e.shift_code),
+              role: e.role_category || e.role || "Technician"
+            };
+          });
+        }
+      } catch (e) {}
+
+      try {
+        var toRes = await fetch("data/timeoff.json?t=" + Date.now());
+        if (toRes.ok) {
+          var toData = await toRes.json();
+          if (Array.isArray(toData)) TIMEOFF_LIST = toData;
+        }
+      } catch (e) {}
+
+      var localPending = JSON.parse(localStorage.getItem("DRIVOPS_LOCAL_TIMEOFF") || "[]");
+      localPending.forEach(function(item) { TIMEOFF_LIST.push(item); });
+
+      populateEmployeeDropdown();
+      renderGrid();
+    }
+
+    function populateEmployeeDropdown() {
+      var sel = document.getElementById("reqEmp");
+      sel.innerHTML = '<option value="">-- Select Your Name --</option>';
+      EMPLOYEES.forEach(function(emp) {
+        var opt = document.createElement("option");
+        opt.value = emp.name;
+        opt.textContent = emp.name + " (Shift " + emp.shift + ")";
+        opt.dataset.empId = emp.id;
+        opt.dataset.shift = emp.shift;
+        sel.appendChild(opt);
+      });
+    }
+
+    function findTimeOff(emp, dateStr) {
+      for (var i = TIMEOFF_LIST.length - 1; i >= 0; i--) {
+        var rec = TIMEOFF_LIST[i];
+        var matchId = rec.employeeId && String(rec.employeeId) === String(emp.id);
+        var matchName = rec.employee && rec.employee.toLowerCase().trim() === emp.name.toLowerCase().trim();
+        if ((matchId || matchName) && dateStr >= rec.startDate && dateStr <= rec.endDate) {
+          return rec;
+        }
+      }
+      return null;
+    }
+
+    function renderGrid() {
+      var shiftFilter = document.getElementById("shiftFilter").value;
+      var days = new Array();
+      var dayNames = new Array("SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT");
+      var todayStr = toISO(new Date());
+
+      for (var i = 0; i < 7; i++) {
+        var d = new Date(weekStart.getFullYear(), weekStart.getMonth(), weekStart.getDate() + i);
+        days.push({
+          iso: toISO(d),
+          dow: dayNames[d.getDay()],
+          num: (d.getMonth() + 1) + "/" + d.getDate(),
+          isWeekend: d.getDay() === 0 || d.getDay() === 6,
+          isToday: toISO(d) === todayStr
+        });
+      }
+
+      document.getElementById("weekLabel").textContent = days[0].num + " — " + days[6].num + ", " + weekStart.getFullYear();
+
+      var headHtml = '<tr><th class="col-emp">Shift / Technician</th>';
+      days.forEach(function(d) {
+        headHtml += '<th class="' + (d.isToday ? "today-col" : "") + '">' + d.dow + '<br><span style="font-size:13px;color:#F3F4F6;">' + d.num + '</span></th>';
+      });
+      headHtml += '</tr>';
+      document.getElementById("gridHead").innerHTML = headHtml;
+
+      var shiftsToShow = shiftFilter === "ALL" ? new Array("1", "2", "3") : new Array(shiftFilter);
+      var shiftTitles = {
+        "1": "SHIFT 1 — DAY (06:00 – 14:30)",
+        "2": "SHIFT 2 — AFTERNOON (14:00 – 22:30)",
+        "3": "SHIFT 3 — NIGHT (22:00 – 06:30)"
+      };
+
+      var bodyHtml = "";
+      shiftsToShow.forEach(function(sCode) {
+        var roster = EMPLOYEES.filter(function(e) { return e.shift === sCode; });
+        var targetCount = roster.length;
+
+        bodyHtml += '<tr class="shift-banner"><td class="col-emp">' + shiftTitles[sCode] + '</td>';
+        days.forEach(function(d) {
+          if (d.isWeekend) {
+            bodyHtml += '<td class="ratio-cell" style="color:#6B7280;">WKND</td>';
+          } else {
+            var offCount = roster.filter(function(emp) {
+              var to = findTimeOff(emp, d.iso);
+              return to && to.status !== "DENIED";
+            }).length;
+            var activeCount = Math.max(0, targetCount - offCount);
+            var cls = activeCount < targetCount ? "ratio-low" : "ratio-ok";
+            bodyHtml += '<td class="ratio-cell"><span class="ratio-pill ' + cls + '">' + activeCount + '/' + targetCount + '</span></td>';
+          }
+        });
+        bodyHtml += '</tr>';
+
+        roster.forEach(function(emp) {
+          bodyHtml += '<tr><td class="col-emp"><div class="emp-name">' + emp.name + '</div><div class="emp-meta">' + emp.role + '</div></td>';
+          days.forEach(function(d) {
+            var to = findTimeOff(emp, d.iso);
+            if (to && to.status !== "DENIED") {
+              var isPending = to.status === "PENDING";
+              var cellCls = isPending ? "cell-pending" : (to.type === "TRAINING" ? "cell-train" : "cell-pto");
+              var tag = isPending ? "REQ: " + to.type : to.type;
+              bodyHtml += '<td class="' + cellCls + '">' + tag + '</td>';
+            } else if (d.isWeekend) {
+              bodyHtml += '<td class="cell-off">OFF</td>';
+            } else {
+              bodyHtml += '<td class="cell-on">ON</td>';
+            }
+          });
+          bodyHtml += '</tr>';
+        });
+      });
+
+      document.getElementById("gridBody").innerHTML = bodyHtml || '<tr><td colspan="8" style="padding:20px;color:#9CA3AF;">No active employees found in data/employees.json.</td></tr>';
+    }
+
+    async function submitTimeOff() {
+      var empSel = document.getElementById("reqEmp");
+      var employee = empSel.value.trim();
+      var startDate = document.getElementById("reqStart").value;
+      var endDate = document.getElementById("reqEnd").value;
+      var type = document.getElementById("reqType").value;
+      var notes = document.getElementById("reqNotes").value.trim();
+      var statusEl = document.getElementById("reqStatus");
+      var btn = document.getElementById("reqSubmitBtn");
+
+      if (!employee || !startDate || !endDate) {
+        alert("Please select your name, start date, and end date.");
+        return;
+      }
+      if (endDate < startDate) {
+        alert("End date cannot be earlier than start date.");
+        return;
+      }
+
+      var opt = empSel.options[empSel.selectedIndex];
+      var record = {
+        id: "REQ-" + Date.now(),
+        employee: employee,
+        employeeId: opt && opt.dataset.empId ? opt.dataset.empId : null,
+        shift: opt && opt.dataset.shift ? opt.dataset.shift : "1",
+        startDate: startDate,
+        endDate: endDate,
+        type: type,
+        notes: notes,
+        status: "PENDING",
+        submittedAt: new Date().toISOString()
+      };
+
+      btn.disabled = true;
+      btn.textContent = "Submitting...";
+      statusEl.style.color = "#9CA3AF";
+      statusEl.textContent = "Sending time-off request...";
+
+      var WEB3FORMS_KEY = "a8f8a7ea-d9c3-43d9-a8a3-c66d89846cde";
+      var endpoint = ["https://api", "web3forms", "com"].join(".") + "/submit";
+
+      try {
+        await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject: "DRIVOPS Time-Off Request: " + employee + " (" + startDate + " to " + endDate + ")",
+            from_name: "DRIVOPS Shift Portal",
+            Employee: employee,
+            Shift: "Shift " + record.shift,
+            Dates: startDate + " through " + endDate,
+            Type: type,
+            Notes: notes || "(None)",
+            JSON_Record: JSON.stringify(record)
+          })
+        });
+
+        var localPending = JSON.parse(localStorage.getItem("DRIVOPS_LOCAL_TIMEOFF") || "[]");
+        localPending.push(record);
+        localStorage.setItem("DRIVOPS_LOCAL_TIMEOFF", JSON.stringify(localPending));
+
+        TIMEOFF_LIST.push(record);
+        renderGrid();
+        statusEl.style.color = "#10B981";
+        statusEl.textContent = "Request sent to supervisor and marked PENDING on your schedule!";
+        setTimeout(function() {
+          btn.disabled = false;
+          btn.textContent = "Submit Request";
+          closeModal();
+        }, 1200);
+} catch (err) {
+statusEl.style.color = "#EF4444";
+statusEl.textContent = "Error sending request: " + err.message;
+btn.disabled = false;
+btn.textContent = "Submit Request";
+}
+}
+loadScheduleData();
+</script>
