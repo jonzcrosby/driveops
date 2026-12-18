@@ -5,14 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Parts &amp; Spare Inventory | DRIVOPS</title>
   <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 18px 20px;
-      background: #11161D;
-      color: #F3F4F6;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    }
+    :root {
+        --bg-main: #11161D;
+        --bg-panel: #161B24;
+        --bg-hover: #1E2532;
+        --border: #262F3F;
+        --amber: #F59E0B;
+        --amber-dim: rgba(245, 158, 11, 0.15);
+        --text-main: #F3F4F6;
+        --text-muted: #9CA3AF;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+
+      body {
+        background: var(--bg-main);
+        color: var(--text-main);
+        padding: 16px;
+      }
     .top {
       display: flex;
       justify-content: space-between;
