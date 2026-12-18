@@ -16120,7 +16120,7 @@
       "description": "PARKER PARKRIMP Female Metric L Swivel Straight 24 Degree Cone with O-ring, 5/16 inch Hose Inner Diameter, Thread: M16 x 1.5\n\nHYDROMAT HYDRUALIC HOSE FITTING TO MAKE UNIT HOSES, GENERALLY 22\" LONG, MEASURE TO FIT, USE 5/16 OR 8MM HOSE",
       "unitCost": 2855,
       "createdAt": "2026-06-10T15:44:52.021Z",
-      "updatedAt": "2026-09-09T17:16:52.211Z",
+      "updatedAt": "2026-12-18T09:51:18.983Z",
       "assetIds": [
         8128014,
         8128015,
@@ -16139,25 +16139,25 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 40,
+          "availableQuantity": 30,
           "minimumQuantity": 10,
-          "reservedQuantity": 10,
+          "reservedQuantity": 0,
           "area": "16-282",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 10,
+          "assignedQuantity": 0,
           "maximumQuantity": null
         }
       ],
       "barcode": "AU5VC2JTIQE2",
-      "availableQuantity": 40,
-      "inStockQuantity": 40,
+      "availableQuantity": 30,
+      "inStockQuantity": 30,
       "minimumQuantity": 10,
       "orderedQuantity": 0,
-      "reservedQuantity": 10,
+      "reservedQuantity": 0,
       "area": "16-282",
       "maximumQuantity": null,
       "committedQuantities": {
@@ -16165,7 +16165,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 10,
+      "assignedQuantity": 0,
       "leadTime": null,
       "externalId": null
     },
@@ -162880,10 +162880,11 @@
       "description": "PARKER, HOSE NO-SKIVE SAE 100R2 1/4 50 FT/SPOOL FROM PH HOSE\n6.3mm Hydraulic hose",
       "unitCost": 417,
       "createdAt": "2025-02-20T20:51:25.150Z",
-      "updatedAt": "2026-12-16T07:50:33.016Z",
+      "updatedAt": "2026-12-18T09:51:18.962Z",
       "assetIds": [
         8127338,
-        8127339
+        8127339,
+        8128017
       ],
       "partTypes": [],
       "locationId": 2813828,
@@ -162891,25 +162892,25 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 25,
+          "availableQuantity": 11,
           "minimumQuantity": 25,
-          "reservedQuantity": 14,
+          "reservedQuantity": 0,
           "area": "16-9",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 14,
+          "assignedQuantity": 0,
           "maximumQuantity": null
         }
       ],
       "barcode": "1W1KYBZW8SRVK",
-      "availableQuantity": 25,
-      "inStockQuantity": 25,
+      "availableQuantity": 11,
+      "inStockQuantity": 11,
       "minimumQuantity": 25,
       "orderedQuantity": 0,
-      "reservedQuantity": 14,
+      "reservedQuantity": 0,
       "area": "16-9",
       "maximumQuantity": null,
       "committedQuantities": {
@@ -162917,7 +162918,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 14,
+      "assignedQuantity": 0,
       "leadTime": null,
       "externalId": null
     },
@@ -162927,13 +162928,14 @@
       "description": "PARKER, HOSE NO-SKIVE SAE 100R2 5/16\n8mm Hydraulic hose",
       "unitCost": 293,
       "createdAt": "2025-02-20T20:51:25.173Z",
-      "updatedAt": "2026-12-16T07:48:00.504Z",
+      "updatedAt": "2026-12-18T09:51:18.941Z",
       "assetIds": [
         8127469,
         8127746,
         8128024,
         8128029,
-        8128013
+        8128013,
+        8128017
       ],
       "partTypes": [],
       "locationId": 2813828,
@@ -162941,25 +162943,25 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 84,
+          "availableQuantity": 75,
           "minimumQuantity": 10,
-          "reservedQuantity": 9,
+          "reservedQuantity": 0,
           "area": "16-9",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 9,
+          "assignedQuantity": 0,
           "maximumQuantity": null
         }
       ],
       "barcode": "313PQJHSDRSUY",
-      "availableQuantity": 84,
-      "inStockQuantity": 84,
+      "availableQuantity": 75,
+      "inStockQuantity": 75,
       "minimumQuantity": 10,
       "orderedQuantity": 0,
-      "reservedQuantity": 9,
+      "reservedQuantity": 0,
       "area": "16-9",
       "maximumQuantity": null,
       "committedQuantities": {
@@ -162967,7 +162969,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 9,
+      "assignedQuantity": 0,
       "leadTime": null,
       "externalId": null
     },
