@@ -52,7 +52,7 @@
       "customerId": null,
       "description": "R8 keeps stopping for the unload grippers fault even though it doesn\u2019t exist anymore, had to power cycle multiple times but still keeps appearing",
       "externalId": null,
-      "lastMessageSentAt": "2026-12-18T16:03:49.110Z",
+      "lastMessageSentAt": "2026-12-18T16:37:05.085Z",
       "locationId": 2720046,
       "maintenancePlanId": null,
       "organizationId": 307550,
@@ -61,7 +61,7 @@
       "status": "OPEN",
       "title": "R8 unload fingers fault",
       "type": "REACTIVE",
-      "updatedAt": "2026-12-18T16:04:18.100Z",
+      "updatedAt": "2026-12-18T16:36:41.727Z",
       "workOrderSummary": null,
       "asset": {
         "id": 8127339,
@@ -172,6 +172,58 @@
         "externalId": null,
         "createdAt": "2025-01-13T18:26:13.241Z",
         "updatedAt": "2025-02-21T15:19:10.675Z"
+      }
+    },
+    {
+      "id": 134610605,
+      "sequentialId": 72678,
+      "assetId": 8127697,
+      "createdAt": "2026-12-18T04:16:03.494Z",
+      "creatorId": 777702,
+      "customerId": null,
+      "description": "Check the oil level weekly by raising the lift, making sure the unit is powered off, removing the cap and using flashlight to see oil level. Add oil to the reservoir as needed.",
+      "dueDate": "2026-12-21T17:00:00.000Z",
+      "externalId": null,
+      "locationId": 2720051,
+      "maintenancePlanId": null,
+      "organizationId": 307550,
+      "partStatus": "NO_PARTS",
+      "previousId": 127102922,
+      "priority": "NONE",
+      "recurrenceInfo": {
+        "type": "WEEKLY",
+        "interval": 1,
+        "days": [
+          "MONDAY"
+        ]
+      },
+      "startDate": "2026-12-18T16:16:03.444Z",
+      "status": "OPEN",
+      "title": "Palletizer Weekly Oil PM",
+      "type": "PREVENTIVE",
+      "updatedAt": "2026-12-18T04:16:03.494Z",
+      "workOrderSummary": null,
+      "asset": {
+        "id": 8127697,
+        "name": "WAREHOUSE PALLETIZER IN-FLOOR",
+        "description": "WAREHOUSE PALLETIZER IN-FLOOR",
+        "locationId": 2720051,
+        "parentId": 8127783,
+        "creatorId": 1337,
+        "createdAt": "2025-01-17T17:55:03.328Z",
+        "updatedAt": "2026-07-06T12:46:18.511Z",
+        "serialNumber": "71992-1",
+        "criticalityId": null
+      },
+      "location": {
+        "id": 2720051,
+        "name": "E158 - Packaging/Deburr",
+        "address": null,
+        "description": "Packaging/Deburr",
+        "parentId": 2720029,
+        "externalId": null,
+        "createdAt": "2025-01-13T18:26:13.241Z",
+        "updatedAt": "2025-02-21T15:19:13.093Z"
       }
     },
     {
@@ -2723,16 +2775,16 @@
       "customerId": null,
       "description": "Leak Tester B requires installation of a new main-air filtration system to help prevent contaminants and oil from entering the leak testers. Don has the filtration system at the tech desk, and Justin has the remaining components needed for the other vacuum leak testers as they are required.\n\nThe rebuilt leak tester is scheduled to arrive this Friday. If possible, please complete the air-filtration hookup before then so we can connect the rebuilt unit and begin production promptly.\n\nThis filtration system will eventually be implemented on all leak testers as each unit is serviced and returned to production.",
       "externalId": null,
-      "lastMessageSentAt": "2026-12-17T12:24:10.280Z",
+      "lastMessageSentAt": "2026-12-18T16:48:34.843Z",
       "locationId": 2720048,
       "maintenancePlanId": null,
       "organizationId": 307550,
       "partStatus": "NO_PARTS",
       "priority": "HIGH",
       "status": "OPEN",
-      "title": "Leak tester B needs air filter installed",
+      "title": "Leak tester B, C, D and main assembly leak testers needs air filter installed",
       "type": "REACTIVE",
-      "updatedAt": "2026-12-16T14:09:32.248Z",
+      "updatedAt": "2026-12-18T16:36:54.744Z",
       "workOrderSummary": null,
       "asset": {
         "id": 9766820,
