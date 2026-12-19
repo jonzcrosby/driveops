@@ -235815,7 +235815,7 @@
       "description": "PARKER, VALVE AIR CONTROL \"B5\" SERIES SSOL. INT. PILOT AIR RETURN 2-POS., 1/4\"INLINE/MANIFOLD, INTERNAL TAPPED, NON-LOCKING, SQUARE ISO 3-PIN,120V",
       "unitCost": 17500,
       "createdAt": "2025-02-20T20:52:09.408Z",
-      "updatedAt": "2026-10-19T18:32:01.674Z",
+      "updatedAt": "2026-12-19T16:02:36.750Z",
       "assetIds": [
         8127241,
         8127256,
@@ -235836,7 +235836,8 @@
         8128339,
         8128346,
         15601918,
-        9712110
+        9712110,
+        8128017
       ],
       "partTypes": [],
       "locationId": 2813828,
@@ -235844,25 +235845,25 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 6,
+          "availableQuantity": 5,
           "minimumQuantity": 5,
-          "reservedQuantity": 1,
+          "reservedQuantity": 0,
           "area": "18-187",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 1,
+          "assignedQuantity": 0,
           "maximumQuantity": null
         }
       ],
       "barcode": "2PHD714VDB6PP",
-      "availableQuantity": 6,
-      "inStockQuantity": 6,
+      "availableQuantity": 5,
+      "inStockQuantity": 5,
       "minimumQuantity": 5,
       "orderedQuantity": 0,
-      "reservedQuantity": 1,
+      "reservedQuantity": 0,
       "area": "18-187",
       "maximumQuantity": null,
       "committedQuantities": {
@@ -235870,7 +235871,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 1,
+      "assignedQuantity": 0,
       "leadTime": null,
       "externalId": null
     },
@@ -354340,7 +354341,7 @@
       "description": "HYDROMAT, O'RING ID 4.48 X 1.78MM #008 13/REQUIRED",
       "unitCost": 100,
       "createdAt": "2025-02-20T20:53:13.210Z",
-      "updatedAt": "2026-12-12T06:13:42.641Z",
+      "updatedAt": "2026-12-19T16:02:36.698Z",
       "assetIds": [
         8127286,
         8127339,
@@ -354365,25 +354366,25 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 101,
+          "availableQuantity": 99,
           "minimumQuantity": 15,
-          "reservedQuantity": 2,
+          "reservedQuantity": 0,
           "area": "1-2-CAB",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 2,
+          "assignedQuantity": 0,
           "maximumQuantity": null
         }
       ],
       "barcode": "1FNHRGYE2Y570",
-      "availableQuantity": 101,
-      "inStockQuantity": 101,
+      "availableQuantity": 99,
+      "inStockQuantity": 99,
       "minimumQuantity": 15,
       "orderedQuantity": 0,
-      "reservedQuantity": 2,
+      "reservedQuantity": 0,
       "area": "1-2-CAB",
       "maximumQuantity": null,
       "committedQuantities": {
@@ -354391,7 +354392,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 2,
+      "assignedQuantity": 0,
       "leadTime": null,
       "externalId": null
     },
@@ -355044,7 +355045,7 @@
       "description": "HYDROMAT, O'RING ID 28.25 X 2.62MM #122",
       "unitCost": 100,
       "createdAt": "2025-02-20T20:53:13.611Z",
-      "updatedAt": "2026-07-10T18:28:03.380Z",
+      "updatedAt": "2026-12-19T16:02:36.668Z",
       "assetIds": [
         8128014,
         8128017,
@@ -355056,25 +355057,25 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 6,
+          "availableQuantity": 5,
           "minimumQuantity": 4,
-          "reservedQuantity": 1,
+          "reservedQuantity": 0,
           "area": "1-2-CAB",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 1,
+          "assignedQuantity": 0,
           "maximumQuantity": null
         }
       ],
       "barcode": "2K14V19ZECKU8",
-      "availableQuantity": 6,
-      "inStockQuantity": 6,
+      "availableQuantity": 5,
+      "inStockQuantity": 5,
       "minimumQuantity": 4,
       "orderedQuantity": 0,
-      "reservedQuantity": 1,
+      "reservedQuantity": 0,
       "area": "1-2-CAB",
       "maximumQuantity": null,
       "committedQuantities": {
@@ -355082,7 +355083,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 1,
+      "assignedQuantity": 0,
       "leadTime": null,
       "externalId": null
     },
@@ -355092,7 +355093,7 @@
       "description": "HYDROMAT, O'RING ID 29.82 X 2.62MM #123",
       "unitCost": 100,
       "createdAt": "2025-02-20T20:53:13.654Z",
-      "updatedAt": "2026-05-30T17:50:49.541Z",
+      "updatedAt": "2026-12-19T16:02:36.684Z",
       "assetIds": [
         8128014,
         8128017,
@@ -355104,25 +355105,25 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 0,
+          "availableQuantity": -1,
           "minimumQuantity": 4,
-          "reservedQuantity": 1,
+          "reservedQuantity": 0,
           "area": "1-2-CAB",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 1,
+          "assignedQuantity": 0,
           "maximumQuantity": null
         }
       ],
       "barcode": "YW5OG2ARK2PX",
-      "availableQuantity": 0,
-      "inStockQuantity": 0,
+      "availableQuantity": -1,
+      "inStockQuantity": -1,
       "minimumQuantity": 4,
       "orderedQuantity": 0,
-      "reservedQuantity": 1,
+      "reservedQuantity": 0,
       "area": "1-2-CAB",
       "maximumQuantity": null,
       "committedQuantities": {
@@ -355130,7 +355131,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 1,
+      "assignedQuantity": 0,
       "leadTime": null,
       "externalId": null
     },
@@ -355327,7 +355328,7 @@
       "description": "HYDROMAT, O'RING ID 48.89 X 2.62MM #135",
       "unitCost": 100,
       "createdAt": "2025-02-20T20:53:13.782Z",
-      "updatedAt": "2026-03-13T13:22:30.019Z",
+      "updatedAt": "2026-12-19T16:02:36.712Z",
       "assetIds": [
         8128014,
         8128017
@@ -355338,25 +355339,25 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 10,
+          "availableQuantity": 9,
           "minimumQuantity": 2,
-          "reservedQuantity": 1,
+          "reservedQuantity": 0,
           "area": "1-2-CAB",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 1,
+          "assignedQuantity": 0,
           "maximumQuantity": null
         }
       ],
       "barcode": "292G215QF060Q",
-      "availableQuantity": 10,
-      "inStockQuantity": 10,
+      "availableQuantity": 9,
+      "inStockQuantity": 9,
       "minimumQuantity": 2,
       "orderedQuantity": 0,
-      "reservedQuantity": 1,
+      "reservedQuantity": 0,
       "area": "1-2-CAB",
       "maximumQuantity": null,
       "committedQuantities": {
@@ -355364,7 +355365,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 1,
+      "assignedQuantity": 0,
       "leadTime": null,
       "externalId": null
     },
@@ -362045,7 +362046,7 @@
       "description": "HYDROMAT, LIP SEAL REPLACES DEM 25X16X5.5",
       "unitCost": 800,
       "createdAt": "2025-02-20T20:53:17.285Z",
-      "updatedAt": "2026-07-10T18:28:03.380Z",
+      "updatedAt": "2026-12-19T16:02:36.725Z",
       "assetIds": [
         8128014,
         8128017,
@@ -362058,25 +362059,25 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 2,
+          "availableQuantity": 1,
           "minimumQuantity": 1,
-          "reservedQuantity": 1,
+          "reservedQuantity": 0,
           "area": "1-9",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 1,
+          "assignedQuantity": 0,
           "maximumQuantity": null
         }
       ],
       "barcode": "1HWBIYDOOSQGN",
-      "availableQuantity": 2,
-      "inStockQuantity": 2,
+      "availableQuantity": 1,
+      "inStockQuantity": 1,
       "minimumQuantity": 1,
       "orderedQuantity": 0,
-      "reservedQuantity": 1,
+      "reservedQuantity": 0,
       "area": "1-9",
       "maximumQuantity": null,
       "committedQuantities": {
@@ -362084,7 +362085,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 1,
+      "assignedQuantity": 0,
       "leadTime": null,
       "externalId": null
     },
@@ -366150,7 +366151,7 @@
       "description": "HYDROMAT, LIP SEAL",
       "unitCost": 2000,
       "createdAt": "2025-02-20T20:53:19.513Z",
-      "updatedAt": "2026-07-27T11:04:36.232Z",
+      "updatedAt": "2026-12-19T16:02:36.737Z",
       "assetIds": [
         8128014,
         8128017,
@@ -366163,25 +366164,25 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 0,
+          "availableQuantity": -1,
           "minimumQuantity": 1,
-          "reservedQuantity": 1,
+          "reservedQuantity": 0,
           "area": "1-9",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 1,
+          "assignedQuantity": 0,
           "maximumQuantity": null
         }
       ],
       "barcode": "NVTYAYAONR1C",
-      "availableQuantity": 0,
-      "inStockQuantity": 0,
+      "availableQuantity": -1,
+      "inStockQuantity": -1,
       "minimumQuantity": 1,
       "orderedQuantity": 0,
-      "reservedQuantity": 1,
+      "reservedQuantity": 0,
       "area": "1-9",
       "maximumQuantity": null,
       "committedQuantities": {
@@ -366189,7 +366190,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 1,
+      "assignedQuantity": 0,
       "leadTime": null,
       "externalId": null
     },
