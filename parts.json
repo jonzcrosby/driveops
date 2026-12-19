@@ -240099,7 +240099,7 @@
       "description": "PARKER, MUFFLER EXHAUST PORT 1/4\" 5/BOX",
       "unitCost": 810,
       "createdAt": "2025-02-20T20:52:12.579Z",
-      "updatedAt": "2026-08-07T12:38:39.213Z",
+      "updatedAt": "2026-12-19T10:36:34.375Z",
       "assetIds": [
         8127260,
         8127266,
@@ -240119,7 +240119,7 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 7,
+          "availableQuantity": 0,
           "minimumQuantity": 5,
           "reservedQuantity": 0,
           "area": "MODBOX 58",
@@ -240133,8 +240133,8 @@
         }
       ],
       "barcode": "35NEWM0KJNSDJ",
-      "availableQuantity": 7,
-      "inStockQuantity": 7,
+      "availableQuantity": 0,
+      "inStockQuantity": 0,
       "minimumQuantity": 5,
       "orderedQuantity": 0,
       "reservedQuantity": 0,
