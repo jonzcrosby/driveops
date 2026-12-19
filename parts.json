@@ -239884,7 +239884,7 @@
       "description": "PARKER, ACTUATOR",
       "unitCost": 59935,
       "createdAt": "2025-02-20T20:52:12.310Z",
-      "updatedAt": "2026-09-22T14:23:15.682Z",
+      "updatedAt": "2026-12-19T07:56:15.034Z",
       "assetIds": [
         8127241,
         8127256,
@@ -239904,7 +239904,13 @@
         8127286,
         8127339,
         8128346,
-        15601918
+        15601918,
+        8128017,
+        8128021,
+        8128034,
+        8128035,
+        8128382,
+        17724946
       ],
       "partTypes": [],
       "locationId": 2813828,
@@ -239922,7 +239928,7 @@
             "staged": 0
           },
           "assignedQuantity": 0,
-          "maximumQuantity": null
+          "maximumQuantity": 4
         }
       ],
       "barcode": "2ADJCAI77LYIS",
@@ -239932,7 +239938,7 @@
       "orderedQuantity": 0,
       "reservedQuantity": 0,
       "area": "8-227",
-      "maximumQuantity": null,
+      "maximumQuantity": 4,
       "committedQuantities": {
         "kitted": 0,
         "reserved": 0,
