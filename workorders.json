@@ -9,6 +9,7 @@
       "customerId": null,
       "description": "Saw unit isn't working, blade isnt spinning so hopefully it just tripped a breaker",
       "externalId": null,
+      "lastMessageSentAt": "2026-12-19T11:26:33.066Z",
       "locationId": 2720047,
       "maintenancePlanId": null,
       "organizationId": 307550,
@@ -17,7 +18,7 @@
       "status": "OPEN",
       "title": "H16 Saw Unit Tripped Breaker?",
       "type": "REACTIVE",
-      "updatedAt": "2026-12-19T08:21:52.041Z",
+      "updatedAt": "2026-12-19T11:26:47.729Z",
       "workOrderSummary": null,
       "asset": {
         "id": 17724946,
