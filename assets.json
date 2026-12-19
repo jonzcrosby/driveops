@@ -431,14 +431,14 @@
     },
     {
       "id": 8127241,
-      "name": "A25 1-1/4\" RA-6 NOCAM (NC-148)",
+      "name": "A25 [ NOCAM ]",
       "description": null,
       "parentId": null,
       "criticalityId": 1504294,
       "locationId": 2720042,
       "serialNumber": "70577",
       "createdAt": "2025-01-17T17:55:02.407Z",
-      "updatedAt": "2026-07-07T12:08:29.563Z",
+      "updatedAt": "2026-12-19T14:51:31.963Z",
       "creatorId": 1337,
       "externalId": null
     },
@@ -535,14 +535,14 @@
     },
     {
       "id": 8127280,
-      "name": "A50 TSUGAMI MARK III SWISSTURN LATHE",
+      "name": "A50 [ TSUGAMI ]",
       "description": "TSUGAMI MARK III SWISSTURN LATHE WITH IEMCA LOADER M/N BOSS 332/E, S/N A05080805 AFE #06-1016-120",
       "parentId": null,
       "criticalityId": 1504294,
       "locationId": 2720040,
       "serialNumber": "1129",
       "createdAt": "2025-01-17T17:55:03.328Z",
-      "updatedAt": "2026-07-06T15:10:20.361Z",
+      "updatedAt": "2026-12-19T14:53:24.337Z",
       "creatorId": 1337,
       "externalId": null
     },
