@@ -52628,7 +52628,7 @@
       "description": "FANUC PULSE CODER",
       "unitCost": 75000,
       "createdAt": "2025-02-20T20:52:24.258Z",
-      "updatedAt": "2026-09-08T15:29:11.510Z",
+      "updatedAt": "2026-12-19T16:15:53.051Z",
       "assetIds": [
         8127284
       ],
@@ -52638,25 +52638,25 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 1,
+          "availableQuantity": 0,
           "minimumQuantity": 1,
-          "reservedQuantity": 1,
+          "reservedQuantity": 0,
           "area": "15-2-6",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 1,
+          "assignedQuantity": 0,
           "maximumQuantity": null
         }
       ],
       "barcode": "HUV0A7E6BQHR",
-      "availableQuantity": 1,
-      "inStockQuantity": 1,
+      "availableQuantity": 0,
+      "inStockQuantity": 0,
       "minimumQuantity": 1,
       "orderedQuantity": 0,
-      "reservedQuantity": 1,
+      "reservedQuantity": 0,
       "area": "15-2-6",
       "maximumQuantity": null,
       "committedQuantities": {
@@ -52664,7 +52664,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 1,
+      "assignedQuantity": 0,
       "leadTime": null,
       "externalId": null
     },
