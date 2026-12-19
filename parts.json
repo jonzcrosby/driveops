@@ -98900,14 +98900,14 @@
           "name": "02 - MAINTENANCE CRIB",
           "availableQuantity": 5,
           "minimumQuantity": 3,
-          "reservedQuantity": 0,
+          "reservedQuantity": 1,
           "area": "15-PEG3",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 0,
+          "assignedQuantity": 1,
           "maximumQuantity": null
         }
       ],
@@ -98916,7 +98916,7 @@
       "inStockQuantity": 5,
       "minimumQuantity": 3,
       "orderedQuantity": 0,
-      "reservedQuantity": 0,
+      "reservedQuantity": 1,
       "area": "15-PEG3",
       "maximumQuantity": null,
       "committedQuantities": {
@@ -98924,7 +98924,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 0,
+      "assignedQuantity": 1,
       "leadTime": null,
       "externalId": null
     },
@@ -212905,9 +212905,10 @@
       "description": "CROSBY, LATCH KIT \"H\" S-4320 FOR 2 TON CARBON HOOK",
       "unitCost": 1125,
       "createdAt": "2025-02-20T20:51:53.235Z",
-      "updatedAt": "2026-07-24T18:07:12.269Z",
+      "updatedAt": "2026-12-19T05:05:09.846Z",
       "assetIds": [
-        8127741
+        8127741,
+        8128020
       ],
       "partTypes": [],
       "locationId": 2813828,
@@ -212915,25 +212916,25 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 9,
+          "availableQuantity": 8,
           "minimumQuantity": 2,
-          "reservedQuantity": 1,
+          "reservedQuantity": 0,
           "area": "24-192",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 1,
+          "assignedQuantity": 0,
           "maximumQuantity": null
         }
       ],
       "barcode": "1JJCP4TOODVTE",
-      "availableQuantity": 9,
-      "inStockQuantity": 9,
+      "availableQuantity": 8,
+      "inStockQuantity": 8,
       "minimumQuantity": 2,
       "orderedQuantity": 0,
-      "reservedQuantity": 1,
+      "reservedQuantity": 0,
       "area": "24-192",
       "maximumQuantity": null,
       "committedQuantities": {
@@ -212941,7 +212942,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 1,
+      "assignedQuantity": 0,
       "leadTime": null,
       "externalId": null
     },
