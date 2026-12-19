@@ -6186,14 +6186,14 @@
           "name": "02 - MAINTENANCE CRIB",
           "availableQuantity": -32,
           "minimumQuantity": 4,
-          "reservedQuantity": 9,
+          "reservedQuantity": 8,
           "area": "24-210",
           "committedQuantities": {
             "kitted": 0,
-            "reserved": 1,
+            "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 68,
+          "assignedQuantity": 16,
           "maximumQuantity": null
         }
       ],
@@ -6202,15 +6202,15 @@
       "inStockQuantity": -32,
       "minimumQuantity": 4,
       "orderedQuantity": 3,
-      "reservedQuantity": 9,
+      "reservedQuantity": 8,
       "area": "24-210",
       "maximumQuantity": null,
       "committedQuantities": {
         "kitted": 0,
-        "reserved": 1,
+        "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 68,
+      "assignedQuantity": 16,
       "leadTime": null,
       "externalId": null
     },
@@ -67878,14 +67878,14 @@
           "name": "02 - MAINTENANCE CRIB",
           "availableQuantity": 18,
           "minimumQuantity": 3,
-          "reservedQuantity": 1,
+          "reservedQuantity": 0,
           "area": "12-100",
           "committedQuantities": {
             "kitted": 0,
-            "reserved": 1,
+            "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 52,
+          "assignedQuantity": 0,
           "maximumQuantity": null
         }
       ],
@@ -67894,15 +67894,15 @@
       "inStockQuantity": 18,
       "minimumQuantity": 3,
       "orderedQuantity": 0,
-      "reservedQuantity": 1,
+      "reservedQuantity": 0,
       "area": "12-100",
       "maximumQuantity": null,
       "committedQuantities": {
         "kitted": 0,
-        "reserved": 1,
+        "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 52,
+      "assignedQuantity": 0,
       "leadTime": null,
       "externalId": null
     },
@@ -85532,14 +85532,14 @@
           "name": "02 - MAINTENANCE CRIB",
           "availableQuantity": -26,
           "minimumQuantity": 2,
-          "reservedQuantity": 1,
+          "reservedQuantity": 0,
           "area": "17-4-12",
           "committedQuantities": {
             "kitted": 0,
-            "reserved": 1,
+            "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 52,
+          "assignedQuantity": 0,
           "maximumQuantity": null
         }
       ],
@@ -85548,15 +85548,15 @@
       "inStockQuantity": -26,
       "minimumQuantity": 2,
       "orderedQuantity": 0,
-      "reservedQuantity": 1,
+      "reservedQuantity": 0,
       "area": "17-4-12",
       "maximumQuantity": null,
       "committedQuantities": {
         "kitted": 0,
-        "reserved": 1,
+        "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 52,
+      "assignedQuantity": 0,
       "leadTime": null,
       "externalId": null
     },
@@ -138890,14 +138890,14 @@
           "name": "02 - MAINTENANCE CRIB",
           "availableQuantity": -25,
           "minimumQuantity": 1,
-          "reservedQuantity": 1,
+          "reservedQuantity": 0,
           "area": "12-90",
           "committedQuantities": {
             "kitted": 0,
-            "reserved": 1,
+            "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 52,
+          "assignedQuantity": 0,
           "maximumQuantity": null
         }
       ],
@@ -138906,15 +138906,15 @@
       "inStockQuantity": -25,
       "minimumQuantity": 1,
       "orderedQuantity": 0,
-      "reservedQuantity": 1,
+      "reservedQuantity": 0,
       "area": "12-90",
       "maximumQuantity": null,
       "committedQuantities": {
         "kitted": 0,
-        "reserved": 1,
+        "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 52,
+      "assignedQuantity": 0,
       "leadTime": null,
       "externalId": null
     },
@@ -198783,14 +198783,14 @@
           "name": "02 - MAINTENANCE CRIB",
           "availableQuantity": -39,
           "minimumQuantity": 1,
-          "reservedQuantity": 4,
+          "reservedQuantity": 0,
           "area": "HARSHAW CAB",
           "committedQuantities": {
             "kitted": 0,
-            "reserved": 4,
+            "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 208,
+          "assignedQuantity": 0,
           "maximumQuantity": null
         }
       ],
@@ -198799,15 +198799,15 @@
       "inStockQuantity": -39,
       "minimumQuantity": 1,
       "orderedQuantity": 0,
-      "reservedQuantity": 4,
+      "reservedQuantity": 0,
       "area": "HARSHAW CAB",
       "maximumQuantity": null,
       "committedQuantities": {
         "kitted": 0,
-        "reserved": 4,
+        "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 208,
+      "assignedQuantity": 0,
       "leadTime": null,
       "externalId": null
     },
@@ -219363,11 +219363,12 @@
       "description": "LIFTALL GREEN 4' ROUND EYE TO EYE LIFT SLING",
       "unitCost": 4175,
       "createdAt": "2025-02-20T20:51:56.770Z",
-      "updatedAt": "2026-12-14T03:14:33.859Z",
+      "updatedAt": "2026-12-19T12:30:29.609Z",
       "assetIds": [
         8127741,
         8128175,
-        9712110
+        9712110,
+        8128020
       ],
       "partTypes": [],
       "locationId": 2813828,
@@ -219375,33 +219376,33 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 1,
+          "availableQuantity": 3,
           "minimumQuantity": 4,
-          "reservedQuantity": 2,
+          "reservedQuantity": 0,
           "area": "23-7-4",
           "committedQuantities": {
             "kitted": 0,
-            "reserved": 2,
+            "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 104,
+          "assignedQuantity": 0,
           "maximumQuantity": null
         }
       ],
       "barcode": "3AHA39SH1R9BA",
-      "availableQuantity": 1,
-      "inStockQuantity": 1,
+      "availableQuantity": 3,
+      "inStockQuantity": 3,
       "minimumQuantity": 4,
       "orderedQuantity": 0,
-      "reservedQuantity": 2,
+      "reservedQuantity": 0,
       "area": "23-7-4",
       "maximumQuantity": null,
       "committedQuantities": {
         "kitted": 0,
-        "reserved": 2,
+        "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 104,
+      "assignedQuantity": 0,
       "leadTime": null,
       "externalId": null
     },
@@ -219501,9 +219502,10 @@
       "description": "LIFTALL, SLING TUFLEX EYE & EYE GREEN 5 FOOT LONG (MINIMUM ORDER OF $62.41).L44EE60X5",
       "unitCost": 3391,
       "createdAt": "2025-02-20T20:51:56.880Z",
-      "updatedAt": "2026-08-20T12:49:58.582Z",
+      "updatedAt": "2026-12-19T12:27:28.746Z",
       "assetIds": [
-        8127744
+        8127744,
+        8127741
       ],
       "partTypes": [],
       "locationId": 2813828,
@@ -219511,7 +219513,7 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 10,
+          "availableQuantity": 8,
           "minimumQuantity": 4,
           "reservedQuantity": 0,
           "area": "23-7-5",
@@ -219525,8 +219527,8 @@
         }
       ],
       "barcode": "3RZZN3PBKSL3",
-      "availableQuantity": 10,
-      "inStockQuantity": 10,
+      "availableQuantity": 8,
+      "inStockQuantity": 8,
       "minimumQuantity": 4,
       "orderedQuantity": 0,
       "reservedQuantity": 0,
