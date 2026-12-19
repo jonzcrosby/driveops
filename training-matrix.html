@@ -513,6 +513,35 @@
       padding: 8px 10px;
       font-size: 0.82rem;
     }
+	      #importEmailBackdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75);
+      display: none; align-items: center; justify-content: center;
+      z-index: 9999; padding: 16px;
+    }
+    #importEmailBackdrop.open { display: flex; }
+    .import-modal {
+      background: #161B24; border: 1px solid #262F3F; border-radius: 10px;
+      width: 100%; max-width: 540px; padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75); color: #F3F4F6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .import-modal h2 { font-size: 16px; color: #F59E0B; margin: 0 0 8px 0; }
+    .import-modal p { font-size: 12px; color: #9CA3AF; margin: 0 0 12px 0; line-height: 1.4; }
+    .import-modal textarea {
+      width: 100%; min-height: 140px; resize: vertical;
+      background: #11161D; border: 1px solid #262F3F; color: #F3F4F6;
+      border-radius: 6px; padding: 10px; font-family: monospace; font-size: 12px;
+    }
+    .import-modal textarea:focus { outline: none; border-color: #F59E0B; }
+    .import-status { font-size: 12px; margin-top: 10px; min-height: 18px; color: #9CA3AF; }
+    .import-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+    .imp-btn {
+      padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: 600;
+      cursor: pointer; border: 1px solid #262F3F; background: #11161D; color: #F3F4F6;
+    }
+    .imp-btn:hover { border-color: #F59E0B; }
+    .imp-btn-primary { background: #F59E0B; color: #11161D; border-color: #F59E0B; }
+
   </style>
 </head>
 <body>
@@ -540,6 +569,7 @@
 
         <button class="btn-dark" onclick="openAddSkillModal()">+ Add New Skill</button>
 		  <button type="button" id="ghSaveBtn" onclick="saveAllToGitHub()">&#9729; Save to GitHub</button>
+<button type="button" class="imp-btn" onclick="openEmailImport()">&#128229; Import Email JSON</button>
 
         <button class="btn-gold" onclick="exportExcelReport()">&#8681; Export Excel Report (.xlsx)</button>
         <button class="btn-gold" onclick="openVisualDashboardReport()">Visual Dashboard / PDF</button>
@@ -1824,5 +1854,157 @@ reportWin.document.close();
     configureSortOptions();
     loadGitHubData();
   </script>
+	  <div id="importEmailBackdrop">
+    <div class="import-modal">
+      <h2>&#128229; Import Survey Ratings from Email</h2>
+      <p>Copy the <strong>JSON_Backup</strong> block from a technician's survey email and paste it below. Matching tasks will update in the matrix immediately—then click <strong>Save to GitHub</strong> to commit.</p>
+      <textarea id="emailJsonInput" placeholder='{"employee":"Ezekiel Davies","employeeId":"...","ratings":{"3-Phase Power":3,...}}'></textarea>
+      <div class="import-status" id="importEmailStatus"></div>
+      <div class="import-actions">
+        <button type="button" class="imp-btn" onclick="closeEmailImport()">Cancel</button>
+        <button type="button" class="imp-btn imp-btn-primary" onclick="applyEmailImport()">Apply Ratings</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    function openEmailImport() {
+      document.getElementById("emailJsonInput").value = "";
+      document.getElementById("importEmailStatus").textContent = "";
+      document.getElementById("importEmailBackdrop").classList.add("open");
+      setTimeout(function() { document.getElementById("emailJsonInput").focus(); }, 50);
+    }
+
+    function closeEmailImport() {
+      document.getElementById("importEmailBackdrop").classList.remove("open");
+    }
+
+    async function applyEmailImport() {
+      var raw = document.getElementById("emailJsonInput").value.trim();
+      var statusEl = document.getElementById("importEmailStatus");
+
+      if (!raw) {
+        statusEl.style.color = "#EF4444";
+        statusEl.textContent = "Please paste the JSON_Backup text from the email first.";
+        return;
+      }
+
+      // Extract JSON object even if extra email lines were copied around it
+      var firstBrace = raw.indexOf("{");
+      var lastBrace = raw.lastIndexOf("}");
+      if (firstBrace === -1 || lastBrace === -1 || lastBrace <= firstBrace) {
+        statusEl.style.color = "#EF4444";
+        statusEl.textContent = "Could not find a valid JSON object ({ ... }).";
+        return;
+      }
+
+      var parsed;
+      try {
+        parsed = JSON.parse(raw.slice(firstBrace, lastBrace + 1));
+      } catch (err) {
+        statusEl.style.color = "#EF4444";
+        statusEl.textContent = "Invalid JSON format: " + err.message;
+        return;
+      }
+
+      if (!parsed.ratings || typeof parsed.ratings !== "object") {
+        statusEl.style.color = "#EF4444";
+        statusEl.textContent = "Missing 'ratings' object in pasted JSON.";
+        return;
+      }
+
+      try {
+        // Resolve employees, skills, and employeeSkills arrays from page state or JSON files
+        var empList = (typeof employees !== "undefined" && Array.isArray(employees))
+          ? employees
+          : await fetch("data/employees.json?t=" + Date.now()).then(function(r) { return r.json(); });
+        if (!Array.isArray(empList) && empList.employees) empList = empList.employees;
+
+        var skillList = (typeof skills !== "undefined" && Array.isArray(skills))
+          ? skills
+          : await fetch("data/skills.json?t=" + Date.now()).then(function(r) { return r.json(); });
+        if (!Array.isArray(skillList) && skillList.skills) skillList = skillList.skills;
+
+        var empSkillList = (typeof employeeSkills !== "undefined" && Array.isArray(employeeSkills))
+          ? employeeSkills
+          : await fetch("data/employee_skills.json?t=" + Date.now()).then(function(r) { return r.json(); });
+        if (!Array.isArray(empSkillList) && empSkillList.employee_skills) empSkillList = empSkillList.employee_skills;
+
+        // Match employee by ID first, then by name
+        var targetEmp = empList.find(function(e) {
+          var idVal = String(e.employee_id || e.id || "");
+          var nameVal = String(e.name || ((e.first_name || "") + " " + (e.last_name || "")).trim());
+          if (parsed.employeeId && idVal === String(parsed.employeeId)) return true;
+          return parsed.employee && nameVal.toLowerCase().trim() === String(parsed.employee).toLowerCase().trim();
+        });
+
+        if (!targetEmp) {
+          statusEl.style.color = "#EF4444";
+          statusEl.textContent = "Could not match employee '" + (parsed.employee || "Unknown") + "' in data/employees.json.";
+          return;
+        }
+
+        var empId = targetEmp.employee_id !== undefined ? targetEmp.employee_id : targetEmp.id;
+
+        // Build lookup from task name -> skill record
+        var skillByName = {};
+        skillList.forEach(function(s) {
+          var key = String(s.task || s.skill || s.name || s.competency || "").toLowerCase().trim();
+          if (key) skillByName[key] = s;
+        });
+
+        var updatedCount = 0;
+        var unmatchedTasks = [];
+        var today = new Date().toISOString().slice(0, 10);
+
+        Object.keys(parsed.ratings).forEach(function(taskTitle) {
+          var level = Number(parsed.ratings[taskTitle]);
+          if (!(level >= 1 && level <= 3)) return;
+
+          var skillObj = skillByName[taskTitle.toLowerCase().trim()];
+          if (!skillObj) {
+            unmatchedTasks.push(taskTitle);
+            return;
+          }
+
+          var skillId = skillObj.skill_id !== undefined ? skillObj.skill_id : skillObj.id;
+          var existingRec = empSkillList.find(function(es) {
+            var eid = String(es.employee_id !== undefined ? es.employee_id : es.employeeId);
+            var sid = String(es.skill_id !== undefined ? es.skill_id : es.skillId);
+            return eid === String(empId) && sid === String(skillId);
+          });
+
+          if (existingRec) {
+            if (existingRec.level !== undefined) existingRec.level = level;
+            else existingRec.rating = level;
+            existingRec.updated_at = today;
+          } else {
+            empSkillList.push({
+              employee_id: empId,
+              skill_id: skillId,
+              level: level,
+              updated_at: today
+            });
+          }
+          updatedCount++;
+        });
+
+        // Re-render whichever matrix view function exists on training-matrix.html
+        if (typeof render === "function") render();
+        else if (typeof renderMatrix === "function") renderMatrix();
+        else if (typeof renderTree === "function") renderTree();
+
+        statusEl.style.color = "#10B981";
+        statusEl.textContent = "Applied " + updatedCount + " ratings for " + (parsed.employee || empId) +
+          (unmatchedTasks.length ? " (" + unmatchedTasks.length + " non-catalog tasks skipped)." : ".") +
+          " Click Save to GitHub to commit.";
+
+        setTimeout(closeEmailImport, 1600);
+      } catch (err) {
+        statusEl.style.color = "#EF4444";
+        statusEl.textContent = "Import failed: " + err.message;
+      }
+    }
+  </script>
+
 </body>
 </html>
