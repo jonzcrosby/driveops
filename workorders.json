@@ -364,7 +364,7 @@
       "customerId": null,
       "description": "R8 keeps stopping for the unload grippers fault even though it doesn\u2019t exist anymore, had to power cycle multiple times but still keeps appearing",
       "externalId": null,
-      "lastMessageSentAt": "2026-12-19T03:24:27.657Z",
+      "lastMessageSentAt": "2026-12-19T13:13:18.000Z",
       "locationId": 2720046,
       "maintenancePlanId": null,
       "organizationId": 307550,
@@ -375,7 +375,7 @@
       "timeToCompleteSec": 17890,
       "title": "R8 unload fingers fault",
       "type": "REACTIVE",
-      "updatedAt": "2026-12-18T20:36:52.565Z",
+      "updatedAt": "2026-12-19T13:13:54.548Z",
       "workOrderSummary": null,
       "asset": {
         "id": 8127339,
@@ -2933,7 +2933,7 @@
       "status": "OPEN",
       "title": "Leak tester B, C, D and main assembly leak testers needs air filter installed",
       "type": "REACTIVE",
-      "updatedAt": "2026-12-18T16:36:54.744Z",
+      "updatedAt": "2026-12-19T13:30:57.216Z",
       "workOrderSummary": null,
       "asset": {
         "id": 9766820,
@@ -5959,48 +5959,6 @@
         "externalId": null,
         "createdAt": "2025-01-13T18:26:13.241Z",
         "updatedAt": "2025-02-21T15:19:09.309Z"
-      }
-    },
-    {
-      "id": 127962978,
-      "sequentialId": 72170,
-      "assetId": 8127535,
-      "createdAt": "2026-11-08T07:56:34.668Z",
-      "creatorId": 924245,
-      "customerId": null,
-      "description": "The camera plate on C4 is missing a screw, which is causing the plate to pop up above where it's supposed to be. Picture attached of the issue. You can run the machine, but the plate needs to be pressed down everytime to reset it. I put the machine down for now since there isn't a lot of team members here on a Sunday.",
-      "externalId": null,
-      "locationId": 2720048,
-      "maintenancePlanId": null,
-      "organizationId": 307550,
-      "partStatus": "NO_PARTS",
-      "priority": "MEDIUM",
-      "status": "OPEN",
-      "title": "Cell 4 Camera Plate - Screw Missing",
-      "type": "REACTIVE",
-      "updatedAt": "2026-12-19T12:52:59.868Z",
-      "workOrderSummary": null,
-      "asset": {
-        "id": 8127535,
-        "name": "Cell 4 AREO-MOTIVE ADJUSTABLE",
-        "description": "AREO-MOTIVE ADJUSTABLE TABLE W/6\" AIR-HYDRAULICS AIR PRESS",
-        "locationId": 2720048,
-        "parentId": null,
-        "creatorId": 1337,
-        "createdAt": "2025-01-17T17:55:03.328Z",
-        "updatedAt": "2025-11-06T18:51:11.253Z",
-        "serialNumber": "28AX-4420",
-        "criticalityId": null
-      },
-      "location": {
-        "id": 2720048,
-        "name": "E129 - Assembly manual",
-        "address": null,
-        "description": "Assembly",
-        "parentId": 2720029,
-        "externalId": null,
-        "createdAt": "2025-01-13T18:26:13.241Z",
-        "updatedAt": "2025-02-21T15:19:12.719Z"
       }
     },
     {
