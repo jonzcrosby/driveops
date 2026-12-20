@@ -46970,14 +46970,14 @@
           "name": "02 - MAINTENANCE CRIB",
           "availableQuantity": 7,
           "minimumQuantity": 4,
-          "reservedQuantity": 0,
+          "reservedQuantity": 1,
           "area": "13-61",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 0,
+          "assignedQuantity": 1,
           "maximumQuantity": null
         }
       ],
@@ -46986,7 +46986,7 @@
       "inStockQuantity": 7,
       "minimumQuantity": 4,
       "orderedQuantity": 0,
-      "reservedQuantity": 0,
+      "reservedQuantity": 1,
       "area": "13-61",
       "maximumQuantity": null,
       "committedQuantities": {
@@ -46994,7 +46994,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 0,
+      "assignedQuantity": 1,
       "leadTime": null,
       "externalId": null
     },
