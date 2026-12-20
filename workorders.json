@@ -1,6 +1,58 @@
 {
   "workOrders": [
     {
+      "id": 134902022,
+      "sequentialId": 72699,
+      "assetId": 10010467,
+      "createdAt": "2026-12-20T20:43:01.548Z",
+      "creatorId": 842785,
+      "customerId": null,
+      "description": "meetings",
+      "dueDate": "2026-12-27T17:00:00.000Z",
+      "externalId": null,
+      "locationId": 2720034,
+      "maintenancePlanId": null,
+      "organizationId": 307550,
+      "partStatus": "NO_PARTS",
+      "previousId": 133759757,
+      "priority": "NONE",
+      "recurrenceInfo": {
+        "type": "WEEKLY",
+        "interval": 1,
+        "days": [
+          "SUNDAY"
+        ]
+      },
+      "startDate": "2026-12-20T05:00:00.000Z",
+      "status": "OPEN",
+      "title": "2nd shift meeting",
+      "type": "PREVENTIVE",
+      "updatedAt": "2026-12-20T20:43:01.548Z",
+      "workOrderSummary": null,
+      "asset": {
+        "id": 10010467,
+        "name": "Maintenance Shop",
+        "description": "FSC Otsego Maintenance repair and Rebuild Shop",
+        "locationId": 2720034,
+        "parentId": null,
+        "creatorId": 777702,
+        "createdAt": "2025-04-21T12:51:36.520Z",
+        "updatedAt": "2026-07-06T16:53:17.543Z",
+        "serialNumber": null,
+        "criticalityId": 1504295
+      },
+      "location": {
+        "id": 2720034,
+        "name": "E104 - Maintenance",
+        "address": null,
+        "description": "Maintenance",
+        "parentId": 2720029,
+        "externalId": null,
+        "createdAt": "2025-01-13T18:26:13.241Z",
+        "updatedAt": "2025-02-21T15:19:09.675Z"
+      }
+    },
+    {
       "id": 134886347,
       "sequentialId": 72697,
       "assetId": 8127256,
@@ -140,7 +192,7 @@
       "customerId": null,
       "description": "M14 Pin conveyor is lagging and stopping intermittently.",
       "externalId": null,
-      "lastMessageSentAt": "2026-12-20T19:58:50.556Z",
+      "lastMessageSentAt": "2026-12-20T20:19:00.288Z",
       "locationId": 2720048,
       "maintenancePlanId": null,
       "organizationId": 307550,
@@ -1963,10 +2015,12 @@
         ]
       },
       "startDate": "2026-12-19T05:00:00.000Z",
-      "status": "OPEN",
+      "startedAt": "2026-12-20T20:43:25.920Z",
+      "status": "IN_PROGRESS",
+      "timeToCompleteSec": 143006,
       "title": "Weekly Prab Pm",
       "type": "PREVENTIVE",
-      "updatedAt": "2026-12-15T03:26:44.442Z",
+      "updatedAt": "2026-12-20T20:43:25.920Z",
       "workOrderSummary": null,
       "asset": {
         "id": 8127743,
@@ -2227,7 +2281,7 @@
       "description": null,
       "dueDate": "2026-12-22T04:00:00.000Z",
       "externalId": null,
-      "lastMessageSentAt": "2026-12-20T05:32:23.247Z",
+      "lastMessageSentAt": "2026-12-20T20:37:43.727Z",
       "locationId": 2720030,
       "maintenancePlanId": null,
       "organizationId": 307550,
@@ -2270,116 +2324,6 @@
         "externalId": null,
         "createdAt": "2025-01-13T18:26:13.241Z",
         "updatedAt": "2025-02-21T15:19:09.161Z"
-      }
-    },
-    {
-      "id": 133759782,
-      "sequentialId": 72613,
-      "assetId": 10010467,
-      "createdAt": "2026-12-13T20:09:10.540Z",
-      "creatorId": 842785,
-      "customerId": null,
-      "description": "5s area and desk, shop cleanliness.",
-      "dueDate": "2026-12-21T17:00:00.000Z",
-      "externalId": null,
-      "lastMessageSentAt": "2026-12-18T02:25:14.562Z",
-      "locationId": 2720034,
-      "maintenancePlanId": null,
-      "organizationId": 307550,
-      "partStatus": "NO_PARTS",
-      "previousId": 132788094,
-      "priority": "NONE",
-      "recurrenceInfo": {
-        "type": "WEEKLY",
-        "interval": 1,
-        "days": [
-          "MONDAY"
-        ]
-      },
-      "startDate": "2026-12-14T05:00:00.000Z",
-      "startedAt": "2026-12-14T20:19:00.726Z",
-      "status": "IN_PROGRESS",
-      "timeToCompleteSec": 55141,
-      "title": "Mintenance 5S 2nd shift",
-      "type": "PREVENTIVE",
-      "updatedAt": "2026-12-14T20:19:00.726Z",
-      "workOrderSummary": null,
-      "asset": {
-        "id": 10010467,
-        "name": "Maintenance Shop",
-        "description": "FSC Otsego Maintenance repair and Rebuild Shop",
-        "locationId": 2720034,
-        "parentId": null,
-        "creatorId": 777702,
-        "createdAt": "2025-04-21T12:51:36.520Z",
-        "updatedAt": "2026-07-06T16:53:17.543Z",
-        "serialNumber": null,
-        "criticalityId": 1504295
-      },
-      "location": {
-        "id": 2720034,
-        "name": "E104 - Maintenance",
-        "address": null,
-        "description": "Maintenance",
-        "parentId": 2720029,
-        "externalId": null,
-        "createdAt": "2025-01-13T18:26:13.241Z",
-        "updatedAt": "2025-02-21T15:19:09.675Z"
-      }
-    },
-    {
-      "id": 133759757,
-      "sequentialId": 72612,
-      "assetId": 10010467,
-      "createdAt": "2026-12-13T20:08:36.237Z",
-      "creatorId": 842785,
-      "customerId": null,
-      "description": "meetings",
-      "dueDate": "2026-12-20T17:00:00.000Z",
-      "externalId": null,
-      "lastMessageSentAt": "2026-12-20T19:32:16.886Z",
-      "locationId": 2720034,
-      "maintenancePlanId": null,
-      "organizationId": 307550,
-      "partStatus": "NO_PARTS",
-      "previousId": 132784328,
-      "priority": "NONE",
-      "recurrenceInfo": {
-        "type": "WEEKLY",
-        "interval": 1,
-        "days": [
-          "SUNDAY"
-        ]
-      },
-      "startDate": "2026-12-13T05:00:00.000Z",
-      "startedAt": "2026-12-14T19:41:02.353Z",
-      "status": "IN_PROGRESS",
-      "timeToCompleteSec": 84746,
-      "title": "2nd shift meeting",
-      "type": "PREVENTIVE",
-      "updatedAt": "2026-12-14T19:41:02.353Z",
-      "workOrderSummary": null,
-      "asset": {
-        "id": 10010467,
-        "name": "Maintenance Shop",
-        "description": "FSC Otsego Maintenance repair and Rebuild Shop",
-        "locationId": 2720034,
-        "parentId": null,
-        "creatorId": 777702,
-        "createdAt": "2025-04-21T12:51:36.520Z",
-        "updatedAt": "2026-07-06T16:53:17.543Z",
-        "serialNumber": null,
-        "criticalityId": 1504295
-      },
-      "location": {
-        "id": 2720034,
-        "name": "E104 - Maintenance",
-        "address": null,
-        "description": "Maintenance",
-        "parentId": 2720029,
-        "externalId": null,
-        "createdAt": "2025-01-13T18:26:13.241Z",
-        "updatedAt": "2025-02-21T15:19:09.675Z"
       }
     },
     {
