@@ -264,15 +264,11 @@
     </div>
   </div>
 
-    <div class="legend">
+  <div class="legend">
     <div class="leg-item"><span class="dot dot-down"></span> Machine Down / High Priority</div>
     <div class="leg-item"><span class="dot dot-wo"></span> Open Work Order</div>
     <div class="leg-item"><span class="dot dot-ok"></span> Running / No Open WOs</div>
-    <div class="leg-item" style="margin-left:auto; color:#F59E0B; font-weight:800;">
-      COMPASS: &#8593; S &nbsp;|&nbsp; &#8595; N &nbsp;|&nbsp; &#8592; E &nbsp;|&nbsp; &#8594; W
-    </div>
   </div>
-
 
   <div class="workspace">
         <div class="floor-board">
@@ -335,6 +331,16 @@
 
     </div>
 
+    <!-- RIGHT SIDEBAR: Machine Inspector -->
+    <div class="side-panel">
+      <div class="panel-title">Machine Inspector</div>
+      <div id="inspectorBody">
+        <div class="card" style="font-size:12px; color:#9CA3AF;">
+          Click any machine block on the floor plan to inspect its live MaintainX status, open work orders, and direct links.
+        </div>
+      </div>
+    </div>
+  </div>
     <script>
     // Machine blocks grouped by plant zone (matches blueprint geography)
     var ZONES = {
@@ -517,4 +523,3 @@
   </script>
 </body>
 </html>
-
