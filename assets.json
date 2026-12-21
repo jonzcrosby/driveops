@@ -223,14 +223,14 @@
     },
     {
       "id": 8127247,
-      "name": "A03 DAVENPORT OVERSIZE MOD.B",
+      "name": "A03 [ DAVENPORT ]",
       "description": "DAVENPORT OVERSIZE MOD.B",
       "parentId": null,
       "criticalityId": 1504294,
       "locationId": 2720041,
       "serialNumber": "12125",
       "createdAt": "2025-01-17T17:55:03.328Z",
-      "updatedAt": "2026-08-19T00:41:52.033Z",
+      "updatedAt": "2026-12-21T13:50:57.216Z",
       "creatorId": 1337,
       "externalId": null
     },
@@ -270,6 +270,32 @@
       "serialNumber": "12641",
       "createdAt": "2025-01-17T17:55:03.328Z",
       "updatedAt": "2026-12-19T14:47:55.680Z",
+      "creatorId": 1337,
+      "externalId": null
+    },
+    {
+      "id": 8127246,
+      "name": "A08 [ DAVENPORT ]",
+      "description": "DAVENPORT OVERSIZE MOD B. W/SPLASH TAMER",
+      "parentId": null,
+      "criticalityId": 1504294,
+      "locationId": 2720041,
+      "serialNumber": "12925",
+      "createdAt": "2025-01-17T17:55:03.328Z",
+      "updatedAt": "2026-12-21T13:51:23.669Z",
+      "creatorId": 1337,
+      "externalId": null
+    },
+    {
+      "id": 8127277,
+      "name": "A09 [ DAVENPORT ]",
+      "description": "DAVENPORT OVERSIZE MOD.B ACQUIRED FROM DAYCO ACQUISITION",
+      "parentId": null,
+      "criticalityId": 1504294,
+      "locationId": 2720041,
+      "serialNumber": "10197",
+      "createdAt": "2025-01-17T17:55:03.328Z",
+      "updatedAt": "2026-12-21T13:53:26.068Z",
       "creatorId": 1337,
       "externalId": null
     },
@@ -609,32 +635,6 @@
       "createdAt": "2025-10-31T15:05:29.941Z",
       "updatedAt": "2026-07-16T17:17:20.642Z",
       "creatorId": 1009302,
-      "externalId": null
-    },
-    {
-      "id": 8127246,
-      "name": "A8 DAVENPORT OVERSIZE MOD B. W/SPLASH TAMER",
-      "description": "DAVENPORT OVERSIZE MOD B. W/SPLASH TAMER",
-      "parentId": null,
-      "criticalityId": 1504294,
-      "locationId": 2720041,
-      "serialNumber": "12925",
-      "createdAt": "2025-01-17T17:55:03.328Z",
-      "updatedAt": "2026-07-27T19:21:02.843Z",
-      "creatorId": 1337,
-      "externalId": null
-    },
-    {
-      "id": 8127277,
-      "name": "A9 DAVENPORT OVERSIZE MOD.B",
-      "description": "DAVENPORT OVERSIZE MOD.B ACQUIRED FROM DAYCO ACQUISITION",
-      "parentId": null,
-      "criticalityId": 1504294,
-      "locationId": 2720041,
-      "serialNumber": "10197",
-      "createdAt": "2025-01-17T17:55:03.328Z",
-      "updatedAt": "2025-11-07T13:40:26.374Z",
-      "creatorId": 1337,
       "externalId": null
     },
     {

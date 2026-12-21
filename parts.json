@@ -38655,14 +38655,14 @@
           "name": "02 - MAINTENANCE CRIB",
           "availableQuantity": -1,
           "minimumQuantity": 12,
-          "reservedQuantity": 0,
+          "reservedQuantity": 1,
           "area": "11-53",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 0,
+          "assignedQuantity": 1,
           "maximumQuantity": null
         }
       ],
@@ -38671,7 +38671,7 @@
       "inStockQuantity": -1,
       "minimumQuantity": 12,
       "orderedQuantity": 0,
-      "reservedQuantity": 0,
+      "reservedQuantity": 1,
       "area": "11-53",
       "maximumQuantity": null,
       "committedQuantities": {
@@ -38679,7 +38679,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 0,
+      "assignedQuantity": 1,
       "leadTime": null,
       "externalId": null
     },
@@ -66802,7 +66802,7 @@
       "description": "BEARING, BALL -FAG HYDROMAT UNITS REQUIRES (2) OR (4) PER REPAIR.",
       "unitCost": 81560,
       "createdAt": "2025-02-20T20:50:06.407Z",
-      "updatedAt": "2026-10-22T05:34:13.510Z",
+      "updatedAt": "2026-12-21T14:09:05.111Z",
       "assetIds": [
         8127896,
         8127907,
@@ -66814,13 +66814,15 @@
         8127911,
         16166502
       ],
-      "partTypes": [],
+      "partTypes": [
+        "Essential"
+      ],
       "locationId": 2813828,
       "locations": [
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": -6,
+          "availableQuantity": 0,
           "minimumQuantity": 6,
           "reservedQuantity": 0,
           "area": "7-107",
@@ -66834,8 +66836,8 @@
         }
       ],
       "barcode": "37J5CRNYZXYAB",
-      "availableQuantity": -6,
-      "inStockQuantity": -6,
+      "availableQuantity": 0,
+      "inStockQuantity": 0,
       "minimumQuantity": 6,
       "orderedQuantity": 0,
       "reservedQuantity": 0,
@@ -358793,9 +358795,9 @@
       "id": 8544026,
       "name": "TM01-130534 - HYDROMAT,BAR CLAMP PISTON FOR LARGE CUT-OFF UNIT. SAME AS 6.13.128",
       "description": "HYDROMAT,BAR CLAMP PISTON FOR LARGE CUT-OFF UNIT. SAME AS 6.13.128",
-      "unitCost": 12400,
+      "unitCost": 109520,
       "createdAt": "2025-02-20T20:53:15.572Z",
-      "updatedAt": "2025-12-01T13:08:37.970Z",
+      "updatedAt": "2026-12-21T13:58:23.752Z",
       "assetIds": [],
       "partTypes": [],
       "locationId": 2813828,
@@ -358804,7 +358806,7 @@
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
           "availableQuantity": 1,
-          "minimumQuantity": 0,
+          "minimumQuantity": 1,
           "reservedQuantity": 0,
           "area": "1-200",
           "committedQuantities": {
@@ -358819,8 +358821,8 @@
       "barcode": "2387VF1DPAD5F",
       "availableQuantity": 1,
       "inStockQuantity": 1,
-      "minimumQuantity": 0,
-      "orderedQuantity": 0,
+      "minimumQuantity": 1,
+      "orderedQuantity": 1,
       "reservedQuantity": 0,
       "area": "1-200",
       "maximumQuantity": null,
@@ -362577,9 +362579,9 @@
       "id": 8544088,
       "name": "TM01-31406 - HYDROMAT, FITTING LEAK OIL BANJO",
       "description": "HYDROMAT, FITTING LEAK OIL BANJO",
-      "unitCost": 1000,
+      "unitCost": 1172,
       "createdAt": "2025-02-20T20:53:17.584Z",
-      "updatedAt": "2026-06-19T19:02:46.877Z",
+      "updatedAt": "2026-12-21T14:15:50.946Z",
       "assetIds": [
         8127899,
         8127931,
@@ -362608,7 +362610,7 @@
       "availableQuantity": 10,
       "inStockQuantity": 10,
       "minimumQuantity": 2,
-      "orderedQuantity": 0,
+      "orderedQuantity": 10,
       "reservedQuantity": 0,
       "area": "1-79",
       "maximumQuantity": null,
@@ -363737,7 +363739,7 @@
       "availableQuantity": 1,
       "inStockQuantity": 1,
       "minimumQuantity": 1,
-      "orderedQuantity": 0,
+      "orderedQuantity": 8,
       "reservedQuantity": 0,
       "area": "1-4-9",
       "maximumQuantity": null,
@@ -364552,22 +364554,25 @@
       "id": 8544127,
       "name": "TM01-40181 - HYDROMAT, SEAL KIT CONTROL VALVE W/INFINITE RAPID APPROACH",
       "description": "HYDROMAT, SEAL KIT CONTROL VALVE W/INFINITE RAPID APPROACH",
-      "unitCost": 7700,
+      "unitCost": 10139,
       "createdAt": "2025-02-20T20:53:18.764Z",
-      "updatedAt": "2026-06-02T16:52:23.638Z",
+      "updatedAt": "2026-12-21T13:57:09.415Z",
       "assetIds": [
         11047865,
         8128017,
         11437176
       ],
-      "partTypes": [],
+      "partTypes": [
+        "Consumable",
+        "Essential"
+      ],
       "locationId": 2813828,
       "locations": [
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": -1,
-          "minimumQuantity": 1,
+          "availableQuantity": 0,
+          "minimumQuantity": 2,
           "reservedQuantity": 0,
           "area": "1-PEG6",
           "committedQuantities": {
@@ -364580,10 +364585,10 @@
         }
       ],
       "barcode": "3GLA6LU2QIUT4",
-      "availableQuantity": -1,
-      "inStockQuantity": -1,
-      "minimumQuantity": 1,
-      "orderedQuantity": 0,
+      "availableQuantity": 0,
+      "inStockQuantity": 0,
+      "minimumQuantity": 2,
+      "orderedQuantity": 6,
       "reservedQuantity": 0,
       "area": "1-PEG6",
       "maximumQuantity": null,
@@ -366181,7 +366186,7 @@
       "availableQuantity": -1,
       "inStockQuantity": -1,
       "minimumQuantity": 1,
-      "orderedQuantity": 0,
+      "orderedQuantity": 2,
       "reservedQuantity": 0,
       "area": "1-9",
       "maximumQuantity": null,
@@ -370533,7 +370538,7 @@
       "availableQuantity": 0,
       "inStockQuantity": 0,
       "minimumQuantity": 1,
-      "orderedQuantity": 0,
+      "orderedQuantity": 2,
       "reservedQuantity": 0,
       "area": "1-151",
       "maximumQuantity": null,
@@ -370579,7 +370584,7 @@
       "availableQuantity": 0,
       "inStockQuantity": 0,
       "minimumQuantity": 1,
-      "orderedQuantity": 0,
+      "orderedQuantity": 2,
       "reservedQuantity": 0,
       "area": "1-151",
       "maximumQuantity": null,
@@ -371944,15 +371949,18 @@
       "id": 8544254,
       "name": "TM01-51446 - HYDROMAT, SEAL KIT TOOLSPINDLE 35/60 SAME AS SK-5.14.063",
       "description": "HYDROMAT, SEAL KIT TOOLSPINDLE 35/60 SAME AS SK-5.14.063.",
-      "unitCost": 13584,
+      "unitCost": 10661,
       "createdAt": "2025-02-20T20:53:22.566Z",
-      "updatedAt": "2026-08-18T03:50:04.204Z",
+      "updatedAt": "2026-12-21T14:06:55.081Z",
       "assetIds": [
         8128023,
         16361154,
         16361116
       ],
-      "partTypes": [],
+      "partTypes": [
+        "Consumable",
+        "Essential"
+      ],
       "locationId": 2813828,
       "locations": [
         {
@@ -371975,7 +371983,7 @@
       "availableQuantity": 5,
       "inStockQuantity": 5,
       "minimumQuantity": 1,
-      "orderedQuantity": 0,
+      "orderedQuantity": 6,
       "reservedQuantity": 0,
       "area": "1-PEG17",
       "maximumQuantity": null,
@@ -385181,9 +385189,9 @@
       "id": 8540525,
       "name": "WHK10LRCF/SWVE10LRCF (H104-5101218) PARKER ELBOW EO BITE TYPE BANJO 1/4 BSPP X 10 MM TUBE",
       "description": "WHK10LRCF or SWVE10LRCF (H104-5101218) PARKER ELBOW EO BITE TYPE BANJO 1/4 BSPP X 10 MM TUBE\n\nPART # SWVE10LRCF IS OBSOLETE",
-      "unitCost": 1973,
+      "unitCost": 1797,
       "createdAt": "2025-02-20T20:51:24.156Z",
-      "updatedAt": "2026-12-11T19:20:25.567Z",
+      "updatedAt": "2026-12-21T14:02:13.213Z",
       "assetIds": [
         8127875
       ],
@@ -385210,7 +385218,7 @@
       "availableQuantity": 16,
       "inStockQuantity": 16,
       "minimumQuantity": 2,
-      "orderedQuantity": 0,
+      "orderedQuantity": 20,
       "reservedQuantity": 0,
       "area": "16-107",
       "maximumQuantity": null,
