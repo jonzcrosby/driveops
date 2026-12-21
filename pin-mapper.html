@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DRIVOPS | Interactive Pin Mapper</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: #11161D; color: #F3F4F6; display: flex; height: 100vh; overflow: hidden; }
+    .map-pane { flex: 1; overflow: auto; padding: 16px; display: flex; align-items: flex-start; justify-content: center; }
+    .canvas-wrap { position: relative; display: inline-block; border: 2px solid #262F3F; cursor: crosshair; }
+    .canvas-wrap img { display: block; max-width: 100%; height: auto; user-select: none; }
+    .pin {
+      position: absolute; transform: translate(-50%, -50%);
+      width: 14px; height: 14px; border-radius: 50%;
+      background: #F59E0B; border: 2px solid #11161D;
+      box-shadow: 0 0 8px rgba(0,0,0,0.8); pointer-events: none;
+    }
+    .pin-label {
+      position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
+      background: #11161D; color: #F59E0B; font-size: 10px; font-weight: 700;
+      padding: 1px 4px; border-radius: 3px; white-space: nowrap; border: 1px solid #262F3F;
+    }
+    .side-pane {
+      width: 390px; background: #161B24; border-left: 1px solid #262F3F;
+      padding: 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    h2 { margin: 0; font-size: 15px; color: #F59E0B; }
+    p { margin: 0; font-size: 12px; color: #9CA3AF; }
+    select, input, textarea {
+      width: 100%; background: #11161D; border: 1px solid #262F3F;
+      color: #F3F4F6; border-radius: 6px; padding: 8px; font-size: 12px;
+    }
+    textarea { flex: 1; font-family: monospace; resize: none; }
+    .row { display: flex; gap: 8px; }
+    button {
+      padding: 8px 12px; border-radius: 6px; border: 1px solid #262F3F;
+      background: #11161D; color: #F3F4F6; font-weight: 600; cursor: pointer; font-size: 12px;
+    }
+    button.primary { background: #F59E0B; color: #11161D; border-color: #F59E0B; flex: 1; }
+  </style>
+</head>
+<body>
+  <div class="map-pane">
+    <div class="canvas-wrap" id="wrap">
+      <img src="plant-layout.png" id="floorImg" alt="Plant Layout" />
+    </div>
+  </div>
+  <div class="side-pane">
+    <h2>DRIVOPS Pin Mapper</h2>
+    <p>1. Select a MaintainX asset below (or type a machine code).<br>2. Click the machine's spot on the floor plan.</p>
+    <select id="assetSelect"><option value="">Loading assets.json...</option></select>
+    <input type="text" id="customLabel" placeholder="Pin Label (e.g., A11, H-1, R-10)" />
+    <div class="row">
+      <button onclick="undoLast()">Undo Last</button>
+      <button class="primary" onclick="copyJson()">Copy MACHINE_PINS JSON</button>
+    </div>
+    <textarea id="jsonOut" readonly></textarea>
+  </div>
+
+  <script>
+    var pins = new Array();
+    var assetsMap = {};
+
+    async function loadAssets() {
+      var sel = document.getElementById("assetSelect");
+      try {
+        var res = await fetch("assets.json?t=" + Date.now());
+        var raw = await res.json();
+        var list = Array.isArray(raw) ? raw : (raw.assets || raw.data || new Array());
+        sel.innerHTML = '<option value="">-- Optional: Link MaintainX Asset --</option>';
+        list.sort(function(a, b) { return String(a.name || "").localeCompare(String(b.name || "")); });
+        list.forEach(function(a) {
+          assetsMap[String(a.id)] = a;
+          var opt = document.createElement("option");
+          opt.value = String(a.id);
+          opt.textContent = a.name + " (ID: " + a.id + ")";
+          sel.appendChild(opt);
+        });
+      } catch (e) {
+        sel.innerHTML = '<option value="">assets.json not found (manual mode)</option>';
+      }
+    }
+
+    document.getElementById("assetSelect").addEventListener("change", function() {
+      var a = assetsMap[this.value];
+      if (a) document.getElementById("customLabel").value = a.name;
+    });
+
+    document.getElementById("wrap").addEventListener("click", function(e) {
+      var rect = this.getBoundingClientRect();
+      var x = Math.round(((e.clientX - rect.left) / rect.width) * 1000) / 10;
+      var y = Math.round(((e.clientY - rect.top) / rect.height) * 1000) / 10;
+      var assetId = document.getElementById("assetSelect").value || ("PIN_" + (pins.length + 1));
+      var label = document.getElementById("customLabel").value.trim() || assetId;
+
+      pins.push({ id: assetId, name: label, x: x, y: y });
+      renderPins();
+    });
+
+    function undoLast() {
+      pins.pop();
+      renderPins();
+    }
+
+    function renderPins() {
+      var wrap = document.getElementById("wrap");
+      wrap.querySelectorAll(".pin").forEach(function(el) { el.remove(); });
+      pins.forEach(function(p) {
+        var dot = document.createElement("div");
+        dot.className = "pin";
+        dot.style.left = p.x + "%";
+        dot.style.top = p.y + "%";
+        dot.innerHTML = '<span class="pin-label">' + p.name + '</span>';
+        wrap.appendChild(dot);
+      });
+      document.getElementById("jsonOut").value = JSON.stringify(pins, null, 2);
+    }
+
+    function copyJson() {
+      var out = document.getElementById("jsonOut");
+      out.select();
+      document.execCommand("copy");
+      alert("Copied " + pins.length + " machine pins to clipboard!");
+    }
+
+    loadAssets();
+  </script>
+</body>
+</html>
