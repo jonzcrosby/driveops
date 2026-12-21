@@ -3,23 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Plant Floor Block Map — Live Machine Status | DRIVOPS</title>
+  <title>Plant Floor Map — Live Machine Status | DRIVOPS</title>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 16px 20px;
+      padding: 14px 18px;
       background: #11161D;
       color: #F3F4F6;
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
     }
+
+    /* Top Bar */
     .top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .brand-row { display: flex; align-items: center; gap: 12px; }
     .brand-badge {
@@ -33,219 +36,319 @@
     }
     h2 { margin: 0; font-size: 18px; color: #FFF; }
     .sub { font-size: 12px; color: #9CA3AF; margin-top: 2px; }
-    .btn-group { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .btn-group { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+
     button {
       background: #F59E0B;
       color: #0B0D10;
       border: none;
-      padding: 8px 13px;
+      padding: 7px 12px;
       border-radius: 6px;
       font-weight: 800;
       font-size: 12px;
       cursor: pointer;
     }
     button.sec {
-      background: #1F2937;
+      background: #161B24;
       color: #F3F4F6;
-      border: 1px solid #374151;
+      border: 1px solid #2B3342;
       font-weight: 700;
     }
     button.sec:hover { border-color: #F59E0B; }
+    button.sec.active {
+      background: #2563EB;
+      border-color: #60A5FA;
+      color: #FFF;
+    }
+
+    /* Zone Quick-Jump Tabs & Status Legend */
+    .sub-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .zone-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .z-tab {
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #161B24;
+      color: #D1D5DB;
+      border: 1px solid #2B3342;
+      cursor: pointer;
+    }
+    .z-tab:hover { border-color: #F59E0B; }
+    .z-tab.active { background: #F59E0B; color: #11161D; border-color: #F59E0B; }
 
     .legend {
       display: flex;
-      gap: 18px;
+      gap: 14px;
       align-items: center;
       font-size: 12px;
-      margin-bottom: 10px;
       flex-wrap: wrap;
     }
     .leg-item { display: flex; align-items: center; gap: 6px; }
-    .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
     .dot-down { background: #EF4444; box-shadow: 0 0 8px #EF4444; }
     .dot-wo { background: #F59E0B; }
     .dot-ok { background: #10B981; }
 
-    .workspace {
-      display: grid;
-      grid-template-columns: 1fr 330px;
-      gap: 12px;
-      align-items: start;
-    }
-    @media (max-width: 960px) {
-      .workspace { grid-template-columns: 1fr; }
-    }
-
-        /* Dark Industrial Block Floorplan Canvas (South-Up Orientation: E=Left, S=Top, W=Right, N=Bottom) */
-    .floor-board {
-      background: #0D1117;
-      border: 1px solid #262F3F;
+    /* Full-Width Map Viewport */
+    .map-viewport {
+      background: #FFFFFF;
+      border: 2px solid #2B3342;
       border-radius: 8px;
-      padding: 12px;
-      height: calc(100vh - 135px);
-      display: grid;
-      grid-template-columns: 1.25fr 0.72fr 0.95fr 1.35fr;
-      grid-template-rows: 1.25fr 0.95fr;
-      gap: 10px;
-      overflow: auto;
+      height: calc(100vh - 118px);
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .map-canvas {
+      position: relative;
+      display: inline-block;
+      line-height: 0;
+      transform-origin: 0 0;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .map-canvas img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: calc(100vh - 122px);
+      user-select: none;
     }
 
-    /* Grid placement matching true plant compass (Left=East, Top=South, Right=West, Bottom=North) */
-    .z-automatics  { grid-column: 1; grid-row: 1 / 3; }
-    .z-hydromats   { grid-column: 2; grid-row: 1 / 3; }
-    .z-rotary      { grid-column: 3; grid-row: 1; }
-    .z-shortrun    { grid-column: 3; grid-row: 2; }
-    .z-shipping    { grid-column: 4; grid-row: 1; }
-    .z-assembly    { grid-column: 4; grid-row: 2; }
-
-
-    .zone {
-      background: #161B24;
-      border: 1px solid #262F3F;
-      border-radius: 6px;
-      padding: 8px 10px;
+    /* 5 Color-Coded Clickable Department Zones */
+    .zone-overlay {
+      position: absolute;
+      border-radius: 8px;
+      cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+      z-index: 4;
     }
-    .zone-header {
-      font-size: 10px;
+    .zone-overlay:hover {
+      transform: scale(1.01);
+      z-index: 8;
+    }
+    .zone-badge {
+      background: rgba(17, 22, 29, 0.92);
+      color: #FFF;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: #9CA3AF;
-      border-bottom: 1px solid #232B3A;
-      padding-bottom: 4px;
-      display: flex;
-      justify-content: space-between;
+      letter-spacing: 0.4px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+      line-height: 1.3;
     }
-    .zone-sub {
+    .zone-badge small {
+      display: block;
       font-size: 10px;
-      font-weight: 700;
-      color: #F59E0B;
+      font-weight: 600;
+      color: #D1D5DB;
       margin-top: 2px;
     }
 
-        /* Machine Block Grid inside Zones */
-    .machine-grid-2col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5px;
+    /* Zone Colors matching your legend */
+    .zone-purple {
+      background: rgba(147, 51, 234, 0.22);
+      border: 3px solid #9333EA;
     }
-    .machine-grid-1col {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 5px;
+    .zone-purple:hover { background: rgba(147, 51, 234, 0.34); }
+
+    .zone-green {
+      background: rgba(22, 163, 74, 0.20);
+      border: 3px solid #16A34A;
     }
-    .machine-grid-3col {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
+    .zone-green:hover { background: rgba(22, 163, 74, 0.32); }
+
+    .zone-blue {
+      background: rgba(37, 99, 235, 0.20);
+      border: 3px solid #2563EB;
+    }
+    .zone-blue:hover { background: rgba(37, 99, 235, 0.32); }
+
+    .zone-orange {
+      background: rgba(234, 88, 12, 0.22);
+      border: 3px solid #EA580C;
+    }
+    .zone-orange:hover { background: rgba(234, 88, 12, 0.34); }
+
+    .zone-red {
+      background: rgba(220, 38, 38, 0.20);
+      border: 3px solid #DC2626;
+    }
+    .zone-red:hover { background: rgba(220, 38, 38, 0.32); }
+
+    /* Hide zone overlays when zoomed into a section */
+    .map-canvas.zoomed-in .zone-overlay {
+      display: none;
     }
 
-    .m-block {
-      padding: 6px 8px;
-      border-radius: 5px;
-      font-size: 11px;
+    /* Floating Back Button inside Viewport when zoomed */
+    .back-float {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 30;
+      background: #11161D;
+      color: #F59E0B;
+      border: 2px solid #F59E0B;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.55);
+      display: none;
+    }
+    .back-float.visible { display: inline-block; }
+
+    /* Machine Pins */
+    .pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 2px 6px;
+      border-radius: 10px;
+      font-size: 10px;
       font-weight: 800;
       color: #FFF;
       cursor: pointer;
-      border: 1px solid rgba(255,255,255,0.12);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: transform 0.1s ease, border-color 0.1s ease;
+      white-space: nowrap;
+      border: 1.5px solid #11161D;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+      transition: transform 0.12s;
+      z-index: 12;
+      line-height: 1.2;
     }
-    .m-block:hover, .m-block.selected {
-      transform: scale(1.04);
+    .pin:hover {
+      transform: translate(-50%, -50%) scale(1.22);
+      z-index: 25;
       border-color: #FFF;
-      z-index: 5;
     }
-    .m-block.status-ok {
-      background: rgba(16, 185, 129, 0.22);
-      border-color: #10B981;
-      color: #A7F3D0;
-    }
-    .m-block.status-wo {
-      background: rgba(245, 158, 11, 0.26);
-      border-color: #F59E0B;
-      color: #FDE68A;
-    }
-    .m-block.status-down {
-      background: rgba(220, 38, 38, 0.45);
-      border-color: #EF4444;
-      color: #FECACA;
-      animation: pulse-red 1.6s infinite;
-    }
-    .wo-badge {
-      background: rgba(0,0,0,0.45);
-      padding: 1px 5px;
-      border-radius: 999px;
-      font-size: 10px;
-    }
+    .pin.status-down { background: #DC2626; animation: pulse-red 1.6s infinite; }
+    .pin.status-wo { background: #D97706; }
+    .pin.status-ok { background: #059669; }
 
     @keyframes pulse-red {
-      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75); }
-      70% { box-shadow: 0 0 0 7px rgba(239, 68, 68, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.85); }
+      70% { box-shadow: 0 0 0 9px rgba(239, 68, 68, 0); }
       100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
     }
 
-    .non-prod-pill {
-      background: #1B222C;
-      border: 1px dashed #2E384A;
-      color: #6B7280;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 6px 8px;
-      border-radius: 4px;
-      text-align: center;
+    /* Popup Dialog Box (Replaces Side Panel) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
     }
-
-    /* Right Inspector Panel */
-    .side-panel {
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
       background: #161B24;
       border: 1px solid #2B3342;
-      border-radius: 8px;
-      padding: 14px;
-      height: calc(100vh - 135px);
+      border-radius: 10px;
+      width: 100%;
+      max-width: 460px;
+      max-height: 85vh;
       overflow-y: auto;
+      padding: 18px 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.75);
     }
-    .panel-title {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: #F59E0B;
-      margin-bottom: 10px;
-      padding-bottom: 6px;
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
       border-bottom: 1px solid #2B3342;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
     }
-    .card {
-      background: #1B222C;
-      border: 1px solid #2B3342;
-      border-radius: 6px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
+    .modal-head h3 { margin: 0; font-size: 18px; color: #FFF; }
+    .modal-close {
+      background: transparent;
+      border: 1px solid #374151;
+      color: #9CA3AF;
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-size: 13px;
     }
+    .modal-close:hover { border-color: #F59E0B; color: #FFF; }
+
     .status-pill {
       display: inline-block;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 4px;
       font-size: 11px;
       font-weight: 800;
-      margin-top: 4px;
+      margin-top: 6px;
     }
     .pill-down { background: #7F1D1D; color: #FCA5A5; }
     .pill-wo { background: #78350F; color: #FDE68A; }
     .pill-ok { background: #064E3B; color: #6EE7B7; }
+
+    .wo-list-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #F59E0B;
+      margin: 14px 0 6px 0;
+    }
     .wo-item {
-      border-top: 1px solid #2B3342;
-      padding-top: 8px;
-      margin-top: 8px;
+      background: #1B222C;
+      border: 1px solid #2B3342;
+      border-radius: 6px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
       font-size: 12px;
     }
     .wo-item a { color: #F59E0B; font-weight: 700; text-decoration: none; }
     .wo-item a:hover { text-decoration: underline; }
+
+    /* Floating Pin Mapper Drawer */
+    .mapper-toast {
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      width: 340px;
+      background: #161B24;
+      border: 1px solid #F59E0B;
+      border-radius: 8px;
+      padding: 12px;
+      z-index: 90;
+      display: none;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.7);
+    }
+    .mapper-toast.open { display: block; }
+    .mapper-toast textarea {
+      width: 100%;
+      height: 85px;
+      background: #0B0D10;
+      color: #10B981;
+      border: 1px solid #374151;
+      border-radius: 5px;
+      padding: 6px;
+      font-family: monospace;
+      font-size: 11px;
+      margin-top: 6px;
+    }
   </style>
 </head>
 <body>
@@ -254,153 +357,198 @@
     <div class="brand-row">
       <span class="brand-badge">DRIVOPS</span>
       <div>
-        <h2>Plant Floor Block Map &mdash; Live Machine Status</h2>
+        <h2>Plant Floor Map &mdash; Interactive Facility Zones</h2>
         <div class="sub" id="statusMsg">Loading MaintainX assets &amp; open work orders...</div>
       </div>
     </div>
     <div class="btn-group">
+      <button type="button" class="sec" id="mapModeBtn" onclick="toggleMapper()">&#128205; Pin Mapper: OFF</button>
       <button type="button" onclick="loadMapData()">&#8635; Refresh</button>
       <button type="button" class="sec" onclick="window.parent.postMessage({ type: 'CLOSE_TRAINING_MATRIX' }, '*')">&#10005; Close</button>
     </div>
   </div>
 
-  <div class="legend">
-    <div class="leg-item"><span class="dot dot-down"></span> Machine Down / High Priority</div>
-    <div class="leg-item"><span class="dot dot-wo"></span> Open Work Order</div>
-    <div class="leg-item"><span class="dot dot-ok"></span> Running / No Open WOs</div>
-  </div>
-
-  <div class="workspace">
-        <div class="floor-board">
-
-      <!-- EAST WALL (LEFT): Automatics (Davenports, NoCam, Acme, Single Spindle) -->
-      <div class="zone z-automatics">
-        <div class="zone-header"><span>East Wall &mdash; Automatics</span><span>E121–E124</span></div>
-        <div class="zone-sub">E122 Davenports (South-East)</div>
-        <div class="machine-grid-2col" id="zone-davenport"></div>
-
-        <div class="zone-sub">E123 NoCam</div>
-        <div class="machine-grid-2col" id="zone-nocam"></div>
-
-        <div class="zone-sub">E124 Acme</div>
-        <div class="machine-grid-2col" id="zone-acme"></div>
-
-        <div class="zone-sub">E121 Single Spindle (North-East)</div>
-        <div class="machine-grid-2col" id="zone-singlespindle"></div>
-      </div>
-
-      <!-- CENTER-EAST SPINE: Hydromats -->
-      <div class="zone z-hydromats">
-        <div class="zone-header"><span>E128 &mdash; Hydromats</span><span>S &#8594; N</span></div>
-        <div class="machine-grid-1col" id="zone-hydromat"></div>
-      </div>
-
-      <!-- SOUTH-CENTER (TOP): Rotary (Kingsbury, Nova, Riello) -->
-      <div class="zone z-rotary">
-        <div class="zone-header"><span>South-Center &mdash; Rotary</span><span>E125–E127</span></div>
-        <div class="zone-sub">E126 Kingsbury / E125 Nova</div>
-        <div class="machine-grid-2col" id="zone-kingsbury"></div>
-        <div class="zone-sub">E127 Riello</div>
-        <div class="machine-grid-2col" id="zone-riello"></div>
-      </div>
-
-      <!-- NORTH-CENTER (BOTTOM): Short Run & Tool Sharpening -->
-      <div class="zone z-shortrun">
-        <div class="zone-header"><span>North-Center &mdash; Short Run</span><span>E135</span></div>
-        <div class="machine-grid-2col" id="zone-shortrun"></div>
-        <div class="non-prod-pill" style="margin-top:auto;">Tool Sharpening / Die Room (North Wall)</div>
-      </div>
-
-      <!-- SOUTHWEST (TOP-RIGHT): Shipping, Receiving & High-Bay Racking -->
-      <div class="zone z-shipping">
-        <div class="zone-header"><span>Southwest &mdash; Logistics &amp; Racking</span><span>South Wall</span></div>
-        <div class="machine-grid-2col">
-          <div class="non-prod-pill">Shipping Staging Area</div>
-          <div class="non-prod-pill">Subcontract Receiving</div>
-          <div class="non-prod-pill" style="grid-column: 1 / 3;">Raw Bar &amp; High-Bay Racking (West)</div>
-        </div>
-      </div>
-
-      <!-- NORTHWEST (BOTTOM-RIGHT): Assembly, Vibraseal & Parts Wash -->
-      <div class="zone z-assembly">
-        <div class="zone-header"><span>Northwest &mdash; Assembly &amp; Wash</span><span>E106 / E129 / E130</span></div>
-        <div class="machine-grid-2col" id="zone-assembly"></div>
-        <div class="zone-sub">Parts Washing &amp; Secondary</div>
-        <div class="machine-grid-2col" id="zone-wash"></div>
-      </div>
-
+  <div class="sub-bar">
+    <div class="zone-tabs" id="zoneTabs">
+      <button type="button" class="z-tab active" data-zone="ALL" onclick="selectZone('ALL')">Full Plant</button>
+      <button type="button" class="z-tab" data-zone="maintenance" onclick="selectZone('maintenance')">Maintenance</button>
+      <button type="button" class="z-tab" data-zone="shipping" onclick="selectZone('shipping')">Shipping &amp; Receiving</button>
+      <button type="button" class="z-tab" data-zone="machining" onclick="selectZone('machining')">Machining</button>
+      <button type="button" class="z-tab" data-zone="assembly" onclick="selectZone('assembly')">Assembly</button>
+      <button type="button" class="z-tab" data-zone="offices" onclick="selectZone('offices')">Front Offices</button>
     </div>
-
-    
+    <div class="legend">
+      <div class="leg-item"><span class="dot dot-down"></span> Down / Critical</div>
+      <div class="leg-item"><span class="dot dot-wo"></span> Open WO</div>
+      <div class="leg-item"><span class="dot dot-ok"></span> Running</div>
+    </div>
   </div>
-    <script>
-    // Machine blocks grouped by plant zone (matches blueprint geography)
-    var ZONES = {
-      davenport: [
-        { label: "A11", assetName: "A11" }, { label: "A18", assetName: "A18" },
-        { label: "A17", assetName: "A17" }, { label: "A19", assetName: "A19" },
-        { label: "A22", assetName: "A22" }, { label: "A21", assetName: "A21" },
-        { label: "A23", assetName: "A23" }, { label: "A20", assetName: "A20" },
-        { label: "A44", assetName: "A44" }, { label: "A24", assetName: "A24" },
-        { label: "A51", assetName: "A51" }, { label: "A52", assetName: "A52" }
-      ],
-      nocam: [
-        { label: "A37", assetName: "A37" }, { label: "A26", assetName: "A26" },
-        { label: "A29", assetName: "A29" }, { label: "A27", assetName: "A27" },
-        { label: "A30", assetName: "A30" }
-      ],
-      acme: [
-        { label: "A46", assetName: "A46" }, { label: "A42", assetName: "A42" },
-        { label: "A25", assetName: "A25" }, { label: "A43", assetName: "A43" },
-        { label: "A36", assetName: "A36" }, { label: "A35", assetName: "A35" },
-        { label: "A60", assetName: "A60" }
-      ],
-      singlespindle: [
-        { label: "A51-SS", assetName: "A51" }, { label: "A52-SS", assetName: "A52" }
-      ],
-      hydromat: [
-        { label: "H-1", assetName: "H-1" },
-        { label: "H-3", assetName: "H-3" },
-        { label: "H-4", assetName: "H-4" },
-        { label: "H-6", assetName: "H-6" },
-        { label: "H-2", assetName: "H-2" },
-        { label: "H-8", assetName: "H-8" },
-        { label: "H-9", assetName: "H-9" },
-        { label: "H-10", assetName: "H-10" },
-        { label: "H-13", assetName: "H-13" },
-        { label: "H-11", assetName: "H-11" },
-        { label: "H-12", assetName: "H-12" }
-      ],
-      kingsbury: [
-        { label: "R-10", assetName: "R-10" },
-        { label: "Kingsbury", assetName: "Kingsbury" },
-        { label: "Nova", assetName: "Nova" }
-      ],
-      riello: [
-        { label: "R-12", assetName: "R-12" },
-        { label: "Riello", assetName: "Riello" }
-      ],
-      shortrun: [
-        { label: "Short Run", assetName: "Short Run" },
-        { label: "CNC / Mill", assetName: "Mill" }
-      ],
-      assembly: [
-        { label: "Auto Assembly", assetName: "Automated Assembly" },
-        { label: "Manual Assembly", assetName: "Manual Assembly" },
-        { label: "Vibraseal 1", assetName: "Vibraseal" },
-        { label: "Vibraseal 2", assetName: "Vibraseal" }
-      ],
-      wash: [
-        { label: "Parts Washer", assetName: "Wash" },
-        { label: "Deburr / Tumbler", assetName: "Deburr" }
-      ]
-    };
+
+  <div class="map-viewport">
+    <button type="button" class="back-float" id="backFullBtn" onclick="selectZone('ALL')">&#8592; Back to Full Plant</button>
+
+    <div class="map-canvas" id="mapCanvas" onclick="handleMapClick(event)">
+      <img src="plant-layout.png" id="floorImg" alt="Plant Floor Layout" />
+      <div id="zonesLayer"></div>
+      <div id="pinsLayer"></div>
+    </div>
+  </div>
+
+  <!-- Machine Inspector Popup Dialog -->
+  <div class="modal-backdrop" id="inspectorModal" onclick="if(event.target===this) closeInspector()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalMachineTitle">Machine Details</h3>
+          <div id="modalStatusPill"></div>
+        </div>
+        <button type="button" class="modal-close" onclick="closeInspector()">&#10005;</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Pin Mapper Floating Output -->
+  <div class="mapper-toast" id="mapperBox">
+    <div style="font-size:12px; font-weight:800; color:#F59E0B;">Pin Mapper Active &mdash; Click Any Machine</div>
+    <div style="font-size:11px; color:#9CA3AF; margin-top:2px;">Works in Full Plant or zoomed inside any section.</div>
+    <textarea id="coordOutput" readonly></textarea>
+  </div>
+  <script>
+    // 5 Color-Coded Plant Sections matching your highlighted floor plan
+    var PLANT_ZONES = [
+      { key: "maintenance", name: "Maintenance",          colorClass: "zone-purple", x: 16, y: 2,  w: 38, h: 21 },
+      { key: "shipping",    name: "Shipping & Receiving", colorClass: "zone-green",  x: 54, y: 11, w: 25, h: 32 },
+      { key: "machining",   name: "Machining",            colorClass: "zone-blue",   x: 24, y: 23, w: 30, h: 48 },
+      { key: "assembly",    name: "Assembly",             colorClass: "zone-orange", x: 54, y: 43, w: 25, h: 28 },
+      { key: "offices",     name: "Front Offices",        colorClass: "zone-red",    x: 21, y: 71, w: 61, h: 25 }
+    ];
+
+    // Define your machine pins here (x% and y% relative to full plant-layout.png)
+    var MACHINE_PINS = [
+      { label: "A11", assetName: "A11", zone: "machining", x: 26.5, y: 27.5 },
+      { label: "A17", assetName: "A17", zone: "machining", x: 26.5, y: 31.0 },
+      { label: "A18", assetName: "A18", zone: "machining", x: 31.5, y: 29.0 },
+      { label: "A19", assetName: "A19", zone: "machining", x: 31.5, y: 32.0 },
+      { label: "H-1", assetName: "H-1", zone: "machining", x: 37.5, y: 28.0 },
+      { label: "H-3", assetName: "H-3", zone: "machining", x: 37.5, y: 31.5 },
+      { label: "H-4", assetName: "H-4", zone: "machining", x: 37.5, y: 35.0 },
+      { label: "H-6", assetName: "H-6", zone: "machining", x: 37.5, y: 38.5 },
+      { label: "H-2", assetName: "H-2", zone: "machining", x: 37.5, y: 42.0 },
+      { label: "H-8", assetName: "H-8", zone: "machining", x: 37.5, y: 45.5 },
+      { label: "H-9", assetName: "H-9", zone: "machining", x: 37.5, y: 49.0 },
+      { label: "H-10", assetName: "H-10", zone: "machining", x: 37.5, y: 52.5 },
+      { label: "H-13", assetName: "H-13", zone: "machining", x: 37.5, y: 56.0 },
+      { label: "H-11", assetName: "H-11", zone: "machining", x: 37.5, y: 59.5 },
+      { label: "H-12", assetName: "H-12", zone: "machining", x: 37.5, y: 63.0 }
+    ];
 
     var allAssets = [];
     var allWOs = [];
-    var selectedKey = null;
+    var mapperMode = false;
+    var activeZone = "ALL";
 
-    window.addEventListener("DOMContentLoaded", loadMapData);
+    window.addEventListener("DOMContentLoaded", function() {
+      renderZones();
+      loadMapData();
+    });
+
+    window.addEventListener("resize", function() {
+      if (activeZone !== "ALL") applyZoneZoom(activeZone);
+    });
+
+    function renderZones() {
+      var layer = document.getElementById("zonesLayer");
+      layer.innerHTML = PLANT_ZONES.map(function(z) {
+        var count = MACHINE_PINS.filter(function(p) { return p.zone === z.key; }).length;
+        var subText = count > 0 ? count + " mapped machines" : "Click to zoom section";
+        return '<div class="zone-overlay ' + z.colorClass + '" ' +
+               'style="left:' + z.x + '%; top:' + z.y + '%; width:' + z.w + '%; height:' + z.h + '%;" ' +
+               'onclick="event.stopPropagation(); selectZone(\'' + z.key + '\')">' +
+               '<div class="zone-badge">' + z.name + '<small>' + subText + '</small></div>' +
+               '</div>';
+      }).join("");
+    }
+
+    function selectZone(zoneKey) {
+      activeZone = zoneKey;
+
+      // Highlight active top tab
+      var tabs = document.querySelectorAll(".z-tab");
+      tabs.forEach(function(t) {
+        t.classList.toggle("active", t.dataset.zone === zoneKey);
+      });
+
+      var canvas = document.getElementById("mapCanvas");
+      var backBtn = document.getElementById("backFullBtn");
+
+      if (zoneKey === "ALL") {
+        canvas.classList.remove("zoomed-in");
+        canvas.style.transform = "translate(0px, 0px) scale(1)";
+        backBtn.classList.remove("visible");
+        renderZones();
+        return;
+      }
+
+      canvas.classList.add("zoomed-in");
+      backBtn.classList.add("visible");
+      applyZoneZoom(zoneKey);
+    }
+
+    function applyZoneZoom(zoneKey) {
+      var zone = PLANT_ZONES.find(function(z) { return z.key === zoneKey; });
+      if (!zone) return;
+
+      var viewport = document.querySelector(".map-viewport");
+      var canvas = document.getElementById("mapCanvas");
+      var vw = viewport.clientWidth;
+      var vh = viewport.clientHeight;
+      var cw = canvas.offsetWidth;
+      var ch = canvas.offsetHeight;
+      if (!cw || !ch) return;
+
+      // Zone rectangle in unscaled canvas pixels
+      var zx = (zone.x / 100) * cw;
+      var zy = (zone.y / 100) * ch;
+      var zw = (zone.w / 100) * cw;
+      var zh = (zone.h / 100) * ch;
+
+      // Fit the chosen zone comfortably inside the viewport (with 8% padding)
+      var scaleX = (vw * 0.92) / zw;
+      var scaleY = (vh * 0.92) / zh;
+      var scale = Math.min(scaleX, scaleY, 3.2);
+
+      // Center the zoomed zone inside the viewport
+      var zoneCenterX = zx + zw / 2;
+      var zoneCenterY = zy + zh / 2;
+      var offsetX = (vw / 2) - (zoneCenterX * scale) - ((vw - cw) / 2);
+      var offsetY = (vh / 2) - (zoneCenterY * scale) - ((vh - ch) / 2);
+
+      canvas.style.transform = "translate(" + offsetX.toFixed(1) + "px, " + offsetY.toFixed(1) + "px) scale(" + scale.toFixed(3) + ")";
+    }
+
+    function toggleMapper() {
+      mapperMode = !mapperMode;
+      var btn = document.getElementById("mapModeBtn");
+      btn.textContent = mapperMode ? "\uD83D\uDCCD Pin Mapper: ON" : "\uD83D\uDCCD Pin Mapper: OFF";
+      btn.classList.toggle("active", mapperMode);
+      document.getElementById("mapperBox").classList.toggle("open", mapperMode);
+    }
+
+    function handleMapClick(e) {
+      if (!mapperMode) return;
+      var rect = document.getElementById("mapCanvas").getBoundingClientRect();
+      var x = (((e.clientX - rect.left) / rect.width) * 100).toFixed(1);
+      var y = (((e.clientY - rect.top) / rect.height) * 100).toFixed(1);
+      var name = prompt("Enter MaintainX Asset Name for this pin:", "");
+      if (!name) return;
+
+      var zoneVal = activeZone !== "ALL" ? activeZone : "machining";
+      MACHINE_PINS.push({ label: name, assetName: name, zone: zoneVal, x: Number(x), y: Number(y) });
+      document.getElementById("coordOutput").value +=
+        '{ label: "' + name + '", assetName: "' + name + '", zone: "' + zoneVal + '", x: ' + x + ', y: ' + y + ' },\n';
+      renderPins();
+    }
 
     async function loadMapData() {
       var statusMsg = document.getElementById("statusMsg");
@@ -412,34 +560,33 @@
         ]);
         var astData = await res[0].json();
         var woData = await res[1].json();
-        allAssets = Array.isArray(astData) ? astData : (astData.assets || astData.data || []);
-        allWOs = Array.isArray(woData) ? woData : (woData.workOrders || woData.data || []);
+        allAssets = astData.assets || astData.data || [];
+        allWOs = woData.workOrders || woData.data || [];
 
-        renderAllZones();
-        var downCount = document.querySelectorAll(".m-block.status-down").length;
-        var woCount = document.querySelectorAll(".m-block.status-wo").length;
-        var totalBlocks = document.querySelectorAll(".m-block").length;
-        statusMsg.textContent = "Monitoring " + totalBlocks + " machines (" + downCount + " down/critical, " + woCount + " open WO) • Synced " + new Date().toLocaleTimeString();
+        renderZones();
+        renderPins();
+        var downCount = document.querySelectorAll(".pin.status-down").length;
+        statusMsg.textContent = "Showing " + MACHINE_PINS.length + " mapped machines (" + downCount + " down/critical) • Synced " + new Date().toLocaleTimeString();
       } catch (err) {
-        renderAllZones();
+        renderPins();
         statusMsg.textContent = "Error loading MaintainX JSON: " + err.message;
       }
     }
 
-    function findAssetMatch(machine) {
-      var target = machine.assetName.toLowerCase();
+    function findAssetMatch(pin) {
+      var target = pin.assetName.toLowerCase();
       return allAssets.find(function(a) {
         return (a.name || "").toLowerCase().indexOf(target) !== -1;
       });
     }
 
-    function getMachineState(machine) {
-      var asset = findAssetMatch(machine);
+    function getPinState(pin) {
+      var asset = findAssetMatch(pin);
       var matchingWOs = allWOs.filter(function(w) {
         var wAssetId = String(w.assetId || (w.asset && w.asset.id) || "");
         var wAssetName = ((w.asset && w.asset.name) || w.title || "").toLowerCase();
         if (asset && wAssetId === String(asset.id)) return true;
-        return wAssetName.indexOf(machine.assetName.toLowerCase()) !== -1;
+        return wAssetName.indexOf(pin.assetName.toLowerCase()) !== -1;
       });
 
       var isOffline = asset && String(asset.status || "").toUpperCase() === "OFFLINE";
@@ -454,63 +601,55 @@
       return { asset: asset, wos: matchingWOs, state: state };
     }
 
-    function renderAllZones() {
-      Object.keys(ZONES).forEach(function(zoneKey) {
-        var container = document.getElementById("zone-" + zoneKey);
-        if (!container) return;
-        container.innerHTML = "";
-
-        ZONES[zoneKey].forEach(function(machine, idx) {
-          var key = zoneKey + "-" + idx;
-          var info = getMachineState(machine);
-          var btn = document.createElement("div");
-          btn.className = "m-block status-" + info.state + (selectedKey === key ? " selected" : "");
-          btn.innerHTML = "<span>" + machine.label + "</span>" +
-            (info.wos.length > 0 ? '<span class="wo-badge">' + info.wos.length + "</span>" : "");
-          btn.onclick = function() {
-            selectedKey = key;
-            renderAllZones();
-            inspectMachine(machine);
-          };
-          container.appendChild(btn);
-        });
-      });
+    function renderPins() {
+      var layer = document.getElementById("pinsLayer");
+      layer.innerHTML = MACHINE_PINS.map(function(pin, idx) {
+        var info = getPinState(pin);
+        return '<div class="pin status-' + info.state + '" ' +
+               'style="left:' + pin.x + '%; top:' + pin.y + '%;" ' +
+               'onclick="event.stopPropagation(); inspectPin(' + idx + ')">' +
+               pin.label + (info.wos.length > 0 ? ' (' + info.wos.length + ')' : '') +
+               '</div>';
+      }).join("");
     }
 
-    function inspectMachine(machine) {
-      var info = getMachineState(machine);
-      var body = document.getElementById("inspectorBody");
+    function inspectPin(idx) {
+      var pin = MACHINE_PINS[idx];
+      var info = getPinState(pin);
+
+      document.getElementById("modalMachineTitle").textContent = pin.label;
 
       var pillHtml = info.state === "down"
         ? '<span class="status-pill pill-down">DOWN / CRITICAL</span>'
         : info.state === "wo"
           ? '<span class="status-pill pill-wo">OPEN WORK ORDERS (' + info.wos.length + ')</span>'
           : '<span class="status-pill pill-ok">RUNNING / CLEAR</span>';
+      document.getElementById("modalStatusPill").innerHTML = pillHtml;
 
       var mxBase = "https://getmaintainx.com";
-      var assetLink = info.asset
-        ? '<div style="margin-top:8px;"><a href="' + mxBase + 'assets/' + encodeURIComponent(info.asset.id) + '" target="_blank" rel="noopener" style="color:#F59E0B; font-size:12px; font-weight:700;">Open Asset in MaintainX &#8599;</a></div>'
-        : '<div style="margin-top:6px; font-size:11px; color:#9CA3AF;">No exact MaintainX asset match for "' + machine.assetName + '".</div>';
+      var assetHtml = info.asset
+        ? '<div style="margin-bottom:8px;"><a href="' + mxBase + 'assets/' + encodeURIComponent(info.asset.id) + '" target="_blank" rel="noopener" style="color:#F59E0B; font-size:13px; font-weight:700; text-decoration:none;">Open Asset in MaintainX &#8599;</a></div>'
+        : '<div style="margin-bottom:8px; font-size:12px; color:#9CA3AF;">Asset Name: <strong>' + pin.assetName + '</strong></div>';
 
       var wosHtml = info.wos.length === 0
-        ? '<div style="font-size:12px; color:#9CA3AF; margin-top:8px;">No open work orders.</div>'
+        ? '<div class="wo-item" style="color:#9CA3AF;">No open work orders on this machine.</div>'
         : info.wos.map(function(w) {
             return '<div class="wo-item">' +
               '<a href="' + mxBase + 'workorders/' + encodeURIComponent(w.id) + '" target="_blank" rel="noopener">#' + w.id + ' &mdash; ' + (w.title || "Work Order") + ' &#8599;</a>' +
-              '<div style="color:#9CA3AF; font-size:11px; margin-top:2px;">Status: ' + w.status + ' &bull; Priority: ' + (w.priority || "NONE") + '</div>' +
+              '<div style="color:#9CA3AF; font-size:11px; margin-top:3px;">Status: ' + w.status + ' &bull; Priority: ' + (w.priority || "NONE") + '</div>' +
             '</div>';
           }).join("");
 
-      body.innerHTML =
-        '<div class="card">' +
-          '<div style="font-size:16px; font-weight:800; color:#FFF;">' + machine.label + '</div>' +
-          pillHtml +
-          assetLink +
-        '</div>' +
-        '<div class="card">' +
-          '<div class="panel-title" style="margin-bottom:4px;">Active Work Orders (' + info.wos.length + ')</div>' +
-          wosHtml +
-        '</div>';
+      document.getElementById("modalBody").innerHTML =
+        assetHtml +
+        '<div class="wo-list-title">Active Work Orders (' + info.wos.length + ')</div>' +
+        wosHtml;
+
+      document.getElementById("inspectorModal").classList.add("open");
+    }
+
+    function closeInspector() {
+      document.getElementById("inspectorModal").classList.remove("open");
     }
   </script>
 </body>
