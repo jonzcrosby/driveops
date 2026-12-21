@@ -314848,7 +314848,7 @@
       "description": "CYCLO, HUB HILO 1\" CLUTCH",
       "unitCost": 32000,
       "createdAt": "2025-02-20T20:52:54.215Z",
-      "updatedAt": "2026-09-08T11:45:50.444Z",
+      "updatedAt": "2026-12-21T09:36:53.132Z",
       "assetIds": [
         8127256,
         8127266
@@ -314859,25 +314859,25 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 0,
+          "availableQuantity": 1,
           "minimumQuantity": 1,
-          "reservedQuantity": 0,
+          "reservedQuantity": 1,
           "area": "6-28",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 0,
+          "assignedQuantity": 1,
           "maximumQuantity": null
         }
       ],
       "barcode": "S4IN4KZFB0R4",
-      "availableQuantity": 0,
-      "inStockQuantity": 0,
+      "availableQuantity": 1,
+      "inStockQuantity": 1,
       "minimumQuantity": 1,
       "orderedQuantity": 0,
-      "reservedQuantity": 0,
+      "reservedQuantity": 1,
       "area": "6-28",
       "maximumQuantity": null,
       "committedQuantities": {
@@ -314885,7 +314885,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 0,
+      "assignedQuantity": 1,
       "leadTime": null,
       "externalId": null
     },
