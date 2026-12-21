@@ -349,6 +349,12 @@
       font-size: 11px;
       margin-top: 6px;
     }
+        /* Show machine pins cleanly once zoomed into a section (or when Pin Mapper is active) */
+    .map-canvas:not(.zoomed-in) .pin {
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
   </style>
 </head>
 <body>
@@ -415,33 +421,34 @@
     <textarea id="coordOutput" readonly></textarea>
   </div>
   <script>
-    // 5 Color-Coded Plant Sections matching your highlighted floor plan
+        // 5 Color-Coded Plant Sections aligned precisely to plant-layout.png walls
     var PLANT_ZONES = [
-      { key: "maintenance", name: "Maintenance",          colorClass: "zone-purple", x: 16, y: 2,  w: 38, h: 21 },
-      { key: "shipping",    name: "Shipping & Receiving", colorClass: "zone-green",  x: 54, y: 11, w: 25, h: 32 },
-      { key: "machining",   name: "Machining",            colorClass: "zone-blue",   x: 24, y: 23, w: 30, h: 48 },
-      { key: "assembly",    name: "Assembly",             colorClass: "zone-orange", x: 54, y: 43, w: 25, h: 28 },
-      { key: "offices",     name: "Front Offices",        colorClass: "zone-red",    x: 21, y: 71, w: 61, h: 25 }
+      { key: "maintenance", name: "Maintenance",          colorClass: "zone-purple", x: 16.5, y: 2.0,  w: 37.5, h: 21.5 },
+      { key: "shipping",    name: "Shipping & Receiving", colorClass: "zone-green",  x: 54.0, y: 8.5,  w: 25.0, h: 35.0 },
+      { key: "machining",   name: "Machining",            colorClass: "zone-blue",   x: 24.0, y: 23.5, w: 30.0, h: 47.0 },
+      { key: "assembly",    name: "Assembly",             colorClass: "zone-orange", x: 54.0, y: 43.5, w: 25.0, h: 27.0 },
+      { key: "offices",     name: "Front Offices",        colorClass: "zone-red",    x: 23.5, y: 70.5, w: 56.0, h: 25.5 }
     ];
 
-    // Define your machine pins here (x% and y% relative to full plant-layout.png)
+    // Starter pins aligned to the Automatics (far-left blue column) & Hydromats (second column)
     var MACHINE_PINS = [
-      { label: "A11", assetName: "A11", zone: "machining", x: 26.5, y: 27.5 },
-      { label: "A17", assetName: "A17", zone: "machining", x: 26.5, y: 31.0 },
-      { label: "A18", assetName: "A18", zone: "machining", x: 31.5, y: 29.0 },
-      { label: "A19", assetName: "A19", zone: "machining", x: 31.5, y: 32.0 },
-      { label: "H-1", assetName: "H-1", zone: "machining", x: 37.5, y: 28.0 },
-      { label: "H-3", assetName: "H-3", zone: "machining", x: 37.5, y: 31.5 },
-      { label: "H-4", assetName: "H-4", zone: "machining", x: 37.5, y: 35.0 },
-      { label: "H-6", assetName: "H-6", zone: "machining", x: 37.5, y: 38.5 },
-      { label: "H-2", assetName: "H-2", zone: "machining", x: 37.5, y: 42.0 },
-      { label: "H-8", assetName: "H-8", zone: "machining", x: 37.5, y: 45.5 },
-      { label: "H-9", assetName: "H-9", zone: "machining", x: 37.5, y: 49.0 },
-      { label: "H-10", assetName: "H-10", zone: "machining", x: 37.5, y: 52.5 },
-      { label: "H-13", assetName: "H-13", zone: "machining", x: 37.5, y: 56.0 },
-      { label: "H-11", assetName: "H-11", zone: "machining", x: 37.5, y: 59.5 },
-      { label: "H-12", assetName: "H-12", zone: "machining", x: 37.5, y: 63.0 }
+      { label: "A11", assetName: "A11", zone: "machining", x: 25.8, y: 26.5 },
+      { label: "A17", assetName: "A17", zone: "machining", x: 25.8, y: 30.0 },
+      { label: "A18", assetName: "A18", zone: "machining", x: 29.8, y: 27.8 },
+      { label: "A19", assetName: "A19", zone: "machining", x: 29.8, y: 31.2 },
+      { label: "H-1", assetName: "H-1", zone: "machining", x: 33.8, y: 27.0 },
+      { label: "H-3", assetName: "H-3", zone: "machining", x: 33.8, y: 30.5 },
+      { label: "H-4", assetName: "H-4", zone: "machining", x: 33.8, y: 34.0 },
+      { label: "H-6", assetName: "H-6", zone: "machining", x: 33.8, y: 37.5 },
+      { label: "H-2", assetName: "H-2", zone: "machining", x: 33.8, y: 41.0 },
+      { label: "H-8", assetName: "H-8", zone: "machining", x: 33.8, y: 44.5 },
+      { label: "H-9", assetName: "H-9", zone: "machining", x: 33.8, y: 48.0 },
+      { label: "H-10", assetName: "H-10", zone: "machining", x: 33.8, y: 51.5 },
+      { label: "H-13", assetName: "H-13", zone: "machining", x: 33.8, y: 55.0 },
+      { label: "H-11", assetName: "H-11", zone: "machining", x: 33.8, y: 58.5 },
+      { label: "H-12", assetName: "H-12", zone: "machining", x: 33.8, y: 62.0 }
     ];
+
 
     var allAssets = [];
     var allWOs = [];
