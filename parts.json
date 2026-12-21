@@ -334930,7 +334930,7 @@
       "description": "DAV, SPINDLE NEEDLE BEARING ASSEMBLY.. SEND B107-10043 BEARINGS TO E103 WHEN REWORKING OLD SPINDLES",
       "unitCost": 0,
       "createdAt": "2025-02-20T20:53:04.407Z",
-      "updatedAt": "2026-12-05T13:49:25.213Z",
+      "updatedAt": "2026-12-21T18:24:04.849Z",
       "assetIds": [
         8127244,
         8127246,
@@ -334951,7 +334951,7 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 8,
+          "availableQuantity": 3,
           "minimumQuantity": 6,
           "reservedQuantity": 0,
           "area": "3-5-3",
@@ -334965,8 +334965,8 @@
         }
       ],
       "barcode": "1AQDRS883UWPP",
-      "availableQuantity": 8,
-      "inStockQuantity": 8,
+      "availableQuantity": 3,
+      "inStockQuantity": 3,
       "minimumQuantity": 6,
       "orderedQuantity": 20,
       "reservedQuantity": 0,
