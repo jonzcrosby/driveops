@@ -3,66 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Plant Floor Map — Live Machine Status | DRIVOPS</title>
+  <title>Plant Floor Map — Machine Downtime | DRIVOPS</title>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 14px 18px;
+      padding: 16px 20px;
       background: #11161D;
       color: #F3F4F6;
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      overflow: hidden;
     }
-
-    /* Top Bar */
     .top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
-    .brand-row { display: flex; align-items: center; gap: 12px; }
-    .brand-badge {
-      background: #F59E0B;
-      color: #11161D;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 4px;
-      letter-spacing: 0.08em;
-      font-size: 13px;
-    }
-    h2 { margin: 0; font-size: 18px; color: #FFF; }
-    .sub { font-size: 12px; color: #9CA3AF; margin-top: 2px; }
-    .btn-group { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-
-    button {
-      background: #F59E0B;
-      color: #0B0D10;
-      border: none;
-      padding: 7px 12px;
-      border-radius: 6px;
-      font-weight: 800;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    button.sec {
-      background: #161B24;
-      color: #F3F4F6;
-      border: 1px solid #2B3342;
-      font-weight: 700;
-    }
-    button.sec:hover { border-color: #F59E0B; }
-    button.sec.active {
-      background: #2563EB;
-      border-color: #60A5FA;
-      color: #FFF;
-    }
-
-    /* Zone Quick-Jump Tabs & Status Legend */
-    .sub-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -70,481 +21,271 @@
       flex-wrap: wrap;
       margin-bottom: 10px;
     }
-    .zone-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-    .z-tab {
-      padding: 5px 10px;
-      border-radius: 5px;
-      font-size: 11px;
-      font-weight: 700;
-      background: #161B24;
-      color: #D1D5DB;
-      border: 1px solid #2B3342;
+    h2 { margin: 0; font-size: 19px; color: #FFF; }
+    .sub { font-size: 12px; color: #9CA3AF; margin-top: 2px; }
+    .btn-group { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    button {
+      background: #F59E0B;
+      color: #0B0D10;
+      border: none;
+      padding: 8px 13px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 12px;
       cursor: pointer;
     }
-    .z-tab:hover { border-color: #F59E0B; }
-    .z-tab.active { background: #F59E0B; color: #11161D; border-color: #F59E0B; }
-
+    button.sec {
+      background: #1F2937;
+      color: #F3F4F6;
+      border: 1px solid #374151;
+      font-weight: 700;
+    }
+    button.sec.active {
+      background: #2563EB;
+      border-color: #60A5FA;
+      color: #FFF;
+    }
     .legend {
       display: flex;
-      gap: 14px;
+      gap: 16px;
       align-items: center;
       font-size: 12px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
     }
     .leg-item { display: flex; align-items: center; gap: 6px; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
     .dot-down { background: #EF4444; box-shadow: 0 0 8px #EF4444; }
     .dot-wo { background: #F59E0B; }
     .dot-ok { background: #10B981; }
 
-    /* Full-Width Map Viewport */
-    .map-viewport {
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 12px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+        .map-viewport {
       background: #FFFFFF;
       border: 2px solid #2B3342;
       border-radius: 8px;
-      height: calc(100vh - 118px);
-      width: 100%;
+      overflow: auto;
+      height: calc(100vh - 135px);
       position: relative;
-      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+    .map-viewport.zoomed {
+      display: block;
     }
     .map-canvas {
       position: relative;
       display: inline-block;
       line-height: 0;
-      transform-origin: 0 0;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .map-canvas img {
+    /* Fit-to-screen mode (default on load) */
+    .map-viewport:not(.zoomed) .map-canvas {
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
+    }
+    .map-viewport:not(.zoomed) .map-canvas img {
       display: block;
       width: auto;
       height: auto;
       max-width: 100%;
-      max-height: calc(100vh - 122px);
+      max-height: calc(100vh - 140px);
+      user-select: none;
+    }
+    /* Zoomed modes (100%, 160%, 230%) */
+    .map-viewport.zoomed .map-canvas img {
+      display: block;
+      width: 100%;
+      height: auto;
       user-select: none;
     }
 
-    /* 5 Color-Coded Clickable Department Zones */
-    .zone-overlay {
-      position: absolute;
-      border-radius: 8px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
-      z-index: 4;
-    }
-    .zone-overlay:hover {
-      transform: scale(1.01);
-      z-index: 8;
-    }
-    .zone-badge {
-      background: rgba(17, 22, 29, 0.92);
-      color: #FFF;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.45);
-      line-height: 1.3;
-    }
-    .zone-badge small {
-      display: block;
-      font-size: 10px;
-      font-weight: 600;
-      color: #D1D5DB;
-      margin-top: 2px;
-    }
 
-        /* Outline-Only Zone Overlays */
-    .zone-purple {
-      background: transparent;
-      border: 3px solid #9333EA;
-    }
-    .zone-purple:hover { background: rgba(147, 51, 234, 0.08); }
-
-    .zone-green {
-      background: transparent;
-      border: 3px solid #16A34A;
-    }
-    .zone-green:hover { background: rgba(22, 163, 74, 0.08); }
-
-    .zone-blue {
-      background: transparent;
-      border: 3px solid #2563EB;
-    }
-    .zone-blue:hover { background: rgba(37, 99, 235, 0.08); }
-
-    .zone-orange {
-      background: transparent;
-      border: 3px solid #EA580C;
-    }
-    .zone-orange:hover { background: rgba(234, 88, 12, 0.08); }
-
-    .zone-red {
-      background: transparent;
-      border: 3px solid #DC2626;
-    }
-    .zone-red:hover { background: rgba(220, 38, 38, 0.08); }
-
-
-    /* Hide zone overlays when zoomed into a section */
-    .map-canvas.zoomed-in .zone-overlay {
-      display: none;
-    }
-
-    /* Floating Back Button inside Viewport when zoomed */
-    .back-float {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      z-index: 30;
-      background: #11161D;
-      color: #F59E0B;
-      border: 2px solid #F59E0B;
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: 800;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.55);
-      display: none;
-    }
-    .back-float.visible { display: inline-block; }
-
-    /* Machine Pins */
     .pin {
       position: absolute;
       transform: translate(-50%, -50%);
-      padding: 2px 6px;
-      border-radius: 10px;
-      font-size: 10px;
+      padding: 3px 7px;
+      border-radius: 12px;
+      font-size: 11px;
       font-weight: 800;
       color: #FFF;
       cursor: pointer;
       white-space: nowrap;
-      border: 1.5px solid #11161D;
+      border: 2px solid #11161D;
       box-shadow: 0 2px 6px rgba(0,0,0,0.45);
       transition: transform 0.12s;
-      z-index: 12;
-      line-height: 1.2;
+      z-index: 5;
     }
-    .pin:hover {
-      transform: translate(-50%, -50%) scale(1.22);
-      z-index: 25;
+    .pin:hover, .pin.selected {
+      transform: translate(-50%, -50%) scale(1.18);
+      z-index: 20;
       border-color: #FFF;
     }
-    .pin.status-down { background: #DC2626; animation: pulse-red 1.6s infinite; }
+    .pin.status-down {
+      background: #DC2626;
+      animation: pulse-red 1.6s infinite;
+    }
     .pin.status-wo { background: #D97706; }
     .pin.status-ok { background: #059669; }
-
     @keyframes pulse-red {
       0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.85); }
-      70% { box-shadow: 0 0 0 9px rgba(239, 68, 68, 0); }
+      70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
       100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
     }
 
-    /* Popup Dialog Box (Replaces Side Panel) */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-      padding: 16px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
+    .side-panel {
       background: #161B24;
       border: 1px solid #2B3342;
-      border-radius: 10px;
-      width: 100%;
-      max-width: 460px;
-      max-height: 85vh;
+      border-radius: 8px;
+      padding: 14px;
+      height: calc(100vh - 135px);
       overflow-y: auto;
-      padding: 18px 20px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.75);
     }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
+    .panel-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #F59E0B;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
       border-bottom: 1px solid #2B3342;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
     }
-    .modal-head h3 { margin: 0; font-size: 18px; color: #FFF; }
-    .modal-close {
-      background: transparent;
-      border: 1px solid #374151;
-      color: #9CA3AF;
-      padding: 4px 10px;
-      border-radius: 5px;
-      font-size: 13px;
+    .card {
+      background: #1B222C;
+      border: 1px solid #2B3342;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
     }
-    .modal-close:hover { border-color: #F59E0B; color: #FFF; }
-
     .status-pill {
       display: inline-block;
-      padding: 3px 9px;
+      padding: 2px 8px;
       border-radius: 4px;
       font-size: 11px;
       font-weight: 800;
-      margin-top: 6px;
+      margin-top: 4px;
     }
     .pill-down { background: #7F1D1D; color: #FCA5A5; }
     .pill-wo { background: #78350F; color: #FDE68A; }
     .pill-ok { background: #064E3B; color: #6EE7B7; }
-
-    .wo-list-title {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: #F59E0B;
-      margin: 14px 0 6px 0;
-    }
     .wo-item {
-      background: #1B222C;
-      border: 1px solid #2B3342;
-      border-radius: 6px;
-      padding: 9px 11px;
-      margin-bottom: 8px;
+      border-top: 1px solid #2B3342;
+      padding-top: 8px;
+      margin-top: 8px;
       font-size: 12px;
     }
     .wo-item a { color: #F59E0B; font-weight: 700; text-decoration: none; }
     .wo-item a:hover { text-decoration: underline; }
-
-    /* Floating Pin Mapper Drawer */
-    .mapper-toast {
-      position: fixed;
-      bottom: 14px;
-      right: 14px;
-      width: 340px;
-      background: #161B24;
-      border: 1px solid #F59E0B;
-      border-radius: 8px;
-      padding: 12px;
-      z-index: 90;
-      display: none;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.7);
-    }
-    .mapper-toast.open { display: block; }
-    .mapper-toast textarea {
+    textarea {
       width: 100%;
-      height: 85px;
+      height: 90px;
       background: #0B0D10;
       color: #10B981;
       border: 1px solid #374151;
       border-radius: 5px;
-      padding: 6px;
+      padding: 8px;
       font-family: monospace;
       font-size: 11px;
       margin-top: 6px;
     }
-        /* Show machine pins cleanly once zoomed into a section (or when Pin Mapper is active) */
-    .map-canvas:not(.zoomed-in) .pin {
-      opacity: 0.25;
-      pointer-events: none;
-    }
-
   </style>
 </head>
 <body>
 
   <div class="top">
-    <div class="brand-row">
-      <span class="brand-badge">DRIVOPS</span>
-      <div>
-        <h2>Plant Floor Map &mdash; Interactive Facility Zones</h2>
-        <div class="sub" id="statusMsg">Loading MaintainX assets &amp; open work orders...</div>
-      </div>
+    <div>
+      <h2>Plant Floor Map &mdash; Live Machine Status</h2>
+      <div class="sub" id="statusMsg">Loading MaintainX assets &amp; open work orders...</div>
     </div>
     <div class="btn-group">
+            <button type="button" class="sec" onclick="setZoom('fit')">Fit</button>
+      <button type="button" class="sec" onclick="setZoom(100)">100%</button>
+      <button type="button" class="sec" onclick="setZoom(160)">160%</button>
+      <button type="button" class="sec" onclick="setZoom(230)">230%</button>
+
       <button type="button" class="sec" id="mapModeBtn" onclick="toggleMapper()">&#128205; Pin Mapper: OFF</button>
       <button type="button" onclick="loadMapData()">&#8635; Refresh</button>
       <button type="button" class="sec" onclick="window.parent.postMessage({ type: 'CLOSE_TRAINING_MATRIX' }, '*')">&#10005; Close</button>
     </div>
   </div>
 
-  <div class="sub-bar">
-    <div class="zone-tabs" id="zoneTabs">
-      <button type="button" class="z-tab active" data-zone="ALL" onclick="selectZone('ALL')">Full Plant</button>
-      <button type="button" class="z-tab" data-zone="maintenance" onclick="selectZone('maintenance')">Maintenance</button>
-      <button type="button" class="z-tab" data-zone="shipping" onclick="selectZone('shipping')">Shipping &amp; Receiving</button>
-      <button type="button" class="z-tab" data-zone="machining" onclick="selectZone('machining')">Machining</button>
-      <button type="button" class="z-tab" data-zone="assembly" onclick="selectZone('assembly')">Assembly</button>
-      <button type="button" class="z-tab" data-zone="offices" onclick="selectZone('offices')">Front Offices</button>
-    </div>
-    <div class="legend">
-      <div class="leg-item"><span class="dot dot-down"></span> Down / Critical</div>
-      <div class="leg-item"><span class="dot dot-wo"></span> Open WO</div>
-      <div class="leg-item"><span class="dot dot-ok"></span> Running</div>
-    </div>
+  <div class="legend">
+    <div class="leg-item"><span class="dot dot-down"></span> Machine Down / High Priority</div>
+    <div class="leg-item"><span class="dot dot-wo"></span> Open Work Order</div>
+    <div class="leg-item"><span class="dot dot-ok"></span> Running / No Open WOs</div>
   </div>
 
-  <div class="map-viewport">
-    <button type="button" class="back-float" id="backFullBtn" onclick="selectZone('ALL')">&#8592; Back to Full Plant</button>
-
-    <div class="map-canvas" id="mapCanvas" onclick="handleMapClick(event)">
-      <img src="plant-layout.png" id="floorImg" alt="Plant Floor Layout" />
-      <div style="position:absolute; left:16.5%; top:38%; width:7.2%; height:18%; background:#FFFFFF; z-index:2; pointer-events:none;"></div>
-
-      <div id="zonesLayer"></div>
-      <div id="pinsLayer"></div>
-    </div>
-  </div>
-
-  <!-- Machine Inspector Popup Dialog -->
-  <div class="modal-backdrop" id="inspectorModal" onclick="if(event.target===this) closeInspector()">
-    <div class="modal-box">
-      <div class="modal-head">
-        <div>
-          <h3 id="modalMachineTitle">Machine Details</h3>
-          <div id="modalStatusPill"></div>
-        </div>
-        <button type="button" class="modal-close" onclick="closeInspector()">&#10005;</button>
+  <div class="workspace">
+    <div class="map-viewport">
+      <div class="map-canvas" id="mapCanvas" onclick="handleMapClick(event)">
+        <img src="plant-layout.png" alt="Plant Floor Layout" />
+        <div id="pinsLayer"></div>
       </div>
-      <div id="modalBody"></div>
     </div>
-  </div>
 
-  <!-- Pin Mapper Floating Output -->
-  <div class="mapper-toast" id="mapperBox">
-    <div style="font-size:12px; font-weight:800; color:#F59E0B;">Pin Mapper Active &mdash; Click Any Machine</div>
-    <div style="font-size:11px; color:#9CA3AF; margin-top:2px;">Works in Full Plant or zoomed inside any section.</div>
-    <textarea id="coordOutput" readonly></textarea>
+    <div class="side-panel">
+      <div class="panel-title">Machine Inspector</div>
+      <div id="inspectorBody">
+        <div class="card" style="font-size:12px; color:#9CA3AF;">
+          Click any machine pin on the floor plan to inspect its live status, open work orders, and MaintainX link.
+        </div>
+      </div>
+
+      <div id="mapperBox" style="display:none;">
+        <div class="panel-title">Pin Mapper Output</div>
+        <div class="card" style="font-size:12px; color:#D1D5DB;">
+          Click any machine on the drawing to capture its exact <strong>x%</strong> and <strong>y%</strong> coordinates, then paste into <code>MACHINE_PINS</code> in <code>map.html</code>:
+          <textarea id="coordOutput" readonly></textarea>
+        </div>
+      </div>
+    </div>
   </div>
   <script>
-        // 5 Color-Coded Plant Sections aligned precisely to your uploaded full-building plant-layout.png
-    var PLANT_ZONES = [
-      { key: "maintenance", name: "Maintenance",          colorClass: "zone-purple", x: 16.8, y: 0.5,  w: 36.8, h: 21.8 },
-      { key: "shipping",    name: "Shipping & Receiving", colorClass: "zone-green",  x: 53.6, y: 7.2,  w: 25.0, h: 35.8 },
-      { key: "machining",   name: "Machining",            colorClass: "zone-blue",   x: 23.8, y: 22.3, w: 29.8, h: 48.7 },
-      { key: "assembly",    name: "Assembly",             colorClass: "zone-orange", x: 53.6, y: 43.0, w: 25.0, h: 28.0 },
-      { key: "offices",     name: "Front Offices",        colorClass: "zone-red",    x: 23.2, y: 71.0, w: 55.8, h: 26.5 }
-    ];
-
-    // Starter pins aligned to the Automatics (x: 25.4% & 28.2%) and Hydromats (x: 31.2%) inside Machining
-    var MACHINE_PINS = [
-      { label: "A11", assetName: "A11", zone: "machining", x: 25.4, y: 25.8 },
-      { label: "A17", assetName: "A17", zone: "machining", x: 25.4, y: 29.5 },
-      { label: "A18", assetName: "A18", zone: "machining", x: 28.2, y: 27.2 },
-      { label: "A19", assetName: "A19", zone: "machining", x: 28.2, y: 30.8 },
-      { label: "H-1", assetName: "H-1", zone: "machining", x: 31.2, y: 26.5 },
-      { label: "H-3", assetName: "H-3", zone: "machining", x: 31.2, y: 30.2 },
-      { label: "H-4", assetName: "H-4", zone: "machining", x: 31.2, y: 33.9 },
-      { label: "H-6", assetName: "H-6", zone: "machining", x: 31.2, y: 37.6 },
-      { label: "H-2", assetName: "H-2", zone: "machining", x: 31.2, y: 41.3 },
-      { label: "H-8", assetName: "H-8", zone: "machining", x: 31.2, y: 45.0 },
-      { label: "H-9", assetName: "H-9", zone: "machining", x: 31.2, y: 48.7 },
-      { label: "H-10", assetName: "H-10", zone: "machining", x: 31.2, y: 52.4 },
-      { label: "H-13", assetName: "H-13", zone: "machining", x: 31.2, y: 56.1 },
-      { label: "H-11", assetName: "H-11", zone: "machining", x: 31.2, y: 59.8 },
-      { label: "H-12", assetName: "H-12", zone: "machining", x: 31.2, y: 63.5 }
-    ];
-
+    // 1. DEFINE YOUR MACHINE PINS HERE (match assetName to your MaintainX Asset Name)
+        var MACHINE_PINS = [
+     
+       ];
 
 
 
     var allAssets = [];
     var allWOs = [];
     var mapperMode = false;
-    var activeZone = "ALL";
+    var selectedIdx = null;
 
-    window.addEventListener("DOMContentLoaded", function() {
-      renderZones();
-      loadMapData();
-    });
+    window.addEventListener("DOMContentLoaded", loadMapData);
 
-    window.addEventListener("resize", function() {
-      if (activeZone !== "ALL") applyZoneZoom(activeZone);
-    });
-
-    function renderZones() {
-      var layer = document.getElementById("zonesLayer");
-      layer.innerHTML = PLANT_ZONES.map(function(z) {
-        var count = MACHINE_PINS.filter(function(p) { return p.zone === z.key; }).length;
-        var subText = count > 0 ? count + " mapped machines" : "Click to zoom section";
-        return '<div class="zone-overlay ' + z.colorClass + '" ' +
-               'style="left:' + z.x + '%; top:' + z.y + '%; width:' + z.w + '%; height:' + z.h + '%;" ' +
-               'onclick="event.stopPropagation(); selectZone(\'' + z.key + '\')">' +
-               '<div class="zone-badge">' + z.name + '<small>' + subText + '</small></div>' +
-               '</div>';
-      }).join("");
-    }
-
-    function selectZone(zoneKey) {
-      activeZone = zoneKey;
-
-      // Highlight active top tab
-      var tabs = document.querySelectorAll(".z-tab");
-      tabs.forEach(function(t) {
-        t.classList.toggle("active", t.dataset.zone === zoneKey);
-      });
-
-      var canvas = document.getElementById("mapCanvas");
-      var backBtn = document.getElementById("backFullBtn");
-
-      if (zoneKey === "ALL") {
-        canvas.classList.remove("zoomed-in");
-        canvas.style.transform = "translate(0px, 0px) scale(1)";
-        backBtn.classList.remove("visible");
-        renderZones();
-        return;
-      }
-
-      canvas.classList.add("zoomed-in");
-      backBtn.classList.add("visible");
-      applyZoneZoom(zoneKey);
-    }
-
-    function applyZoneZoom(zoneKey) {
-      var zone = PLANT_ZONES.find(function(z) { return z.key === zoneKey; });
-      if (!zone) return;
-
+        function setZoom(pct) {
       var viewport = document.querySelector(".map-viewport");
       var canvas = document.getElementById("mapCanvas");
-      var vw = viewport.clientWidth;
-      var vh = viewport.clientHeight;
-      var cw = canvas.offsetWidth;
-      var ch = canvas.offsetHeight;
-      if (!cw || !ch) return;
-
-      // Zone rectangle in unscaled canvas pixels
-      var zx = (zone.x / 100) * cw;
-      var zy = (zone.y / 100) * ch;
-      var zw = (zone.w / 100) * cw;
-      var zh = (zone.h / 100) * ch;
-
-      // Fit the chosen zone comfortably inside the viewport (with 8% padding)
-      var scaleX = (vw * 0.92) / zw;
-      var scaleY = (vh * 0.92) / zh;
-      var scale = Math.min(scaleX, scaleY, 3.2);
-
-      // Center the zoomed zone inside the viewport
-      var zoneCenterX = zx + zw / 2;
-      var zoneCenterY = zy + zh / 2;
-      var offsetX = (vw / 2) - (zoneCenterX * scale) - ((vw - cw) / 2);
-      var offsetY = (vh / 2) - (zoneCenterY * scale) - ((vh - ch) / 2);
-
-      canvas.style.transform = "translate(" + offsetX.toFixed(1) + "px, " + offsetY.toFixed(1) + "px) scale(" + scale.toFixed(3) + ")";
+      if (pct === "fit") {
+        viewport.classList.remove("zoomed");
+        canvas.style.width = "";
+      } else {
+        viewport.classList.add("zoomed");
+        canvas.style.width = pct + "%";
+      }
     }
+
 
     function toggleMapper() {
       mapperMode = !mapperMode;
       var btn = document.getElementById("mapModeBtn");
-      btn.textContent = mapperMode ? "\uD83D\uDCCD Pin Mapper: ON" : "\uD83D\uDCCD Pin Mapper: OFF";
+      btn.textContent = mapperMode ? "\uD83D\uDCCD Pin Mapper: ON (Click Map)" : "\uD83D\uDCCD Pin Mapper: OFF";
       btn.classList.toggle("active", mapperMode);
-      document.getElementById("mapperBox").classList.toggle("open", mapperMode);
+      document.getElementById("mapperBox").style.display = mapperMode ? "block" : "none";
     }
 
     function handleMapClick(e) {
@@ -552,13 +293,12 @@
       var rect = document.getElementById("mapCanvas").getBoundingClientRect();
       var x = (((e.clientX - rect.left) / rect.width) * 100).toFixed(1);
       var y = (((e.clientY - rect.top) / rect.height) * 100).toFixed(1);
-      var name = prompt("Enter MaintainX Asset Name for this pin:", "");
+      var name = prompt("Enter MaintainX Asset Name for this pin:", "Machine Name");
       if (!name) return;
 
-      var zoneVal = activeZone !== "ALL" ? activeZone : "machining";
-      MACHINE_PINS.push({ label: name, assetName: name, zone: zoneVal, x: Number(x), y: Number(y) });
+      MACHINE_PINS.push({ label: name, assetName: name, x: Number(x), y: Number(y) });
       document.getElementById("coordOutput").value +=
-        '{ label: "' + name + '", assetName: "' + name + '", zone: "' + zoneVal + '", x: ' + x + ', y: ' + y + ' },\n';
+        '{ label: "' + name + '", assetName: "' + name + '", x: ' + x + ', y: ' + y + ' },\n';
       renderPins();
     }
 
@@ -575,26 +315,24 @@
         allAssets = astData.assets || astData.data || [];
         allWOs = woData.workOrders || woData.data || [];
 
-        renderZones();
         renderPins();
         var downCount = document.querySelectorAll(".pin.status-down").length;
-        statusMsg.textContent = "Showing " + MACHINE_PINS.length + " mapped machines (" + downCount + " down/critical) • Synced " + new Date().toLocaleTimeString();
+        statusMsg.textContent = "Showing " + MACHINE_PINS.length + " mapped machines (" + downCount + " down/critical) • Last synced: " + new Date().toLocaleTimeString();
       } catch (err) {
-        renderPins();
         statusMsg.textContent = "Error loading MaintainX JSON: " + err.message;
       }
     }
 
     function findAssetMatch(pin) {
       var target = pin.assetName.toLowerCase();
-      return allAssets.find(function(a) {
+      return allAssets.find(function (a) {
         return (a.name || "").toLowerCase().indexOf(target) !== -1;
       });
     }
 
     function getPinState(pin) {
       var asset = findAssetMatch(pin);
-      var matchingWOs = allWOs.filter(function(w) {
+      var matchingWOs = allWOs.filter(function (w) {
         var wAssetId = String(w.assetId || (w.asset && w.asset.id) || "");
         var wAssetName = ((w.asset && w.asset.name) || w.title || "").toLowerCase();
         if (asset && wAssetId === String(asset.id)) return true;
@@ -602,7 +340,7 @@
       });
 
       var isOffline = asset && String(asset.status || "").toUpperCase() === "OFFLINE";
-      var hasHighWO = matchingWOs.some(function(w) {
+      var hasHighWO = matchingWOs.some(function (w) {
         return String(w.priority || "").toUpperCase() === "HIGH";
       });
 
@@ -615,9 +353,10 @@
 
     function renderPins() {
       var layer = document.getElementById("pinsLayer");
-      layer.innerHTML = MACHINE_PINS.map(function(pin, idx) {
+      layer.innerHTML = MACHINE_PINS.map(function (pin, idx) {
         var info = getPinState(pin);
-        return '<div class="pin status-' + info.state + '" ' +
+        var selClass = (selectedIdx === idx) ? " selected" : "";
+        return '<div class="pin status-' + info.state + selClass + '" ' +
                'style="left:' + pin.x + '%; top:' + pin.y + '%;" ' +
                'onclick="event.stopPropagation(); inspectPin(' + idx + ')">' +
                pin.label + (info.wos.length > 0 ? ' (' + info.wos.length + ')' : '') +
@@ -626,43 +365,44 @@
     }
 
     function inspectPin(idx) {
+      selectedIdx = idx;
+      renderPins();
       var pin = MACHINE_PINS[idx];
       var info = getPinState(pin);
-
-      document.getElementById("modalMachineTitle").textContent = pin.label;
+      var body = document.getElementById("inspectorBody");
 
       var pillHtml = info.state === "down"
         ? '<span class="status-pill pill-down">DOWN / CRITICAL</span>'
         : info.state === "wo"
           ? '<span class="status-pill pill-wo">OPEN WORK ORDERS (' + info.wos.length + ')</span>'
           : '<span class="status-pill pill-ok">RUNNING / CLEAR</span>';
-      document.getElementById("modalStatusPill").innerHTML = pillHtml;
 
-      var mxBase = "https://getmaintainx.com";
-      var assetHtml = info.asset
-        ? '<div style="margin-bottom:8px;"><a href="' + mxBase + 'assets/' + encodeURIComponent(info.asset.id) + '" target="_blank" rel="noopener" style="color:#F59E0B; font-size:13px; font-weight:700; text-decoration:none;">Open Asset in MaintainX &#8599;</a></div>'
-        : '<div style="margin-bottom:8px; font-size:12px; color:#9CA3AF;">Asset Name: <strong>' + pin.assetName + '</strong></div>';
+      var mxBase = "https://app.getmaintainx.com/";
+      var assetLink = info.asset
+        ? '<div style="margin-top:8px;"><a href="' + mxBase + 'assets/' + encodeURIComponent(info.asset.id) + '" target="_blank" rel="noopener" style="color:#F59E0B; font-size:12px; font-weight:700;">Open Asset in MaintainX &#8599;</a></div>'
+        : '<div style="margin-top:6px; font-size:11px; color:#9CA3AF;">Tip: Match assetName to exact MaintainX asset name.</div>';
 
       var wosHtml = info.wos.length === 0
-        ? '<div class="wo-item" style="color:#9CA3AF;">No open work orders on this machine.</div>'
-        : info.wos.map(function(w) {
+        ? '<div style="font-size:12px; color:#9CA3AF; margin-top:8px;">No open work orders.</div>'
+        : info.wos.map(function (w) {
             return '<div class="wo-item">' +
               '<a href="' + mxBase + 'workorders/' + encodeURIComponent(w.id) + '" target="_blank" rel="noopener">#' + w.id + ' &mdash; ' + (w.title || "Work Order") + ' &#8599;</a>' +
-              '<div style="color:#9CA3AF; font-size:11px; margin-top:3px;">Status: ' + w.status + ' &bull; Priority: ' + (w.priority || "NONE") + '</div>' +
+              '<div style="color:#9CA3AF; font-size:11px; margin-top:2px;">Status: ' + w.status + ' &bull; Priority: ' + (w.priority || "NONE") + '</div>' +
             '</div>';
           }).join("");
 
-      document.getElementById("modalBody").innerHTML =
-        assetHtml +
-        '<div class="wo-list-title">Active Work Orders (' + info.wos.length + ')</div>' +
-        wosHtml;
-
-      document.getElementById("inspectorModal").classList.add("open");
-    }
-
-    function closeInspector() {
-      document.getElementById("inspectorModal").classList.remove("open");
+      body.innerHTML =
+        '<div class="card">' +
+          '<div style="font-size:16px; font-weight:800; color:#FFF;">' + pin.label + '</div>' +
+          pillHtml +
+          assetLink +
+        '</div>' +
+        '<div class="card">' +
+          '<div class="panel-title" style="margin-bottom:4px;">Active Work Orders (' + info.wos.length + ')</div>' +
+          wosHtml +
+        '</div>';
     }
   </script>
+
 </body>
 </html>
