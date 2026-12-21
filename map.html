@@ -76,7 +76,7 @@
       .workspace { grid-template-columns: 1fr; }
     }
 
-    /* Dark Industrial Block Floorplan Canvas */
+        /* Dark Industrial Block Floorplan Canvas (South-Up Orientation: E=Left, S=Top, W=Right, N=Bottom) */
     .floor-board {
       background: #0D1117;
       border: 1px solid #262F3F;
@@ -85,10 +85,19 @@
       height: calc(100vh - 135px);
       display: grid;
       grid-template-columns: 1.25fr 0.72fr 0.95fr 1.35fr;
-      grid-template-rows: 0.55fr 1.35fr 0.85fr;
+      grid-template-rows: 1.25fr 0.95fr;
       gap: 10px;
       overflow: auto;
     }
+
+    /* Grid placement matching true plant compass (Left=East, Top=South, Right=West, Bottom=North) */
+    .z-automatics  { grid-column: 1; grid-row: 1 / 3; }
+    .z-hydromats   { grid-column: 2; grid-row: 1 / 3; }
+    .z-rotary      { grid-column: 3; grid-row: 1; }
+    .z-shortrun    { grid-column: 3; grid-row: 2; }
+    .z-shipping    { grid-column: 4; grid-row: 1; }
+    .z-assembly    { grid-column: 4; grid-row: 2; }
+
 
     .zone {
       background: #161B24;
@@ -117,17 +126,7 @@
       margin-top: 2px;
     }
 
-    /* Grid placement matching the plant blueprint */
-    .z-maint-top   { grid-column: 1 / 3; grid-row: 1; }
-    .z-shipping    { grid-column: 3 / 5; grid-row: 1; }
-    .z-automatics  { grid-column: 1;     grid-row: 2 / 4; }
-    .z-hydromats   { grid-column: 2;     grid-row: 2 / 4; }
-    .z-rotary      { grid-column: 3;     grid-row: 2; }
-    .z-shortrun    { grid-column: 3;     grid-row: 3; }
-    .z-assembly    { grid-column: 4;     grid-row: 2; }
-    .z-wash-finish { grid-column: 4;     grid-row: 3; }
-
-    /* Machine Block Grid inside Zones */
+        /* Machine Block Grid inside Zones */
     .machine-grid-2col {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -265,39 +264,23 @@
     </div>
   </div>
 
-  <div class="legend">
+    <div class="legend">
     <div class="leg-item"><span class="dot dot-down"></span> Machine Down / High Priority</div>
     <div class="leg-item"><span class="dot dot-wo"></span> Open Work Order</div>
     <div class="leg-item"><span class="dot dot-ok"></span> Running / No Open WOs</div>
+    <div class="leg-item" style="margin-left:auto; color:#F59E0B; font-weight:800;">
+      COMPASS: &#8593; S &nbsp;|&nbsp; &#8595; N &nbsp;|&nbsp; &#8592; E &nbsp;|&nbsp; &#8594; W
+    </div>
   </div>
 
+
   <div class="workspace">
-    <div class="floor-board">
+        <div class="floor-board">
 
-      <!-- TOP LEFT: Maintenance / Tool Room / Offices -->
-      <div class="zone z-maint-top">
-        <div class="zone-header"><span>North Bay &mdash; Support &amp; Utilities</span><span>Front Wall</span></div>
-        <div class="machine-grid-3col">
-          <div class="non-prod-pill">Compressor / Utilities</div>
-          <div class="non-prod-pill">Maintenance Crib &amp; Office</div>
-          <div class="non-prod-pill">QA / Inspection Lab</div>
-        </div>
-      </div>
-
-      <!-- TOP RIGHT: Shipping, Receiving & High-Bay Racking -->
-      <div class="zone z-shipping">
-        <div class="zone-header"><span>Northeast &mdash; Logistics &amp; Storage</span><span>Dock Doors</span></div>
-        <div class="machine-grid-3col">
-          <div class="non-prod-pill">Shipping Staging Area</div>
-          <div class="non-prod-pill">Subcontract Receiving</div>
-          <div class="non-prod-pill">Raw Bar &amp; Coil Racking</div>
-        </div>
-      </div>
-
-      <!-- WEST WING: Automatics (Davenports, NoCam, Acme, Single Spindle) -->
+      <!-- EAST WALL (LEFT): Automatics (Davenports, NoCam, Acme, Single Spindle) -->
       <div class="zone z-automatics">
-        <div class="zone-header"><span>West Wing &mdash; Automatics</span><span>E121–E124</span></div>
-        <div class="zone-sub">E122 Davenports</div>
+        <div class="zone-header"><span>East Wall &mdash; Automatics</span><span>E121–E124</span></div>
+        <div class="zone-sub">E122 Davenports (South-East)</div>
         <div class="machine-grid-2col" id="zone-davenport"></div>
 
         <div class="zone-sub">E123 NoCam</div>
@@ -306,57 +289,52 @@
         <div class="zone-sub">E124 Acme</div>
         <div class="machine-grid-2col" id="zone-acme"></div>
 
-        <div class="zone-sub">E121 Single Spindle</div>
+        <div class="zone-sub">E121 Single Spindle (North-East)</div>
         <div class="machine-grid-2col" id="zone-singlespindle"></div>
       </div>
 
-      <!-- CENTER-WEST COLUMN: Hydromats -->
+      <!-- CENTER-EAST SPINE: Hydromats -->
       <div class="zone z-hydromats">
-        <div class="zone-header"><span>E128 &mdash; Hydromats</span><span>11 Units</span></div>
+        <div class="zone-header"><span>E128 &mdash; Hydromats</span><span>S &#8594; N</span></div>
         <div class="machine-grid-1col" id="zone-hydromat"></div>
       </div>
 
-      <!-- CENTER: Rotary (Kingsbury, Nova, Riello) -->
+      <!-- SOUTH-CENTER (TOP): Rotary (Kingsbury, Nova, Riello) -->
       <div class="zone z-rotary">
-        <div class="zone-header"><span>Center &mdash; Rotary Transfer</span><span>E125–E127</span></div>
+        <div class="zone-header"><span>South-Center &mdash; Rotary</span><span>E125–E127</span></div>
         <div class="zone-sub">E126 Kingsbury / E125 Nova</div>
         <div class="machine-grid-2col" id="zone-kingsbury"></div>
         <div class="zone-sub">E127 Riello</div>
         <div class="machine-grid-2col" id="zone-riello"></div>
       </div>
 
-      <!-- SOUTH-CENTER: Short Run & Tool Sharpening -->
+      <!-- NORTH-CENTER (BOTTOM): Short Run & Tool Sharpening -->
       <div class="zone z-shortrun">
-        <div class="zone-header"><span>South &mdash; Short Run &amp; Tooling</span><span>E135</span></div>
+        <div class="zone-header"><span>North-Center &mdash; Short Run</span><span>E135</span></div>
         <div class="machine-grid-2col" id="zone-shortrun"></div>
-        <div class="non-prod-pill" style="margin-top:auto;">Tool Sharpening / Die Room</div>
+        <div class="non-prod-pill" style="margin-top:auto;">Tool Sharpening / Die Room (North Wall)</div>
       </div>
 
-      <!-- EAST: Automated & Manual Assembly + Vibraseal -->
+      <!-- SOUTHWEST (TOP-RIGHT): Shipping, Receiving & High-Bay Racking -->
+      <div class="zone z-shipping">
+        <div class="zone-header"><span>Southwest &mdash; Logistics &amp; Racking</span><span>South Wall</span></div>
+        <div class="machine-grid-2col">
+          <div class="non-prod-pill">Shipping Staging Area</div>
+          <div class="non-prod-pill">Subcontract Receiving</div>
+          <div class="non-prod-pill" style="grid-column: 1 / 3;">Raw Bar &amp; High-Bay Racking (West)</div>
+        </div>
+      </div>
+
+      <!-- NORTHWEST (BOTTOM-RIGHT): Assembly, Vibraseal & Parts Wash -->
       <div class="zone z-assembly">
-        <div class="zone-header"><span>East Wing &mdash; Assembly &amp; Vibraseal</span><span>E129 / E130</span></div>
+        <div class="zone-header"><span>Northwest &mdash; Assembly &amp; Wash</span><span>E106 / E129 / E130</span></div>
         <div class="machine-grid-2col" id="zone-assembly"></div>
-        <div class="non-prod-pill" style="margin-top:auto;">Finished Goods Racking</div>
-      </div>
-
-      <!-- SOUTHEAST: Parts Washing & Secondary Ops -->
-      <div class="zone z-wash-finish">
-        <div class="zone-header"><span>Southeast &mdash; Wash &amp; Secondary</span><span>E106</span></div>
+        <div class="zone-sub">Parts Washing &amp; Secondary</div>
         <div class="machine-grid-2col" id="zone-wash"></div>
       </div>
 
     </div>
 
-    <!-- RIGHT SIDEBAR: Machine Inspector -->
-    <div class="side-panel">
-      <div class="panel-title">Machine Inspector</div>
-      <div id="inspectorBody">
-        <div class="card" style="font-size:12px; color:#9CA3AF;">
-          Click any machine block on the floor plan to inspect its live MaintainX status, open work orders, and direct links.
-        </div>
-      </div>
-    </div>
-  </div>
     <script>
     // Machine blocks grouped by plant zone (matches blueprint geography)
     var ZONES = {
