@@ -823,7 +823,7 @@
       "customerId": null,
       "description": "R8 keeps stopping for the unload grippers fault even though it doesn\u2019t exist anymore, had to power cycle multiple times but still keeps appearing",
       "externalId": null,
-      "lastMessageSentAt": "2026-12-21T02:20:39.468Z",
+      "lastMessageSentAt": "2026-12-21T17:04:11.744Z",
       "locationId": 2720046,
       "maintenancePlanId": null,
       "organizationId": 307550,

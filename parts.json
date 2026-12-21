@@ -85825,7 +85825,7 @@
       "inStockQuantity": -1,
       "minimumQuantity": 0,
       "orderedQuantity": 0,
-      "reservedQuantity": 1,
+      "reservedQuantity": 0,
       "area": "20-6-4",
       "maximumQuantity": null,
       "committedQuantities": {
