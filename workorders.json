@@ -546,7 +546,7 @@
       "customerId": null,
       "description": "R8 keeps stopping for the unload grippers fault even though it doesn\u2019t exist anymore, had to power cycle multiple times but still keeps appearing",
       "externalId": null,
-      "lastMessageSentAt": "2026-12-20T19:12:44.290Z",
+      "lastMessageSentAt": "2026-12-21T02:20:39.468Z",
       "locationId": 2720046,
       "maintenancePlanId": null,
       "organizationId": 307550,
@@ -2860,10 +2860,12 @@
       "organizationId": 307550,
       "partStatus": "NO_PARTS",
       "priority": "HIGH",
-      "status": "OPEN",
+      "startedAt": "2026-12-21T02:24:39.506Z",
+      "status": "IN_PROGRESS",
+      "timeToCompleteSec": 1083940,
       "title": "Leak tester B, C, D and main assembly leak testers needs air filter installed",
       "type": "REACTIVE",
-      "updatedAt": "2026-12-19T13:30:57.216Z",
+      "updatedAt": "2026-12-21T02:24:39.506Z",
       "workOrderSummary": null,
       "asset": {
         "id": 9766820,
@@ -2972,62 +2974,6 @@
         "externalId": null,
         "createdAt": "2025-12-08T16:43:47.606Z",
         "updatedAt": "2025-12-08T16:43:47.606Z"
-      }
-    },
-    {
-      "id": 132811071,
-      "sequentialId": 72547,
-      "assetId": 9712110,
-      "createdAt": "2026-12-07T21:54:27.059Z",
-      "creatorId": 777702,
-      "customerId": null,
-      "description": "Recurring work order for Harshaw Faults and Issues across all shifts.",
-      "dueDate": "2026-12-13T17:00:00.000Z",
-      "externalId": null,
-      "lastMessageSentAt": "2026-12-13T22:06:12.463Z",
-      "locationId": 2720036,
-      "maintenancePlanId": null,
-      "nextId": 133780057,
-      "organizationId": 307550,
-      "partStatus": "ISSUED",
-      "previousId": 131682437,
-      "priority": "MEDIUM",
-      "recurrenceInfo": {
-        "type": "WEEKLY",
-        "interval": 1,
-        "days": [
-          "SUNDAY"
-        ]
-      },
-      "startDate": "2026-12-07T10:00:00.000Z",
-      "startedAt": "2026-12-07T21:54:40.447Z",
-      "status": "IN_PROGRESS",
-      "timeToCompleteSec": 537606,
-      "title": "Harshaw All Shifts Faults and Issues",
-      "type": "PREVENTIVE",
-      "updatedAt": "2026-12-19T21:22:22.788Z",
-      "workOrderSummary": null,
-      "asset": {
-        "id": 9712110,
-        "name": "HARSHAW 1321",
-        "description": "Harshaw Parts Washer",
-        "locationId": 2720036,
-        "parentId": null,
-        "creatorId": 777702,
-        "createdAt": "2025-03-27T17:50:02.919Z",
-        "updatedAt": "2026-05-07T13:10:29.258Z",
-        "serialNumber": null,
-        "criticalityId": 1504295
-      },
-      "location": {
-        "id": 2720036,
-        "name": "E106 - Parts Washing",
-        "address": null,
-        "description": "Parts Washing",
-        "parentId": 2720029,
-        "externalId": null,
-        "createdAt": "2025-01-13T18:26:13.241Z",
-        "updatedAt": "2025-02-21T15:19:09.908Z"
       }
     },
     {
@@ -13248,56 +13194,6 @@
         "createdAt": "2025-01-17T17:55:03.328Z",
         "updatedAt": "2025-11-07T13:40:26.374Z",
         "serialNumber": "10197",
-        "criticalityId": 1504294
-      },
-      "location": {
-        "id": 2720041,
-        "name": "E122 - Automatic- Davenports",
-        "address": null,
-        "description": "Automatic- Davenports",
-        "parentId": 2720029,
-        "externalId": null,
-        "createdAt": "2025-01-13T18:26:13.241Z",
-        "updatedAt": "2025-02-21T15:19:10.560Z"
-      }
-    },
-    {
-      "id": 98562714,
-      "sequentialId": 69322,
-      "assetId": 8127246,
-      "createdAt": "2026-04-29T15:43:51.104Z",
-      "creatorId": 736103,
-      "customerId": null,
-      "description": "Annual PM for Davenports",
-      "dueDate": "2026-07-01T16:00:00.000Z",
-      "externalId": null,
-      "locationId": 2720041,
-      "maintenancePlanId": null,
-      "organizationId": 307550,
-      "partStatus": "NO_PARTS",
-      "priority": "MEDIUM",
-      "recurrenceInfo": {
-        "type": "YEARLY",
-        "interval": 1
-      },
-      "startDate": "2026-05-01T04:00:00.000Z",
-      "startedAt": "2026-12-21T01:02:46.606Z",
-      "status": "IN_PROGRESS",
-      "timeToCompleteSec": 20206967,
-      "title": "A08-1Y-PM",
-      "type": "PREVENTIVE",
-      "updatedAt": "2026-12-21T01:04:34.918Z",
-      "workOrderSummary": null,
-      "asset": {
-        "id": 8127246,
-        "name": "A8 DAVENPORT OVERSIZE MOD B. W/SPLASH TAMER",
-        "description": "DAVENPORT OVERSIZE MOD B. W/SPLASH TAMER",
-        "locationId": 2720041,
-        "parentId": null,
-        "creatorId": 1337,
-        "createdAt": "2025-01-17T17:55:03.328Z",
-        "updatedAt": "2026-07-27T19:21:02.843Z",
-        "serialNumber": "12925",
         "criticalityId": 1504294
       },
       "location": {

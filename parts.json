@@ -6186,7 +6186,7 @@
           "name": "02 - MAINTENANCE CRIB",
           "availableQuantity": -32,
           "minimumQuantity": 4,
-          "reservedQuantity": 9,
+          "reservedQuantity": 8,
           "area": "24-210",
           "committedQuantities": {
             "kitted": 0,
@@ -67878,7 +67878,7 @@
           "name": "02 - MAINTENANCE CRIB",
           "availableQuantity": 18,
           "minimumQuantity": 3,
-          "reservedQuantity": 1,
+          "reservedQuantity": 0,
           "area": "12-100",
           "committedQuantities": {
             "kitted": 0,
@@ -85532,7 +85532,7 @@
           "name": "02 - MAINTENANCE CRIB",
           "availableQuantity": -26,
           "minimumQuantity": 2,
-          "reservedQuantity": 1,
+          "reservedQuantity": 0,
           "area": "17-4-12",
           "committedQuantities": {
             "kitted": 0,
@@ -138890,7 +138890,7 @@
           "name": "02 - MAINTENANCE CRIB",
           "availableQuantity": -25,
           "minimumQuantity": 1,
-          "reservedQuantity": 1,
+          "reservedQuantity": 0,
           "area": "12-90",
           "committedQuantities": {
             "kitted": 0,
@@ -198783,7 +198783,7 @@
           "name": "02 - MAINTENANCE CRIB",
           "availableQuantity": -39,
           "minimumQuantity": 1,
-          "reservedQuantity": 4,
+          "reservedQuantity": 0,
           "area": "HARSHAW CAB",
           "committedQuantities": {
             "kitted": 0,
@@ -219378,7 +219378,7 @@
           "name": "02 - MAINTENANCE CRIB",
           "availableQuantity": 3,
           "minimumQuantity": 4,
-          "reservedQuantity": 2,
+          "reservedQuantity": 0,
           "area": "23-7-4",
           "committedQuantities": {
             "kitted": 0,
