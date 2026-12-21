@@ -228,6 +228,7 @@
       "description": null,
       "dueDate": "2026-12-29T04:00:00.000Z",
       "externalId": null,
+      "lastMessageSentAt": "2026-12-21T20:34:12.821Z",
       "locationId": 2720030,
       "maintenancePlanId": null,
       "organizationId": 307550,
@@ -242,10 +243,12 @@
         ]
       },
       "startDate": "2026-12-20T17:00:00.000Z",
-      "status": "OPEN",
+      "startedAt": "2026-12-21T20:32:44.620Z",
+      "status": "IN_PROGRESS",
+      "timeToCompleteSec": 61876,
       "title": "Group lead things",
       "type": "PREVENTIVE",
-      "updatedAt": "2026-12-21T03:21:28.440Z",
+      "updatedAt": "2026-12-21T20:32:44.620Z",
       "workOrderSummary": null,
       "asset": {
         "id": 8128198,
