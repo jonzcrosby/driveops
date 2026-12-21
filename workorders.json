@@ -1,6 +1,58 @@
 {
   "workOrders": [
     {
+      "id": 134920657,
+      "sequentialId": 72707,
+      "assetId": 8128198,
+      "createdAt": "2026-12-21T03:21:28.440Z",
+      "creatorId": 844287,
+      "customerId": null,
+      "description": null,
+      "dueDate": "2026-12-29T04:00:00.000Z",
+      "externalId": null,
+      "locationId": 2720030,
+      "maintenancePlanId": null,
+      "organizationId": 307550,
+      "partStatus": "NO_PARTS",
+      "previousId": 133781340,
+      "priority": "NONE",
+      "recurrenceInfo": {
+        "type": "WEEKLY",
+        "interval": 1,
+        "days": [
+          "MONDAY"
+        ]
+      },
+      "startDate": "2026-12-20T17:00:00.000Z",
+      "status": "OPEN",
+      "title": "Group lead things",
+      "type": "PREVENTIVE",
+      "updatedAt": "2026-12-21T03:21:28.440Z",
+      "workOrderSummary": null,
+      "asset": {
+        "id": 8128198,
+        "name": "THE BUILDINGS & GROUNDS",
+        "description": "External  OF THE BUILDINGS & GROUNDS",
+        "locationId": 2720030,
+        "parentId": null,
+        "creatorId": 1337,
+        "createdAt": "2025-01-17T17:55:03.328Z",
+        "updatedAt": "2025-03-05T18:02:12.153Z",
+        "serialNumber": null,
+        "criticalityId": null
+      },
+      "location": {
+        "id": 2720030,
+        "name": "E100 - Building",
+        "address": null,
+        "description": "Building",
+        "parentId": 2720029,
+        "externalId": null,
+        "createdAt": "2025-01-13T18:26:13.241Z",
+        "updatedAt": "2025-02-21T15:19:09.161Z"
+      }
+    },
+    {
       "id": 134916145,
       "sequentialId": 72705,
       "assetId": 8127746,
@@ -2305,61 +2357,6 @@
         "externalId": null,
         "createdAt": "2025-01-13T18:26:13.241Z",
         "updatedAt": "2025-02-21T15:19:09.908Z"
-      }
-    },
-    {
-      "id": 133781340,
-      "sequentialId": 72618,
-      "assetId": 8128198,
-      "createdAt": "2026-12-14T03:39:38.375Z",
-      "creatorId": 844287,
-      "customerId": null,
-      "description": null,
-      "dueDate": "2026-12-22T04:00:00.000Z",
-      "externalId": null,
-      "lastMessageSentAt": "2026-12-20T20:37:43.727Z",
-      "locationId": 2720030,
-      "maintenancePlanId": null,
-      "organizationId": 307550,
-      "partStatus": "NO_PARTS",
-      "previousId": 132787082,
-      "priority": "NONE",
-      "recurrenceInfo": {
-        "type": "WEEKLY",
-        "interval": 1,
-        "days": [
-          "MONDAY"
-        ]
-      },
-      "startDate": "2026-12-13T17:00:00.000Z",
-      "startedAt": "2026-12-14T11:27:43.710Z",
-      "status": "IN_PROGRESS",
-      "timeToCompleteSec": 28085,
-      "title": "Group lead things",
-      "type": "PREVENTIVE",
-      "updatedAt": "2026-12-14T11:27:43.710Z",
-      "workOrderSummary": null,
-      "asset": {
-        "id": 8128198,
-        "name": "THE BUILDINGS & GROUNDS",
-        "description": "External  OF THE BUILDINGS & GROUNDS",
-        "locationId": 2720030,
-        "parentId": null,
-        "creatorId": 1337,
-        "createdAt": "2025-01-17T17:55:03.328Z",
-        "updatedAt": "2025-03-05T18:02:12.153Z",
-        "serialNumber": null,
-        "criticalityId": null
-      },
-      "location": {
-        "id": 2720030,
-        "name": "E100 - Building",
-        "address": null,
-        "description": "Building",
-        "parentId": 2720029,
-        "externalId": null,
-        "createdAt": "2025-01-13T18:26:13.241Z",
-        "updatedAt": "2025-02-21T15:19:09.161Z"
       }
     },
     {
