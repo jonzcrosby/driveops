@@ -86114,52 +86114,6 @@
       "externalId": null
     },
     {
-      "id": 8538701,
-      "name": "D114-087128 - HELICAL, COUPLING FLEXIBLE DRIVE",
-      "description": "HELICAL, COUPLING FLEXIBLE DRIVE",
-      "unitCost": 5079,
-      "createdAt": "2025-02-20T20:50:23.647Z",
-      "updatedAt": "2026-04-25T17:06:17.631Z",
-      "assetIds": [
-        8127302
-      ],
-      "partTypes": [],
-      "locationId": 2813828,
-      "locations": [
-        {
-          "locationId": 2813828,
-          "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 0,
-          "minimumQuantity": 0,
-          "reservedQuantity": 0,
-          "area": "8-211",
-          "committedQuantities": {
-            "kitted": 0,
-            "reserved": 0,
-            "staged": 0
-          },
-          "assignedQuantity": 0,
-          "maximumQuantity": null
-        }
-      ],
-      "barcode": "3KVEUN125Y18B",
-      "availableQuantity": 0,
-      "inStockQuantity": 0,
-      "minimumQuantity": 0,
-      "orderedQuantity": 0,
-      "reservedQuantity": 0,
-      "area": "8-211",
-      "maximumQuantity": null,
-      "committedQuantities": {
-        "kitted": 0,
-        "reserved": 0,
-        "staged": 0
-      },
-      "assignedQuantity": 0,
-      "leadTime": null,
-      "externalId": null
-    },
-    {
       "id": 8538702,
       "name": "D114-1001212 - HELICAL, COUPLING FLEXIBLE DRIVE",
       "description": "HELICAL, COUPLING FLEXIBLE DRIVE",
@@ -86190,6 +86144,54 @@
         }
       ],
       "barcode": "22WZ6Y80P4TBH",
+      "availableQuantity": 1,
+      "inStockQuantity": 1,
+      "minimumQuantity": 1,
+      "orderedQuantity": 0,
+      "reservedQuantity": 0,
+      "area": "8-211",
+      "maximumQuantity": null,
+      "committedQuantities": {
+        "kitted": 0,
+        "reserved": 0,
+        "staged": 0
+      },
+      "assignedQuantity": 0,
+      "leadTime": null,
+      "externalId": null
+    },
+    {
+      "id": 8538701,
+      "name": "D114-100128 - HELICAL, COUPLING FLEXIBLE DRIVE FOR ENCODER",
+      "description": "HELICAL, COUPLING FLEXIBLE DRIVE FOR TABLE ENCODER.",
+      "unitCost": 5079,
+      "createdAt": "2025-02-20T20:50:23.647Z",
+      "updatedAt": "2026-12-21T19:21:20.273Z",
+      "assetIds": [
+        8127302
+      ],
+      "partTypes": [
+        "Essential"
+      ],
+      "locationId": 2813828,
+      "locations": [
+        {
+          "locationId": 2813828,
+          "name": "02 - MAINTENANCE CRIB",
+          "availableQuantity": 1,
+          "minimumQuantity": 1,
+          "reservedQuantity": 0,
+          "area": "8-211",
+          "committedQuantities": {
+            "kitted": 0,
+            "reserved": 0,
+            "staged": 0
+          },
+          "assignedQuantity": 0,
+          "maximumQuantity": null
+        }
+      ],
+      "barcode": "3KVEUN125Y18B",
       "availableQuantity": 1,
       "inStockQuantity": 1,
       "minimumQuantity": 1,

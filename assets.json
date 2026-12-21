@@ -4344,14 +4344,14 @@
     },
     {
       "id": 8128015,
-      "name": "H09 HYDROMAT HB45 ROTARY TRANSFER MACHINE",
+      "name": "H09 [ HYDROMAT ]",
       "description": "HYDROMAT HB45 ROTARY TRANSFER MACHINE AFE #94-2115-120",
       "parentId": null,
       "criticalityId": 1504294,
       "locationId": 2720047,
       "serialNumber": "150793-110",
       "createdAt": "2025-01-17T17:55:03.328Z",
-      "updatedAt": "2026-11-18T12:58:59.481Z",
+      "updatedAt": "2026-12-21T18:49:44.131Z",
       "creatorId": 1337,
       "externalId": null
     },
@@ -4370,14 +4370,14 @@
     },
     {
       "id": 8128034,
-      "name": "H11 HYDROMAT HB32/45-16 ROTARY TRANSFER",
+      "name": "H11 [ HYDROMAT ]",
       "description": "HYDROMAT HB32/45-16 ROTARY TRANSFER MACHINE TRANSFERED FROM ALBION",
       "parentId": null,
       "criticalityId": 1504294,
       "locationId": 2720047,
       "serialNumber": "220388-69",
       "createdAt": "2025-01-17T17:55:03.328Z",
-      "updatedAt": "2025-11-06T17:51:19.803Z",
+      "updatedAt": "2026-12-21T18:50:21.493Z",
       "creatorId": 1337,
       "externalId": null
     },
