@@ -9,7 +9,7 @@
       "customerId": null,
       "description": "H16 Belt on the bar loader has snapped.",
       "externalId": null,
-      "lastMessageSentAt": "2026-12-22T17:31:00.164Z",
+      "lastMessageSentAt": "2026-12-22T19:37:28.806Z",
       "locationId": 2720047,
       "maintenancePlanId": null,
       "organizationId": 307550,
@@ -20,7 +20,7 @@
       "timeToCompleteSec": 22501,
       "title": "H16 Belt for the bar loader is broke",
       "type": "REACTIVE",
-      "updatedAt": "2026-12-22T09:37:39.217Z",
+      "updatedAt": "2026-12-22T19:38:15.352Z",
       "workOrderSummary": null,
       "asset": {
         "id": 17724946,
@@ -136,51 +136,6 @@
         "externalId": null,
         "createdAt": "2025-01-13T18:26:13.241Z",
         "updatedAt": "2025-02-21T15:19:10.560Z"
-      }
-    },
-    {
-      "id": 135002553,
-      "sequentialId": 72717,
-      "assetId": 8127637,
-      "createdAt": "2026-12-21T15:29:00.504Z",
-      "creatorId": 883981,
-      "customerId": null,
-      "description": "Clutch plate is loose, screws fell out causing the plate to not trigger prox switch",
-      "externalId": null,
-      "lastMessageSentAt": "2026-12-22T00:50:07.291Z",
-      "locationId": 3006800,
-      "maintenancePlanId": null,
-      "organizationId": 307550,
-      "partStatus": "NO_PARTS",
-      "priority": "HIGH",
-      "startedAt": "2026-12-21T16:15:43.760Z",
-      "status": "IN_PROGRESS",
-      "timeToCompleteSec": 2803,
-      "title": "M27 swivel clutch fault",
-      "type": "REACTIVE",
-      "updatedAt": "2026-12-22T00:50:56.412Z",
-      "workOrderSummary": null,
-      "asset": {
-        "id": 8127637,
-        "name": "M27 PTC ASSEMBLY MACHINE 14168",
-        "description": "DT INDUSTRIES AUTOMATED PTC ASSEMBLY MACHINE\nPARKER ASSET 0030314901\nNeed 27k cycles a day.",
-        "locationId": 3006800,
-        "parentId": null,
-        "creatorId": 1337,
-        "createdAt": "2025-01-17T17:55:03.328Z",
-        "updatedAt": "2026-07-20T15:53:50.074Z",
-        "serialNumber": "P9364",
-        "criticalityId": 1504294
-      },
-      "location": {
-        "id": 3006800,
-        "name": "E130- Assembly automatics",
-        "address": null,
-        "description": "Assembly automatics",
-        "parentId": 2720029,
-        "externalId": null,
-        "createdAt": "2025-04-01T19:41:10.134Z",
-        "updatedAt": "2025-04-01T19:41:10.134Z"
       }
     },
     {
@@ -725,7 +680,7 @@
       "timeToCompleteSec": 263863,
       "title": "M14 Pin conveyor is lagging and stopping intermittently",
       "type": "REACTIVE",
-      "updatedAt": "2026-12-22T19:00:59.509Z",
+      "updatedAt": "2026-12-22T19:33:22.236Z",
       "workOrderSummary": null,
       "asset": {
         "id": 8127636,
