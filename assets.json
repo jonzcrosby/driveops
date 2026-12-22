@@ -11870,6 +11870,19 @@
       "externalId": null
     },
     {
+      "id": 8127286,
+      "name": "R03 [ RIELLO ]",
+      "description": "RIELLO 45 DEG. MACHINE PURCHASED AFE #90-1077-120",
+      "parentId": null,
+      "criticalityId": 1504294,
+      "locationId": 2720046,
+      "serialNumber": "21.343",
+      "createdAt": "2025-01-17T17:55:03.328Z",
+      "updatedAt": "2026-12-22T11:47:20.773Z",
+      "creatorId": 1337,
+      "externalId": null
+    },
+    {
       "id": 8903370,
       "name": "R1 RIELLO 1142",
       "description": "RIELLO 45 DEG. MACHINE\nOld Equipment ID 1142",
@@ -11918,19 +11931,6 @@
       "serialNumber": "21.422",
       "createdAt": "2025-01-17T17:55:03.328Z",
       "updatedAt": "2026-07-06T13:32:19.660Z",
-      "creatorId": 1337,
-      "externalId": null
-    },
-    {
-      "id": 8127286,
-      "name": "R3 RIELLO 1120",
-      "description": "RIELLO 45 DEG. MACHINE PURCHASED AFE #90-1077-120",
-      "parentId": null,
-      "criticalityId": 1504294,
-      "locationId": 2720046,
-      "serialNumber": "21.343",
-      "createdAt": "2025-01-17T17:55:03.328Z",
-      "updatedAt": "2026-12-17T16:44:40.564Z",
       "creatorId": 1337,
       "externalId": null
     },
