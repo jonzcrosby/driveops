@@ -16351,7 +16351,7 @@
       "description": "SIEMENS MOTOR 2.8Nm, 2000 RPM\n\nSHORTER MOTOR THAN PART #: 1FK7042-2AC71-1RH0\nBUFFOLI OEM # 1FK7042-2AC71-1RG0",
       "unitCost": 89110,
       "createdAt": "2025-02-20T20:50:24.842Z",
-      "updatedAt": "2026-12-22T15:08:07.113Z",
+      "updatedAt": "2026-12-22T15:27:53.314Z",
       "assetIds": [
         8128294,
         8128325
@@ -16362,7 +16362,7 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 2,
+          "availableQuantity": 3,
           "minimumQuantity": 1,
           "reservedQuantity": 0,
           "area": "2-1-5",
@@ -16376,8 +16376,8 @@
         }
       ],
       "barcode": "3F9SXYSIRUG2D",
-      "availableQuantity": 2,
-      "inStockQuantity": 2,
+      "availableQuantity": 3,
+      "inStockQuantity": 3,
       "minimumQuantity": 1,
       "orderedQuantity": 0,
       "reservedQuantity": 0,
@@ -49055,7 +49055,7 @@
       "description": "FANUC AC motor",
       "unitCost": 243524,
       "createdAt": "2026-06-12T13:57:47.859Z",
-      "updatedAt": "2026-10-20T12:08:58.791Z",
+      "updatedAt": "2026-12-22T15:30:00.252Z",
       "assetIds": [
         8903370
       ],
@@ -49065,7 +49065,7 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 0,
+          "availableQuantity": 1,
           "minimumQuantity": 1,
           "reservedQuantity": 0,
           "area": "M2-4",
@@ -49079,10 +49079,10 @@
         }
       ],
       "barcode": "VIYRQJDXGJR7",
-      "availableQuantity": 0,
-      "inStockQuantity": 0,
+      "availableQuantity": 1,
+      "inStockQuantity": 1,
       "minimumQuantity": 1,
-      "orderedQuantity": 1,
+      "orderedQuantity": 0,
       "reservedQuantity": 0,
       "area": "M2-4",
       "maximumQuantity": null,
