@@ -16351,7 +16351,7 @@
       "description": "SIEMENS MOTOR 2.8Nm, 2000 RPM\n\nSHORTER MOTOR THAN PART #: 1FK7042-2AC71-1RH0\nBUFFOLI OEM # 1FK7042-2AC71-1RG0",
       "unitCost": 89110,
       "createdAt": "2025-02-20T20:50:24.842Z",
-      "updatedAt": "2026-09-09T11:58:33.849Z",
+      "updatedAt": "2026-12-22T15:08:07.113Z",
       "assetIds": [
         8128294,
         8128325
@@ -16362,7 +16362,7 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 1,
+          "availableQuantity": 2,
           "minimumQuantity": 1,
           "reservedQuantity": 0,
           "area": "2-1-5",
@@ -16376,8 +16376,8 @@
         }
       ],
       "barcode": "3F9SXYSIRUG2D",
-      "availableQuantity": 1,
-      "inStockQuantity": 1,
+      "availableQuantity": 2,
+      "inStockQuantity": 2,
       "minimumQuantity": 1,
       "orderedQuantity": 0,
       "reservedQuantity": 0,
@@ -16429,50 +16429,6 @@
       "orderedQuantity": 0,
       "reservedQuantity": 0,
       "area": "2-1-5",
-      "maximumQuantity": null,
-      "committedQuantities": {
-        "kitted": 0,
-        "reserved": 0,
-        "staged": 0
-      },
-      "assignedQuantity": 0,
-      "leadTime": null,
-      "externalId": null
-    },
-    {
-      "id": 17930392,
-      "name": "1FK7042-2AF71-1RGO",
-      "description": "Servo motor, compact synchronous motor, 3 phase, 2 amp, 0.8 KW, 3000 RPM, 3 NM, 48 MM shaft height",
-      "unitCost": 253701,
-      "createdAt": "2026-07-08T14:55:49.888Z",
-      "updatedAt": "2026-10-20T12:03:09.495Z",
-      "assetIds": [],
-      "partTypes": [],
-      "locationId": 2813828,
-      "locations": [
-        {
-          "locationId": 2813828,
-          "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 1,
-          "minimumQuantity": 1,
-          "reservedQuantity": 0,
-          "area": "M3-4",
-          "committedQuantities": {
-            "kitted": 0,
-            "reserved": 0,
-            "staged": 0
-          },
-          "assignedQuantity": 0,
-          "maximumQuantity": null
-        }
-      ],
-      "barcode": "EMOP1IE23BV7",
-      "availableQuantity": 1,
-      "inStockQuantity": 1,
-      "minimumQuantity": 1,
-      "orderedQuantity": 1,
-      "reservedQuantity": 0,
-      "area": "M3-4",
       "maximumQuantity": null,
       "committedQuantities": {
         "kitted": 0,
