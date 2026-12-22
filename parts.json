@@ -157028,11 +157028,11 @@
     },
     {
       "id": 13544805,
-      "name": "G2R-1-DC24/700-HP32Z24 A-B/OMRON CONTROL RELAY",
-      "description": "G2R-1-DC24 or 700-HP32Z24 OMRON/A-B CONTROL RELAY, SPDT, 10A\n\nOMRON P/N 700-HP32Z24 and A-B P/N G2R-1-DC24 are compatible",
+      "name": "G2R-1-DC24 /OMRON CONTROL RELAY",
+      "description": "G2R-1-DC24 OMRON CONTROL RELAY, SPDT, 10A\n P/N G2R-1-DC24 are compatible",
       "unitCost": 1169,
       "createdAt": "2025-10-31T18:36:25.889Z",
-      "updatedAt": "2026-12-22T12:17:15.011Z",
+      "updatedAt": "2026-12-22T18:54:34.363Z",
       "assetIds": [
         8127339,
         8127360,
@@ -157046,7 +157046,7 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 36,
+          "availableQuantity": 48,
           "minimumQuantity": 8,
           "reservedQuantity": 0,
           "area": "11-6",
@@ -157060,8 +157060,8 @@
         }
       ],
       "barcode": "312E02EJYUPM7",
-      "availableQuantity": 36,
-      "inStockQuantity": 36,
+      "availableQuantity": 48,
+      "inStockQuantity": 48,
       "minimumQuantity": 8,
       "orderedQuantity": 0,
       "reservedQuantity": 0,
@@ -344316,14 +344316,14 @@
           "name": "02 - MAINTENANCE CRIB",
           "availableQuantity": 0,
           "minimumQuantity": 0,
-          "reservedQuantity": 0,
+          "reservedQuantity": 1,
           "area": "4-4-5",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 0,
+          "assignedQuantity": 1,
           "maximumQuantity": null
         }
       ],
@@ -344332,7 +344332,7 @@
       "inStockQuantity": 0,
       "minimumQuantity": 0,
       "orderedQuantity": 0,
-      "reservedQuantity": 0,
+      "reservedQuantity": 1,
       "area": "4-4-5",
       "maximumQuantity": null,
       "committedQuantities": {
@@ -344340,7 +344340,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 0,
+      "assignedQuantity": 1,
       "leadTime": null,
       "externalId": null
     },
@@ -344835,14 +344835,14 @@
           "name": "02 - MAINTENANCE CRIB",
           "availableQuantity": 14,
           "minimumQuantity": 5,
-          "reservedQuantity": 0,
+          "reservedQuantity": 5,
           "area": "3-4-4",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 0,
+          "assignedQuantity": 5,
           "maximumQuantity": null
         }
       ],
@@ -344851,7 +344851,7 @@
       "inStockQuantity": 14,
       "minimumQuantity": 5,
       "orderedQuantity": 0,
-      "reservedQuantity": 0,
+      "reservedQuantity": 5,
       "area": "3-4-4",
       "maximumQuantity": null,
       "committedQuantities": {
@@ -344859,7 +344859,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 0,
+      "assignedQuantity": 5,
       "leadTime": null,
       "externalId": null
     },
