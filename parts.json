@@ -157076,7 +157076,7 @@
       "description": "G2R-1-DC24 or 700-HP32Z24 OMRON/A-B CONTROL RELAY, SPDT, 10A\n\nOMRON P/N 700-HP32Z24 and A-B P/N G2R-1-DC24 are compatible",
       "unitCost": 1169,
       "createdAt": "2025-10-31T18:36:25.889Z",
-      "updatedAt": "2026-10-27T07:45:27.128Z",
+      "updatedAt": "2026-12-22T12:17:15.011Z",
       "assetIds": [
         8127339,
         8127360,
@@ -157090,25 +157090,25 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 38,
+          "availableQuantity": 36,
           "minimumQuantity": 8,
-          "reservedQuantity": 2,
+          "reservedQuantity": 0,
           "area": "11-6",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 2,
+          "assignedQuantity": 0,
           "maximumQuantity": null
         }
       ],
       "barcode": "312E02EJYUPM7",
-      "availableQuantity": 38,
-      "inStockQuantity": 38,
+      "availableQuantity": 36,
+      "inStockQuantity": 36,
       "minimumQuantity": 8,
       "orderedQuantity": 0,
-      "reservedQuantity": 2,
+      "reservedQuantity": 0,
       "area": "11-6",
       "maximumQuantity": null,
       "committedQuantities": {
@@ -157116,7 +157116,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 2,
+      "assignedQuantity": 0,
       "leadTime": null,
       "externalId": null
     },
