@@ -1,290 +1,291 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+
+<head>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <title>DrivOps | Otsego Maintenance &amp; Machine Repair Hub</title>
     <style>
-      * {
-        box-sizing: border-box;
-      }
-
-      html,
-      body {
-        margin: 0;
-        padding: 0;
-        height: 100%;
-        background-color: #0B0D10;
-        color: #F3F4F6;
-        font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      }
-
-      .app-shell {
-        display: flex;
-        flex-direction: column;
-        height: 100vh;
-      }
-
-      /* Middle Landing Stage (Ribbed Steel Slat Backdrop + Centered DRIVOPS Brand) */
-      .diamond-stage {
-        position: relative;
-        flex: 1 1 auto;
-        background-color: #11161D;
-        background-image:
-          radial-gradient(circle at center, rgba(22, 27, 36, 0.35) 0%, rgba(11, 15, 20, 0.88) 100%),
-          repeating-linear-gradient(
-            to bottom,
-            #161B24 0px,
-            #161B24 22px,
-            #0E1218 23px,
-            #1E2532 25px,
-            #161B24 26px
-          );
-        border-bottom: 1px solid #2B3342;
-        padding: 16px 24px;
-        display: flex;
-        flex-direction: column;
-        overflow: hidden;
-      }
-
-      .landing-hero {
-        flex: 1 1 auto;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        padding: 24px;
-        user-select: none;
-      }
-
-      .splash-logo-row {
-        display: flex;
-        align-items: center;
-        gap: 22px;
-        margin-bottom: 14px;
-      }
-
-      .splash-logo-row svg {
-        width: 92px;
-        height: 92px;
-        stroke: #F59E0B;
-        fill: none;
-        stroke-width: 1.8;
-        filter: drop-shadow(0 0 22px rgba(245, 158, 11, 0.4));
-      }
-
-      .splash-title {
-        font-size: clamp(48px, 6.5vw, 76px);
-        font-weight: 900;
-        letter-spacing: 0.1em;
-        color: #F3F4F6;
-        line-height: 1;
-        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.75);
-      }
-
-      .splash-title span {
-        color: #F59E0B;
-      }
-
-      .splash-credit {
-        font-size: clamp(14px, 1.6vw, 18px);
-        font-weight: 500;
-        letter-spacing: 0.04em;
-        color: #D1D5DB;
-        background: rgba(17, 22, 29, 0.9);
-        border: 1px solid rgba(245, 158, 11, 0.45);
-        padding: 8px 22px;
-        border-radius: 999px;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
-      }
-
-      .frame-box {
-        display: none;
-        flex: 1 1 auto;
-        flex-direction: column;
-        width: 100%;
-        margin: 0;
-        overflow: hidden;
-        border-top: 1px solid #374151;
-        background-color: #151921;
-      }
-
-      .frame-bar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 8px 16px;
-        border-bottom: 1px solid #2B3342;
-        background-color: #080A0D;
-      }
-
-      .icon-dock {
-        flex: 0 0 auto;
-        padding: 10px 24px 12px;
-        background-color: #0B0D10;
-      }
-
-      .icon-grid {
-        max-width: 1220px;
-        margin: 0 auto;
-        display: grid;
-        grid-template-columns: repeat(6, 1fr);
-        gap: 16px;
-      }
-
-      .tile {
-        display: block;
-        height: 76px;
-        cursor: pointer;
-        text-decoration: none;
-      }
-
-      .inner {
-        position: relative;
-        width: 100%;
-        height: 100%;
-      }
-
-      .front {
-        position: absolute;
-        inset: 0;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-      }
-
-      /* Hide the old flip back face */
-      .back {
-        display: none;
-      }
-
-      /* Yellow icons centered when idle */
-      .front svg {
-        fill: none !important;
-        stroke: #F59E0B !important;
-        stroke-width: 2 !important;
-        transform: translateY(10px);
-        transition: transform 0.25s ease, stroke 0.25s ease;
-      }
-
-      /* Icon turns white and slides up on hover */
-      .tile:hover .front svg {
-        stroke: #FFFFFF !important;
-        transform: translateY(0);
-      }
-
-      /* White label hidden by default, revealed on hover */
-      .lbl {
-        margin-top: 8px;
-        color: #F59E0B;
-        font-size: 14px;
-        font-weight: 800;
-        opacity: 0;
-        transform: translateY(6px);
-        transition: opacity 0.25s ease, transform 0.25s ease;
-        pointer-events: none;
-      }
-
-      .tile:hover .lbl {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      @media (max-width: 960px) {
-        .icon-grid {
-          grid-template-columns: repeat(3, 1fr);
+        * {
+            box-sizing: border-box;
         }
-      }
 
-      @media (max-width: 540px) {
-        .icon-grid {
-          grid-template-columns: repeat(2, 1fr);
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            background-color: #0B0D10;
+            color: #F3F4F6;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
         }
-      }
+
+        .app-shell {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        /* Middle Landing Stage (Ribbed Steel Slat Backdrop + Centered DRIVOPS Brand) */
+        .diamond-stage {
+            position: relative;
+            flex: 1 1 auto;
+            background-color: #11161D;
+            background-image:
+                radial-gradient(circle at center, rgba(22, 27, 36, 0.35) 0%, rgba(11, 15, 20, 0.88) 100%),
+                repeating-linear-gradient(to bottom,
+                    #161B24 0px,
+                    #161B24 22px,
+                    #0E1218 23px,
+                    #1E2532 25px,
+                    #161B24 26px);
+            border-bottom: 1px solid #2B3342;
+            padding: 16px 24px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .landing-hero {
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+            user-select: none;
+        }
+
+        .splash-logo-row {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            margin-bottom: 4px;
+        }
+
+        .splash-logo-row svg {
+            width: 92px;
+            height: 92px;
+            stroke: #F59E0B;
+            fill: none;
+            stroke-width: 1.8;
+            filter: drop-shadow(0 0 22px rgba(245, 158, 11, 0.4));
+        }
+
+        .splash-title {
+            font-size: clamp(48px, 6.5vw, 76px);
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            color: #F3F4F6;
+            line-height: 1;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.75);
+        }
+
+        .splash-title span {
+            color: #F59E0B;
+        }
+
+        .splash-credit {
+            font-size: clamp(14px, 1.6vw, 18px);
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            color: #D1D5DB;
+            background: rgba(17, 22, 29, 0.9);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            padding: 8px 22px;
+            border-radius: 999px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+            margin-left: 100px;
+        }
+
+        .frame-box {
+            display: none;
+            flex: 1 1 auto;
+            flex-direction: column;
+            width: 100%;
+            margin: 0;
+            overflow: hidden;
+            border-top: 1px solid #374151;
+            background-color: #151921;
+        }
+
+        .frame-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 16px;
+            border-bottom: 1px solid #2B3342;
+            background-color: #080A0D;
+        }
+
+        .icon-dock {
+            flex: 0 0 auto;
+            padding: 10px 24px 12px;
+            background-color: #0B0D10;
+        }
+
+        .icon-grid {
+            max-width: 1220px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 16px;
+        }
+
+        .tile {
+            display: block;
+            height: 76px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .front {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        /* Hide the old flip back face */
+        .back {
+            display: none;
+        }
+
+        /* Yellow icons centered when idle */
+        .front svg {
+            fill: none !important;
+            stroke: #F59E0B !important;
+            stroke-width: 2 !important;
+            transform: translateY(10px);
+            transition: transform 0.25s ease, stroke 0.25s ease;
+        }
+
+        /* Icon turns white and slides up on hover */
+        .tile:hover .front svg {
+            stroke: #FFFFFF !important;
+            transform: translateY(0);
+        }
+
+        /* White label hidden by default, revealed on hover */
+        .lbl {
+            margin-top: 8px;
+            color: #F59E0B;
+            font-size: 14px;
+            font-weight: 800;
+            opacity: 0;
+            transform: translateY(6px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            pointer-events: none;
+        }
+
+        .tile:hover .lbl {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 960px) {
+            .icon-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 540px) {
+            .icon-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
     </style>
     <script>
-      function openFrame(title, spUrl, hideTopBar) {
-        document.getElementById("frameTitle").textContent = title;
-        const spBtn = document.getElementById("spLink");
-        if (spUrl) {
-          spBtn.href = spUrl;
-          spBtn.style.display = "inline-block";
-        } else {
-          spBtn.style.display = "none";
+        function openFrame(title, spUrl, hideTopBar) {
+            document.getElementById("frameTitle").textContent = title;
+            const spBtn = document.getElementById("spLink");
+            if (spUrl) {
+                spBtn.href = spUrl;
+                spBtn.style.display = "inline-block";
+            } else {
+                spBtn.style.display = "none";
+            }
+            const frameBar = document.querySelector(".frame-bar");
+            if (frameBar) {
+                frameBar.style.display = hideTopBar ? "none" : "flex";
+            }
+            document.getElementById("diamondStage").style.padding = "0";
+            document.getElementById("landingHero").style.display = "none";
+            document.getElementById("frameBox").style.display = "flex";
+            document.getElementById("iconDock").style.display = "none";
         }
-        const frameBar = document.querySelector(".frame-bar");
-        if (frameBar) {
-          frameBar.style.display = hideTopBar ? "none" : "flex";
-        }
-        document.getElementById("diamondStage").style.padding = "0";
-        document.getElementById("landingHero").style.display = "none";
-        document.getElementById("frameBox").style.display = "flex";
-        document.getElementById("iconDock").style.display = "none";
-      }
 
-      function closeFrame() {
-        document.getElementById("frameBox").style.display = "none";
-        document.getElementById("middleFrame").src = "about:blank";
-        document.getElementById("diamondStage").style.padding = "16px 24px";
-        document.getElementById("landingHero").style.display = "flex";
-        document.getElementById("iconDock").style.display = "block";
-        const frameBar = document.querySelector(".frame-bar");
-        if (frameBar) {
-          frameBar.style.display = "flex";
+        function closeFrame() {
+            document.getElementById("frameBox").style.display = "none";
+            document.getElementById("middleFrame").src = "about:blank";
+            document.getElementById("diamondStage").style.padding = "16px 24px";
+            document.getElementById("landingHero").style.display = "flex";
+            document.getElementById("iconDock").style.display = "block";
+            const frameBar = document.querySelector(".frame-bar");
+            if (frameBar) {
+                frameBar.style.display = "flex";
+            }
         }
-      }
 
-      window.addEventListener("message", function(event) {
-        if (event.data && event.data.type === "CLOSE_TRAINING_MATRIX") {
-          closeFrame();
-        }
-      });
+        window.addEventListener("message", function(event) {
+            if (event.data && event.data.type === "CLOSE_TRAINING_MATRIX") {
+                closeFrame();
+            }
+        });
     </script>
-  </head>
-  <body>
+</head>
+
+<body>
     <div class="app-shell">
-      <!-- 1. TOP NAV -->
-      <div style="background-color:#0B0D10; border-bottom:1px solid #2B3342; padding:12px 24px; flex:0 0 auto;">
-        <div style="width:100%; display:flex; align-items:center; justify-content:space-between;">
-          <a href="javascript:void(0)" onclick="closeFrame()" style="display:flex; align-items:center; gap:12px; text-decoration:none;">
-            <svg width="38" height="38" viewBox="0 0 64 64">
-              <polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="#181D26" stroke="#F59E0B" stroke-width="3.5" />
-              <circle cx="32" cy="32" r="10" fill="#0B0D10" stroke="#FFFFFF" stroke-width="3" />
-              <path d="M32 15 V21 M32 43 V49 M15 32 H21 M43 32 H49" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round" />
-            </svg>
-            <span style="font-size:26px; font-weight:800; letter-spacing:1.5px; color:#FFFFFF;">DRIV<span style="color:#F59E0B;">OPS</span></span>
-          </a>
-          <a href="quick-links.html" target="middleFrame" onclick="openFrame('Parker Quick Links', '')" style="font-size:14px; font-weight:700; color:#F59E0B; text-decoration:none;">Quick Links</a>
-        </div>
-      </div>
-
-      <!-- 2. MIDDLE LANDING STAGE & MODULE IFRAME -->
-      <div class="diamond-stage" id="diamondStage">
-        <div class="landing-hero" id="landingHero">
-          <div class="splash-logo-row">
-            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
-              <circle cx="12" cy="12" r="3"></circle>
-              <line x1="12" y1="2" x2="12" y2="9"></line>
-              <line x1="12" y1="15" x2="12" y2="22"></line>
-              <line x1="3" y1="7" x2="9.4" y2="10.5"></line>
-              <line x1="14.6" y1="13.5" x2="21" y2="17"></line>
-              <line x1="21" y1="7" x2="14.6" y2="10.5"></line>
-              <line x1="9.4" y1="13.5" x2="3" y2="17"></line>
-            </svg>
-            <div class="splash-title">DRIV<span>OPS</span></div>
-          </div>
-          <div class="splash-credit"><i>Driving Operations to Success...</i></div>
+        <!-- 1. TOP NAV -->
+        <div style="background-color:#0B0D10; border-bottom:1px solid #2B3342; padding:12px 24px; flex:0 0 auto;">
+            <div style="width:100%; display:flex; align-items:center; justify-content:space-between;">
+                <a href="javascript:void(0)" onclick="closeFrame()" style="display:flex; align-items:center; gap:12px; text-decoration:none;">
+                    <svg width="38" height="38" viewBox="0 0 64 64">
+                        <polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="#181D26" stroke="#F59E0B" stroke-width="3.5" />
+                        <circle cx="32" cy="32" r="10" fill="#0B0D10" stroke="#FFFFFF" stroke-width="3" />
+                        <path d="M32 15 V21 M32 43 V49 M15 32 H21 M43 32 H49" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round" />
+                    </svg>
+                    <span style="font-size:26px; font-weight:800; letter-spacing:1.5px; color:#FFFFFF;">DRIV<span style="color:#F59E0B;">OPS</span></span>
+                </a>
+                <a href="quick-links.html" target="middleFrame" onclick="openFrame('Parker Quick Links', '')" style="font-size:14px; font-weight:700; color:#F59E0B; text-decoration:none;">Quick Links</a>
+            </div>
         </div>
 
-        <div class="frame-box" id="frameBox">
-          <div class="frame-bar">
-            <strong id="frameTitle" style="font-size: 13px; color: #F59E0B;"> Module View </strong>
-            <div style="display: flex; align-items: center; gap: 14px;">
-              <a id="spLink" href="https://sharepoint.com" target="sharepointFrame" style="
+        <!-- 2. MIDDLE LANDING STAGE & MODULE IFRAME -->
+        <div class="diamond-stage" id="diamondStage">
+            <div class="landing-hero" id="landingHero">
+                <div class="splash-logo-row">
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <line x1="12" y1="2" x2="12" y2="9"></line>
+                        <line x1="12" y1="15" x2="12" y2="22"></line>
+                        <line x1="3" y1="7" x2="9.4" y2="10.5"></line>
+                        <line x1="14.6" y1="13.5" x2="21" y2="17"></line>
+                        <line x1="21" y1="7" x2="14.6" y2="10.5"></line>
+                        <line x1="9.4" y1="13.5" x2="3" y2="17"></line>
+                    </svg>
+                    <div class="splash-title">DRIV<span>OPS</span></div>
+                </div>
+                <div class="splash-credit"><i>Driving Operations to Success...</i></div>
+            </div>
+
+            <div class="frame-box" id="frameBox">
+                <div class="frame-bar">
+                    <strong id="frameTitle" style="font-size: 13px; color: #F59E0B;"> Module View </strong>
+                    <div style="display: flex; align-items: center; gap: 14px;">
+                        <a id="spLink" href="https://sharepoint.com" target="sharepointFrame" style="
                 padding: 4px 10px;
                 border-radius: 4px;
                 background: #F59E0B;
@@ -293,101 +294,102 @@
                 font-weight: 800;
                 text-decoration: none;
               "> Open in SharePoint </a>
-              <button type="button" onclick="closeFrame()" style="
+                        <button type="button" onclick="closeFrame()" style="
                 border: 0;
                 background: transparent;
                 color: #9CA3AF;
                 font-size: 12px;
                 cursor: pointer;
               "> Close </button>
-            </div>
-          </div>
-          <iframe id="middleFrame" name="middleFrame" src="about:blank" style="
+                    </div>
+                </div>
+                <iframe id="middleFrame" name="middleFrame" src="about:blank" style="
             width: 100%;
             flex: 1 1 auto;
             border: none;
             background-color: #11161D;
           "></iframe>
+            </div>
         </div>
-      </div>
 
-      <!-- 3. LOWER DARK STRIP WITH ALL 6 ICONS -->
-      <div class="icon-dock" id="iconDock" style="display: block;">
-        <div class="icon-grid">
-          <a class="tile" target="middleFrame" href="work-orders.html" onclick="openFrame('', '', true)">
-            <div class="inner">
-              <div class="front">
-                <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
-                  <circle cx="12" cy="12" r="3"></circle>
-                </svg>
-                <span class="lbl">Maintenance OPs</span>
-              </div>
+        <!-- 3. LOWER DARK STRIP WITH ALL 6 ICONS -->
+        <div class="icon-dock" id="iconDock" style="display: block;">
+            <div class="icon-grid">
+                <a class="tile" target="middleFrame" href="work-orders.html" onclick="openFrame('', '', true)">
+                    <div class="inner">
+                        <div class="front">
+                            <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <span class="lbl">Maintenance OPs</span>
+                        </div>
+                    </div>
+                </a>
+                <a class="tile" href="training-matrix.html" target="middleFrame" onclick="openFrame('Employees — Team Skills Matrix (Dept E104)', '', true)">
+                    <div class="inner">
+                        <div class="front">
+                            <svg width="50" height="50" viewBox="0 0 24 24">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                            <span class="lbl">Employee OPs</span>
+                        </div>
+                    </div>
+                </a>
+                <a class="tile" href="schedule.html" target="middleFrame" onclick="openFrame('', '', true)">
+                    <div class="inner">
+                        <div class="front">
+                            <svg width="50" height="50" viewBox="0 0 24 24">
+                                <rect x="3" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="14" width="7" height="7"></rect>
+                                <rect x="3" y="14" width="7" height="7"></rect>
+                            </svg>
+                            <span class="lbl">Asset Tree</span>
+                        </div>
+                    </div>
+                </a>
+                <a class="tile" href="skill-survey.html" target="middleFrame" onclick="openFrame('', '', true)">
+                    <div class="inner">
+                        <div class="front">
+                            <svg width="50" height="50" viewBox="0 0 24 24">
+                                <circle cx="6.5" cy="10" r="3.2"></circle>
+                                <rect x="1.5" y="16" width="10" height="6.2" rx="3.1"></rect>
+                                <path d="M13.5 1.8h7.2A1.8 1.8 0 0 1 22.5 3.6v5.4a1.8 1.8 0 0 1-1.8 1.8h-3.6l-2.6 2.4v-2.4h-1a1.8 1.8 0 0 1-1.8-1.8V3.6a1.8 1.8 0 0 1 1.8-1.8z"></path>
+                            </svg>
+                            <span class="lbl">Feedback Form</span>
+                        </div>
+                    </div>
+                </a>
+                <a class="tile" href="parts.html" target="middleFrame" onclick="openFrame('', '', true)">
+                    <div class="inner">
+                        <div class="front">
+                            <svg width="50" height="50" viewBox="0 0 24 24">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                            </svg>
+                            <span class="lbl">MRO Parts</span>
+                        </div>
+                    </div>
+                </a>
+                <a class="tile" target="middleFrame" href="map.html" onclick="openFrame('', '', true)">
+                    <div class="inner">
+                        <div class="front">
+                            <svg width="50" height="50" viewBox="0 0 24 24">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                <polyline points="9 12 11 14 15 10"></polyline>
+                            </svg>
+                            <span class="lbl">Safety</span>
+                        </div>
+                    </div>
+                </a>
             </div>
-          </a>
-          <a class="tile" href="training-matrix.html" target="middleFrame" onclick="openFrame('Employees — Team Skills Matrix (Dept E104)', '', true)">
-            <div class="inner">
-              <div class="front">
-                <svg width="50" height="50" viewBox="0 0 24 24">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="9" cy="7" r="4"></circle>
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                </svg>
-                <span class="lbl">Employee OPs</span>
-              </div>
-            </div>
-          </a>
-          <a class="tile" href="schedule.html" target="middleFrame" onclick="openFrame('', '', true)">
-            <div class="inner">
-              <div class="front">
-                <svg width="50" height="50" viewBox="0 0 24 24">
-                  <rect x="3" y="3" width="7" height="7"></rect>
-                  <rect x="14" y="3" width="7" height="7"></rect>
-                  <rect x="14" y="14" width="7" height="7"></rect>
-                  <rect x="3" y="14" width="7" height="7"></rect>
-                </svg>
-                <span class="lbl">Asset Tree</span>
-              </div>
-            </div>
-          </a>
-          <a class="tile" href="skill-survey.html" target="middleFrame" onclick="openFrame('', '', true)">
-            <div class="inner">
-              <div class="front">
-                <svg width="50" height="50" viewBox="0 0 24 24">
-                  <circle cx="6.5" cy="10" r="3.2"></circle>
-                  <rect x="1.5" y="16" width="10" height="6.2" rx="3.1"></rect>
-                  <path d="M13.5 1.8h7.2A1.8 1.8 0 0 1 22.5 3.6v5.4a1.8 1.8 0 0 1-1.8 1.8h-3.6l-2.6 2.4v-2.4h-1a1.8 1.8 0 0 1-1.8-1.8V3.6a1.8 1.8 0 0 1 1.8-1.8z"></path>
-                </svg>
-                <span class="lbl">Feedback Form</span>
-              </div>
-            </div>
-          </a>
-          <a class="tile" href="parts.html" target="middleFrame" onclick="openFrame('', '', true)">
-            <div class="inner">
-              <div class="front">
-                <svg width="50" height="50" viewBox="0 0 24 24">
-                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
-                </svg>
-                <span class="lbl">MRO Parts</span>
-              </div>
-            </div>
-          </a>
-          <a class="tile" target="middleFrame" href="map.html" onclick="openFrame('', '', true)">
-            <div class="inner">
-              <div class="front">
-                <svg width="50" height="50" viewBox="0 0 24 24">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                  <polyline points="9 12 11 14 15 10"></polyline>
-                </svg>
-                <span class="lbl">Safety</span>
-              </div>
-            </div>
-          </a>
         </div>
-      </div>
     </div>
-  </body>
+</body>
+
 </html>
