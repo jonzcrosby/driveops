@@ -3,406 +3,501 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Plant Floor Map — Machine Downtime | DRIVOPS</title>
+  <title>DRIVOPS — Plant Floor Map</title>
+  <script src="https://tailwindcss.com"></script>
   <style>
-    * { box-sizing: border-box; }
+    :root {
+      --bg-main: #11161D;
+      --bg-panel: #161B24;
+      --accent: #F59E0B;
+    }
     body {
-      margin: 0;
-      padding: 16px 20px;
-      background: #11161D;
-      color: #F3F4F6;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    }
-    .top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-    h2 { margin: 0; font-size: 19px; color: #FFF; }
-    .sub { font-size: 12px; color: #9CA3AF; margin-top: 2px; }
-    .btn-group { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    button {
-      background: #F59E0B;
-      color: #0B0D10;
-      border: none;
-      padding: 8px 13px;
-      border-radius: 6px;
-      font-weight: 800;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    button.sec {
-      background: #1F2937;
-      color: #F3F4F6;
-      border: 1px solid #374151;
-      font-weight: 700;
-    }
-    button.sec.active {
-      background: #2563EB;
-      border-color: #60A5FA;
-      color: #FFF;
-    }
-    .legend {
-      display: flex;
-      gap: 16px;
-      align-items: center;
-      font-size: 12px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-    .leg-item { display: flex; align-items: center; gap: 6px; }
-    .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
-    .dot-down { background: #EF4444; box-shadow: 0 0 8px #EF4444; }
-    .dot-wo { background: #F59E0B; }
-    .dot-ok { background: #10B981; }
-
-    .workspace {
-      display: grid;
-      grid-template-columns: 1fr 330px;
-      gap: 12px;
-      align-items: start;
-    }
-    @media (max-width: 960px) {
-      .workspace { grid-template-columns: 1fr; }
-    }
-
-        .map-viewport {
-      background: #FFFFFF;
-      border: 2px solid #2B3342;
-      border-radius: 8px;
-      overflow: auto;
-      height: calc(100vh - 135px);
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .map-viewport.zoomed {
-      display: block;
-    }
-    .map-canvas {
-      position: relative;
-      display: inline-block;
-      line-height: 0;
-    }
-    /* Fit-to-screen mode (default on load) */
-    .map-viewport:not(.zoomed) .map-canvas {
-      width: auto;
-      height: auto;
-      max-width: 100%;
-      max-height: 100%;
-    }
-    .map-viewport:not(.zoomed) .map-canvas img {
-      display: block;
-      width: auto;
-      height: auto;
-      max-width: 100%;
-      max-height: calc(100vh - 140px);
+      background-color: var(--bg-main);
+      color: #E5E7EB;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
       user-select: none;
     }
-    /* Zoomed modes (100%, 160%, 230%) */
-    .map-viewport.zoomed .map-canvas img {
-      display: block;
+    #mapViewport {
+      position: relative;
       width: 100%;
-      height: auto;
-      user-select: none;
+      height: calc(100vh - 96px);
+      background: #0D1117;
+      overflow: hidden;
+      cursor: grab;
     }
-
-
-    .pin {
+    #mapViewport.panning {
+      cursor: grabbing;
+    }
+    #mapViewport.mapper-active {
+      cursor: crosshair;
+    }
+    #mapStage {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+    #floorImage {
+      display: block;
+      max-width: none;
+      pointer-events: none;
+      background: #ffffff;
+      border-radius: 6px;
+    }
+    .machine-pin {
       position: absolute;
       transform: translate(-50%, -50%);
-      padding: 3px 7px;
-      border-radius: 12px;
-      font-size: 11px;
-      font-weight: 800;
-      color: #FFF;
-      cursor: pointer;
-      white-space: nowrap;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
       border: 2px solid #11161D;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.45);
-      transition: transform 0.12s;
-      z-index: 5;
-    }
-    .pin:hover, .pin.selected {
-      transform: translate(-50%, -50%) scale(1.18);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 4px 10px rgba(0, 0, 0, 0.65);
+      cursor: pointer;
+      transition: transform 0.15s ease;
       z-index: 20;
-      border-color: #FFF;
     }
-    .pin.status-down {
-      background: #DC2626;
-      animation: pulse-red 1.6s infinite;
+    .machine-pin:hover {
+      transform: translate(-50%, -50%) scale(1.3);
+      z-index: 30;
     }
-    .pin.status-wo { background: #D97706; }
-    .pin.status-ok { background: #059669; }
-    @keyframes pulse-red {
-      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.85); }
-      70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
-    }
+    .pin-red { background-color: #EF4444; animation: pulseRed 1.8s infinite; }
+    .pin-amber { background-color: #F59E0B; }
+    .pin-green { background-color: #10B981; }
 
-    .side-panel {
-      background: #161B24;
-      border: 1px solid #2B3342;
-      border-radius: 8px;
-      padding: 14px;
-      height: calc(100vh - 135px);
-      overflow-y: auto;
-    }
-    .panel-title {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: #F59E0B;
-      margin-bottom: 10px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid #2B3342;
-    }
-    .card {
-      background: #1B222C;
-      border: 1px solid #2B3342;
-      border-radius: 6px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-    }
-    .status-pill {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-size: 11px;
-      font-weight: 800;
-      margin-top: 4px;
-    }
-    .pill-down { background: #7F1D1D; color: #FCA5A5; }
-    .pill-wo { background: #78350F; color: #FDE68A; }
-    .pill-ok { background: #064E3B; color: #6EE7B7; }
-    .wo-item {
-      border-top: 1px solid #2B3342;
-      padding-top: 8px;
-      margin-top: 8px;
-      font-size: 12px;
-    }
-    .wo-item a { color: #F59E0B; font-weight: 700; text-decoration: none; }
-    .wo-item a:hover { text-decoration: underline; }
-    textarea {
-      width: 100%;
-      height: 90px;
-      background: #0B0D10;
-      color: #10B981;
-      border: 1px solid #374151;
-      border-radius: 5px;
-      padding: 8px;
-      font-family: monospace;
-      font-size: 11px;
-      margin-top: 6px;
+    @keyframes pulseRed {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.9), 0 0 0 6px rgba(239, 68, 68, 0.3); }
+      50% { box-shadow: 0 0 0 2px rgba(239, 68, 68, 1), 0 0 0 11px rgba(239, 68, 68, 0); }
     }
   </style>
 </head>
-<body>
+<body class="flex flex-col h-screen">
 
-  <div class="top">
+  <!-- Top Header Bar -->
+  <header class="bg-[#161B24] border-b border-gray-800 px-5 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0">
     <div>
-      <h2>Plant Floor Map &mdash; Live Machine Status</h2>
-      <div class="sub" id="statusMsg">Loading MaintainX assets &amp; open work orders...</div>
-    </div>
-    <div class="btn-group">
-            <button type="button" class="sec" onclick="setZoom('fit')">Fit</button>
-      <button type="button" class="sec" onclick="setZoom(100)">100%</button>
-      <button type="button" class="sec" onclick="setZoom(160)">160%</button>
-      <button type="button" class="sec" onclick="setZoom(230)">230%</button>
-
-      <button type="button" class="sec" id="mapModeBtn" onclick="toggleMapper()">&#128205; Pin Mapper: OFF</button>
-      <button type="button" onclick="loadMapData()">&#8635; Refresh</button>
-      <button type="button" class="sec" onclick="window.parent.postMessage({ type: 'CLOSE_TRAINING_MATRIX' }, '*')">&#10005; Close</button>
-    </div>
-  </div>
-
-  <div class="legend">
-    <div class="leg-item"><span class="dot dot-down"></span> Machine Down / High Priority</div>
-    <div class="leg-item"><span class="dot dot-wo"></span> Open Work Order</div>
-    <div class="leg-item"><span class="dot dot-ok"></span> Running / No Open WOs</div>
-  </div>
-
-  <div class="workspace">
-    <div class="map-viewport">
-      <div class="map-canvas" id="mapCanvas" onclick="handleMapClick(event)">
-        <img src="plant-layout.png" alt="Plant Floor Layout" />
-        <div id="pinsLayer"></div>
+      <div class="flex items-center gap-3">
+        <h1 class="text-lg font-bold text-white tracking-tight">Plant Floor Map — Live Machine Status</h1>
+        <span id="zoomBadge" class="text-xs font-mono bg-gray-800 text-amber-400 px-2 py-0.5 rounded border border-gray-700">100%</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 text-xs text-gray-400 mt-1">
+        <span id="statusSummary">Loading machine telemetry...</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-red-500 inline-block"></span> Machine Down / High Priority</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span> Open Work Order</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Running / No Open WOs</span>
       </div>
     </div>
 
-    <div class="side-panel">
-      <div class="panel-title">Machine Inspector</div>
-      <div id="inspectorBody">
-        <div class="card" style="font-size:12px; color:#9CA3AF;">
-          Click any machine pin on the floor plan to inspect its live status, open work orders, and MaintainX link.
+    <!-- Controls -->
+    <div class="flex items-center gap-2">
+      <button id="btnZoomOut" title="Zoom Out" class="px-2.5 py-1.5 rounded bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs font-semibold border border-gray-700">−</button>
+      <button id="btnFit" class="px-3 py-1.5 rounded bg-gray-800 hover:bg-gray-700 text-white text-xs font-semibold border border-gray-700">Fit</button>
+      <button id="btnZoomIn" title="Zoom In" class="px-2.5 py-1.5 rounded bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs font-semibold border border-gray-700">+</button>
+      <button id="btn100" class="px-2.5 py-1.5 rounded bg-gray-800 hover:bg-gray-700 text-gray-300 text-xs font-medium border border-gray-700">100%</button>
+
+      <div class="h-5 w-px bg-gray-700 mx-1"></div>
+
+      <button id="btnMapper" class="px-3 py-1.5 rounded bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs font-semibold border border-gray-700">
+        📍 Pin Mapper: OFF
+      </button>
+      <button id="btnRefresh" class="px-3 py-1.5 rounded bg-amber-500 hover:bg-amber-400 text-gray-950 text-xs font-bold">
+        ↻ Refresh
+      </button>
+      <button id="btnClose" class="px-3 py-1.5 rounded bg-gray-800 hover:bg-red-900/60 text-gray-200 hover:text-white text-xs font-semibold border border-gray-700">
+        ✕ Close
+      </button>
+    </div>
+  </header>
+
+  <!-- Full-Screen Map Viewport -->
+  <main id="mapViewport">
+    <div id="mapStage">
+      <img id="floorImage" src="plant-layout.png" alt="Plant Floor Layout" />
+      <div id="pinsLayer"></div>
+    </div>
+
+    <!-- Subtle Hint Overlay -->
+    <div class="absolute bottom-3 left-3 bg-[#161B24]/90 border border-gray-800 text-gray-400 text-[11px] px-3 py-1.5 rounded-md pointer-events-none">
+      Scroll wheel to zoom • Click &amp; drag to pan • Click a pin to inspect
+    </div>
+
+    <!-- Pin Mapper Toast Output -->
+    <div id="mapperBanner" class="hidden absolute top-3 left-1/2 -translate-x-1/2 bg-[#161B24] border border-amber-500 text-amber-300 text-xs px-4 py-2 rounded-lg shadow-xl z-40 flex items-center gap-3">
+      <span id="mapperCoords">Click anywhere on the floor plan to capture x% / y% coordinates.</span>
+      <button id="btnCopyCoords" class="hidden bg-amber-500 text-gray-950 font-bold px-2 py-0.5 rounded text-[11px]">Copy</button>
+    </div>
+  </main>
+
+  <!-- Machine Inspector Popup Modal -->
+  <div id="inspectorModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-[1px] flex items-center justify-center p-4">
+    <div id="inspectorCard" class="bg-[#161B24] border border-gray-700 rounded-xl shadow-2xl w-full max-w-lg max-h-[85vh] flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-gray-800 flex items-start justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="modalStatusDot" class="w-3 h-3 rounded-full bg-emerald-500"></span>
+            <span id="modalStatusBadge" class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400">RUNNING</span>
+          </div>
+          <h2 id="modalMachineName" class="text-lg font-bold text-white mt-1.5">Machine Name</h2>
+          <p id="modalMachineMeta" class="text-xs text-gray-400 mt-0.5">Location • Asset ID</p>
+        </div>
+        <button id="btnCloseModal" class="text-gray-400 hover:text-white bg-gray-800 hover:bg-gray-700 rounded-lg px-2.5 py-1 text-sm font-bold">✕</button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 overflow-y-auto space-y-4 text-sm">
+        <div class="grid grid-cols-2 gap-3 bg-[#11161D] p-3 rounded-lg border border-gray-800 text-xs">
+          <div>
+            <span class="text-gray-500 block">Manufacturer / Model</span>
+            <span id="modalModel" class="text-gray-200 font-medium">—</span>
+          </div>
+          <div>
+            <span class="text-gray-500 block">Serial Number</span>
+            <span id="modalSerial" class="text-gray-200 font-medium">—</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">Open Work Orders</h3>
+            <span id="modalWoCount" class="text-xs text-gray-400">0 open</span>
+          </div>
+          <div id="modalWoList" class="space-y-2">
+            <!-- Work orders injected here -->
+          </div>
         </div>
       </div>
 
-      <div id="mapperBox" style="display:none;">
-        <div class="panel-title">Pin Mapper Output</div>
-        <div class="card" style="font-size:12px; color:#D1D5DB;">
-          Click any machine on the drawing to capture its exact <strong>x%</strong> and <strong>y%</strong> coordinates, then paste into <code>MACHINE_PINS</code> in <code>map.html</code>:
-          <textarea id="coordOutput" readonly></textarea>
-        </div>
+      <!-- Modal Footer -->
+      <div class="px-5 py-3 bg-[#11161D] border-t border-gray-800 flex items-center justify-between">
+        <a id="modalAssetLink" href="#" target="_blank" rel="noopener" class="text-xs font-semibold text-amber-400 hover:text-amber-300">
+          Open Asset in MaintainX ↗
+        </a>
+        <button id="btnCloseModalFooter" class="px-4 py-1.5 rounded bg-gray-800 hover:bg-gray-700 text-white text-xs font-semibold">
+          Done
+        </button>
       </div>
     </div>
   </div>
+
   <script>
-    // 1. DEFINE YOUR MACHINE PINS HERE (match assetName to your MaintainX Asset Name)
-        var MACHINE_PINS = [
-     
-       ];
+    // Paste or maintain your mapped machine pins here (x and y in percentages 0-100)
+    const MACHINE_PINS = [
+      // Example:
+      // { assetId: "123456", label: "Hydromat #1", x: 34.5, y: 48.2 }
+    ];
 
+    let assetsMap = {};
+    let locationsMap = {};
+    let workOrders = [];
+    let pinMapperMode = false;
 
+    // Pan & Zoom State
+    let scale = 1;
+    let panX = 0;
+    let panY = 0;
+    let isDragging = false;
+    let dragMoved = false;
+    let startMouseX = 0;
+    let startMouseY = 0;
+    let startPanX = 0;
+    let startPanY = 0;
 
-    var allAssets = [];
-    var allWOs = [];
-    var mapperMode = false;
-    var selectedIdx = null;
+    const MIN_SCALE = 0.4;
+    const MAX_SCALE = 4.5;
 
-    window.addEventListener("DOMContentLoaded", loadMapData);
+    const viewport = document.getElementById("mapViewport");
+    const stage = document.getElementById("mapStage");
+    const floorImage = document.getElementById("floorImage");
+    const pinsLayer = document.getElementById("pinsLayer");
+    const zoomBadge = document.getElementById("zoomBadge");
 
-        function setZoom(pct) {
-      var viewport = document.querySelector(".map-viewport");
-      var canvas = document.getElementById("mapCanvas");
-      if (pct === "fit") {
-        viewport.classList.remove("zoomed");
-        canvas.style.width = "";
+    function applyTransform() {
+      stage.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+      zoomBadge.textContent = `${Math.round(scale * 100)}%`;
+    }
+
+    function fitToScreen() {
+      const vw = viewport.clientWidth;
+      const vh = viewport.clientHeight;
+      const iw = floorImage.naturalWidth || 1600;
+      const ih = floorImage.naturalHeight || 1000;
+
+      const padding = 24;
+      scale = Math.min((vw - padding) / iw, (vh - padding) / ih);
+      scale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, scale));
+
+      panX = (vw - iw * scale) / 2;
+      panY = (vh - ih * scale) / 2;
+      applyTransform();
+    }
+
+    function zoomAtPoint(newScale, clientX, clientY) {
+      newScale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, newScale));
+      const rect = viewport.getBoundingClientRect();
+      const mouseX = clientX - rect.left;
+      const mouseY = clientY - rect.top;
+
+      // Keep the point under the cursor stationary while zooming
+      const worldX = (mouseX - panX) / scale;
+      const worldY = (mouseY - panY) / scale;
+
+      scale = newScale;
+      panX = mouseX - worldX * scale;
+      panY = mouseY - worldY * scale;
+      applyTransform();
+    }
+
+    // Mouse Wheel Zoom
+    viewport.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+      zoomAtPoint(scale * factor, e.clientX, e.clientY);
+    }, { passive: false });
+
+    // Mouse Drag Pan
+    viewport.addEventListener("mousedown", (e) => {
+      if (e.button !== 0) return;
+      if (e.target.classList.contains("machine-pin")) return;
+      isDragging = true;
+      dragMoved = false;
+      startMouseX = e.clientX;
+      startMouseY = e.clientY;
+      startPanX = panX;
+      startPanY = panY;
+      viewport.classList.add("panning");
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - startMouseX;
+      const dy = e.clientY - startMouseY;
+      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) dragMoved = true;
+      panX = startPanX + dx;
+      panY = startPanY + dy;
+      applyTransform();
+    });
+
+    window.addEventListener("mouseup", (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      viewport.classList.remove("panning");
+
+      // Handle Pin Mapper click if user didn't drag
+      if (!dragMoved && pinMapperMode) {
+        const rect = floorImage.getBoundingClientRect();
+        if (
+          e.clientX >= rect.left &&
+          e.clientX <= rect.right &&
+          e.clientY >= rect.top &&
+          e.clientY <= rect.bottom
+        ) {
+          const xPct = (((e.clientX - rect.left) / rect.width) * 100).toFixed(2);
+          const yPct = (((e.clientY - rect.top) / rect.height) * 100).toFixed(2);
+          const snippet = `{ assetId: "", label: "Machine", x: ${xPct}, y: ${yPct} },`;
+          document.getElementById("mapperCoords").textContent = `Captured: x: ${xPct}%, y: ${yPct}%  →  ${snippet}`;
+          const copyBtn = document.getElementById("btnCopyCoords");
+          copyBtn.classList.remove("hidden");
+          copyBtn.onclick = () => {
+            navigator.clipboard.writeText(snippet);
+            copyBtn.textContent = "Copied!";
+            setTimeout(() => (copyBtn.textContent = "Copy"), 1200);
+          };
+        }
+      }
+    });
+
+    // Toolbar Zoom Buttons
+    document.getElementById("btnFit").addEventListener("click", fitToScreen);
+    document.getElementById("btn100").addEventListener("click", () => {
+      const rect = viewport.getBoundingClientRect();
+      zoomAtPoint(1, rect.left + rect.width / 2, rect.top + rect.height / 2);
+    });
+    document.getElementById("btnZoomIn").addEventListener("click", () => {
+      const rect = viewport.getBoundingClientRect();
+      zoomAtPoint(scale * 1.25, rect.left + rect.width / 2, rect.top + rect.height / 2);
+    });
+    document.getElementById("btnZoomOut").addEventListener("click", () => {
+      const rect = viewport.getBoundingClientRect();
+      zoomAtPoint(scale / 1.25, rect.left + rect.width / 2, rect.top + rect.height / 2);
+    });
+
+    // Pin Mapper Toggle
+    document.getElementById("btnMapper").addEventListener("click", () => {
+      pinMapperMode = !pinMapperMode;
+      const btn = document.getElementById("btnMapper");
+      const banner = document.getElementById("mapperBanner");
+      btn.textContent = pinMapperMode ? "📍 Pin Mapper: ON" : "📍 Pin Mapper: OFF";
+      btn.classList.toggle("border-amber-500", pinMapperMode);
+      btn.classList.toggle("text-amber-400", pinMapperMode);
+      viewport.classList.toggle("mapper-active", pinMapperMode);
+      banner.classList.toggle("hidden", !pinMapperMode);
+    });
+
+    // Modal Controls
+    const inspectorModal = document.getElementById("inspectorModal");
+    function closeInspector() {
+      inspectorModal.classList.add("hidden");
+    }
+    document.getElementById("btnCloseModal").addEventListener("click", closeInspector);
+    document.getElementById("btnCloseModalFooter").addEventListener("click", closeInspector);
+    inspectorModal.addEventListener("click", (e) => {
+      if (e.target === inspectorModal) closeInspector();
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeInspector();
+    });
+
+    function openInspector(pin, asset, machineWOs, status) {
+      const name = asset?.name || pin.label || `Asset #${pin.assetId}`;
+      const locName = asset?.location?.name || locationsMap[asset?.locationId]?.name || "Plant Floor";
+
+      document.getElementById("modalMachineName").textContent = name;
+      document.getElementById("modalMachineMeta").textContent = `${locName} • ID: ${pin.assetId || "Unlinked"}`;
+      document.getElementById("modalModel").textContent = [asset?.manufacturer, asset?.model].filter(Boolean).join(" ") || "—";
+      document.getElementById("modalSerial").textContent = asset?.serialNumber || "—";
+
+      const dot = document.getElementById("modalStatusDot");
+      const badge = document.getElementById("modalStatusBadge");
+      dot.className = "w-3 h-3 rounded-full";
+      badge.className = "text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded";
+
+      if (status === "red") {
+        dot.classList.add("bg-red-500");
+        badge.classList.add("bg-red-500/15", "text-red-400");
+        badge.textContent = "DOWN / CRITICAL WO";
+      } else if (status === "amber") {
+        dot.classList.add("bg-amber-500");
+        badge.classList.add("bg-amber-500/15", "text-amber-400");
+        badge.textContent = "OPEN WORK ORDER";
       } else {
-        viewport.classList.add("zoomed");
-        canvas.style.width = pct + "%";
+        dot.classList.add("bg-emerald-500");
+        badge.classList.add("bg-emerald-500/15", "text-emerald-400");
+        badge.textContent = "RUNNING";
       }
-    }
 
+      document.getElementById("modalWoCount").textContent = `${machineWOs.length} open`;
+      const woList = document.getElementById("modalWoList");
+      woList.innerHTML = "";
 
-    function toggleMapper() {
-      mapperMode = !mapperMode;
-      var btn = document.getElementById("mapModeBtn");
-      btn.textContent = mapperMode ? "\uD83D\uDCCD Pin Mapper: ON (Click Map)" : "\uD83D\uDCCD Pin Mapper: OFF";
-      btn.classList.toggle("active", mapperMode);
-      document.getElementById("mapperBox").style.display = mapperMode ? "block" : "none";
-    }
-
-    function handleMapClick(e) {
-      if (!mapperMode) return;
-      var rect = document.getElementById("mapCanvas").getBoundingClientRect();
-      var x = (((e.clientX - rect.left) / rect.width) * 100).toFixed(1);
-      var y = (((e.clientY - rect.top) / rect.height) * 100).toFixed(1);
-      var name = prompt("Enter MaintainX Asset Name for this pin:", "Machine Name");
-      if (!name) return;
-
-      MACHINE_PINS.push({ label: name, assetName: name, x: Number(x), y: Number(y) });
-      document.getElementById("coordOutput").value +=
-        '{ label: "' + name + '", assetName: "' + name + '", x: ' + x + ', y: ' + y + ' },\n';
-      renderPins();
-    }
-
-    async function loadMapData() {
-      var statusMsg = document.getElementById("statusMsg");
-      var bust = "?t=" + Date.now();
-      try {
-        var res = await Promise.all([
-          fetch("assets.json" + bust),
-          fetch("workorders.json" + bust)
-        ]);
-        var astData = await res[0].json();
-        var woData = await res[1].json();
-        allAssets = astData.assets || astData.data || [];
-        allWOs = woData.workOrders || woData.data || [];
-
-        renderPins();
-        var downCount = document.querySelectorAll(".pin.status-down").length;
-        statusMsg.textContent = "Showing " + MACHINE_PINS.length + " mapped machines (" + downCount + " down/critical) • Last synced: " + new Date().toLocaleTimeString();
-      } catch (err) {
-        statusMsg.textContent = "Error loading MaintainX JSON: " + err.message;
+      if (machineWOs.length === 0) {
+        woList.innerHTML = `<div class="text-xs text-gray-500 bg-[#11161D] border border-gray-800 rounded-lg p-3">No active work orders for this machine.</div>`;
+      } else {
+        machineWOs.forEach((wo) => {
+          const isHigh = String(wo.priority).toUpperCase() === "HIGH";
+          const item = document.createElement("a");
+          item.href = `https://getmaintainx.com{wo.id}`;
+          item.target = "_blank";
+          item.rel = "noopener";
+          item.className = "block bg-[#11161D] hover:bg-gray-900 border border-gray-800 hover:border-amber-500/50 rounded-lg p-3 transition";
+          item.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-white text-xs">${wo.title || "Untitled Work Order"}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded ${isHigh ? "bg-red-500/20 text-red-400" : "bg-amber-500/20 text-amber-400"}">
+                ${wo.priority || "MEDIUM"}
+              </span>
+            </div>
+            <div class="text-[11px] text-gray-400 mt-1 flex items-center justify-between">
+              <span>Status: ${wo.status || "OPEN"}</span>
+              <span class="text-amber-400">View in MaintainX ↗</span>
+            </div>
+          `;
+          woList.appendChild(item);
+        });
       }
-    }
 
-    function findAssetMatch(pin) {
-      var target = pin.assetName.toLowerCase();
-      return allAssets.find(function (a) {
-        return (a.name || "").toLowerCase().indexOf(target) !== -1;
-      });
-    }
+      const assetLink = document.getElementById("modalAssetLink");
+      if (pin.assetId) {
+        assetLink.href = `https://getmaintainx.com{pin.assetId}`;
+        assetLink.classList.remove("hidden");
+      } else {
+        assetLink.classList.add("hidden");
+      }
 
-    function getPinState(pin) {
-      var asset = findAssetMatch(pin);
-      var matchingWOs = allWOs.filter(function (w) {
-        var wAssetId = String(w.assetId || (w.asset && w.asset.id) || "");
-        var wAssetName = ((w.asset && w.asset.name) || w.title || "").toLowerCase();
-        if (asset && wAssetId === String(asset.id)) return true;
-        return wAssetName.indexOf(pin.assetName.toLowerCase()) !== -1;
-      });
-
-      var isOffline = asset && String(asset.status || "").toUpperCase() === "OFFLINE";
-      var hasHighWO = matchingWOs.some(function (w) {
-        return String(w.priority || "").toUpperCase() === "HIGH";
-      });
-
-      var state = "ok";
-      if (isOffline || hasHighWO) state = "down";
-      else if (matchingWOs.length > 0) state = "wo";
-
-      return { asset: asset, wos: matchingWOs, state: state };
+      inspectorModal.classList.remove("hidden");
     }
 
     function renderPins() {
-      var layer = document.getElementById("pinsLayer");
-      layer.innerHTML = MACHINE_PINS.map(function (pin, idx) {
-        var info = getPinState(pin);
-        var selClass = (selectedIdx === idx) ? " selected" : "";
-        return '<div class="pin status-' + info.state + selClass + '" ' +
-               'style="left:' + pin.x + '%; top:' + pin.y + '%;" ' +
-               'onclick="event.stopPropagation(); inspectPin(' + idx + ')">' +
-               pin.label + (info.wos.length > 0 ? ' (' + info.wos.length + ')' : '') +
-               '</div>';
-      }).join("");
+      pinsLayer.innerHTML = "";
+      let downCount = 0;
+
+      MACHINE_PINS.forEach((pin) => {
+        const asset = assetsMap[String(pin.assetId)];
+        const machineWOs = workOrders.filter(
+          (wo) => String(wo.assetId || wo.asset?.id) === String(pin.assetId)
+        );
+
+        const isOffline = String(asset?.status || "").toUpperCase() === "OFFLINE";
+        const hasHighWO = machineWOs.some((wo) => String(wo.priority).toUpperCase() === "HIGH");
+
+        let status = "green";
+        if (isOffline || hasHighWO) {
+          status = "red";
+          downCount++;
+        } else if (machineWOs.length > 0) {
+          status = "amber";
+        }
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `machine-pin pin-${status}`;
+        btn.style.left = `${pin.x}%`;
+        btn.style.top = `${pin.y}%`;
+        btn.title = asset?.name || pin.label || `Asset #${pin.assetId}`;
+
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openInspector(pin, asset, machineWOs, status);
+        });
+
+        pinsLayer.appendChild(btn);
+      });
+
+      const now = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" });
+      document.getElementById("statusSummary").textContent =
+        `Showing ${MACHINE_PINS.length} mapped machines (${downCount} down/critical) • Last synced: ${now}`;
     }
 
-    function inspectPin(idx) {
-      selectedIdx = idx;
+    async function loadData() {
+      try {
+        const [assetsRes, locationsRes, woRes] = await Promise.all([
+          fetch("assets.json?t=" + Date.now()),
+          fetch("locations.json?t=" + Date.now()),
+          fetch("workorders.json?t=" + Date.now())
+        ]);
+
+        const assetsData = assetsRes.ok ? await assetsRes.json() : [];
+        const locationsData = locationsRes.ok ? await locationsRes.json() : [];
+        const woData = woRes.ok ? await woRes.json() : [];
+
+        const assetsArr = Array.isArray(assetsData) ? assetsData : (assetsData.assets || []);
+        const locArr = Array.isArray(locationsData) ? locationsData : (locationsData.locations || []);
+        workOrders = Array.isArray(woData) ? woData : (woData.workOrders || []);
+
+        assetsMap = {};
+        assetsArr.forEach((a) => (assetsMap[String(a.id)] = a));
+
+        locationsMap = {};
+        locArr.forEach((l) => (locationsMap[String(l.id)] = l));
+      } catch (err) {
+        console.warn("Could not load MaintainX JSON files:", err);
+      }
       renderPins();
-      var pin = MACHINE_PINS[idx];
-      var info = getPinState(pin);
-      var body = document.getElementById("inspectorBody");
-
-      var pillHtml = info.state === "down"
-        ? '<span class="status-pill pill-down">DOWN / CRITICAL</span>'
-        : info.state === "wo"
-          ? '<span class="status-pill pill-wo">OPEN WORK ORDERS (' + info.wos.length + ')</span>'
-          : '<span class="status-pill pill-ok">RUNNING / CLEAR</span>';
-
-      var mxBase = "https://app.getmaintainx.com/";
-      var assetLink = info.asset
-        ? '<div style="margin-top:8px;"><a href="' + mxBase + 'assets/' + encodeURIComponent(info.asset.id) + '" target="_blank" rel="noopener" style="color:#F59E0B; font-size:12px; font-weight:700;">Open Asset in MaintainX &#8599;</a></div>'
-        : '<div style="margin-top:6px; font-size:11px; color:#9CA3AF;">Tip: Match assetName to exact MaintainX asset name.</div>';
-
-      var wosHtml = info.wos.length === 0
-        ? '<div style="font-size:12px; color:#9CA3AF; margin-top:8px;">No open work orders.</div>'
-        : info.wos.map(function (w) {
-            return '<div class="wo-item">' +
-              '<a href="' + mxBase + 'workorders/' + encodeURIComponent(w.id) + '" target="_blank" rel="noopener">#' + w.id + ' &mdash; ' + (w.title || "Work Order") + ' &#8599;</a>' +
-              '<div style="color:#9CA3AF; font-size:11px; margin-top:2px;">Status: ' + w.status + ' &bull; Priority: ' + (w.priority || "NONE") + '</div>' +
-            '</div>';
-          }).join("");
-
-      body.innerHTML =
-        '<div class="card">' +
-          '<div style="font-size:16px; font-weight:800; color:#FFF;">' + pin.label + '</div>' +
-          pillHtml +
-          assetLink +
-        '</div>' +
-        '<div class="card">' +
-          '<div class="panel-title" style="margin-bottom:4px;">Active Work Orders (' + info.wos.length + ')</div>' +
-          wosHtml +
-        '</div>';
     }
-  </script>
 
+    // Close sub-page back to DRIVOPS hub
+    document.getElementById("btnClose").addEventListener("click", () => {
+      window.parent.postMessage({ type: "CLOSE_TRAINING_MATRIX" }, "*");
+    });
+
+    document.getElementById("btnRefresh").addEventListener("click", loadData);
+
+    floorImage.addEventListener("load", fitToScreen);
+    window.addEventListener("resize", fitToScreen);
+
+    loadData();
+    if (floorImage.complete) fitToScreen();
+  </script>
 </body>
 </html>
