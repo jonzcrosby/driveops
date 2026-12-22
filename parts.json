@@ -344301,12 +344301,13 @@
       "description": "DAV, CARRIER CENTER FOR 1-3/8\" O.D. TUBE ONLY. 2/REQUIRED",
       "unitCost": 17247,
       "createdAt": "2025-02-20T20:53:09.635Z",
-      "updatedAt": "2026-03-24T17:30:13.723Z",
+      "updatedAt": "2026-12-22T20:07:09.336Z",
       "assetIds": [
         8127255,
         8127277,
         8127278,
-        8127279
+        8127279,
+        8127249
       ],
       "partTypes": [],
       "locationId": 2813828,
@@ -344314,25 +344315,25 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 0,
+          "availableQuantity": -1,
           "minimumQuantity": 0,
-          "reservedQuantity": 1,
+          "reservedQuantity": 0,
           "area": "4-4-5",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 1,
+          "assignedQuantity": 0,
           "maximumQuantity": null
         }
       ],
       "barcode": "3VO9LW38DFL32",
-      "availableQuantity": 0,
-      "inStockQuantity": 0,
+      "availableQuantity": -1,
+      "inStockQuantity": -1,
       "minimumQuantity": 0,
       "orderedQuantity": 0,
-      "reservedQuantity": 1,
+      "reservedQuantity": 0,
       "area": "4-4-5",
       "maximumQuantity": null,
       "committedQuantities": {
@@ -344340,7 +344341,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 1,
+      "assignedQuantity": 0,
       "leadTime": null,
       "externalId": null
     },
@@ -344821,7 +344822,7 @@
       "description": "DAV, GUIDE CHUCK & FEED SLIDE/WIDE GROOVE 5/SET.",
       "unitCost": 11878,
       "createdAt": "2025-02-20T20:53:09.907Z",
-      "updatedAt": "2026-09-16T17:36:01.439Z",
+      "updatedAt": "2026-12-22T20:07:09.356Z",
       "assetIds": [
         8127249,
         8127278,
@@ -344833,25 +344834,25 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 14,
+          "availableQuantity": 9,
           "minimumQuantity": 5,
-          "reservedQuantity": 5,
+          "reservedQuantity": 0,
           "area": "3-4-4",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 5,
+          "assignedQuantity": 0,
           "maximumQuantity": null
         }
       ],
       "barcode": "3K5K83QDUSVPR",
-      "availableQuantity": 14,
-      "inStockQuantity": 14,
+      "availableQuantity": 9,
+      "inStockQuantity": 9,
       "minimumQuantity": 5,
       "orderedQuantity": 0,
-      "reservedQuantity": 5,
+      "reservedQuantity": 0,
       "area": "3-4-4",
       "maximumQuantity": null,
       "committedQuantities": {
@@ -344859,7 +344860,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 5,
+      "assignedQuantity": 0,
       "leadTime": null,
       "externalId": null
     },
