@@ -588,7 +588,7 @@
           ? '<span class="status-pill pill-wo">OPEN WORK ORDERS (' + info.wos.length + ')</span>'
           : '<span class="status-pill pill-ok">RUNNING / CLEAR</span>';
 
-      var mxBase = "https://getmaintainx.com";
+      var mxBase = "https://getmaintainx.com/";
       document.getElementById("modalAssetLink").innerHTML = info.asset
         ? '<a class="mx-link" href="' + mxBase + 'assets/' + encodeURIComponent(info.asset.id) + '" target="_blank" rel="noopener">Open Asset in MaintainX ↗</a>'
         : '<span style="font-size:11px; color:#9CA3AF;">Tip: Match assetName to exact MaintainX asset name.</span>';
