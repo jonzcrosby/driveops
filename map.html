@@ -350,7 +350,7 @@
     var startMouseY = 0;
     var startPanX = 0;
     var startPanY = 0;
-    var MIN_SCALE = 0.35;
+    var MIN_SCALE = 0.5;
     var MAX_SCALE = 4.5;
 
     var viewport = document.getElementById("mapViewport");
@@ -373,19 +373,20 @@
       zoomBadge.textContent = Math.round(scale * 100) + "%";
     }
 
-    function fitToScreen() {
+        function fitToScreen() {
       var vw = viewport.clientWidth;
       var vh = viewport.clientHeight;
       var iw = floorImg.naturalWidth || 1600;
       var ih = floorImg.naturalHeight || 1000;
-      var pad = 20;
+      if (!vw || !vh || !iw || !ih) return;
 
+      var pad = 20;
       scale = Math.min((vw - pad) / iw, (vh - pad) / ih);
-      scale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, scale));
       panX = (vw - iw * scale) / 2;
       panY = (vh - ih * scale) / 2;
       applyTransform();
     }
+
 
     function zoomAtPoint(newScale, clientX, clientY) {
       newScale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, newScale));
