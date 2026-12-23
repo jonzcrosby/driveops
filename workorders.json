@@ -2071,6 +2071,58 @@
       }
     },
     {
+      "id": 134320280,
+      "sequentialId": 72648,
+      "assetId": 8128198,
+      "createdAt": "2026-12-16T19:52:32.222Z",
+      "creatorId": 842785,
+      "customerId": null,
+      "description": "Prepare facility for shutdown",
+      "dueDate": "2026-12-25T17:00:00.000Z",
+      "externalId": null,
+      "locationId": 2720030,
+      "maintenancePlanId": null,
+      "organizationId": 307550,
+      "partStatus": "NO_PARTS",
+      "previousId": 133708687,
+      "priority": "NONE",
+      "recurrenceInfo": {
+        "type": "WEEKLY",
+        "interval": 1,
+        "days": [
+          "FRIDAY"
+        ]
+      },
+      "startDate": "2026-12-23T10:00:00.000Z",
+      "status": "OPEN",
+      "title": "Plant shutdown",
+      "type": "REACTIVE",
+      "updatedAt": "2026-12-16T19:52:32.298Z",
+      "workOrderSummary": null,
+      "asset": {
+        "id": 8128198,
+        "name": "THE BUILDINGS & GROUNDS",
+        "description": "External  OF THE BUILDINGS & GROUNDS",
+        "locationId": 2720030,
+        "parentId": null,
+        "creatorId": 1337,
+        "createdAt": "2025-01-17T17:55:03.328Z",
+        "updatedAt": "2025-03-05T18:02:12.153Z",
+        "serialNumber": null,
+        "criticalityId": null
+      },
+      "location": {
+        "id": 2720030,
+        "name": "E100 - Building",
+        "address": null,
+        "description": "Building",
+        "parentId": 2720029,
+        "externalId": null,
+        "createdAt": "2025-01-13T18:26:13.241Z",
+        "updatedAt": "2025-02-21T15:19:09.161Z"
+      }
+    },
+    {
       "id": 134304275,
       "sequentialId": 72645,
       "assetId": 8127727,
