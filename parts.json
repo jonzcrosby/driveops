@@ -46906,7 +46906,7 @@
       "description": "Cord set: Pico QD (M8), Female, R-Ang, 3-Pin, PVC Cable, Yellow, Unshielded, IEC Color Coded, No Connector, 10 meter (32.8 feet), 24AWG, Replaces Part #: TURCK PKW3Z-6/S90",
       "unitCost": 5192,
       "createdAt": "2025-02-20T20:50:37.426Z",
-      "updatedAt": "2026-08-31T07:49:57.055Z",
+      "updatedAt": "2026-12-23T12:38:53.800Z",
       "assetIds": [
         8127280,
         8127281,
@@ -46916,7 +46916,8 @@
         8127635,
         8128254,
         8127566,
-        8127636
+        8127636,
+        8127553
       ],
       "partTypes": [],
       "locationId": 2813828,
@@ -46924,25 +46925,25 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 7,
+          "availableQuantity": 6,
           "minimumQuantity": 4,
-          "reservedQuantity": 1,
+          "reservedQuantity": 0,
           "area": "13-61",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 1,
+          "assignedQuantity": 0,
           "maximumQuantity": null
         }
       ],
       "barcode": "3O1V08F1KD2WT",
-      "availableQuantity": 7,
-      "inStockQuantity": 7,
+      "availableQuantity": 6,
+      "inStockQuantity": 6,
       "minimumQuantity": 4,
       "orderedQuantity": 0,
-      "reservedQuantity": 1,
+      "reservedQuantity": 0,
       "area": "13-61",
       "maximumQuantity": null,
       "committedQuantities": {
@@ -46950,7 +46951,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 1,
+      "assignedQuantity": 0,
       "leadTime": null,
       "externalId": null
     },
@@ -98841,7 +98842,7 @@
       "description": "TURCK, SENSOR, DISCONNECT WITH PICOFAST, 8MM, 3-WIRE DC PNP, 2MM RANGE; Indent-No. 4669450",
       "unitCost": 17533,
       "createdAt": "2025-02-20T20:50:34.602Z",
-      "updatedAt": "2026-08-18T15:29:08.281Z",
+      "updatedAt": "2026-12-23T12:38:53.758Z",
       "assetIds": [
         8127268,
         8127315,
@@ -98858,25 +98859,25 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 5,
+          "availableQuantity": 4,
           "minimumQuantity": 3,
-          "reservedQuantity": 1,
+          "reservedQuantity": 0,
           "area": "15-PEG3",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 1,
+          "assignedQuantity": 0,
           "maximumQuantity": null
         }
       ],
       "barcode": "39WCDBSLWQ735",
-      "availableQuantity": 5,
-      "inStockQuantity": 5,
+      "availableQuantity": 4,
+      "inStockQuantity": 4,
       "minimumQuantity": 3,
       "orderedQuantity": 0,
-      "reservedQuantity": 1,
+      "reservedQuantity": 0,
       "area": "15-PEG3",
       "maximumQuantity": null,
       "committedQuantities": {
@@ -98884,7 +98885,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 1,
+      "assignedQuantity": 0,
       "leadTime": null,
       "externalId": null
     },
