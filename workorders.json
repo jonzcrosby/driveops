@@ -412,6 +412,58 @@
       }
     },
     {
+      "id": 134907375,
+      "sequentialId": 72700,
+      "assetId": 8127743,
+      "createdAt": "2026-12-20T22:25:43.084Z",
+      "creatorId": 885296,
+      "customerId": null,
+      "description": "Follow and check off the procedures to complete Prab PM",
+      "dueDate": "2027-01-01T17:00:00.000Z",
+      "externalId": null,
+      "locationId": 2720039,
+      "maintenancePlanId": null,
+      "organizationId": 307550,
+      "partStatus": "NO_PARTS",
+      "previousId": 133995618,
+      "priority": "HIGH",
+      "recurrenceInfo": {
+        "type": "WEEKLY",
+        "interval": 1,
+        "days": [
+          "FRIDAY"
+        ]
+      },
+      "startDate": "2026-12-26T05:00:00.000Z",
+      "status": "OPEN",
+      "title": "Weekly Prab Pm",
+      "type": "PREVENTIVE",
+      "updatedAt": "2026-12-20T22:25:43.134Z",
+      "workOrderSummary": null,
+      "asset": {
+        "id": 8127743,
+        "name": "PRAB CHIP PROCESSING SYSTEM",
+        "description": "PRAB CHIP PROCESSING SYSTEM",
+        "locationId": 2720039,
+        "parentId": null,
+        "creatorId": 1337,
+        "createdAt": "2025-01-17T17:55:03.328Z",
+        "updatedAt": "2026-11-11T19:10:44.608Z",
+        "serialNumber": null,
+        "criticalityId": 1504295
+      },
+      "location": {
+        "id": 2720039,
+        "name": "E109 - Utility",
+        "address": null,
+        "description": "Utility",
+        "parentId": 2720029,
+        "externalId": null,
+        "createdAt": "2025-01-13T18:26:13.241Z",
+        "updatedAt": "2025-02-21T15:19:10.331Z"
+      }
+    },
+    {
       "id": 134902022,
       "sequentialId": 72699,
       "assetId": 10010467,
