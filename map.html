@@ -124,59 +124,112 @@
       pointer-events: none;
     }
 
-    /* Machine Pins */
+    /* Circular Status Pins (no text label) */
     .pin {
       position: absolute;
       transform: translate(-50%, -50%);
-      padding: 3px 8px;
-      border-radius: 12px;
-      font-size: 11px;
-      font-weight: 800;
-      color: #FFF;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
       cursor: pointer;
-      white-space: nowrap;
       border: 2px solid #11161D;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85), 0 2px 6px rgba(0, 0, 0, 0.65);
       transition: transform 0.12s;
       z-index: 10;
     }
     .pin:hover, .pin.selected {
-      transform: translate(-50%, -50%) scale(1.18);
+      transform: translate(-50%, -50%) scale(1.45);
       z-index: 25;
       border-color: #FFF;
     }
     .pin.status-down {
-      background: #DC2626;
+      background: #EF4444;
       animation: pulse-red 1.6s infinite;
     }
-    .pin.status-wo { background: #D97706; }
-    .pin.status-ok { background: #059669; }
+    .pin.status-wo { background: #F59E0B; }
+    .pin.status-ok { background: #10B981; }
     @keyframes pulse-red {
-      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.85); }
-      70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+      0% { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85), 0 0 0 0 rgba(239, 68, 68, 0.9); }
+      70% { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85), 0 0 0 10px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85), 0 0 0 0 rgba(239, 68, 68, 0); }
     }
 
-    /* Bottom Hint & Pin Mapper Floating Bar */
-    .map-hint {
+    /* Right-Side Down / Red Machines Panel */
+    .down-panel {
       position: absolute;
-      bottom: 12px;
-      left: 12px;
-      background: rgba(22, 27, 36, 0.92);
-      border: 1px solid #2B3342;
-      color: #9CA3AF;
-      font-size: 11px;
-      padding: 6px 10px;
-      border-radius: 6px;
-      pointer-events: none;
-      z-index: 15;
+      top: 14px;
+      right: 14px;
+      width: 245px;
+      max-height: calc(100% - 28px);
+      background: rgba(22, 27, 36, 0.94);
+      border: 1px solid #374151;
+      border-radius: 8px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      z-index: 20;
+      overflow: hidden;
     }
+    .down-panel-header {
+      padding: 10px 12px;
+      background: #1B222C;
+      border-bottom: 1px solid #2B3342;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #FCA5A5;
+    }
+    .down-count-badge {
+      background: #7F1D1D;
+      color: #FCA5A5;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .down-list {
+      padding: 8px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .down-item {
+      width: 100%;
+      text-align: left;
+      background: #11161D;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #F3F4F6;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .down-item:hover {
+      background: rgba(127, 29, 29, 0.35);
+      border-color: #EF4444;
+    }
+    .down-empty {
+      font-size: 12px;
+      color: #9CA3AF;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    /* Pin Mapper Floating Bar */
     .mapper-toast {
       display: none;
       position: absolute;
       top: 12px;
-      left: 50%;
-      transform: translateX(-50%);
+      left: 14px;
       background: #161B24;
       border: 1px solid #F59E0B;
       color: #FDE68A;
@@ -187,7 +240,7 @@
       z-index: 30;
       align-items: center;
       gap: 10px;
-      max-width: 90%;
+      max-width: calc(100% - 280px);
     }
     .mapper-toast.visible { display: flex; }
 
@@ -305,7 +358,16 @@
       <div id="pinsLayer"></div>
     </div>
 
-    <div class="map-hint">Scroll wheel to zoom &bull; Click &amp; drag to pan &bull; Click any machine pin to inspect</div>
+    <!-- Right-Side Red Status Machines List -->
+    <aside class="down-panel" id="downPanel">
+      <div class="down-panel-header">
+        <span style="display:flex; align-items:center; gap:6px;"><span class="dot dot-down"></span> Down / Critical</span>
+        <span class="down-count-badge" id="downCountBadge">0</span>
+      </div>
+      <div class="down-list" id="downList">
+        <div class="down-empty">Loading...</div>
+      </div>
+    </aside>
 
     <div class="mapper-toast" id="mapperToast">
       <span id="mapperOutputText">Click any machine on the drawing to capture its x% and y% coordinates.</span>
@@ -335,7 +397,7 @@
   <script>
     // 1. DEFINE YOUR MACHINE PINS HERE (match assetName to your MaintainX Asset Name)
     var MACHINE_PINS = [
-      { label: "H16", assetName: "H16", x: 22.3, y: 72.4 },
+        { label: "H16", assetName: "H16", x: 22.3, y: 72.4 },
       { label: "H17", assetName: "H17", x: 22.3, y: 77.8 },
       { label: "A34", assetName: "A34", x: 12.8, y: 67.0 },
       { label: "H01", assetName: "H01", x: 21.4, y: 13.4 },
@@ -376,6 +438,7 @@
       { label: "R10", assetName: "R10", x: 32.4, y: 28.1 },
       { label: "K17", assetName: "K17", x: 31.5, y: 17.9 },
       { label: "H05", assetName: "H05", x: 21.6, y: 26.0 },
+
     ];
 
     var allAssets = [];
@@ -425,8 +488,9 @@
       if (!vw || !vh || !iw || !ih) return;
 
       var pad = 20;
-      scale = Math.min((vw - pad) / iw, (vh - pad) / ih);
-      panX = (vw - iw * scale) / 2;
+      var usableW = Math.max(200, vw - 270);
+      scale = Math.min((usableW - pad) / iw, (vh - pad) / ih);
+      panX = (usableW - iw * scale) / 2;
       panY = (vh - ih * scale) / 2;
       applyTransform();
     }
@@ -458,6 +522,7 @@
 
     // Mouse Wheel Zoom
     viewport.addEventListener("wheel", function (e) {
+      if (e.target.closest("#downPanel")) return;
       e.preventDefault();
       var factor = e.deltaY < 0 ? 1.15 : (1 / 1.15);
       zoomAtPoint(scale * factor, e.clientX, e.clientY);
@@ -466,7 +531,7 @@
     // Mouse Click & Drag Pan
     viewport.addEventListener("mousedown", function (e) {
       if (e.button !== 0) return;
-      if (e.target.closest(".pin") || e.target.closest("#mapperToast")) return;
+      if (e.target.closest(".pin") || e.target.closest("#mapperToast") || e.target.closest("#downPanel")) return;
       isDragging = true;
       dragMoved = false;
       startMouseX = e.clientX;
@@ -491,7 +556,7 @@
       isDragging = false;
       viewport.classList.remove("panning");
 
-      if (e.target.closest("#mapperToast")) return;
+      if (e.target.closest("#mapperToast") || e.target.closest("#downPanel")) return;
 
       if (!dragMoved && mapperMode) {
         var rect = floorImg.getBoundingClientRect();
@@ -596,17 +661,50 @@
       return { asset: asset, wos: matchingWOs, state: state };
     }
 
+    function focusAndInspectPin(idx) {
+      var pin = MACHINE_PINS[idx];
+      if (!pin) return;
+      var iw = floorImg.naturalWidth || 1600;
+      var ih = floorImg.naturalHeight || 1000;
+      var vw = viewport.clientWidth - 260;
+      var vh = viewport.clientHeight;
+
+      scale = Math.max(scale, 0.8);
+      panX = (vw / 2) - ((pin.x / 100) * iw * scale);
+      panY = (vh / 2) - ((pin.y / 100) * ih * scale);
+      applyTransform();
+      inspectPin(idx);
+    }
+
     function renderPins() {
       var layer = document.getElementById("pinsLayer");
+      var downItems = [];
+
       layer.innerHTML = MACHINE_PINS.map(function (pin, idx) {
         var info = getPinState(pin);
+        if (info.state === "down") {
+          downItems.push({ idx: idx, label: pin.label });
+        }
         var selClass = (selectedIdx === idx) ? " selected" : "";
+        var tooltip = pin.label + (info.wos.length > 0 ? " (" + info.wos.length + " open WO)" : "");
         return '<div class="pin status-' + info.state + selClass + '" ' +
+               'title="' + tooltip.replace(/"/g, "&quot;") + '" ' +
                'style="left:' + pin.x + '%; top:' + pin.y + '%;" ' +
-               'onclick="event.stopPropagation(); inspectPin(' + idx + ')">' +
-               pin.label + (info.wos.length > 0 ? ' (' + info.wos.length + ')' : '') +
-               '</div>';
+               'onclick="event.stopPropagation(); inspectPin(' + idx + ')"></div>';
       }).join("");
+
+      document.getElementById("downCountBadge").textContent = downItems.length;
+      var downListEl = document.getElementById("downList");
+      if (downItems.length === 0) {
+        downListEl.innerHTML = '<div class="down-empty">No machines in Red status</div>';
+      } else {
+        downListEl.innerHTML = downItems.map(function (item) {
+          return '<button type="button" class="down-item" onclick="focusAndInspectPin(' + item.idx + ')">' +
+                   '<span class="dot dot-down" style="flex-shrink:0;"></span>' +
+                   '<span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + item.label + '</span>' +
+                 '</button>';
+        }).join("");
+      }
     }
 
     function closeInspector() {
@@ -629,9 +727,9 @@
           ? '<span class="status-pill pill-wo">OPEN WORK ORDERS (' + info.wos.length + ')</span>'
           : '<span class="status-pill pill-ok">RUNNING / CLEAR</span>';
 
-      var mxBase = "https://app.getmaintainx.com/";
+      var mxBase = "https://getmaintainx.com";
       document.getElementById("modalAssetLink").innerHTML = info.asset
-        ? '<a class="mx-link" href="' + mxBase + encodeURIComponent(info.asset.id) + '" target="_blank" rel="noopener">Open Asset in MaintainX ↗</a>'
+        ? '<a class="mx-link" href="' + mxBase + 'assets/' + encodeURIComponent(info.asset.id) + '" target="_blank" rel="noopener">Open Asset in MaintainX ↗</a>'
         : '<span style="font-size:11px; color:#9CA3AF;">Tip: Match assetName to exact MaintainX asset name.</span>';
 
       var wosHtml = info.wos.length === 0
