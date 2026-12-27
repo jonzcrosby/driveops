@@ -777,6 +777,10 @@
                'onclick="event.stopPropagation(); inspectPin(' + idx + ')"></div>';
       }).join("");
 
+            downItems.sort(function (a, b) {
+        return a.label.localeCompare(b.label, undefined, { numeric: true, sensitivity: "base" });
+      });
+
       document.getElementById("downCountBadge").textContent = downItems.length;
       var downListEl = document.getElementById("downList");
       if (downItems.length === 0) {
@@ -789,6 +793,7 @@
                  '</button>';
         }).join("");
       }
+
     }
 
     function closeInspector() {
