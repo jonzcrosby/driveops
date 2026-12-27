@@ -124,21 +124,21 @@
       pointer-events: none;
     }
 
-    /* Circular Status Pins (no text label) */
+    /* Larger Circular Status Pins */
     .pin {
       position: absolute;
       transform: translate(-50%, -50%);
-      width: 14px;
-      height: 14px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       cursor: pointer;
-      border: 2px solid #11161D;
-      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85), 0 2px 6px rgba(0, 0, 0, 0.65);
+      border: 2.5px solid #11161D;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 3px 8px rgba(0, 0, 0, 0.7);
       transition: transform 0.12s;
       z-index: 10;
     }
     .pin:hover, .pin.selected {
-      transform: translate(-50%, -50%) scale(1.45);
+      transform: translate(-50%, -50%) scale(1.32);
       z-index: 25;
       border-color: #FFF;
     }
@@ -149,54 +149,89 @@
     .pin.status-wo { background: #F59E0B; }
     .pin.status-ok { background: #10B981; }
     @keyframes pulse-red {
-      0% { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85), 0 0 0 0 rgba(239, 68, 68, 0.9); }
-      70% { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85), 0 0 0 10px rgba(239, 68, 68, 0); }
-      100% { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85), 0 0 0 0 rgba(239, 68, 68, 0); }
+      0% { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 0 0 0 rgba(239, 68, 68, 0.9); }
+      70% { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 0 0 12px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 0 0 0 rgba(239, 68, 68, 0); }
     }
 
-    /* Right-Side Down / Red Machines Panel */
+    /* Compact, Movable & Collapsible Down / Critical Panel */
     .down-panel {
       position: absolute;
-      top: 14px;
-      right: 14px;
-      width: 245px;
-      max-height: calc(100% - 28px);
-      background: rgba(22, 27, 36, 0.94);
+      top: 12px;
+      right: 12px;
+      width: 175px;
+      max-height: calc(100% - 24px);
+      background: rgba(22, 27, 36, 0.95);
       border: 1px solid #374151;
       border-radius: 8px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
       display: flex;
       flex-direction: column;
       z-index: 20;
       overflow: hidden;
     }
+    .down-panel.collapsed .down-list {
+      display: none;
+    }
     .down-panel-header {
-      padding: 10px 12px;
+      padding: 8px 10px;
       background: #1B222C;
       border-bottom: 1px solid #2B3342;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 11px;
+      gap: 6px;
+      font-size: 10.5px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       color: #FCA5A5;
+      cursor: move;
+    }
+    .down-panel.collapsed .down-panel-header {
+      border-bottom: none;
+    }
+    .down-header-left {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .down-header-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
     }
     .down-count-badge {
       background: #7F1D1D;
       color: #FCA5A5;
-      padding: 2px 7px;
+      padding: 1px 6px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
     }
+    .down-toggle-btn {
+      background: #11161D;
+      color: #D1D5DB;
+      border: 1px solid #374151;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.2;
+      cursor: pointer;
+    }
+    .down-toggle-btn:hover {
+      background: #283344;
+      color: #FFF;
+    }
     .down-list {
-      padding: 8px;
+      padding: 6px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
     .down-item {
       width: 100%;
@@ -204,13 +239,13 @@
       background: #11161D;
       border: 1px solid rgba(239, 68, 68, 0.45);
       color: #F3F4F6;
-      padding: 8px 10px;
-      border-radius: 6px;
-      font-size: 12px;
+      padding: 6px 8px;
+      border-radius: 5px;
+      font-size: 11.5px;
       font-weight: 700;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       cursor: pointer;
     }
     .down-item:hover {
@@ -218,9 +253,9 @@
       border-color: #EF4444;
     }
     .down-empty {
-      font-size: 12px;
+      font-size: 11px;
       color: #9CA3AF;
-      padding: 10px 6px;
+      padding: 8px 4px;
       text-align: center;
     }
 
@@ -240,7 +275,7 @@
       z-index: 30;
       align-items: center;
       gap: 10px;
-      max-width: calc(100% - 280px);
+      max-width: calc(100% - 210px);
     }
     .mapper-toast.visible { display: flex; }
 
@@ -358,11 +393,17 @@
       <div id="pinsLayer"></div>
     </div>
 
-    <!-- Right-Side Red Status Machines List -->
+    <!-- Movable & Collapsible Red Status Machines Card -->
     <aside class="down-panel" id="downPanel">
-      <div class="down-panel-header">
-        <span style="display:flex; align-items:center; gap:6px;"><span class="dot dot-down"></span> Down / Critical</span>
-        <span class="down-count-badge" id="downCountBadge">0</span>
+      <div class="down-panel-header" id="downPanelHeader" title="Drag to move">
+        <div class="down-header-left">
+          <span class="dot dot-down" style="width:9px; height:9px; flex-shrink:0;"></span>
+          <span>Down</span>
+        </div>
+        <div class="down-header-right">
+          <span class="down-count-badge" id="downCountBadge">0</span>
+          <button type="button" class="down-toggle-btn" id="downToggleBtn" title="Collapse / Expand">&minus;</button>
+        </div>
       </div>
       <div class="down-list" id="downList">
         <div class="down-empty">Loading...</div>
@@ -397,7 +438,7 @@
   <script>
     // 1. DEFINE YOUR MACHINE PINS HERE (match assetName to your MaintainX Asset Name)
     var MACHINE_PINS = [
-        { label: "H16", assetName: "H16", x: 22.3, y: 72.4 },
+      { label: "H16", assetName: "H16", x: 22.3, y: 72.4 },
       { label: "H17", assetName: "H17", x: 22.3, y: 77.8 },
       { label: "A34", assetName: "A34", x: 12.8, y: 67.0 },
       { label: "H01", assetName: "H01", x: 21.4, y: 13.4 },
@@ -421,7 +462,7 @@
       { label: "M29", assetName: "M29", x: 86.1, y: 48.9 },
       { label: "R09", assetName: "R09", x: 30.9, y: 54.4 },
       { label: "R08", assetName: "R08", x: 30.6, y: 44.2 },
-            { label: "H09", assetName: "H09", x: 22.5, y: 40.0 },
+      { label: "H09", assetName: "H09", x: 22.5, y: 40.0 },
       { label: "H08", assetName: "H08", x: 21.7, y: 36.1 },
       { label: "H07", assetName: "H07", x: 21.7, y: 32.5 },
       { label: "M25", assetName: "M25", x: 70.6, y: 45.1 },
@@ -464,6 +505,7 @@
     var stage = document.getElementById("mapStage");
     var floorImg = document.getElementById("floorImg");
     var zoomBadge = document.getElementById("zoomBadge");
+    var downPanel = document.getElementById("downPanel");
 
     window.addEventListener("DOMContentLoaded", function () {
       loadMapData();
@@ -474,6 +516,49 @@
     window.addEventListener("keydown", function (e) {
       if (e.key === "Escape") closeInspector();
     });
+
+    // Collapsible Down Panel
+    document.getElementById("downToggleBtn").addEventListener("click", function (e) {
+      e.stopPropagation();
+      var collapsed = downPanel.classList.toggle("collapsed");
+      this.innerHTML = collapsed ? "+" : "&minus;";
+    });
+
+    // Draggable Down Panel by Header
+    (function () {
+      var header = document.getElementById("downPanelHeader");
+      var panelDragging = false;
+      var offsetX = 0;
+      var offsetY = 0;
+
+      header.addEventListener("mousedown", function (e) {
+        if (e.target.closest("#downToggleBtn")) return;
+        e.stopPropagation();
+        panelDragging = true;
+        var panelRect = downPanel.getBoundingClientRect();
+        var vpRect = viewport.getBoundingClientRect();
+        offsetX = e.clientX - panelRect.left;
+        offsetY = e.clientY - panelRect.top;
+        downPanel.style.left = (panelRect.left - vpRect.left) + "px";
+        downPanel.style.top = (panelRect.top - vpRect.top) + "px";
+        downPanel.style.right = "auto";
+      });
+
+      window.addEventListener("mousemove", function (e) {
+        if (!panelDragging) return;
+        var vpRect = viewport.getBoundingClientRect();
+        var maxX = vpRect.width - downPanel.offsetWidth - 6;
+        var maxY = vpRect.height - downPanel.offsetHeight - 6;
+        var nx = Math.max(6, Math.min(maxX, e.clientX - vpRect.left - offsetX));
+        var ny = Math.max(6, Math.min(maxY, e.clientY - vpRect.top - offsetY));
+        downPanel.style.left = nx + "px";
+        downPanel.style.top = ny + "px";
+      });
+
+      window.addEventListener("mouseup", function () {
+        panelDragging = false;
+      });
+    })();
 
     function applyTransform() {
       stage.style.transform = "translate(" + panX + "px, " + panY + "px) scale(" + scale + ")";
@@ -488,9 +573,8 @@
       if (!vw || !vh || !iw || !ih) return;
 
       var pad = 20;
-      var usableW = Math.max(200, vw - 270);
-      scale = Math.min((usableW - pad) / iw, (vh - pad) / ih);
-      panX = (usableW - iw * scale) / 2;
+      scale = Math.min((vw - pad) / iw, (vh - pad) / ih);
+      panX = (vw - iw * scale) / 2;
       panY = (vh - ih * scale) / 2;
       applyTransform();
     }
@@ -666,7 +750,7 @@
       if (!pin) return;
       var iw = floorImg.naturalWidth || 1600;
       var ih = floorImg.naturalHeight || 1000;
-      var vw = viewport.clientWidth - 260;
+      var vw = viewport.clientWidth;
       var vh = viewport.clientHeight;
 
       scale = Math.max(scale, 0.8);
@@ -696,11 +780,11 @@
       document.getElementById("downCountBadge").textContent = downItems.length;
       var downListEl = document.getElementById("downList");
       if (downItems.length === 0) {
-        downListEl.innerHTML = '<div class="down-empty">No machines in Red status</div>';
+        downListEl.innerHTML = '<div class="down-empty">No Red machines</div>';
       } else {
         downListEl.innerHTML = downItems.map(function (item) {
           return '<button type="button" class="down-item" onclick="focusAndInspectPin(' + item.idx + ')">' +
-                   '<span class="dot dot-down" style="flex-shrink:0;"></span>' +
+                   '<span class="dot dot-down" style="width:9px; height:9px; flex-shrink:0;"></span>' +
                    '<span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + item.label + '</span>' +
                  '</button>';
         }).join("");
