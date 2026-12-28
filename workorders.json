@@ -1,6 +1,49 @@
 {
   "workOrders": [
     {
+      "id": 135838474,
+      "sequentialId": 72742,
+      "assetId": 8127257,
+      "createdAt": "2026-12-28T20:56:51.181Z",
+      "creatorId": 899011,
+      "customerId": null,
+      "description": "A24 the index clutch is getting hot again",
+      "externalId": null,
+      "locationId": 2720042,
+      "maintenancePlanId": null,
+      "organizationId": 307550,
+      "partStatus": "NO_PARTS",
+      "priority": "HIGH",
+      "requesterId": 898971,
+      "status": "OPEN",
+      "title": "A24 index clutch",
+      "type": "REACTIVE",
+      "updatedAt": "2026-12-28T20:56:51.181Z",
+      "workOrderSummary": null,
+      "asset": {
+        "id": 8127257,
+        "name": "A24 1-1/4\" RA-6 NOCAM  (NC-19)",
+        "description": "1-1/4\" RA-6 ACME SCREW NOCAM (NC019) SAFETY GUARDING ASSET # 0000560003",
+        "locationId": 2720042,
+        "parentId": null,
+        "creatorId": 1337,
+        "createdAt": "2025-01-17T17:55:03.328Z",
+        "updatedAt": "2026-07-07T12:08:39.018Z",
+        "serialNumber": "71607-A",
+        "criticalityId": 1504294
+      },
+      "location": {
+        "id": 2720042,
+        "name": "E123 - Automatics- NoCam",
+        "address": null,
+        "description": "Automatics- NoCam",
+        "parentId": 2720029,
+        "externalId": null,
+        "createdAt": "2025-01-13T18:26:13.241Z",
+        "updatedAt": "2025-02-21T15:19:10.675Z"
+      }
+    },
+    {
       "id": 135827062,
       "sequentialId": 72741,
       "assetId": 8127751,
@@ -41,50 +84,6 @@
         "externalId": null,
         "createdAt": "2025-01-13T18:26:13.241Z",
         "updatedAt": "2025-02-21T15:19:13.093Z"
-      }
-    },
-    {
-      "id": 135787527,
-      "sequentialId": 72740,
-      "assetId": 10010467,
-      "createdAt": "2026-12-28T16:10:40.131Z",
-      "creatorId": 885301,
-      "customerId": null,
-      "description": "Need outlets added for the TV that the down list will be on.",
-      "externalId": null,
-      "locationId": 2720034,
-      "maintenancePlanId": null,
-      "organizationId": 307550,
-      "partStatus": "NO_PARTS",
-      "priority": "MEDIUM",
-      "startedAt": "2026-12-28T16:14:39.615Z",
-      "status": "IN_PROGRESS",
-      "timeToCompleteSec": 239,
-      "title": "Outlets for TV in maintenance shop",
-      "type": "REACTIVE",
-      "updatedAt": "2026-12-28T16:14:39.615Z",
-      "workOrderSummary": null,
-      "asset": {
-        "id": 10010467,
-        "name": "Maintenance Shop",
-        "description": "FSC Otsego Maintenance repair and Rebuild Shop",
-        "locationId": 2720034,
-        "parentId": null,
-        "creatorId": 777702,
-        "createdAt": "2025-04-21T12:51:36.520Z",
-        "updatedAt": "2026-07-06T16:53:17.543Z",
-        "serialNumber": null,
-        "criticalityId": 1504295
-      },
-      "location": {
-        "id": 2720034,
-        "name": "E104 - Maintenance",
-        "address": null,
-        "description": "Maintenance",
-        "parentId": 2720029,
-        "externalId": null,
-        "createdAt": "2025-01-13T18:26:13.241Z",
-        "updatedAt": "2025-02-21T15:19:09.675Z"
       }
     },
     {
