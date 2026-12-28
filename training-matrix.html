@@ -732,7 +732,8 @@
       <span class="brand-badge">DRIVOPS</span>
       <span style="font-size:15px; font-weight:800; color:#FFF;">Dept E104 &mdash; Maintenance &amp; Operations Training Matrix</span>
       <span style="background:#1B222C; border:1px solid #374151; color:#F59E0B; font-size:11px; font-weight:800; padding:2px 7px; border-radius:4px;">v2.3</span>
-      <span id="headerSummary" style="font-size:12px; color:#9CA3AF;">270 competencies &bull; 44 assets &bull; 270 gaps</span>
+      <span id="sync-status" style="font-size:12px; color:#9CA3AF;">Loading competencies...</span>
+
     </div>
     <button type="button" class="btn-dark" onclick="window.parent.postMessage({ type: 'CLOSE_TRAINING_MATRIX' }, '*')">&#10005; Close</button>
   </div>
@@ -759,7 +760,7 @@
   </div>
 
 
-        <button class="btn-close" onclick="closeParentFrame()">&#10005; Close</button>
+        
     </div>
 
     <!-- Local File Fallback Banner (shown only if fetch is blocked on file://) -->
