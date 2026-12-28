@@ -2036,15 +2036,7 @@ return await fallbackRes.json();
     .bg-2 { background: var(--lvl-2); color: #111; }
     .bg-3 { background: var(--lvl-3); color: #111; }
     .bg-4 { background: var(--lvl-4); color: #fff; }
-    @media print {
-      @page { size: landscape; margin: 0.3in; }
-      body { background: #fff; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .toolbar { display: none !important; }
-      .report-sheet { box-shadow: none; padding: 0; max-width: 100%; }
-      .table-wrap { overflow: visible; }
-      tr { break-inside: avoid; }
-    }
-  @media print {
+     @media print {
   @page {
     size: letter landscape;
     margin: 0.35in;
