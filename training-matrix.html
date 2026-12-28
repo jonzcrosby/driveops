@@ -824,7 +824,7 @@
             }
         }
 
-                async function fetchLiveJson(repoPath) {
+        async function fetchLiveJson(repoPath) {
             const token = localStorage.getItem("DRIVOPS_GH_TOKEN");
             if (token) {
                 const apiHost = ["api", "github", "com"].join(".");
@@ -839,7 +839,9 @@
                 if (res.ok) return await res.json();
             }
 
-            const fallbackRes = await fetch(repoPath + "?t=" + Date.now(), { cache: "no-store" });
+            const fallbackRes = await fetch(repoPath + "?t=" + Date.now(), {
+                cache: "no-store"
+            });
             if (!fallbackRes.ok) throw new Error("Failed loading " + repoPath + " (HTTP " + fallbackRes.status + ")");
             return await fallbackRes.json();
         }
@@ -1006,31 +1008,35 @@
             }
         }
         async function fetchLiveJson(repoPath) {
-      const token = localStorage.getItem("DRIVOPS_GH_TOKEN");
-      if (token) {
-        const apiHost = ["api", "github", "com"].join(".");
-        const apiUrl = "https://" + apiHost + "/repos/jonzcrosby/driveops/contents/" + repoPath + "?ref=main&_=" + Date.now();
-        const res = await fetch(apiUrl, {
-          cache: "no-store",
-          headers: {
-            "Authorization": "Bearer " + token,
-            "Accept": "application/vnd.github.raw+json"
-          }
+            const token = localStorage.getItem("DRIVOPS_GH_TOKEN");
+            if (token) {
+                const apiHost = ["api", "github", "com"].join(".");
+                const apiUrl = "https://" + apiHost + "/repos/jonzcrosby/driveops/contents/" + repoPath + "?ref=main&_=" + Date.now();
+                const res = await fetch(apiUrl, {
+                    cache: "no-store",
+                    headers: {
+                        "Authorization": "Bearer " + token,
+                        "Accept": "application/vnd.github.raw+json"
+                    }
+                });
+                if (res.ok) return await res.json();
+            }
+
+            const fallbackRes = await fetch(repoPath + "?t=" + Date.now(), {
+                cache: "no-store"
+            });
+            if (!fallbackRes.ok) throw new Error("Failed loading " + repoPath + " (HTTP " + fallbackRes.status + ")");
+            return await fallbackRes.json();
+        }
+
+
+        // Fallback for kiosk screens without a token
+        const fallbackRes = await fetch(repoPath + "?t=" + Date.now(), {
+            cache: "no-store"
         });
-        if (res.ok) return await res.json();
-      }
-
-      const fallbackRes = await fetch(repoPath + "?t=" + Date.now(), { cache: "no-store" });
-      if (!fallbackRes.ok) throw new Error("Failed loading " + repoPath + " (HTTP " + fallbackRes.status + ")");
-      return await fallbackRes.json();
-    }
-
-
-      // Fallback for kiosk screens without a token
-      const fallbackRes = await fetch(repoPath + "?t=" + Date.now(), { cache: "no-store" });
-      if (!fallbackRes.ok) throw new Error("Failed loading " + repoPath + " (HTTP " + fallbackRes.status + ")");
-      return await fallbackRes.json();
-    }
+        if (!fallbackRes.ok) throw new Error("Failed loading " + repoPath + " (HTTP " + fallbackRes.status + ")");
+        return await fallbackRes.json();
+        }
 
         function triggerJsonDownload(filename, dataObj) {
             const jsonStr = JSON.stringify(dataObj, null, 2);
@@ -1338,8 +1344,7 @@
             document.getElementById("col3Body").innerHTML = allCardHtml + discCardsHtml;
 
             // Col 4: Competencies
-            let visibleTasks = selectedDiscipline === "__ALL__" ?
-                [...currentAssetItems] :
+            let visibleTasks = selectedDiscipline === "__ALL__" ? [...currentAssetItems] :
                 currentAssetItems.filter(s => s.discipline === selectedDiscipline);
 
             const sort4 = document.getElementById("col4Sort").value;
@@ -1539,8 +1544,7 @@
             document.getElementById("col3Body").innerHTML = allAssetsCard + assetCardsHtml;
 
             // Col 4: Inline 0-3 Rating Cards for Technician
-            let empTasks = selectedEmpAsset === "__ALL__" ?
-                [...activeSkills] :
+            let empTasks = selectedEmpAsset === "__ALL__" ? [...activeSkills] :
                 activeSkills.filter(s => s.asset === selectedEmpAsset);
 
             empTasks = empTasks.map(s => ({
