@@ -824,28 +824,50 @@
             }
         }
 
+                async function fetchLiveJson(repoPath) {
+            const token = localStorage.getItem("DRIVOPS_GH_TOKEN");
+            if (token) {
+                const apiHost = ["api", "github", "com"].join(".");
+                const apiUrl = "https://" + apiHost + "/repos/jonzcrosby/driveops/contents/" + repoPath + "?ref=main&_=" + Date.now();
+                const res = await fetch(apiUrl, {
+                    cache: "no-store",
+                    headers: {
+                        "Authorization": "Bearer " + token,
+                        "Accept": "application/vnd.github.raw+json"
+                    }
+                });
+                if (res.ok) return await res.json();
+            }
+
+            const fallbackRes = await fetch(repoPath + "?t=" + Date.now(), { cache: "no-store" });
+            if (!fallbackRes.ok) throw new Error("Failed loading " + repoPath + " (HTTP " + fallbackRes.status + ")");
+            return await fallbackRes.json();
+        }
+
         async function loadGitHubData() {
-            const cb = `?t=${Date.now()}`;
             try {
-                            const [empData, skillData, empSkillData] = await Promise.all([
-        fetchLiveJson("data/employees.json"),
-        fetchLiveJson("data/skills.json"),
-        fetchLiveJson("data/employee_skills.json")
-      ]);
+                const [empData, skillData, empSkillData] = await Promise.all([
+                    fetchLiveJson("data/employees.json"),
+                    fetchLiveJson("data/skills.json"),
+                    fetchLiveJson("data/employee_skills.json")
+                ]);
 
+                employees = Array.isArray(empData) ? empData : (empData.employees || []);
+                skills = Array.isArray(skillData) ? skillData : (skillData.skills || []);
+                employeeSkills = Array.isArray(empSkillData) ? empSkillData : (empSkillData.employee_skills || []);
 
-                if (!empRes.ok || !sklRes.ok || !esRes.ok) throw new Error("Fetch failed");
-                employees = await empRes.json();
-                skills = await sklRes.json();
-                employeeSkills = await esRes.json();
-                document.getElementById("offlineBanner").style.display = "none";
-                populateShiftDropdown();
+                const statusEl = document.getElementById("dataStatus");
+                if (statusEl) {
+                    statusEl.textContent = "Loaded " + employees.length + " employees, " + skills.length + " skills, " + employeeSkills.length + " ratings";
+                }
                 renderView();
             } catch (err) {
-                document.getElementById("offlineBanner").style.display = "flex";
-                document.getElementById("sync-status").textContent = "Waiting for local JSON files or server host...";
+                console.error(err);
+                const statusEl = document.getElementById("dataStatus");
+                if (statusEl) statusEl.textContent = "Error loading matrix data: " + err.message;
             }
         }
+
 
         function handleLocalJsonFiles(event) {
             const files = Array.from(event.target.files);
