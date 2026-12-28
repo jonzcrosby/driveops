@@ -179,7 +179,7 @@
       "createdAt": "2026-12-23T16:55:54.247Z",
       "creatorId": 899333,
       "customerId": null,
-      "description": "M27 St.20 swivel conveyor not on dwell switch faults. AOA is having to manually turn conveyor back on dwell switch. The dwell switch has been adjusted a few times. Motor is running hot.",
+      "description": "M27 St.20 swivel conveyor not on dwell switch faults. AOA is having to manually turn conveyor back on dwell switch. The dwell switch has been adjusted a few times. Motor is running hot. The flipper is also having issues completing its full sequence.",
       "externalId": null,
       "locationId": 3006800,
       "maintenancePlanId": null,
@@ -189,7 +189,7 @@
       "status": "OPEN",
       "title": "M27 St.20 swivel conveyor not on dwell switch fault",
       "type": "REACTIVE",
-      "updatedAt": "2026-12-23T16:55:54.247Z",
+      "updatedAt": "2026-12-28T09:47:35.949Z",
       "workOrderSummary": null,
       "asset": {
         "id": 8127637,
