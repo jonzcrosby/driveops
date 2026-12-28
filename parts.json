@@ -1904,7 +1904,7 @@
       "availableQuantity": 17,
       "inStockQuantity": 17,
       "minimumQuantity": 3,
-      "orderedQuantity": 1,
+      "orderedQuantity": 2,
       "reservedQuantity": 0,
       "area": null,
       "maximumQuantity": null,
@@ -147341,7 +147341,7 @@
       "description": "*FUCHS ECOCOOL 712 FOR MAIN COOLANT LINES. *330 GALLON TOTE.",
       "unitCost": 733260,
       "createdAt": "2026-01-06T15:57:31.217Z",
-      "updatedAt": "2026-12-01T15:44:04.590Z",
+      "updatedAt": "2026-12-28T19:08:33.153Z",
       "assetIds": [
         8127514
       ],
@@ -147355,7 +147355,7 @@
         {
           "locationId": 3328453,
           "name": "General Storage",
-          "availableQuantity": 7,
+          "availableQuantity": 9,
           "minimumQuantity": 1,
           "reservedQuantity": 0,
           "area": null,
@@ -147369,10 +147369,10 @@
         }
       ],
       "barcode": "24NT9MRXT82ZJ",
-      "availableQuantity": 7,
-      "inStockQuantity": 7,
+      "availableQuantity": 9,
+      "inStockQuantity": 9,
       "minimumQuantity": 1,
-      "orderedQuantity": 9,
+      "orderedQuantity": 7,
       "reservedQuantity": 0,
       "area": null,
       "maximumQuantity": null,
