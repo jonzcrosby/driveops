@@ -2044,6 +2044,33 @@ return await fallbackRes.json();
       .table-wrap { overflow: visible; }
       tr { break-inside: avoid; }
     }
+  @media print {
+  @page {
+    size: letter landscape;
+    margin: 0.35in;
+  }
+  body {
+    background: #fff !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .no-print, .toolbar {
+    display: none !important;
+  }
+  .report-card, .table-container {
+    box-shadow: none !important;
+    overflow: visible !important;
+    max-width: none !important;
+    width: 100% !important;
+  }
+  .print-page-break {
+    page-break-before: always;
+    break-before: page;
+  }
+}
+
+  
   </style>
 </head>`;
 
