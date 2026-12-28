@@ -173960,7 +173960,7 @@
       "description": "Inductive, Range: 2 MM, 20-250 VAC, 45-65 Hz, 250 mA, Output: NO, M12 X 1 Threaded Barrel, Red LED Indicating, IP67, Alternative Part #: IFA2002ABOWIF0303 or IFA-2002-ABOW",
       "unitCost": 16550,
       "createdAt": "2025-02-20T20:50:38.015Z",
-      "updatedAt": "2026-07-17T13:21:54.490Z",
+      "updatedAt": "2026-12-28T05:37:31.377Z",
       "assetIds": [
         8127301,
         8127302,
@@ -173974,7 +173974,8 @@
         8128005,
         8128007,
         8128009,
-        8128012
+        8128012,
+        8128035
       ],
       "partTypes": [],
       "locationId": 2813828,
@@ -173982,25 +173983,25 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 3,
+          "availableQuantity": 2,
           "minimumQuantity": 2,
-          "reservedQuantity": 1,
+          "reservedQuantity": 0,
           "area": "15-PEG23",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 1,
+          "assignedQuantity": 0,
           "maximumQuantity": null
         }
       ],
       "barcode": "19H2VZ3CV1RQR",
-      "availableQuantity": 3,
-      "inStockQuantity": 3,
+      "availableQuantity": 2,
+      "inStockQuantity": 2,
       "minimumQuantity": 2,
       "orderedQuantity": 0,
-      "reservedQuantity": 1,
+      "reservedQuantity": 0,
       "area": "15-PEG23",
       "maximumQuantity": null,
       "committedQuantities": {
@@ -174008,7 +174009,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 1,
+      "assignedQuantity": 0,
       "leadTime": null,
       "externalId": null
     },
