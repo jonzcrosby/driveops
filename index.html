@@ -64,7 +64,7 @@
             margin-bottom: 14px;
         }
 
-                .splash-logo-row svg {
+        .splash-logo-row svg {
             width: 96px;
             height: 96px;
             flex-shrink: 0;
@@ -264,14 +264,14 @@
         <!-- 2. MIDDLE LANDING STAGE & MODULE IFRAME -->
         <div class="diamond-stage" id="diamondStage">
             <div class="landing-hero" id="landingHero">
-                                        <div class="splash-logo-row">
-                <svg viewBox="0 0 64 64">
-                    <polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="#181D26" stroke="#F59E0B" stroke-width="3.5" />
-                    <path d="M32 15 V21 M32 43 V49 M15 32 H21 M43 32 H49" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round" />
-                    <circle cx="32" cy="32" r="10" fill="#0B0D10" stroke="#FFFFFF" stroke-width="3" />
-                </svg>
-                <div class="splash-title">DRIV<span>OPS</span></div>
-            </div>
+                <div class="splash-logo-row">
+                    <svg viewBox="0 0 64 64">
+                        <polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="#181D26" stroke="#F59E0B" stroke-width="3.5" />
+                        <path d="M32 15 V21 M32 43 V49 M15 32 H21 M43 32 H49" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round" />
+                        <circle cx="32" cy="32" r="10" fill="#0B0D10" stroke="#FFFFFF" stroke-width="3" />
+                    </svg>
+                    <div class="splash-title">DRIV<span>OPS</span></div>
+                </div>
 
 
                 <div class="splash-credit"><i>Driving Operations to Success...</i></div>
@@ -311,6 +311,20 @@
         <!-- 3. LOWER DARK STRIP WITH ALL 6 ICONS -->
         <div class="icon-dock" id="iconDock" style="display: block;">
             <div class="icon-grid">
+                <a class="tile" href="dashboard.html" target="middleFrame" onclick="openFrame('Dashboard', '', true)">
+                    <div class="inner">
+                        <div class="front">
+                            <svg width="50" height="50" viewBox="0 0 24 24">
+                                <rect width="7" height="9" x="3" y="3" rx="1"></rect>
+                                <rect width="7" height="5" x="14" y="3" rx="1"></rect>
+                                <rect width="7" height="9" x="14" y="12" rx="1"></rect>
+                                <rect width="7" height="5" x="3" y="16" rx="1"></rect>
+                            </svg>
+                            <span class="lbl">Dashboard</span>
+                        </div>
+                    </div>
+                </a>
+
                 <a class="tile" target="middleFrame" href="work-orders.html" onclick="openFrame('', '', true)">
                     <div class="inner">
                         <div class="front">
@@ -322,6 +336,21 @@
                         </div>
                     </div>
                 </a>
+                <a class="tile" target="middleFrame" href="map.html" onclick="openFrame('', '', true)">
+                    <div class="inner">
+                        <div class="front">
+                            <svg width="50" height="50" viewBox="0 0 24 24">
+                                <rect width="7" height="9" x="3" y="3" rx="1"></rect>
+                                <rect width="7" height="5" x="14" y="3" rx="1"></rect>
+                                <rect width="7" height="9" x="14" y="12" rx="1"></rect>
+                                <rect width="7" height="5" x="3" y="16" rx="1"></rect>
+                            </svg>
+                            <span class="lbl">Dashboard</span>
+                        </div>
+                    </div>
+                </a>
+
+
                 <a class="tile" href="training-matrix.html" target="middleFrame" onclick="openFrame('Employees — Team Skills Matrix (Dept E104)', '', true)">
                     <div class="inner">
                         <div class="front">
@@ -372,17 +401,7 @@
                         </div>
                     </div>
                 </a>
-                <a class="tile" target="middleFrame" href="map.html" onclick="openFrame('', '', true)">
-                    <div class="inner">
-                        <div class="front">
-                            <svg width="50" height="50" viewBox="0 0 24 24">
-                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                                <polyline points="9 12 11 14 15 10"></polyline>
-                            </svg>
-                            <span class="lbl">Safety</span>
-                        </div>
-                    </div>
-                </a>
+
             </div>
         </div>
     </div>
