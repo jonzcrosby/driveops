@@ -708,6 +708,12 @@
       background: #065F46;
       color: #FFF;
     }
+.btn-dark.active {
+  background: #F59E0B;
+  color: #0B0D10;
+  border-color: #F59E0B;
+  font-weight: 800;
+}
 
     </style>
 </head>
@@ -731,8 +737,9 @@
   <!-- Tier 2: Controls & Actions Card -->
   <div class="controls-card">
     <div class="controls-left">
-      <button type="button" id="tabTreeBtn" class="btn-amber" onclick="switchMode('tree')">Asset Tree</button>
-      <button type="button" id="tabEmpBtn" class="btn-dark" onclick="switchMode('employee')">Employee Readiness</button>
+      <button type="button" id="btnViewAsset" class="btn-dark active" onclick="setViewMode('asset')">Asset Tree</button>
+<button type="button" id="btnViewEmp" class="btn-dark" onclick="setViewMode('employee')">Employee Readiness</button>
+
       <select id="shiftFilter" class="btn-dark" onchange="renderView()">
         <option value="ALL">All Shifts (14)</option>
       </select>
