@@ -22573,7 +22573,7 @@
       "description": "DAV, SLIDE CHUCK.",
       "unitCost": 9790,
       "createdAt": "2025-02-20T20:52:57.156Z",
-      "updatedAt": "2026-12-03T13:00:02.290Z",
+      "updatedAt": "2026-12-28T13:50:55.645Z",
       "assetIds": [
         8127244,
         8127246,
@@ -22611,7 +22611,7 @@
       "availableQuantity": 1,
       "inStockQuantity": 1,
       "minimumQuantity": 5,
-      "orderedQuantity": 0,
+      "orderedQuantity": 2,
       "reservedQuantity": 0,
       "area": "3-293",
       "maximumQuantity": null,
