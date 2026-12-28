@@ -9,6 +9,7 @@
       "customerId": null,
       "description": "machine keeps faulting out for no air pressure",
       "externalId": null,
+      "lastMessageSentAt": "2026-12-28T08:58:06.069Z",
       "locationId": 2720042,
       "maintenancePlanId": null,
       "organizationId": 307550,
@@ -18,7 +19,7 @@
       "status": "OPEN",
       "title": "A14- air pressure",
       "type": "REACTIVE",
-      "updatedAt": "2026-12-28T05:39:50.112Z",
+      "updatedAt": "2026-12-28T08:58:18.912Z",
       "workOrderSummary": null,
       "asset": {
         "id": 8128320,
@@ -298,58 +299,6 @@
         "externalId": null,
         "createdAt": "2025-01-13T18:26:13.241Z",
         "updatedAt": "2025-02-21T15:19:10.560Z"
-      }
-    },
-    {
-      "id": 134940804,
-      "sequentialId": 72713,
-      "assetId": 9712110,
-      "createdAt": "2026-12-21T09:38:51.324Z",
-      "creatorId": 736103,
-      "customerId": null,
-      "description": "Weekly washer cleaning.  inform Paul Geyer of scrap weight removed from wash tanks. Until further notice.",
-      "dueDate": "2026-12-27T12:00:00.000Z",
-      "externalId": null,
-      "locationId": 2720036,
-      "maintenancePlanId": null,
-      "organizationId": 307550,
-      "partStatus": "NO_PARTS",
-      "previousId": 133798597,
-      "priority": "HIGH",
-      "recurrenceInfo": {
-        "type": "WEEKLY",
-        "interval": 1,
-        "days": [
-          "SUNDAY"
-        ]
-      },
-      "startDate": "2026-12-21T21:38:51.314Z",
-      "status": "OPEN",
-      "title": "Weekly washer PM",
-      "type": "PREVENTIVE",
-      "updatedAt": "2026-12-21T09:38:51.370Z",
-      "workOrderSummary": null,
-      "asset": {
-        "id": 9712110,
-        "name": "HARSHAW 1321",
-        "description": "Harshaw Parts Washer",
-        "locationId": 2720036,
-        "parentId": null,
-        "creatorId": 777702,
-        "createdAt": "2025-03-27T17:50:02.919Z",
-        "updatedAt": "2026-05-07T13:10:29.258Z",
-        "serialNumber": null,
-        "criticalityId": 1504295
-      },
-      "location": {
-        "id": 2720036,
-        "name": "E106 - Parts Washing",
-        "address": null,
-        "description": "Parts Washing",
-        "parentId": 2720029,
-        "externalId": null,
-        "createdAt": "2025-01-13T18:26:13.241Z",
-        "updatedAt": "2025-02-21T15:19:09.908Z"
       }
     },
     {
