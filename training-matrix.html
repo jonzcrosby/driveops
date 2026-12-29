@@ -2234,29 +2234,30 @@
         });
         allTablesHtml += '</tr><tr>' + skillChunk.map(() => '<th class="sub-hdr">Cur</th><th class="sub-hdr tar-col">Tar</th>').join("") + '</tr></thead><tbody>';
 
-        DATA.employees.forEach(emp => {
-          allTablesHtml += '<tr><td class="td-name">' + emp.name + '</td><td class="td-shift">' + emp.shift + '</td>';
-          skillChunk.forEach(s => {
-            const raw = DATA.scores[emp.employee_id + "_" + s.skill_id];
-            const cur = (!raw || raw === 0 || raw === "X") ? "X" : String(raw);
-            allTablesHtml += '<td class="cell-cur bg-' + cur + '">' + cur + '</td><td class="cell-tar tar-col">' + s.target + '</td>';
-          });
-          allTablesHtml += '</tr>';
-        });
-        allTablesHtml += '</tbody></table></div>';
-      });
+             DATA.employees.forEach(emp => {
+       allTablesHtml += '<tr><td class="td-name">' + emp.name + '</td><td class="td-shift">' + emp.shift + '</td>';
+       skillChunk.forEach(s => {
+         const raw = DATA.scores[emp.employee_id + "_" + s.skill_id];
+         const cur = (!raw || raw === 0 || raw === "X") ? "X" : String(raw);
+         allTablesHtml += '<td class="cell-cur bg-' + cur + '">' + cur + '</td><td class="cell-tar tar-col">' + s.target + '</td>';
+       });
+       allTablesHtml += '</tr>';
+     });
+     allTablesHtml += '</tbody></table></div>';
+   });
 
-      document.getElementById("matrixTablesContainer").innerHTML = allTablesHtml;
 
+         document.getElementById("matrixTablesContainer").innerHTML = allTablesHtml;
+    }
     render();
-
 ${sClose}
-
 `;
             reportWin.document.open();
             reportWin.document.write(docHead + docBody);
             reportWin.document.close();
         }
+
+
 
 
 
