@@ -2036,36 +2036,43 @@ return await fallbackRes.json();
     .bg-2 { background: var(--lvl-2); color: #111; }
     .bg-3 { background: var(--lvl-3); color: #111; }
     .bg-4 { background: var(--lvl-4); color: #fff; }
-     @media print {
-  @page {
-    size: letter landscape;
-    margin: 0.3in;
-  }
-  body {
-    background: #fff !important;
-    padding: 0 !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-  .no-print { display: none !important; }
-  .table-wrap, .card {
-    overflow: visible !important;
-    box-shadow: none !important;
-    width: 100% !important;
-  }
-  .page-chunk {
-    page-break-inside: avoid;
-    break-inside: avoid;
-    margin-bottom: 18px;
-  }
-  .page-chunk + .page-chunk {
-    page-break-before: always;
-    break-before: page;
-  }
-}
+        @media print {
+      @page {
+        size: letter landscape;
+        margin: 0.25in;
+      }
+      body {
+        background: #fff !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .report-sheet {
+        max-width: none !important;
+        width: 100% !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+      }
+      .table-wrap {
+        overflow: visible !important;
+      }
+      table.matrix {
+        width: 100% !important;
+        table-layout: fixed;
+      }
+      .th-member { min-width: 95px !important; width: 95px !important; font-size: 9px !important; }
+      .th-role { min-width: 52px !important; width: 52px !important; font-size: 9px !important; }
+      .th-skill { min-width: 0 !important; max-width: none !important; height: 105px !important; padding: 3px 1px !important; }
+      .vertical-text { max-height: 96px !important; font-size: 7px !important; }
+      .sub-hdr { font-size: 6px !important; }
+      .td-name { font-size: 8px !important; padding: 2px 4px !important; }
+      .td-shift { font-size: 7.5px !important; padding: 2px 3px !important; }
+      .cell-cur, .cell-tar { width: auto !important; font-size: 7.5px !important; padding: 1px !important; }
+    }
 
-
-  
   </style>
 </head>`;
 
