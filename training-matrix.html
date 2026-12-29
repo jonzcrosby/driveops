@@ -896,27 +896,44 @@
             return await fallbackRes.json();
         }
         async function loadGitHubData() {
-            try {
-                const [empData, skillData, empSkillData] = await Promise.all([
-                    fetchLiveJson("data/employees.json"),
-                    fetchLiveJson("data/skills.json"),
-                    fetchLiveJson("data/employee_skills.json")
-                ]);
-                employees = Array.isArray(empData) ? empData : (empData.employees || []);
-                skills = Array.isArray(skillData) ? skillData : (skillData.skills || []);
-                employeeSkills = Array.isArray(empSkillData) ? empSkillData : (empSkillData.employee_skills || []);
-                const statusEl = document.getElementById("dataStatus");
-                if (statusEl) {
-                    statusEl.textContent = "Loaded " + employees.length + " employees, " + skills.length + " skills, " +
-                        employeeSkills.length + " ratings";
-                }
-                renderView();
-            } catch (err) {
-                console.error(err);
-                const statusEl = document.getElementById("dataStatus");
-                if (statusEl) statusEl.textContent = "Error loading matrix data: " + err.message;
-            }
-        }
+  try {
+    const [empData, skillData, empSkillData] = await Promise.all([
+      fetchLiveJson("data/employees.json"),
+      fetchLiveJson("data/skills.json"),
+      fetchLiveJson("data/employee_skills.json")
+    ]);
+    employees = Array.isArray(empData) ? empData : (empData.employees || []);
+    skills = Array.isArray(skillData) ? skillData : (skillData.skills || []);
+    employeeSkills = Array.isArray(empSkillData) ? empSkillData : (empSkillData.employee_skills || []);
+    const statusEl = document.getElementById("dataStatus");
+    if (statusEl) {
+      statusEl.textContent = "Loaded " + employees.length + " employees, " + skills.length + " skills, " +
+        employeeSkills.length + " ratings";
+    }
+    populateShiftDropdown();
+    renderView();
+  } catch (err) {
+    console.error(err);
+    const statusEl = document.getElementById("dataStatus");
+    if (statusEl) statusEl.textContent = "Error loading matrix data: " + err.message;
+  }
+}
+
+function populateShiftDropdown() {
+  const sel = document.getElementById("shiftFilter") || document.getElementById("shift-filter");
+  if (!sel) return;
+  const current = sel.value || "ALL";
+  const shifts = [...new Set(employees.map(e => String(e.shift ?? e.Shift ?? "").trim()).filter(Boolean))].sort();
+  const labelFor = s => s === "1" ? "1st Shift" : s === "2" ? "2nd Shift" : s === "3" ? "3rd Shift" : s;
+
+  sel.innerHTML = `<option value="ALL">All Shifts (${employees.length})</option>` +
+    shifts.map(s => {
+      const count = employees.filter(e => String(e.shift ?? e.Shift ?? "").trim() === s).length;
+      return `<option value="${s}">${labelFor(s)} (${count})</option>`;
+    }).join("");
+  if ([...sel.options].some(o => o.value === current)) sel.value = current;
+}
+
 
         function handleLocalJsonFiles(event) {
             const files = Array.from(event.target.files);
