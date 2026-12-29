@@ -356,6 +356,7 @@
       "description": "Machine went into emergency alarm on 3rd shift and cannot get the alarm to clear.",
       "dueDate": "2026-12-30T17:00:00.000Z",
       "externalId": null,
+      "lastMessageSentAt": "2026-12-29T11:16:33.303Z",
       "locationId": 2720049,
       "maintenancePlanId": null,
       "organizationId": 307550,
