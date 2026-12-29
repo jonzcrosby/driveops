@@ -763,15 +763,20 @@
             </div>
             <div class="controls-card">
                 <div class="controls-left">
-                    <button type="button" id="btnViewAsset" class="btn-dark active" onclick='setViewMode("asset")'>Asset Tree</button><button type="button" id="btnViewEmp" class="btn-dark" onclick='setViewMode("employee")'>Employee Readiness</button><select id="shiftFilter" class="btn-dark" onchange="renderView()">
-                    <option value="ALL">All Shifts (14)</option>
-                    </select><button type="button" class="btn-dark" onclick="resetTree()">&#8634; Reset Tree</button><button type="button" class="btn-dark" onclick="loadGitHubData()">&#8635; Reload</button>
+                    <button type="button" id="btnViewAsset" class="btn-dark active" onclick='setViewMode("asset")'>Asset Tree</button>
+                    <button type="button" id="btnViewEmp" class="btn-dark" onclick='setViewMode("employee")'>Employee Readiness</button>
+                    <select id="shiftFilter" class="btn-dark" onchange="onShiftFilterChange()">
+                        <option value="ALL">All Shifts (14)</option>
+                    </select>
+                    <button type="button" class="btn-dark" onclick="resetTree()">Reset Tree</button>
+                    <button type="button" class="btn-dark" onclick="loadGitHubData()">Reload</button>
                 </div>
                 <div class="controls-right">
-                    <button type="button" id="ghSaveBtn" class="btn-dark btn-save" onclick="saveAllToGitHub()">&#9729; Save to GitHub</button> <button type="button" class="btn-dark" onclick="downloadBackupJsons()">&#8681; Download Backup JSONs</button> <button type="button" class="btn-dark" onclick="openEmailImport()">&#128229; Import Email JSON</button> <button type="button" class="btn-amber" onclick="exportExcelReport()">&#8681; Export Excel Report (.xlsx)</button> <button type="button" class="btn-amber" onclick="openVisualDashboardReport()">Visual Dashboard / PDF</button>
+                    <button type="button" id="ghSaveBtn" class="btn-dark btn-save" onclick="saveAllToGitHub()">☁ Save to GitHub</button> <button type="button" class="btn-dark" onclick="downloadBackupJsons()">⇩ Download Backup JSONs</button> <button type="button" class="btn-dark" onclick="openEmailImport()">📥 Import Email JSON</button> <button type="button" class="btn-amber" onclick="exportExcelReport()">⇩ Export Excel Report (.xlsx)</button> <button type="button" class="btn-amber" onclick="openVisualDashboardReport()">Visual Dashboard / PDF</button>
                 </div>
             </div>
         </div>
+
         <div class="offline-banner" id="offlineBanner">
             <span><strong>Local Offline Mode:</strong>Select your local<code>employees.json</code>,<code>skills.json</code>, and<code>employee_skills.json</code>files to load data without a server.</span>
             <div>
