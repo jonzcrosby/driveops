@@ -1317,6 +1317,16 @@
         margin: 4px 0;
         text-align: right;
       }
+      .print-chunk:nth-child(2) {
+        page-break-before: always;
+        break-before: page;
+      }
+      .print-chunk table.matrix {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      
     }
     .print-chunk-label { display: none; }
 
