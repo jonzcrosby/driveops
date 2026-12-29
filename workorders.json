@@ -1435,58 +1435,6 @@
       }
     },
     {
-      "id": 134472778,
-      "sequentialId": 72670,
-      "assetId": 8127575,
-      "createdAt": "2026-12-17T13:19:52.994Z",
-      "creatorId": 777702,
-      "customerId": null,
-      "description": "Check fixtures for damaged Pilot Pins. Replace as needed.",
-      "dueDate": "2026-12-21T17:00:00.000Z",
-      "externalId": null,
-      "locationId": 3006800,
-      "maintenancePlanId": null,
-      "organizationId": 307550,
-      "partStatus": "NO_PARTS",
-      "previousId": 129223744,
-      "priority": "NONE",
-      "recurrenceInfo": {
-        "type": "WEEKLY",
-        "interval": 1,
-        "days": [
-          "MONDAY"
-        ]
-      },
-      "startDate": "2026-12-18T01:19:52.986Z",
-      "status": "OPEN",
-      "title": "M28 Pilot Pin PM",
-      "type": "PREVENTIVE",
-      "updatedAt": "2026-12-17T13:19:52.994Z",
-      "workOrderSummary": null,
-      "asset": {
-        "id": 8127575,
-        "name": "M28 DT INDUSTRIES CARTRIDGE ASSEMBLY MACHINE",
-        "description": "DT INDUSTRIES CARTRIDGE ASSEMBLY MACHINE",
-        "locationId": 3006800,
-        "parentId": null,
-        "creatorId": 1337,
-        "createdAt": "2025-01-17T17:55:03.328Z",
-        "updatedAt": "2026-05-26T14:10:30.321Z",
-        "serialNumber": "74429",
-        "criticalityId": null
-      },
-      "location": {
-        "id": 3006800,
-        "name": "E130- Assembly automatics",
-        "address": null,
-        "description": "Assembly automatics",
-        "parentId": 2720029,
-        "externalId": null,
-        "createdAt": "2025-04-01T19:41:10.134Z",
-        "updatedAt": "2025-04-01T19:41:10.134Z"
-      }
-    },
-    {
       "id": 134472677,
       "sequentialId": 72669,
       "assetId": 8127643,
@@ -1526,214 +1474,6 @@
         "updatedAt": "2025-11-06T18:44:48.130Z",
         "serialNumber": null,
         "criticalityId": null
-      },
-      "location": {
-        "id": 2720048,
-        "name": "E129 - Assembly manual",
-        "address": null,
-        "description": "Assembly",
-        "parentId": 2720029,
-        "externalId": null,
-        "createdAt": "2025-01-13T18:26:13.241Z",
-        "updatedAt": "2025-02-21T15:19:12.719Z"
-      }
-    },
-    {
-      "id": 134472602,
-      "sequentialId": 72668,
-      "assetId": 8128167,
-      "createdAt": "2026-12-17T13:19:06.293Z",
-      "creatorId": 777702,
-      "customerId": null,
-      "description": "CHECK AND FILL ALL AIR LINE INLINE LUBRICATORS, FILL TO WITHIN 1/4\" OF TOP OF BOWL (USE AW 32 OIL)\nCHECK AND FILL ALL HYDRAULIC POWER PAK RESERVIORS. CAUTION: DO NOT FILL PAST TOP LINE OF SIGHT GLASS. (USE AW 32 OIL)\nCHECK AND FILL ALL LUBRICATORS, AND DRIP OILERS. (USE AW 32 OIL)\nCHECK AND FILL ALL INDEX UNITS. (USE AW 32 OIL)\nGREASE ALL GREASE ZERK FITTINGS. 3-4 PUMPS OF GREASE GUN.",
-      "dueDate": "2026-12-21T17:00:00.000Z",
-      "externalId": null,
-      "locationId": 2720048,
-      "maintenancePlanId": null,
-      "organizationId": 307550,
-      "partStatus": "NO_PARTS",
-      "previousId": 129384101,
-      "priority": "NONE",
-      "recurrenceInfo": {
-        "type": "WEEKLY",
-        "interval": 1,
-        "days": [
-          "MONDAY"
-        ]
-      },
-      "startDate": "2026-12-18T01:19:06.286Z",
-      "status": "OPEN",
-      "title": "Cell 11 Lubrication PM",
-      "type": "PREVENTIVE",
-      "updatedAt": "2026-12-17T13:19:06.293Z",
-      "workOrderSummary": null,
-      "asset": {
-        "id": 8128167,
-        "name": "CELL 11 - ASSEMBLY",
-        "description": "ASSEMBLY CELL #0011",
-        "locationId": 2720048,
-        "parentId": null,
-        "creatorId": 1337,
-        "createdAt": "2025-01-17T17:55:03.328Z",
-        "updatedAt": "2025-11-05T19:39:21.221Z",
-        "serialNumber": null,
-        "criticalityId": 1504294
-      },
-      "location": {
-        "id": 2720048,
-        "name": "E129 - Assembly manual",
-        "address": null,
-        "description": "Assembly",
-        "parentId": 2720029,
-        "externalId": null,
-        "createdAt": "2025-01-13T18:26:13.241Z",
-        "updatedAt": "2025-02-21T15:19:12.719Z"
-      }
-    },
-    {
-      "id": 134472571,
-      "sequentialId": 72667,
-      "assetId": 8127553,
-      "createdAt": "2026-12-17T13:19:02.705Z",
-      "creatorId": 777702,
-      "customerId": null,
-      "description": "CHECK AND FILL ALL AIR LINE INLINE LUBRICATORS, FILL TO WITHIN 1/4\" OF TOP OF BOWL (USE AW 32 OIL)\nCHECK AND FILL ALL HYDRAULIC POWER PAK RESERVIORS. CAUTION: DO NOT FILL PAST TOP LINE OF SIGHT GLASS. (USE AW 32 OIL)\nCHECK AND FILL ALL LUBRICATORS, AND DRIP OILERS. (USE AW 32 OIL)\nCHECK AND FILL ALL INDEX UNITS. (USE AW 32 OIL)\nGREASE ALL GREASE ZERK FITTINGS. 3-4 PUMPS OF GREASE GUN.",
-      "dueDate": "2026-12-21T17:00:00.000Z",
-      "externalId": null,
-      "locationId": 2720048,
-      "maintenancePlanId": null,
-      "organizationId": 307550,
-      "partStatus": "NO_PARTS",
-      "previousId": 129384223,
-      "priority": "NONE",
-      "recurrenceInfo": {
-        "type": "WEEKLY",
-        "interval": 1,
-        "days": [
-          "MONDAY"
-        ]
-      },
-      "startDate": "2026-12-18T01:19:02.695Z",
-      "status": "OPEN",
-      "title": "M70 Lubrication PM",
-      "type": "PREVENTIVE",
-      "updatedAt": "2026-12-17T13:19:02.705Z",
-      "workOrderSummary": null,
-      "asset": {
-        "id": 8127553,
-        "name": "M70 AIR-HYDRAULICS 8\" AIR PRESS WITH NUT",
-        "description": "AIR-HYDRAULICS 8\" AIR PRESS WITH NUT CRIMP FIXTURE",
-        "locationId": 2720048,
-        "parentId": null,
-        "creatorId": 1337,
-        "createdAt": "2025-01-17T17:55:03.328Z",
-        "updatedAt": "2025-11-06T18:34:22.848Z",
-        "serialNumber": "6255-3",
-        "criticalityId": null
-      },
-      "location": {
-        "id": 2720048,
-        "name": "E129 - Assembly manual",
-        "address": null,
-        "description": "Assembly",
-        "parentId": 2720029,
-        "externalId": null,
-        "createdAt": "2025-01-13T18:26:13.241Z",
-        "updatedAt": "2025-02-21T15:19:12.719Z"
-      }
-    },
-    {
-      "id": 134472534,
-      "sequentialId": 72666,
-      "assetId": 8127636,
-      "createdAt": "2026-12-17T13:18:58.313Z",
-      "creatorId": 777702,
-      "customerId": null,
-      "description": "CHECK AND FILL ALL AIR LINE INLINE LUBRICATORS, FILL TO WITHIN 1/4\" OF TOP OF BOWL (USE AW 32 OIL)\nCHECK AND FILL ALL LUBRICATORS, AND DRIP OILERS. (USE AW 32 OIL)\nCHECK AND FILL ALL INDEX UNITS. V-GREASE ALL GREASE ZERK FITTINGS. 3-4 PUMPS OF GREASE GUN.",
-      "dueDate": "2026-12-21T17:00:00.000Z",
-      "externalId": null,
-      "locationId": 2720048,
-      "maintenancePlanId": null,
-      "organizationId": 307550,
-      "partStatus": "NO_PARTS",
-      "previousId": 129384271,
-      "priority": "NONE",
-      "recurrenceInfo": {
-        "type": "WEEKLY",
-        "interval": 1,
-        "days": [
-          "MONDAY"
-        ]
-      },
-      "startDate": "2026-12-18T01:18:58.304Z",
-      "status": "OPEN",
-      "title": "M14 Lubrication PM",
-      "type": "PREVENTIVE",
-      "updatedAt": "2026-12-17T13:18:58.313Z",
-      "workOrderSummary": null,
-      "asset": {
-        "id": 8127636,
-        "name": "M14 vibraseal 14167",
-        "description": "HIGH SPEED VIBRASEAL WITH OVEN AND BOX CHANGER\nParker asset 0030054200",
-        "locationId": 2720048,
-        "parentId": null,
-        "creatorId": 1337,
-        "createdAt": "2025-01-17T17:55:03.328Z",
-        "updatedAt": "2026-12-21T14:55:59.118Z",
-        "serialNumber": null,
-        "criticalityId": 1504294
-      },
-      "location": {
-        "id": 2720048,
-        "name": "E129 - Assembly manual",
-        "address": null,
-        "description": "Assembly",
-        "parentId": 2720029,
-        "externalId": null,
-        "createdAt": "2025-01-13T18:26:13.241Z",
-        "updatedAt": "2025-02-21T15:19:12.719Z"
-      }
-    },
-    {
-      "id": 134472474,
-      "sequentialId": 72665,
-      "assetId": 8128289,
-      "createdAt": "2026-12-17T13:18:50.709Z",
-      "creatorId": 777702,
-      "customerId": null,
-      "description": "CHECK AND FILL ALL AIR LINE INLINE LUBRICATORS, FILL TO WITHIN 1/4\" OF TOP OF BOWL (USE AW 32 OIL)\nCHECK AND FILL ALL HYDRAULIC POWER PAK RESERVIORS. CAUTION: DO NOT FILL PAST TOP LINE OF SIGHT GLASS. (USE AW 32 OIL)\nCHECK AND FILL ALL LUBRICATORS, AND DRIP OILERS. (USE AW 32 OIL)\nCHECK AND FILL ALL INDEX UNITS. (USE AW 32 OIL)\nGREASE ALL GREASE ZERK FITTINGS. 3-4 PUMPS OF GREASE GUN.",
-      "dueDate": "2026-12-21T17:00:00.000Z",
-      "externalId": null,
-      "locationId": 2720048,
-      "maintenancePlanId": null,
-      "organizationId": 307550,
-      "partStatus": "NO_PARTS",
-      "previousId": 129384354,
-      "priority": "NONE",
-      "recurrenceInfo": {
-        "type": "WEEKLY",
-        "interval": 1,
-        "days": [
-          "MONDAY"
-        ]
-      },
-      "startDate": "2026-12-18T01:18:50.697Z",
-      "status": "OPEN",
-      "title": "Cell 9 Lubrication PM (M71)",
-      "type": "PREVENTIVE",
-      "updatedAt": "2026-12-17T13:18:50.709Z",
-      "workOrderSummary": null,
-      "asset": {
-        "id": 8128289,
-        "name": "CELL 9 - ASSEMBLY",
-        "description": "ASSEMBLY CELL #0009. Scale 18003 is at this equipment, 3-23-23. (Buzz)",
-        "locationId": 2720048,
-        "parentId": null,
-        "creatorId": 1337,
-        "createdAt": "2025-01-17T17:55:03.328Z",
-        "updatedAt": "2025-11-05T19:23:24.208Z",
-        "serialNumber": null,
-        "criticalityId": 1504294
       },
       "location": {
         "id": 2720048,
@@ -1796,58 +1536,6 @@
         "externalId": null,
         "createdAt": "2025-04-01T19:41:10.134Z",
         "updatedAt": "2025-04-01T19:41:10.134Z"
-      }
-    },
-    {
-      "id": 134472296,
-      "sequentialId": 72663,
-      "assetId": 8128165,
-      "createdAt": "2026-12-17T13:18:27.391Z",
-      "creatorId": 777702,
-      "customerId": null,
-      "description": "CHECK AND FILL ALL AIR LINE INLINE LUBRICATORS, FILL TO WITHIN 1/4\" OF TOP OF BOWL (USE AW 32 OIL)\nCHECK AND FILL ALL HYDRAULIC POWER PAK RESERVIORS. CAUTION: DO NOT FILL PAST TOP LINE OF SIGHT GLASS. (USE AW 32 OIL)\nCHECK AND FILL ALL LUBRICATORS, AND DRIP OILERS. (USE AW 32 OIL)\nCHECK AND FILL ALL INDEX UNITS. (USE AW 32 OIL)\nGREASE ALL GREASE ZERK FITTINGS. 3-4 PUMPS OF GREASE GUN.",
-      "dueDate": "2026-12-21T17:00:00.000Z",
-      "externalId": null,
-      "locationId": 2720048,
-      "maintenancePlanId": null,
-      "organizationId": 307550,
-      "partStatus": "NO_PARTS",
-      "previousId": 129384461,
-      "priority": "NONE",
-      "recurrenceInfo": {
-        "type": "WEEKLY",
-        "interval": 1,
-        "days": [
-          "MONDAY"
-        ]
-      },
-      "startDate": "2026-12-18T01:18:27.385Z",
-      "status": "OPEN",
-      "title": "Cell 7 Lubrication PM",
-      "type": "PREVENTIVE",
-      "updatedAt": "2026-12-17T13:18:27.391Z",
-      "workOrderSummary": null,
-      "asset": {
-        "id": 8128165,
-        "name": "CELL 7 - ASSEMBLY",
-        "description": "ASSEMBLY CELL #0007",
-        "locationId": 2720048,
-        "parentId": null,
-        "creatorId": 1337,
-        "createdAt": "2025-01-17T17:55:03.328Z",
-        "updatedAt": "2025-11-05T19:12:43.940Z",
-        "serialNumber": null,
-        "criticalityId": 1504294
-      },
-      "location": {
-        "id": 2720048,
-        "name": "E129 - Assembly manual",
-        "address": null,
-        "description": "Assembly",
-        "parentId": 2720029,
-        "externalId": null,
-        "createdAt": "2025-01-13T18:26:13.241Z",
-        "updatedAt": "2025-02-21T15:19:12.719Z"
       }
     },
     {
@@ -2007,58 +1695,6 @@
       }
     },
     {
-      "id": 134472090,
-      "sequentialId": 72659,
-      "assetId": 8128162,
-      "createdAt": "2026-12-17T13:17:59.890Z",
-      "creatorId": 777702,
-      "customerId": null,
-      "description": "CHECK AND FILL ALL AIR LINE INLINE LUBRICATORS, FILL TO WITHIN 1/4\" OF TOP OF BOWL (USE AW 32 OIL)\nCHECK AND FILL ALL HYDRAULIC POWER PAK RESERVIORS. CAUTION: DO NOT FILL PAST TOP LINE OF SIGHT GLASS. (USE AW 32 OIL)\nCHECK AND FILL ALL LUBRICATORS, AND DRIP OILERS. (USE AW 32 OIL)\nCHECK AND FILL ALL INDEX UNITS. (USE AW 32 OIL)\nGREASE ALL GREASE ZERK FITTINGS. 3-4 PUMPS OF GREASE GUN.",
-      "dueDate": "2026-12-21T17:00:00.000Z",
-      "externalId": null,
-      "locationId": 2720048,
-      "maintenancePlanId": null,
-      "organizationId": 307550,
-      "partStatus": "NO_PARTS",
-      "previousId": 129384844,
-      "priority": "NONE",
-      "recurrenceInfo": {
-        "type": "WEEKLY",
-        "interval": 1,
-        "days": [
-          "MONDAY"
-        ]
-      },
-      "startDate": "2026-12-18T01:17:59.874Z",
-      "status": "OPEN",
-      "title": "Cell 3 Lubrication PM",
-      "type": "PREVENTIVE",
-      "updatedAt": "2026-12-17T13:17:59.890Z",
-      "workOrderSummary": null,
-      "asset": {
-        "id": 8128162,
-        "name": "CELL 3 - ASSEMBLY",
-        "description": "ASSEMBLY CELL #0003",
-        "locationId": 2720048,
-        "parentId": null,
-        "creatorId": 1337,
-        "createdAt": "2025-01-17T17:55:03.328Z",
-        "updatedAt": "2025-11-05T18:41:31.591Z",
-        "serialNumber": null,
-        "criticalityId": 1504294
-      },
-      "location": {
-        "id": 2720048,
-        "name": "E129 - Assembly manual",
-        "address": null,
-        "description": "Assembly",
-        "parentId": 2720029,
-        "externalId": null,
-        "createdAt": "2025-01-13T18:26:13.241Z",
-        "updatedAt": "2025-02-21T15:19:12.719Z"
-      }
-    },
-    {
       "id": 134471959,
       "sequentialId": 72658,
       "assetId": 8128306,
@@ -2150,58 +1786,6 @@
         "updatedAt": "2025-11-06T18:44:48.130Z",
         "serialNumber": null,
         "criticalityId": null
-      },
-      "location": {
-        "id": 2720048,
-        "name": "E129 - Assembly manual",
-        "address": null,
-        "description": "Assembly",
-        "parentId": 2720029,
-        "externalId": null,
-        "createdAt": "2025-01-13T18:26:13.241Z",
-        "updatedAt": "2025-02-21T15:19:12.719Z"
-      }
-    },
-    {
-      "id": 134471726,
-      "sequentialId": 72656,
-      "assetId": 8127636,
-      "createdAt": "2026-12-17T13:17:19.114Z",
-      "creatorId": 777702,
-      "customerId": null,
-      "description": "1) FILL OILER AT REAR F MACHINE WITH EP-220 GEAR OIL 2) CLEAN GLASS PLATE IN FRONT OF CAMERA IF SCRATCHED REPLACE PART #4211-10015 LOCATED IN TOOL CRIB 3) OILER THUMB WHEEL: SET TO 1/4 TURN OUT FROM THE CLOSED POSITION 4) NEEDLE VALVES (QTY 2) SET TO 2 TURNS OUT FROM THE CLOSED POSITION",
-      "dueDate": "2026-12-21T17:00:00.000Z",
-      "externalId": null,
-      "locationId": 2720048,
-      "maintenancePlanId": null,
-      "organizationId": 307550,
-      "partStatus": "NO_PARTS",
-      "previousId": 129385509,
-      "priority": "NONE",
-      "recurrenceInfo": {
-        "type": "WEEKLY",
-        "interval": 1,
-        "days": [
-          "MONDAY"
-        ]
-      },
-      "startDate": "2026-12-18T01:17:19.106Z",
-      "status": "OPEN",
-      "title": "M14 Weekly PM",
-      "type": "PREVENTIVE",
-      "updatedAt": "2026-12-17T13:17:19.114Z",
-      "workOrderSummary": null,
-      "asset": {
-        "id": 8127636,
-        "name": "M14 vibraseal 14167",
-        "description": "HIGH SPEED VIBRASEAL WITH OVEN AND BOX CHANGER\nParker asset 0030054200",
-        "locationId": 2720048,
-        "parentId": null,
-        "creatorId": 1337,
-        "createdAt": "2025-01-17T17:55:03.328Z",
-        "updatedAt": "2026-12-21T14:55:59.118Z",
-        "serialNumber": null,
-        "criticalityId": 1504294
       },
       "location": {
         "id": 2720048,
@@ -2316,110 +1900,6 @@
         "externalId": null,
         "createdAt": "2025-01-13T18:26:13.241Z",
         "updatedAt": "2025-02-21T15:19:12.719Z"
-      }
-    },
-    {
-      "id": 134419122,
-      "sequentialId": 72650,
-      "assetId": 8128316,
-      "createdAt": "2026-12-17T03:39:37.937Z",
-      "creatorId": 777702,
-      "customerId": null,
-      "description": "CHECK AND FILL ALL AIR LINE INLINE LUBRICATORS, FILL TO WITHIN 1/4\" OF TOP OF BOWL (USE AW 32 OIL)\nCHECK AND FILL ALL HYDRAULIC POWER PAK RESERVIORS. CAUTION: DO NOT FILL PAST TOP LINE OF SIGHT GLASS. (USE AW 32 OIL)\nCHECK AND FILL ALL LUBRICATORS, AND DRIP OILERS. (USE AW 32 OIL)\nCHECK AND FILL ALL INDEX UNITS. (USE AW 32 OIL)\nGREASE ALL GREASE ZERK FITTINGS. 3-4 PUMPS OF GREASE GUN.",
-      "dueDate": "2026-12-21T17:00:00.000Z",
-      "externalId": null,
-      "locationId": 2720048,
-      "maintenancePlanId": null,
-      "organizationId": 307550,
-      "partStatus": "NO_PARTS",
-      "previousId": 129384053,
-      "priority": "NONE",
-      "recurrenceInfo": {
-        "type": "WEEKLY",
-        "interval": 1,
-        "days": [
-          "MONDAY"
-        ]
-      },
-      "startDate": "2026-12-17T15:39:37.929Z",
-      "status": "OPEN",
-      "title": "Cell 10 Lubrication PM",
-      "type": "PREVENTIVE",
-      "updatedAt": "2026-12-17T03:39:37.937Z",
-      "workOrderSummary": null,
-      "asset": {
-        "id": 8128316,
-        "name": "CELL 10 PTC TUBE END WITH TOUCH SCREEN",
-        "description": "Cell 10",
-        "locationId": 2720048,
-        "parentId": null,
-        "creatorId": 1337,
-        "createdAt": "2025-01-17T17:55:03.328Z",
-        "updatedAt": "2026-05-20T19:08:13.175Z",
-        "serialNumber": null,
-        "criticalityId": null
-      },
-      "location": {
-        "id": 2720048,
-        "name": "E129 - Assembly manual",
-        "address": null,
-        "description": "Assembly",
-        "parentId": 2720029,
-        "externalId": null,
-        "createdAt": "2025-01-13T18:26:13.241Z",
-        "updatedAt": "2025-02-21T15:19:12.719Z"
-      }
-    },
-    {
-      "id": 134419100,
-      "sequentialId": 72649,
-      "assetId": 15903973,
-      "createdAt": "2026-12-17T03:39:19.916Z",
-      "creatorId": 777702,
-      "customerId": null,
-      "description": "Check lift and clamp chains for any damage.  Change oil every 300 hours.",
-      "dueDate": "2026-12-21T17:00:00.000Z",
-      "externalId": null,
-      "locationId": 2720029,
-      "maintenancePlanId": null,
-      "organizationId": 307550,
-      "partStatus": "NO_PARTS",
-      "previousId": 129223747,
-      "priority": "NONE",
-      "recurrenceInfo": {
-        "type": "WEEKLY",
-        "interval": 1,
-        "days": [
-          "MONDAY"
-        ]
-      },
-      "startDate": "2026-12-17T15:39:19.871Z",
-      "status": "OPEN",
-      "title": "Barrel Lift Inspection PM",
-      "type": "PREVENTIVE",
-      "updatedAt": "2026-12-17T03:39:19.916Z",
-      "workOrderSummary": null,
-      "asset": {
-        "id": 15903973,
-        "name": "Dayton Drum Stacker",
-        "description": "Vibraseal Barrel Lift",
-        "locationId": 2720029,
-        "parentId": null,
-        "creatorId": 907985,
-        "createdAt": "2026-03-17T06:12:58.254Z",
-        "updatedAt": "2026-03-17T06:14:41.712Z",
-        "serialNumber": "CY028608",
-        "criticalityId": null
-      },
-      "location": {
-        "id": 2720029,
-        "name": "Otsego",
-        "address": "300 Parker dr. Otsego Michigan 49078",
-        "description": "cylinder configurator: https://www.phconnect.com/CRM/Config/StackIT/Pneumatic/ParkerConfigurator/51cbe63d-d2ea-e111-a6a2-005056bc0011?ControlAndValueString=&ReturnURL=\n4MA Catalog: https://www.parker.com/content/dam/Parker-com/Literature/Literature-Files/pneumatic/Literature/Actuator-Cylinder/0900/0900P_Tie_Rod.pdf\nLP catalog: https://www.parker.com/content/dam/Parker-com/Literature/Literature-Files/pneumatic/Literature/Actuator-Cylinder/0900/0900P_Compact.pdf",
-        "parentId": null,
-        "externalId": null,
-        "createdAt": "2025-01-13T18:26:12.949Z",
-        "updatedAt": "2025-10-09T19:38:14.322Z"
       }
     },
     {
@@ -3358,6 +2838,62 @@
         "externalId": null,
         "createdAt": "2025-12-08T16:43:47.606Z",
         "updatedAt": "2025-12-08T16:43:47.606Z"
+      }
+    },
+    {
+      "id": 132811071,
+      "sequentialId": 72547,
+      "assetId": 9712110,
+      "createdAt": "2026-12-07T21:54:27.059Z",
+      "creatorId": 777702,
+      "customerId": null,
+      "description": "Recurring work order for Harshaw Faults and Issues across all shifts.",
+      "dueDate": "2026-12-28T17:00:00.000Z",
+      "externalId": null,
+      "lastMessageSentAt": "2026-12-21T02:16:09.642Z",
+      "locationId": 2720036,
+      "maintenancePlanId": null,
+      "nextId": 133780057,
+      "organizationId": 307550,
+      "partStatus": "ISSUED",
+      "previousId": 131682437,
+      "priority": "MEDIUM",
+      "recurrenceInfo": {
+        "type": "WEEKLY",
+        "interval": 1,
+        "days": [
+          "SUNDAY"
+        ]
+      },
+      "startDate": "2026-12-07T10:00:00.000Z",
+      "startedAt": "2026-12-07T21:54:40.447Z",
+      "status": "IN_PROGRESS",
+      "timeToCompleteSec": 641643,
+      "title": "Harshaw All Shifts Faults and Issues",
+      "type": "PREVENTIVE",
+      "updatedAt": "2026-12-28T23:56:59.353Z",
+      "workOrderSummary": null,
+      "asset": {
+        "id": 9712110,
+        "name": "HARSHAW 1321",
+        "description": "Harshaw Parts Washer",
+        "locationId": 2720036,
+        "parentId": null,
+        "creatorId": 777702,
+        "createdAt": "2025-03-27T17:50:02.919Z",
+        "updatedAt": "2026-05-07T13:10:29.258Z",
+        "serialNumber": null,
+        "criticalityId": 1504295
+      },
+      "location": {
+        "id": 2720036,
+        "name": "E106 - Parts Washing",
+        "address": null,
+        "description": "Parts Washing",
+        "parentId": 2720029,
+        "externalId": null,
+        "createdAt": "2025-01-13T18:26:13.241Z",
+        "updatedAt": "2025-02-21T15:19:09.908Z"
       }
     },
     {
