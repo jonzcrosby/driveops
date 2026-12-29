@@ -2039,7 +2039,7 @@ return await fallbackRes.json();
      @media print {
   @page {
     size: letter landscape;
-    margin: 0.35in;
+    margin: 0.3in;
   }
   body {
     background: #fff !important;
@@ -2047,20 +2047,23 @@ return await fallbackRes.json();
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
-  .no-print, .toolbar {
-    display: none !important;
-  }
-  .report-card, .table-container {
-    box-shadow: none !important;
+  .no-print { display: none !important; }
+  .table-wrap, .card {
     overflow: visible !important;
-    max-width: none !important;
+    box-shadow: none !important;
     width: 100% !important;
   }
-  .print-page-break {
+  .page-chunk {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    margin-bottom: 18px;
+  }
+  .page-chunk + .page-chunk {
     page-break-before: always;
     break-before: page;
   }
 }
+
 
   
   </style>
