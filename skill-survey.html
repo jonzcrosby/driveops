@@ -1305,8 +1305,13 @@
     }
 
     function closeFrame() {
-      window.parent.postMessage({ type: "CLOSE_TRAINING_MATRIX" }, "*");
-    }
+  if (window.parent && window.parent !== window) {
+    window.parent.postMessage({ type: "CLOSE_TRAINING_MATRIX" }, "*");
+  } else {
+    window.close();
+  }
+}
+
 
     function init() {
       var select = document.getElementById("disciplineFilter");
