@@ -368,12 +368,12 @@
       "externalId": null
     },
     {
-      "id": 17155948,
-      "name": "**BALDOR ELECTRIC MOTOR [EMVM11226D-S-AP]",
-      "description": "EMVM11226D-S-AP M3AA 112MC 6P B5 2.2KW.",
+      "id": 21590230,
+      "name": "**BALDOR ELECTRIC MOTOR [EMVM11226C-S-AP]",
+      "description": "EMVM11226C-S-AP M3AA 112MC 6P B5 2.2KW.",
       "unitCost": 126561,
-      "createdAt": "2026-06-03T13:31:48.691Z",
-      "updatedAt": "2026-12-28T17:37:42.979Z",
+      "createdAt": "2026-12-29T16:08:33.610Z",
+      "updatedAt": "2026-12-29T16:08:57.906Z",
       "assetIds": [],
       "partTypes": [],
       "locationId": 2813828,
@@ -381,7 +381,51 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 3,
+          "availableQuantity": 1,
+          "minimumQuantity": 1,
+          "reservedQuantity": 0,
+          "area": null,
+          "committedQuantities": {
+            "kitted": 0,
+            "reserved": 0,
+            "staged": 0
+          },
+          "assignedQuantity": 0,
+          "maximumQuantity": null
+        }
+      ],
+      "barcode": "RS7ETRGP5NP4",
+      "availableQuantity": 1,
+      "inStockQuantity": 1,
+      "minimumQuantity": 1,
+      "orderedQuantity": 0,
+      "reservedQuantity": 0,
+      "area": null,
+      "maximumQuantity": null,
+      "committedQuantities": {
+        "kitted": 0,
+        "reserved": 0,
+        "staged": 0
+      },
+      "assignedQuantity": 0,
+      "leadTime": null,
+      "externalId": null
+    },
+    {
+      "id": 17155948,
+      "name": "**BALDOR ELECTRIC MOTOR [EMVM11226D-S-AP]",
+      "description": "EMVM11226D-S-AP M3AA 112MC 6P B5 2.2KW.",
+      "unitCost": 126561,
+      "createdAt": "2026-06-03T13:31:48.691Z",
+      "updatedAt": "2026-12-29T16:07:56.679Z",
+      "assetIds": [],
+      "partTypes": [],
+      "locationId": 2813828,
+      "locations": [
+        {
+          "locationId": 2813828,
+          "name": "02 - MAINTENANCE CRIB",
+          "availableQuantity": 4,
           "minimumQuantity": 1,
           "reservedQuantity": 0,
           "area": null,
@@ -395,8 +439,8 @@
         }
       ],
       "barcode": "19NNDCBU3Y6HU",
-      "availableQuantity": 3,
-      "inStockQuantity": 3,
+      "availableQuantity": 4,
+      "inStockQuantity": 4,
       "minimumQuantity": 1,
       "orderedQuantity": 0,
       "reservedQuantity": 0,
