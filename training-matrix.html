@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>DRIVOPS — Training Matrix Decomposition Tree</title>
-    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-    <style>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>DRIVOPS — Training Matrix Decomposition Tree</title>
+        <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js">
+        </script>
+        <style>
         :root {
             --bg-base: #0b0e14;
             --bg-header: #080a0f;
@@ -751,83 +751,113 @@
             border-color: #f59e0b;
             font-weight: 800
         }
-    </style>
-</head>
-
-<body>
-    <div class="toolbar">
-        <div class="header-card">
-            <div class="header-title-group"><span class="brand-badge">DRIVOPS</span><span style="font-size:15px;font-weight:800;color:#fff">Dept E104 &mdash; Maintenance &amp; Operations Training Matrix</span><span style="background:#1b222c;border:1px solid #374151;color:#f59e0b;font-size:11px;font-weight:800;padding:2px 7px;border-radius:4px">v2.3</span><span id="sync-status" style="font-size:12px;color:#9ca3af">Loading competencies...</span></div><button type="button" class="btn-dark" onclick='window.parent.postMessage({type:"CLOSE_TRAINING_MATRIX"},"*")'>&#10005; Close</button>
-        </div>
-        <div class="controls-card">
-            <div class="controls-left">
-                <button type="button" id="btnViewAsset" class="btn-dark active" onclick='setViewMode("asset")'>Asset Tree</button><button type="button" id="btnViewEmp" class="btn-dark" onclick='setViewMode("employee")'>Employee Readiness</button><select id="shiftFilter" class="btn-dark" onchange="renderView()">
+        </style>
+    </head>
+    <body>
+        <div class="toolbar">
+            <div class="header-card">
+                <div class="header-title-group">
+                    <span class="brand-badge">DRIVOPS</span><span style="font-size:15px;font-weight:800;color:#fff">Dept E104 &mdash; Maintenance &amp; Operations Training Matrix</span><span style="background:#1b222c;border:1px solid #374151;color:#f59e0b;font-size:11px;font-weight:800;padding:2px 7px;border-radius:4px">v2.3</span><span id="sync-status" style="font-size:12px;color:#9ca3af">Loading competencies...</span>
+                </div>
+                <button type="button" class="btn-dark" onclick='window.parent.postMessage({type:"CLOSE_TRAINING_MATRIX"},"*")'>&#10005; Close</button>
+            </div>
+            <div class="controls-card">
+                <div class="controls-left">
+                    <button type="button" id="btnViewAsset" class="btn-dark active" onclick='setViewMode("asset")'>Asset Tree</button><button type="button" id="btnViewEmp" class="btn-dark" onclick='setViewMode("employee")'>Employee Readiness</button><select id="shiftFilter" class="btn-dark" onchange="renderView()">
                     <option value="ALL">All Shifts (14)</option>
-                </select><button type="button" class="btn-dark" onclick="resetTree()">&#8634; Reset Tree</button><button type="button" class="btn-dark" onclick="loadGitHubData()">&#8635; Reload</button>
-            </div>
-            <div class="controls-right"><button type="button" id="ghSaveBtn" class="btn-dark btn-save" onclick="saveAllToGitHub()">&#9729; Save to GitHub</button>
-                <button type="button" class="btn-dark" onclick="downloadBackupJsons()">&#8681; Download Backup JSONs</button>
-                <button type="button" class="btn-dark" onclick="openEmailImport()">&#128229; Import Email JSON</button>
-                <button type="button" class="btn-amber" onclick="exportExcelReport()">&#8681; Export Excel Report (.xlsx)</button>
-                <button type="button" class="btn-amber" onclick="openVisualDashboardReport()">Visual Dashboard / PDF</button>
+                    </select><button type="button" class="btn-dark" onclick="resetTree()">&#8634; Reset Tree</button><button type="button" class="btn-dark" onclick="loadGitHubData()">&#8635; Reload</button>
+                </div>
+                <div class="controls-right">
+                    <button type="button" id="ghSaveBtn" class="btn-dark btn-save" onclick="saveAllToGitHub()">&#9729; Save to GitHub</button> <button type="button" class="btn-dark" onclick="downloadBackupJsons()">&#8681; Download Backup JSONs</button> <button type="button" class="btn-dark" onclick="openEmailImport()">&#128229; Import Email JSON</button> <button type="button" class="btn-amber" onclick="exportExcelReport()">&#8681; Export Excel Report (.xlsx)</button> <button type="button" class="btn-amber" onclick="openVisualDashboardReport()">Visual Dashboard / PDF</button>
+                </div>
             </div>
         </div>
-    </div>
-    <div class="offline-banner" id="offlineBanner"><span><strong>Local Offline Mode:</strong>Select your local<code>employees.json</code>,<code>skills.json</code>, and<code>employee_skills.json</code>files to load data without a server.</span>
-        <div><input type="file" id="localJsonPicker" accept=".json" multiple="multiple" style="display:none" onchange="handleLocalJsonFiles(event)"><button class="btn-gold" onclick='document.getElementById("localJsonPicker").click()'>Load Local JSON Files</button></div>
-    </div>
-    <main class="main-container">
-        <div class="tree-grid" id="treeGrid">
-            <section class="tree-col">
-                <div class="col-header" id="col1Header">1. ROOT METRIC</div>
-                <div class="col-scroll" id="col1Body"></div>
-            </section>
-            <section class="tree-col">
-                <div class="col-header"><span id="col2Title">2. BY ASSET / EQUIPMENT</span><select class="col-sort" id="col2Sort" onchange="renderView()"></select></div>
-                <div class="col-scroll" id="col2Body"></div>
-            </section>
-            <section class="tree-col">
-                <div class="col-header"><span id="col3Title">3. BY DISCIPLINE</span><select class="col-sort" id="col3Sort" onchange="renderView()"></select></div>
-                <div class="col-scroll" id="col3Body"></div>
-            </section>
-            <section class="tree-col">
-                <div class="col-header"><span id="col4Title">4. COMPETENCIES &amp; COVERAGE</span><select class="col-sort" id="col4Sort" onchange="renderView()"></select></div>
-                <div class="col-scroll" id="col4Body"></div>
-            </section>
-        </div>
-    </main>
-    <div class="overlay" id="scoreDrawerOverlay" onclick="event.target===this&&closeScoreDrawer()">
-        <div class="drawer">
-            <div class="drawer-header">
-                <div>
-                    <div style="font-size:.72rem;color:var(--gold);font-weight:700;text-transform:uppercase" id="drawerSkillId">SKL-001</div>
-                    <div style="font-size:.95rem;font-weight:700;color:#fff;margin-top:2px" id="drawerSkillTitle">Task Name</div>
-                    <div style="font-size:.75rem;color:var(--text-muted);margin-top:4px" id="drawerSkillMeta">Target Min: 2</div>
-                </div><button class="btn-close" onclick="closeScoreDrawer()">&#10005;</button>
+        <div class="offline-banner" id="offlineBanner">
+            <span><strong>Local Offline Mode:</strong>Select your local<code>employees.json</code>,<code>skills.json</code>, and<code>employee_skills.json</code>files to load data without a server.</span>
+            <div>
+                <input type="file" id="localJsonPicker" accept=".json" multiple="multiple" style="display:none" onchange="handleLocalJsonFiles(event)"><button class="btn-gold" onclick='document.getElementById("localJsonPicker").click()'>Load Local JSON Files</button>
             </div>
-            <div class="drawer-body" id="drawerEmpList"></div>
         </div>
-    </div>
-    <div class="overlay" id="addSkillOverlay" onclick="event.target===this&&closeAddSkillModal()">
-        <div class="modal-box">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><strong style="color:var(--gold);font-size:.95rem">+ Add New Training Competency</strong><button class="btn-close" onclick="closeAddSkillModal()">&#10005;</button></div>
-            <div class="form-group"><label>Asset / Equipment ID</label><input type="text" class="form-input" id="newSkillAsset" list="assetSuggestions" placeholder="e.g., Hydromat or New Machine"><datalist id="assetSuggestions"></datalist></div>
-            <div class="form-group"><label>Discipline Sub-Category</label><select class="form-input" id="newSkillDiscipline">
+        <main class="main-container">
+            <div class="tree-grid" id="treeGrid">
+                <section class="tree-col">
+                    <div class="col-header" id="col1Header">1. ROOT METRIC</div>
+                    <div class="col-scroll" id="col1Body"></div>
+                </section>
+                <section class="tree-col">
+                    <div class="col-header">
+                        <span id="col2Title">2. BY ASSET / EQUIPMENT</span><select class="col-sort" id="col2Sort" onchange="renderView()"></select>
+                    </div>
+                    <div class="col-scroll" id="col2Body"></div>
+                </section>
+                <section class="tree-col">
+                    <div class="col-header">
+                        <span id="col3Title">3. BY DISCIPLINE</span><select class="col-sort" id="col3Sort" onchange="renderView()"></select>
+                    </div>
+                    <div class="col-scroll" id="col3Body"></div>
+                </section>
+                <section class="tree-col">
+                    <div class="col-header">
+                        <span id="col4Title">4. COMPETENCIES &amp; COVERAGE</span><select class="col-sort" id="col4Sort" onchange="renderView()"></select>
+                    </div>
+                    <div class="col-scroll" id="col4Body"></div>
+                </section>
+            </div>
+        </main>
+        <div class="overlay" id="scoreDrawerOverlay" onclick="event.target===this&&closeScoreDrawer()">
+            <div class="drawer">
+                <div class="drawer-header">
+                    <div>
+                        <div style="font-size:.72rem;color:var(--gold);font-weight:700;text-transform:uppercase" id="drawerSkillId">
+                            SKL-001
+                        </div>
+                        <div style="font-size:.95rem;font-weight:700;color:#fff;margin-top:2px" id="drawerSkillTitle">
+                            Task Name
+                        </div>
+                        <div style="font-size:.75rem;color:var(--text-muted);margin-top:4px" id="drawerSkillMeta">
+                            Target Min: 2
+                        </div>
+                    </div>
+                    <button class="btn-close" onclick="closeScoreDrawer()">&#10005;</button>
+                </div>
+                <div class="drawer-body" id="drawerEmpList"></div>
+            </div>
+        </div>
+        <div class="overlay" id="addSkillOverlay" onclick="event.target===this&&closeAddSkillModal()">
+            <div class="modal-box">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+                    <strong style="color:var(--gold);font-size:.95rem">+ Add New Training Competency</strong><button class="btn-close" onclick="closeAddSkillModal()">&#10005;</button>
+                </div>
+                <div class="form-group">
+                    <label>Asset / Equipment ID</label><input type="text" class="form-input" id="newSkillAsset" list="assetSuggestions" placeholder="e.g., Hydromat or New Machine">
+                    <datalist id="assetSuggestions"></datalist>
+                </div>
+                <div class="form-group">
+                    <label>Discipline Sub-Category</label><select class="form-input" id="newSkillDiscipline">
                     <option value="Safety & LOTO">Safety & LOTO</option>
                     <option value="Operation & HMI">Operation & HMI</option>
-                    <option value="Preventative Maintenance (PMs)">Preventative Maintenance (PMs)</option>
+                    <option value="Preventative Maintenance (PMs)">
+                        Preventative Maintenance (PMs)
+                    </option>
                     <option value="Mechanical">Mechanical</option>
                     <option value="Hydraulics / Air">Hydraulics / Air</option>
                     <option value="Electrical / Controls">Electrical / Controls</option>
                     <option value="Major Rebuilds & Overhauls">Major Rebuilds & Overhauls</option>
                     <option value="Admin / CMMS / Support">Admin / CMMS / Support</option>
-                </select></div>
-            <div class="form-group"><label>Specific Task / Competency Description</label><input type="text" class="form-input" id="newSkillTask" placeholder="e.g., Spindle Bearing Replacement & Runout Check"></div>
-            <div class="form-group"><label>Target Minimum Qualified Technicians (Level 2+)</label><input type="number" class="form-input" id="newSkillTarget" value="2" min="1" max="14"></div>
-            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px"><button class="btn-dark" onclick="closeAddSkillModal()">Cancel</button><button class="btn-gold" onclick="saveNewSkill()">Add Competency</button></div>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Specific Task / Competency Description</label><input type="text" class="form-input" id="newSkillTask" placeholder="e.g., Spindle Bearing Replacement & Runout Check">
+                </div>
+                <div class="form-group">
+                    <label>Target Minimum Qualified Technicians (Level 2+)</label><input type="number" class="form-input" id="newSkillTarget" value="2" min="1" max="14">
+                </div>
+                <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">
+                    <button class="btn-dark" onclick="closeAddSkillModal()">Cancel</button><button class="btn-gold" onclick="saveNewSkill()">Add Competency</button>
+                </div>
+            </div>
         </div>
-    </div>
-    <script>
+        <script>
         const DISCIPLINE_ORDER = [
             "Safety & LOTO",
             "Operation & HMI",
@@ -920,19 +950,25 @@
 }
 
 function populateShiftDropdown() {
-  const sel = document.getElementById("shiftFilter") || document.getElementById("shift-filter");
+  const sel = document.getElementById("shiftFilter");
   if (!sel) return;
-  const current = sel.value || "ALL";
-  const shifts = [...new Set(employees.map(e => String(e.shift ?? e.Shift ?? "").trim()).filter(Boolean))].sort();
-  const labelFor = s => s === "1" ? "1st Shift" : s === "2" ? "2nd Shift" : s === "3" ? "3rd Shift" : s;
+  const active = employees.filter(e => e.active !== false);
+  const shifts = [...new Set(active.map(e => String(e.shift || "").trim()).filter(Boolean))].sort();
 
-  sel.innerHTML = `<option value="ALL">All Shifts (${employees.length})</option>` +
+  sel.innerHTML = `<option value="ALL">All Shifts (${active.length})</option>` +
     shifts.map(s => {
-      const count = employees.filter(e => String(e.shift ?? e.Shift ?? "").trim() === s).length;
-      return `<option value="${s}">${labelFor(s)} (${count})</option>`;
+      const count = active.filter(e => String(e.shift || "").trim() === s).length;
+      return `<option value="${s}">${s} (${count})</option>`;
     }).join("");
-  if ([...sel.options].some(o => o.value === current)) sel.value = current;
+
+  if ([...sel.options].some(o => o.value === shiftFilter)) {
+    sel.value = shiftFilter;
+  } else {
+    shiftFilter = "ALL";
+    sel.value = "ALL";
+  }
 }
+
 
 
         function handleLocalJsonFiles(event) {
@@ -963,19 +999,6 @@ function populateShiftDropdown() {
                 };
                 reader.readAsText(file);
             });
-        }
-
-        function populateShiftDropdown() {
-            const activeEmps = employees.filter(e => e.active !== false);
-            const shifts = [...new Set(activeEmps.map(e => e.shift).filter(Boolean))];
-            const sel = document.getElementById("shiftFilter");
-            const current = sel.value;
-            sel.innerHTML = `<option value="ALL">All Shifts (${activeEmps.length})</option>` +
-                shifts.map(s => {
-                    const cnt = activeEmps.filter(e => e.shift === s).length;
-                    return `<option value="${s}">${s} (${cnt})</option>`;
-                }).join("");
-            if ([...sel.options].some(o => o.value === current)) sel.value = current;
         }
 
         function getFilteredEmployees() {
@@ -2153,16 +2176,21 @@ ${sClose}
         // Boot
         configureSortOptions();
         loadGitHubData();
-    </script>
-    <div id="importEmailBackdrop">
-        <div class="import-modal">
-            <h2>&#128229; Import Survey Ratings from Email</h2>
-            <p>Copy the<strong>JSON_Backup</strong>block from a technician's survey email and paste it below. Matching tasks will update in the matrix immediately—then click<strong>Save to GitHub</strong>to commit.</p><textarea id="emailJsonInput" placeholder='{"employee":"Ezekiel Davies","employeeId":"...","ratings":{"3-Phase Power":3,...}}'></textarea>
-            <div class="import-status" id="importEmailStatus"></div>
-            <div class="import-actions"><button type="button" class="imp-btn" onclick="closeEmailImport()">Cancel</button><button type="button" class="imp-btn imp-btn-primary" onclick="applyEmailImport()">Apply Ratings</button></div>
+        </script>
+        <div id="importEmailBackdrop">
+            <div class="import-modal">
+                <h2>&#128229; Import Survey Ratings from Email</h2>
+                <p>
+                    Copy the<strong>JSON_Backup</strong>block from a technician's survey email and paste it below. Matching tasks will update in the matrix immediately—then click<strong>Save to GitHub</strong>to commit.
+                </p>
+                <textarea id="emailJsonInput" placeholder='{"employee":"Ezekiel Davies","employeeId":"...","ratings":{"3-Phase Power":3,...}}'></textarea>
+                <div class="import-status" id="importEmailStatus"></div>
+                <div class="import-actions">
+                    <button type="button" class="imp-btn" onclick="closeEmailImport()">Cancel</button><button type="button" class="imp-btn imp-btn-primary" onclick="applyEmailImport()">Apply Ratings</button>
+                </div>
+            </div>
         </div>
-    </div>
-    <script>
+        <script>
         function openEmailImport() {
             document.getElementById("emailJsonInput").value = "";
             document.getElementById("importEmailStatus").textContent = "";
@@ -2289,7 +2317,6 @@ ${sClose}
                 statusEl.textContent = "Import failed: " + err.message;
             }
         }
-    </script>
-</body>
-
+        </script>
+    </body>
 </html>
