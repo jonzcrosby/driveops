@@ -2,1220 +2,1238 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DRIVOPS — Training Matrix Decomposition Tree</title>
-    <!-- SheetJS for multi-tab .xlsx Excel export -->
-    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-    <style>
-        :root {
-            --bg-base: #0b0e14;
-            --bg-header: #080a0f;
-            --bg-panel: #111620;
-            --bg-card: #161c28;
-            --bg-card-hover: #1c2433;
-            --border-subtle: #232c3d;
-            --border-active: #f59e0b;
-            --gold: #f59e0b;
-            --gold-hover: #d97706;
-            --text-main: #f3f4f6;
-            --text-muted: #9ca3af;
-            --status-green: #10b981;
-            --status-red: #ef4444;
-            --status-amber: #f59e0b;
-            --status-blue: #3b82f6;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-base);
-            color: var(--text-main);
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-
-        /* Compact Toolbar Strip */
-        .toolbar {
-            background-color: #0e121a;
-            border-bottom: 1px solid var(--border-subtle);
-            padding: 10px 18px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            flex: 0 0 auto;
-        }
-
-        .toolbar-left {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .toolbar-title-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .toolbar-title {
-            color: var(--gold);
-            font-size: 0.9rem;
-            font-weight: 700;
-        }
-
-        .version-badge {
-            background-color: rgba(245, 158, 11, 0.16);
-            color: var(--gold);
-            border: 1px solid rgba(245, 158, 11, 0.45);
-            border-radius: 4px;
-            padding: 1px 6px;
-            font-size: 0.72rem;
-            font-weight: 800;
-            letter-spacing: 0.04em;
-        }
-
-        .sync-meta {
-            font-size: 0.76rem;
-            color: var(--text-muted);
-        }
-
-        .toolbar-controls {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .select-dark {
-            background-color: var(--bg-card);
-            color: var(--text-main);
-            border: 1px solid var(--border-subtle);
-            border-radius: 5px;
-            padding: 6px 10px;
-            font-size: 0.78rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .view-toggle {
-            display: inline-flex;
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 5px;
-            overflow: hidden;
-        }
-
-        .view-btn {
-            background: transparent;
-            color: var(--text-muted);
-            border: none;
-            padding: 6px 11px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.15s ease;
-        }
-
-        .view-btn.active {
-            background-color: var(--gold);
-            color: #0b0e14;
-        }
-
-        .btn-gold {
-            background-color: var(--gold);
-            color: #0b0e14;
-            border: none;
-            border-radius: 5px;
-            padding: 6px 12px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            transition: background 0.15s ease;
-        }
-
-        .btn-gold:hover {
-            background-color: var(--gold-hover);
-        }
-
-        .btn-dark {
-            background-color: var(--bg-card);
-            color: var(--text-main);
-            border: 1px solid var(--border-subtle);
-            border-radius: 5px;
-            padding: 6px 11px;
-            font-size: 0.78rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .btn-dark:hover {
-            border-color: var(--text-muted);
-        }
-
-        .btn-close {
-            background-color: #1f2937;
-            color: #ffffff;
-            border: 1px solid #4b5563;
-            border-radius: 5px;
-            padding: 6px 12px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .btn-close:hover {
-            background-color: #ef4444;
-            border-color: #ef4444;
-        }
-
-        /* Offline Local Loader Banner */
-        .offline-banner {
-            display: none;
-            background-color: rgba(245, 158, 11, 0.12);
-            border-bottom: 1px solid rgba(245, 158, 11, 0.35);
-            padding: 7px 18px;
-            font-size: 0.78rem;
-            color: #fcd34d;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            flex: 0 0 auto;
-        }
-
-        /* Main Tree Grid */
-        .main-container {
-            padding: 14px 18px;
-            flex: 1 1 auto;
-            display: flex;
-            flex-direction: column;
-            min-height: 0;
-        }
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRIVOPS — Training Matrix Decomposition Tree</title>
+  <!-- SheetJS for multi-tab .xlsx Excel export -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+        --bg-base: #0b0e14;
+        --bg-header: #080a0f;
+        --bg-panel: #111620;
+        --bg-card: #161c28;
+        --bg-card-hover: #1c2433;
+        --border-subtle: #232c3d;
+        --border-active: #f59e0b;
+        --gold: #f59e0b;
+        --gold-hover: #d97706;
+        --text-main: #f3f4f6;
+        --text-muted: #9ca3af;
+        --status-green: #10b981;
+        --status-red: #ef4444;
+        --status-amber: #f59e0b;
+        --status-blue: #3b82f6;
+    }
+    
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    
+    body {
+        background-color: var(--bg-base);
+        color: var(--text-main);
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+    
+    /* Compact Toolbar Strip */
+    .toolbar {
+        background-color: #0e121a;
+        border-bottom: 1px solid var(--border-subtle);
+        padding: 10px 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        flex: 0 0 auto;
+    }
+    
+    .toolbar-left {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+    
+    .toolbar-title-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    
+    .toolbar-title {
+        color: var(--gold);
+        font-size: 0.9rem;
+        font-weight: 700;
+    }
+    
+    .version-badge {
+        background-color: rgba(245, 158, 11, 0.16);
+        color: var(--gold);
+        border: 1px solid rgba(245, 158, 11, 0.45);
+        border-radius: 4px;
+        padding: 1px 6px;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+    }
+    
+    .sync-meta {
+        font-size: 0.76rem;
+        color: var(--text-muted);
+    }
+    
+    .toolbar-controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    
+    .select-dark {
+        background-color: var(--bg-card);
+        color: var(--text-main);
+        border: 1px solid var(--border-subtle);
+        border-radius: 5px;
+        padding: 6px 10px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+    
+    .view-toggle {
+        display: inline-flex;
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        border-radius: 5px;
+        overflow: hidden;
+    }
+    
+    .view-btn {
+        background: transparent;
+        color: var(--text-muted);
+        border: none;
+        padding: 6px 11px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.15s ease;
+    }
+    
+    .view-btn.active {
+        background-color: var(--gold);
+        color: #0b0e14;
+    }
+    
+    .btn-gold {
+        background-color: var(--gold);
+        color: #0b0e14;
+        border: none;
+        border-radius: 5px;
+        padding: 6px 12px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        transition: background 0.15s ease;
+    }
+    
+    .btn-gold:hover {
+        background-color: var(--gold-hover);
+    }
+    
+    .btn-dark {
+        background-color: var(--bg-card);
+        color: var(--text-main);
+        border: 1px solid var(--border-subtle);
+        border-radius: 5px;
+        padding: 6px 11px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+    
+    .btn-dark:hover {
+        border-color: var(--text-muted);
+    }
+    
+    .btn-close {
+        background-color: #1f2937;
+        color: #ffffff;
+        border: 1px solid #4b5563;
+        border-radius: 5px;
+        padding: 6px 12px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        cursor: pointer;
+    }
+    
+    .btn-close:hover {
+        background-color: #ef4444;
+        border-color: #ef4444;
+    }
+    
+    /* Offline Local Loader Banner */
+    .offline-banner {
+        display: none;
+        background-color: rgba(245, 158, 11, 0.12);
+        border-bottom: 1px solid rgba(245, 158, 11, 0.35);
+        padding: 7px 18px;
+        font-size: 0.78rem;
+        color: #fcd34d;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex: 0 0 auto;
+    }
+    
+    /* Main Tree Grid */
+    .main-container {
+        padding: 14px 18px;
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+    }
+    
+    .tree-grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.25fr 1.25fr 1.9fr;
+        gap: 12px;
+        flex: 1 1 auto;
+        min-height: 0;
+    }
+    
+    @media (max-width: 1100px) {
         .tree-grid {
-            display: grid;
-            grid-template-columns: 0.9fr 1.25fr 1.25fr 1.9fr;
-            gap: 12px;
-            flex: 1 1 auto;
-            min-height: 0;
-        }
-
-        @media (max-width: 1100px) {
-            .tree-grid {
-                grid-template-columns: 1fr 1fr;
-                overflow-y: auto;
-            }
-        }
-
-        .tree-col {
-            background-color: var(--bg-panel);
-            border: 1px solid var(--border-subtle);
-            border-radius: 8px;
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            min-height: 0;
-        }
-
-        .col-header {
-            color: var(--gold);
-            font-size: 0.73rem;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            margin-bottom: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            flex: 0 0 auto;
-        }
-
-        .col-sort {
-            background-color: #0b0e14;
-            color: var(--text-muted);
-            border: 1px solid var(--border-subtle);
-            border-radius: 4px;
-            padding: 2px 6px;
-            font-size: 0.7rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .col-scroll {
+            grid-template-columns: 1fr 1fr;
             overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            padding-right: 4px;
-            flex: 1 1 auto;
         }
-
-        .col-scroll::-webkit-scrollbar {
-            width: 5px;
-        }
-
-        .col-scroll::-webkit-scrollbar-track {
-            background: #0d1118;
-            border-radius: 4px;
-        }
-
-        .col-scroll::-webkit-scrollbar-thumb {
-            background: #2c374b;
-            border-radius: 4px;
-        }
-
-        /* Interactive Cards */
-        .node-card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 6px;
-            padding: 10px 12px;
-            cursor: pointer;
-            transition: all 0.15s ease;
-        }
-
-        .node-card:hover {
-            background-color: var(--bg-card-hover);
-            border-color: #374151;
-        }
-
-        .node-card.active {
-            border: 1.5px solid var(--border-active);
-            background-color: #192130;
-            box-shadow: 0 0 12px rgba(245, 158, 11, 0.12);
-        }
-
-        .node-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-weight: 700;
-            font-size: 0.84rem;
-            margin-bottom: 6px;
-            gap: 8px;
-        }
-
-        .node-value {
-            color: #ffffff;
-            font-weight: 700;
-            white-space: nowrap;
-            font-size: 0.8rem;
-        }
-
-        .progress-track {
-            width: 100%;
-            height: 5px;
-            background-color: #252e3f;
-            border-radius: 3px;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            border-radius: 3px;
-            transition: width 0.25s ease;
-        }
-
-        .dot-indicator {
-            display: inline-block;
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-        }
-
-        /* Task Cards in Column 4 */
-        .task-card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 6px;
-            padding: 10px 12px;
-            transition: border-color 0.15s ease;
-        }
-
-        .task-card:hover {
-            border-color: #3b475e;
-        }
-
-        .task-title {
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 6px;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 8px;
-        }
-
-        .task-meta {
-            font-size: 0.74rem;
-            color: var(--text-muted);
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .disc-pill {
-            background: rgba(59, 130, 246, 0.15);
-            color: #93c5fd;
-            border: 1px solid rgba(59, 130, 246, 0.35);
-            padding: 1px 6px;
-            border-radius: 4px;
-            font-size: 0.68rem;
-            font-weight: 600;
-        }
-
-        .badge {
-            padding: 2px 7px;
-            border-radius: 4px;
-            font-size: 0.68rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            white-space: nowrap;
-        }
-
-        .badge-ok {
-            background: rgba(16, 185, 129, 0.15);
-            color: var(--status-green);
-            border: 1px solid rgba(16, 185, 129, 0.35);
-        }
-
-        .badge-gap {
-            background: rgba(239, 68, 68, 0.15);
-            color: var(--status-red);
-            border: 1px solid rgba(239, 68, 68, 0.35);
-        }
-
-        .edit-link {
-            color: var(--gold);
-            font-weight: 700;
-            cursor: pointer;
-            font-size: 0.74rem;
-        }
-
-        .edit-link:hover {
-            text-decoration: underline;
-        }
-
-        /* Inline Rating Pills (Employee Readiness View) */
-        .rating-group {
-            display: inline-flex;
-            gap: 4px;
-        }
-
-        .rate-btn {
-            width: 24px;
-            height: 22px;
-            border-radius: 4px;
-            border: 1px solid var(--border-subtle);
-            background-color: #0e121a;
-            color: var(--text-muted);
-            font-size: 0.74rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .rate-btn.sel-0 {
-            background-color: #334155;
-            color: #fff;
-            border-color: #64748b;
-        }
-
-        .rate-btn.sel-1 {
-            background-color: rgba(245, 158, 11, 0.25);
-            color: #fbbf24;
-            border-color: #f59e0b;
-        }
-
-        .rate-btn.sel-2 {
-            background-color: rgba(59, 130, 246, 0.25);
-            color: #60a5fa;
-            border-color: #3b82f6;
-        }
-
-        .rate-btn.sel-3 {
-            background-color: rgba(16, 185, 129, 0.25);
-            color: #34d399;
-            border-color: #10b981;
-        }
-
-        /* Slide-over Drawer & Modal */
-        .overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.65);
-            z-index: 100;
-            justify-content: flex-end;
-        }
-
-        .drawer {
-            width: 440px;
-            max-width: 95vw;
-            background-color: var(--bg-panel);
-            border-left: 1px solid var(--border-subtle);
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            padding: 18px;
-        }
-
-        .drawer-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            border-bottom: 1px solid var(--border-subtle);
-            padding-bottom: 12px;
-            margin-bottom: 12px;
-            gap: 10px;
-        }
-
-        .drawer-body {
-            flex: 1;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .emp-score-row {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 6px;
-            padding: 9px 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .modal-box {
-            background-color: var(--bg-panel);
-            border: 1px solid var(--border-subtle);
-            border-radius: 8px;
-            padding: 20px;
-            width: 440px;
-            max-width: 94vw;
-            margin: auto;
-        }
-
-        .form-group {
-            margin-bottom: 12px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 0.76rem;
-            color: var(--text-muted);
-            margin-bottom: 4px;
-            font-weight: 600;
-        }
-
-        .form-input {
-            width: 100%;
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            color: #ffffff;
-            border-radius: 5px;
-            padding: 8px 10px;
-            font-size: 0.82rem;
-        }
-
-        #importEmailBackdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.75);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-            padding: 16px;
-        }
-
-        #importEmailBackdrop.open {
-            display: flex;
-        }
-
-        .import-modal {
-            background: #161B24;
-            border: 1px solid #262F3F;
-            border-radius: 10px;
-            width: 100%;
-            max-width: 540px;
-            padding: 20px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
-            color: #F3F4F6;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        }
-
-        .import-modal h2 {
-            font-size: 16px;
-            color: #F59E0B;
-            margin: 0 0 8px 0;
-        }
-
-        .import-modal p {
-            font-size: 12px;
-            color: #9CA3AF;
-            margin: 0 0 12px 0;
-            line-height: 1.4;
-        }
-
-        .import-modal textarea {
-            width: 100%;
-            min-height: 140px;
-            resize: vertical;
-            background: #11161D;
-            border: 1px solid #262F3F;
-            color: #F3F4F6;
-            border-radius: 6px;
-            padding: 10px;
-            font-family: monospace;
-            font-size: 12px;
-        }
-
-        .import-modal textarea:focus {
-            outline: none;
-            border-color: #F59E0B;
-        }
-
-        .import-status {
-            font-size: 12px;
-            margin-top: 10px;
-            min-height: 18px;
-            color: #9CA3AF;
-        }
-
-        .import-actions {
-            display: flex;
-            justify-content: flex-end;
-            gap: 8px;
-            margin-top: 14px;
-        }
-
-        .imp-btn {
-            padding: 8px 14px;
-            border-radius: 6px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            border: 1px solid #262F3F;
-            background: #11161D;
-            color: #F3F4F6;
-        }
-
-        .imp-btn:hover {
-            border-color: #F59E0B;
-        }
-
-        .imp-btn-primary {
-            background: #F59E0B;
-            color: #11161D;
-            border-color: #F59E0B;
-        }
-
-        /* Two-Tier Survey-Style Header Cards */
-        .header-card {
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            background: #161B24;
-            border: 1px solid #262F3F;
-            border-radius: 8px;
-            padding: 12px 18px;
-            margin-bottom: 16px;
-        }
-
-        .controls-card {
-            width: 100%;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            align-items: center;
-            justify-content: space-between;
-            background: #161B24;
-            border: 1px solid #262F3F;
-            border-radius: 8px;
-            padding: 14px 18px;
-            margin-bottom: 16px;
-        }
-
-
-        .controls-left,
-        .controls-right {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            flex-wrap: wrap;
-        }
-
-        /* Unified Dark Industrial Buttons */
-        .btn-dark {
-            background: #1B222C;
-            color: #E5E7EB;
-            border: 1px solid #374151;
-            padding: 6px 11px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            transition: background 0.15s, border-color 0.15s;
-        }
-
-        .btn-dark:hover {
-            background: #252E3D;
-            border-color: #4B5563;
-            color: #FFF;
-        }
-
-        .btn-amber {
-            background: #F59E0B;
-            color: #0B0D10;
-            border: 1px solid #F59E0B;
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 800;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .btn-amber:hover {
-            background: #FBBF24;
-        }
-
-        .btn-save {
-            background: #064E3B;
-            color: #6EE7B7;
-            border: 1px solid #059669;
-        }
-
-        .btn-save:hover {
-            background: #065F46;
-            color: #FFF;
-        }
-
-        .btn-dark.active {
-            background: #F59E0B;
-            color: #0B0D10;
-            border-color: #F59E0B;
-            font-weight: 800;
-        }
-    </style>
+    }
+    
+    .tree-col {
+        background-color: var(--bg-panel);
+        border: 1px solid var(--border-subtle);
+        border-radius: 8px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+    }
+    
+    .col-header {
+        color: var(--gold);
+        font-size: 0.73rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        flex: 0 0 auto;
+    }
+    
+    .col-sort {
+        background-color: #0b0e14;
+        color: var(--text-muted);
+        border: 1px solid var(--border-subtle);
+        border-radius: 4px;
+        padding: 2px 6px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+    
+    .col-scroll {
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding-right: 4px;
+        flex: 1 1 auto;
+    }
+    
+    .col-scroll::-webkit-scrollbar {
+        width: 5px;
+    }
+    
+    .col-scroll::-webkit-scrollbar-track {
+        background: #0d1118;
+        border-radius: 4px;
+    }
+    
+    .col-scroll::-webkit-scrollbar-thumb {
+        background: #2c374b;
+        border-radius: 4px;
+    }
+    
+    /* Interactive Cards */
+    .node-card {
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        border-radius: 6px;
+        padding: 10px 12px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+    }
+    
+    .node-card:hover {
+        background-color: var(--bg-card-hover);
+        border-color: #374151;
+    }
+    
+    .node-card.active {
+        border: 1.5px solid var(--border-active);
+        background-color: #192130;
+        box-shadow: 0 0 12px rgba(245, 158, 11, 0.12);
+    }
+    
+    .node-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 700;
+        font-size: 0.84rem;
+        margin-bottom: 6px;
+        gap: 8px;
+    }
+    
+    .node-value {
+        color: #ffffff;
+        font-weight: 700;
+        white-space: nowrap;
+        font-size: 0.8rem;
+    }
+    
+    .progress-track {
+        width: 100%;
+        height: 5px;
+        background-color: #252e3f;
+        border-radius: 3px;
+        overflow: hidden;
+    }
+    
+    .progress-fill {
+        height: 100%;
+        border-radius: 3px;
+        transition: width 0.25s ease;
+    }
+    
+    .dot-indicator {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+    }
+    
+    /* Task Cards in Column 4 */
+    .task-card {
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        border-radius: 6px;
+        padding: 10px 12px;
+        transition: border-color 0.15s ease;
+    }
+    
+    .task-card:hover {
+        border-color: #3b475e;
+    }
+    
+    .task-title {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 6px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    
+    .task-meta {
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+        justify-content: space-between;
+    }
+    
+    .disc-pill {
+        background: rgba(59, 130, 246, 0.15);
+        color: #93c5fd;
+        border: 1px solid rgba(59, 130, 246, 0.35);
+        padding: 1px 6px;
+        border-radius: 4px;
+        font-size: 0.68rem;
+        font-weight: 600;
+    }
+    
+    .badge {
+        padding: 2px 7px;
+        border-radius: 4px;
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+    
+    .badge-ok {
+        background: rgba(16, 185, 129, 0.15);
+        color: var(--status-green);
+        border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    
+    .badge-gap {
+        background: rgba(239, 68, 68, 0.15);
+        color: var(--status-red);
+        border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+    
+    .edit-link {
+        color: var(--gold);
+        font-weight: 700;
+        cursor: pointer;
+        font-size: 0.74rem;
+    }
+    
+    .edit-link:hover {
+        text-decoration: underline;
+    }
+    
+    /* Inline Rating Pills (Employee Readiness View) */
+    .rating-group {
+        display: inline-flex;
+        gap: 4px;
+    }
+    
+    .rate-btn {
+        width: 24px;
+        height: 22px;
+        border-radius: 4px;
+        border: 1px solid var(--border-subtle);
+        background-color: #0e121a;
+        color: var(--text-muted);
+        font-size: 0.74rem;
+        font-weight: 700;
+        cursor: pointer;
+    }
+    
+    .rate-btn.sel-0 {
+        background-color: #334155;
+        color: #fff;
+        border-color: #64748b;
+    }
+    
+    .rate-btn.sel-1 {
+        background-color: rgba(245, 158, 11, 0.25);
+        color: #fbbf24;
+        border-color: #f59e0b;
+    }
+    
+    .rate-btn.sel-2 {
+        background-color: rgba(59, 130, 246, 0.25);
+        color: #60a5fa;
+        border-color: #3b82f6;
+    }
+    
+    .rate-btn.sel-3 {
+        background-color: rgba(16, 185, 129, 0.25);
+        color: #34d399;
+        border-color: #10b981;
+    }
+    
+    /* Slide-over Drawer & Modal */
+    .overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.65);
+        z-index: 100;
+        justify-content: flex-end;
+    }
+    
+    .drawer {
+        width: 440px;
+        max-width: 95vw;
+        background-color: var(--bg-panel);
+        border-left: 1px solid var(--border-subtle);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        padding: 18px;
+    }
+    
+    .drawer-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--border-subtle);
+        padding-bottom: 12px;
+        margin-bottom: 12px;
+        gap: 10px;
+    }
+    
+    .drawer-body {
+        flex: 1;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .emp-score-row {
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        border-radius: 6px;
+        padding: 9px 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .modal-box {
+        background-color: var(--bg-panel);
+        border: 1px solid var(--border-subtle);
+        border-radius: 8px;
+        padding: 20px;
+        width: 440px;
+        max-width: 94vw;
+        margin: auto;
+    }
+    
+    .form-group {
+        margin-bottom: 12px;
+    }
+    
+    .form-group label {
+        display: block;
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        margin-bottom: 4px;
+        font-weight: 600;
+    }
+    
+    .form-input {
+        width: 100%;
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        color: #ffffff;
+        border-radius: 5px;
+        padding: 8px 10px;
+        font-size: 0.82rem;
+    }
+    
+    #importEmailBackdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.75);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        padding: 16px;
+    }
+    
+    #importEmailBackdrop.open {
+        display: flex;
+    }
+    
+    .import-modal {
+        background: #161B24;
+        border: 1px solid #262F3F;
+        border-radius: 10px;
+        width: 100%;
+        max-width: 540px;
+        padding: 20px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+        color: #F3F4F6;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    
+    .import-modal h2 {
+        font-size: 16px;
+        color: #F59E0B;
+        margin: 0 0 8px 0;
+    }
+    
+    .import-modal p {
+        font-size: 12px;
+        color: #9CA3AF;
+        margin: 0 0 12px 0;
+        line-height: 1.4;
+    }
+    
+    .import-modal textarea {
+        width: 100%;
+        min-height: 140px;
+        resize: vertical;
+        background: #11161D;
+        border: 1px solid #262F3F;
+        color: #F3F4F6;
+        border-radius: 6px;
+        padding: 10px;
+        font-family: monospace;
+        font-size: 12px;
+    }
+    
+    .import-modal textarea:focus {
+        outline: none;
+        border-color: #F59E0B;
+    }
+    
+    .import-status {
+        font-size: 12px;
+        margin-top: 10px;
+        min-height: 18px;
+        color: #9CA3AF;
+    }
+    
+    .import-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 14px;
+    }
+    
+    .imp-btn {
+        padding: 8px 14px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1px solid #262F3F;
+        background: #11161D;
+        color: #F3F4F6;
+    }
+    
+    .imp-btn:hover {
+        border-color: #F59E0B;
+    }
+    
+    .imp-btn-primary {
+        background: #F59E0B;
+        color: #11161D;
+        border-color: #F59E0B;
+    }
+    
+    /* Two-Tier Survey-Style Header Cards */
+    .header-card {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        background: #161B24;
+        border: 1px solid #262F3F;
+        border-radius: 8px;
+        padding: 12px 18px;
+        margin-bottom: 16px;
+    }
+    
+    .controls-card {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        background: #161B24;
+        border: 1px solid #262F3F;
+        border-radius: 8px;
+        padding: 14px 18px;
+        margin-bottom: 16px;
+    }
+    
+    
+    .controls-left,
+    .controls-right {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        flex-wrap: wrap;
+    }
+    
+    /* Unified Dark Industrial Buttons */
+    .btn-dark {
+        background: #1B222C;
+        color: #E5E7EB;
+        border: 1px solid #374151;
+        padding: 6px 11px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        transition: background 0.15s, border-color 0.15s;
+    }
+    
+    .btn-dark:hover {
+        background: #252E3D;
+        border-color: #4B5563;
+        color: #FFF;
+    }
+    
+    .btn-amber {
+        background: #F59E0B;
+        color: #0B0D10;
+        border: 1px solid #F59E0B;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 800;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+    
+    .btn-amber:hover {
+        background: #FBBF24;
+    }
+    
+    .btn-save {
+        background: #064E3B;
+        color: #6EE7B7;
+        border: 1px solid #059669;
+    }
+    
+    .btn-save:hover {
+        background: #065F46;
+        color: #FFF;
+    }
+    
+    .btn-dark.active {
+        background: #F59E0B;
+        color: #0B0D10;
+        border-color: #F59E0B;
+        font-weight: 800;
+    }
+  </style>
 </head>
 
 <body>
 
-    <!-- Compact Toolbar -->
-    <div class="toolbar">
-        <!-- Tier 1: Title & Close Card (Matches Survey Header) -->
-        <div class="header-card">
-            <div class="header-title-group">
-                <span class="brand-badge">DRIVOPS</span>
-                <span style="font-size:15px; font-weight:800; color:#FFF;">Dept E104 &mdash; Maintenance &amp; Operations Training Matrix</span>
-                <span style="background:#1B222C; border:1px solid #374151; color:#F59E0B; font-size:11px; font-weight:800; padding:2px 7px; border-radius:4px;">v2.3</span>
-                <span id="sync-status" style="font-size:12px; color:#9CA3AF;">Loading competencies...</span>
+  <!-- Compact Toolbar -->
+  <div class="toolbar">
+    <!-- Tier 1: Title & Close Card (Matches Survey Header) -->
+    <div class="header-card">
+      <div class="header-title-group">
+        <span class="brand-badge">DRIVOPS</span>
+        <span style="font-size:15px; font-weight:800; color:#FFF;">Dept E104 &mdash; Maintenance &amp; Operations
+          Training Matrix</span>
+        <span
+          style="background:#1B222C; border:1px solid #374151; color:#F59E0B; font-size:11px; font-weight:800; padding:2px 7px; border-radius:4px;">v2.3</span>
+        <span id="sync-status" style="font-size:12px; color:#9CA3AF;">Loading competencies...</span>
 
-            </div>
-            <button type="button" class="btn-dark" onclick="window.parent.postMessage({ type: 'CLOSE_TRAINING_MATRIX' }, '*')">&#10005; Close</button>
-        </div>
-
-        <!-- Tier 2: Controls & Actions Card -->
-        <div class="controls-card">
-            <div class="controls-left">
-                <button type="button" id="btnViewAsset" class="btn-dark active" onclick="setViewMode('asset')">Asset Tree</button>
-                <button type="button" id="btnViewEmp" class="btn-dark" onclick="setViewMode('employee')">Employee Readiness</button>
-
-                <select id="shiftFilter" class="btn-dark" onchange="renderView()">
-                    <option value="ALL">All Shifts (14)</option>
-                </select>
-                <button type="button" class="btn-dark" onclick="resetTree()">&#8634; Reset Tree</button>
-                <button type="button" class="btn-dark" onclick="loadGitHubData()">&#8635; Reload</button>
-            </div>
-
-            <div class="controls-right">
-                <button type="button" id="ghSaveBtn" class="btn-dark btn-save" onclick="saveAllToGitHub()">&#9729; Save to GitHub</button>
-                <button type="button" class="btn-dark" onclick="downloadBackupJsons()">&#8681; Download Backup JSONs</button>
-                <button type="button" class="btn-dark" onclick="openImportModal()">&#128229; Import Email JSON</button>
-                <button type="button" class="btn-amber" onclick="exportExcelReport()">&#8681; Export Excel Report (.xlsx)</button>
-                <button type="button" class="btn-amber" onclick="openVisualDashboardReport()">Visual Dashboard / PDF</button>
-            </div>
-        </div>
-
-
-
+      </div>
+      <button type="button" class="btn-dark"
+        onclick="window.parent.postMessage({ type: 'CLOSE_TRAINING_MATRIX' }, '*')">&#10005; Close</button>
     </div>
 
-    <!-- Local File Fallback Banner (shown only if fetch is blocked on file://) -->
-    <div class="offline-banner" id="offlineBanner">
-        <span><strong>Local Offline Mode:</strong> Select your local <code>employees.json</code>, <code>skills.json</code>, and <code>employee_skills.json</code> files to load data without a server.</span>
+    <!-- Tier 2: Controls & Actions Card -->
+    <div class="controls-card">
+      <div class="controls-left">
+        <button type="button" id="btnViewAsset" class="btn-dark active" onclick="setViewMode('asset')">Asset
+          Tree</button>
+        <button type="button" id="btnViewEmp" class="btn-dark" onclick="setViewMode('employee')">Employee
+          Readiness</button>
+
+        <select id="shiftFilter" class="btn-dark" onchange="renderView()">
+          <option value="ALL">All Shifts (14)</option>
+        </select>
+        <button type="button" class="btn-dark" onclick="resetTree()">&#8634; Reset Tree</button>
+        <button type="button" class="btn-dark" onclick="loadGitHubData()">&#8635; Reload</button>
+      </div>
+
+      <div class="controls-right">
+        <button type="button" id="ghSaveBtn" class="btn-dark btn-save" onclick="saveAllToGitHub()">&#9729; Save to
+          GitHub</button>
+        <button type="button" class="btn-dark" onclick="downloadBackupJsons()">&#8681; Download Backup JSONs</button>
+        <button type="button" class="btn-dark" onclick="openImportModal()">&#128229; Import Email JSON</button>
+        <button type="button" class="btn-amber" onclick="exportExcelReport()">&#8681; Export Excel Report
+          (.xlsx)</button>
+        <button type="button" class="btn-amber" onclick="openVisualDashboardReport()">Visual Dashboard / PDF</button>
+      </div>
+    </div>
+
+
+
+  </div>
+
+  <!-- Local File Fallback Banner (shown only if fetch is blocked on file://) -->
+  <div class="offline-banner" id="offlineBanner">
+    <span><strong>Local Offline Mode:</strong> Select your local <code>employees.json</code>, <code>skills.json</code>,
+      and <code>employee_skills.json</code> files to load data without a server.</span>
+    <div>
+      <input type="file" id="localJsonPicker" accept=".json" multiple style="display:none"
+        onchange="handleLocalJsonFiles(event)" />
+      <button class="btn-gold" onclick="document.getElementById('localJsonPicker').click()">Load Local JSON
+        Files</button>
+    </div>
+  </div>
+
+  <!-- Main 4-Column Tree -->
+  <main class="main-container">
+    <div class="tree-grid" id="treeGrid">
+      <!-- Column 1 -->
+      <section class="tree-col">
+        <div class="col-header" id="col1Header">1. ROOT METRIC</div>
+        <div class="col-scroll" id="col1Body"></div>
+      </section>
+
+      <!-- Column 2 -->
+      <section class="tree-col">
+        <div class="col-header">
+          <span id="col2Title">2. BY ASSET / EQUIPMENT</span>
+          <select class="col-sort" id="col2Sort" onchange="renderView()"></select>
+        </div>
+        <div class="col-scroll" id="col2Body"></div>
+      </section>
+
+      <!-- Column 3 -->
+      <section class="tree-col">
+        <div class="col-header">
+          <span id="col3Title">3. BY DISCIPLINE</span>
+          <select class="col-sort" id="col3Sort" onchange="renderView()"></select>
+        </div>
+        <div class="col-scroll" id="col3Body"></div>
+      </section>
+
+      <!-- Column 4 -->
+      <section class="tree-col">
+        <div class="col-header">
+          <span id="col4Title">4. COMPETENCIES &amp; COVERAGE</span>
+          <select class="col-sort" id="col4Sort" onchange="renderView()"></select>
+        </div>
+        <div class="col-scroll" id="col4Body"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Slide-Over Technician Scoring Drawer -->
+  <div class="overlay" id="scoreDrawerOverlay" onclick="if(event.target===this) closeScoreDrawer()">
+    <div class="drawer">
+      <div class="drawer-header">
         <div>
-            <input type="file" id="localJsonPicker" accept=".json" multiple style="display:none" onchange="handleLocalJsonFiles(event)" />
-            <button class="btn-gold" onclick="document.getElementById('localJsonPicker').click()">Load Local JSON Files</button>
+          <div style="font-size:0.72rem; color:var(--gold); font-weight:700; text-transform:uppercase;"
+            id="drawerSkillId">SKL-001</div>
+          <div style="font-size:0.95rem; font-weight:700; color:#fff; margin-top:2px;" id="drawerSkillTitle">Task Name
+          </div>
+          <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;" id="drawerSkillMeta">Target Min: 2
+          </div>
         </div>
+        <button class="btn-close" onclick="closeScoreDrawer()">&#10005;</button>
+      </div>
+      <div class="drawer-body" id="drawerEmpList"></div>
     </div>
+  </div>
 
-    <!-- Main 4-Column Tree -->
-    <main class="main-container">
-        <div class="tree-grid" id="treeGrid">
-            <!-- Column 1 -->
-            <section class="tree-col">
-                <div class="col-header" id="col1Header">1. ROOT METRIC</div>
-                <div class="col-scroll" id="col1Body"></div>
-            </section>
-
-            <!-- Column 2 -->
-            <section class="tree-col">
-                <div class="col-header">
-                    <span id="col2Title">2. BY ASSET / EQUIPMENT</span>
-                    <select class="col-sort" id="col2Sort" onchange="renderView()"></select>
-                </div>
-                <div class="col-scroll" id="col2Body"></div>
-            </section>
-
-            <!-- Column 3 -->
-            <section class="tree-col">
-                <div class="col-header">
-                    <span id="col3Title">3. BY DISCIPLINE</span>
-                    <select class="col-sort" id="col3Sort" onchange="renderView()"></select>
-                </div>
-                <div class="col-scroll" id="col3Body"></div>
-            </section>
-
-            <!-- Column 4 -->
-            <section class="tree-col">
-                <div class="col-header">
-                    <span id="col4Title">4. COMPETENCIES &amp; COVERAGE</span>
-                    <select class="col-sort" id="col4Sort" onchange="renderView()"></select>
-                </div>
-                <div class="col-scroll" id="col4Body"></div>
-            </section>
-        </div>
-    </main>
-
-    <!-- Slide-Over Technician Scoring Drawer -->
-    <div class="overlay" id="scoreDrawerOverlay" onclick="if(event.target===this) closeScoreDrawer()">
-        <div class="drawer">
-            <div class="drawer-header">
-                <div>
-                    <div style="font-size:0.72rem; color:var(--gold); font-weight:700; text-transform:uppercase;" id="drawerSkillId">SKL-001</div>
-                    <div style="font-size:0.95rem; font-weight:700; color:#fff; margin-top:2px;" id="drawerSkillTitle">Task Name</div>
-                    <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;" id="drawerSkillMeta">Target Min: 2</div>
-                </div>
-                <button class="btn-close" onclick="closeScoreDrawer()">&#10005;</button>
-            </div>
-            <div class="drawer-body" id="drawerEmpList"></div>
-        </div>
+  <!-- Add New Skill Modal -->
+  <div class="overlay" id="addSkillOverlay" onclick="if(event.target===this) closeAddSkillModal()">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <strong style="color:var(--gold); font-size:0.95rem;">+ Add New Training Competency</strong>
+        <button class="btn-close" onclick="closeAddSkillModal()">&#10005;</button>
+      </div>
+      <div class="form-group">
+        <label>Asset / Equipment ID</label>
+        <input type="text" class="form-input" id="newSkillAsset" list="assetSuggestions"
+          placeholder="e.g., Hydromat or New Machine" />
+        <datalist id="assetSuggestions"></datalist>
+      </div>
+      <div class="form-group">
+        <label>Discipline Sub-Category</label>
+        <select class="form-input" id="newSkillDiscipline">
+          <option value="Safety & LOTO">Safety & LOTO</option>
+          <option value="Operation & HMI">Operation & HMI</option>
+          <option value="Preventative Maintenance (PMs)">Preventative Maintenance (PMs)</option>
+          <option value="Mechanical">Mechanical</option>
+          <option value="Hydraulics / Air">Hydraulics / Air</option>
+          <option value="Electrical / Controls">Electrical / Controls</option>
+          <option value="Major Rebuilds & Overhauls">Major Rebuilds & Overhauls</option>
+          <option value="Admin / CMMS / Support">Admin / CMMS / Support</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Specific Task / Competency Description</label>
+        <input type="text" class="form-input" id="newSkillTask"
+          placeholder="e.g., Spindle Bearing Replacement & Runout Check" />
+      </div>
+      <div class="form-group">
+        <label>Target Minimum Qualified Technicians (Level 2+)</label>
+        <input type="number" class="form-input" id="newSkillTarget" value="2" min="1" max="14" />
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
+        <button class="btn-dark" onclick="closeAddSkillModal()">Cancel</button>
+        <button class="btn-gold" onclick="saveNewSkill()">Add Competency</button>
+      </div>
     </div>
+  </div>
 
-    <!-- Add New Skill Modal -->
-    <div class="overlay" id="addSkillOverlay" onclick="if(event.target===this) closeAddSkillModal()">
-        <div class="modal-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-                <strong style="color:var(--gold); font-size:0.95rem;">+ Add New Training Competency</strong>
-                <button class="btn-close" onclick="closeAddSkillModal()">&#10005;</button>
-            </div>
-            <div class="form-group">
-                <label>Asset / Equipment ID</label>
-                <input type="text" class="form-input" id="newSkillAsset" list="assetSuggestions" placeholder="e.g., Hydromat or New Machine" />
-                <datalist id="assetSuggestions"></datalist>
-            </div>
-            <div class="form-group">
-                <label>Discipline Sub-Category</label>
-                <select class="form-input" id="newSkillDiscipline">
-                    <option value="Safety & LOTO">Safety & LOTO</option>
-                    <option value="Operation & HMI">Operation & HMI</option>
-                    <option value="Preventative Maintenance (PMs)">Preventative Maintenance (PMs)</option>
-                    <option value="Mechanical">Mechanical</option>
-                    <option value="Hydraulics / Air">Hydraulics / Air</option>
-                    <option value="Electrical / Controls">Electrical / Controls</option>
-                    <option value="Major Rebuilds & Overhauls">Major Rebuilds & Overhauls</option>
-                    <option value="Admin / CMMS / Support">Admin / CMMS / Support</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>Specific Task / Competency Description</label>
-                <input type="text" class="form-input" id="newSkillTask" placeholder="e.g., Spindle Bearing Replacement & Runout Check" />
-            </div>
-            <div class="form-group">
-                <label>Target Minimum Qualified Technicians (Level 2+)</label>
-                <input type="number" class="form-input" id="newSkillTarget" value="2" min="1" max="14" />
-            </div>
-            <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
-                <button class="btn-dark" onclick="closeAddSkillModal()">Cancel</button>
-                <button class="btn-gold" onclick="saveNewSkill()">Add Competency</button>
-            </div>
-        </div>
-    </div>
+  <script>
+    const DISCIPLINE_ORDER = [
+      "Safety & LOTO",
+      "Operation & HMI",
+      "Preventative Maintenance (PMs)",
+      "Mechanical",
+      "Hydraulics / Air",
+      "Electrical / Controls",
+      "Major Rebuilds & Overhauls",
+      "Admin / CMMS / Support"
+    ];
 
-    <script>
-        const DISCIPLINE_ORDER = [
-            "Safety & LOTO",
-            "Operation & HMI",
-            "Preventative Maintenance (PMs)",
-            "Mechanical",
-            "Hydraulics / Air",
-            "Electrical / Controls",
-            "Major Rebuilds & Overhauls",
-            "Admin / CMMS / Support"
-        ];
+    const DISCIPLINE_COLORS = {
+      "Safety & LOTO": "#ef4444",
+      "Operation & HMI": "#3b82f6",
+      "Preventative Maintenance (PMs)": "#10b981",
+      "Mechanical": "#f59e0b",
+      "Hydraulics / Air": "#06b6d4",
+      "Electrical / Controls": "#8b5cf6",
+      "Major Rebuilds & Overhauls": "#ec4899",
+      "Admin / CMMS / Support": "#64748b"
+    };
 
-        const DISCIPLINE_COLORS = {
-            "Safety & LOTO": "#ef4444",
-            "Operation & HMI": "#3b82f6",
-            "Preventative Maintenance (PMs)": "#10b981",
-            "Mechanical": "#f59e0b",
-            "Hydraulics / Air": "#06b6d4",
-            "Electrical / Controls": "#8b5cf6",
-            "Major Rebuilds & Overhauls": "#ec4899",
-            "Admin / CMMS / Support": "#64748b"
+    // Global State
+    let employees = [];
+    let skills = [];
+    let employeeSkills = [];
+    let viewMode = "asset"; // 'asset' | 'employee'
+    let shiftFilter = "ALL";
+
+    // Asset View Selection
+    let selectedAsset = null;
+    let selectedDiscipline = "__ALL__";
+
+    // Employee Readiness View Selection
+    let selectedEmpId = null;
+    let selectedEmpAsset = "__ALL__";
+
+    let activeDrawerSkillId = null;
+
+    function closeParentFrame() {
+      try {
+        if (window.parent && typeof window.parent.closeFrame === "function") {
+          window.parent.closeFrame();
+        }
+      } catch (e) {}
+      if (window.parent) {
+        window.parent.postMessage({
+          type: "CLOSE_TRAINING_MATRIX"
+        }, "*");
+      }
+    }
+
+    async function fetchLiveJson(repoPath) {
+      const token = localStorage.getItem("DRIVOPS_GH_TOKEN");
+      if (token) {
+        const apiHost = ["api", "github", "com"].join(".");
+        const apiUrl = "https://" + apiHost + "/repos/jonzcrosby/driveops/contents/" + repoPath + "?ref=main&_=" +
+          Date.now();
+        const res = await fetch(apiUrl, {
+          cache: "no-store",
+          headers: {
+            "Authorization": "Bearer " + token,
+            "Accept": "application/vnd.github.raw+json"
+          }
+        });
+        if (res.ok) return await res.json();
+      }
+
+      const fallbackRes = await fetch(repoPath + "?t=" + Date.now(), {
+        cache: "no-store"
+      });
+      if (!fallbackRes.ok) throw new Error("Failed loading " + repoPath + " (HTTP " + fallbackRes.status + ")");
+      return await fallbackRes.json();
+    }
+
+    async function loadGitHubData() {
+      try {
+        const [empData, skillData, empSkillData] = await Promise.all([
+          fetchLiveJson("data/employees.json"),
+          fetchLiveJson("data/skills.json"),
+          fetchLiveJson("data/employee_skills.json")
+        ]);
+
+        employees = Array.isArray(empData) ? empData : (empData.employees || []);
+        skills = Array.isArray(skillData) ? skillData : (skillData.skills || []);
+        employeeSkills = Array.isArray(empSkillData) ? empSkillData : (empSkillData.employee_skills || []);
+
+        const statusEl = document.getElementById("dataStatus");
+        if (statusEl) {
+          statusEl.textContent = "Loaded " + employees.length + " employees, " + skills.length + " skills, " +
+            employeeSkills.length + " ratings";
+        }
+        renderView();
+      } catch (err) {
+        console.error(err);
+        const statusEl = document.getElementById("dataStatus");
+        if (statusEl) statusEl.textContent = "Error loading matrix data: " + err.message;
+      }
+    }
+
+
+    function handleLocalJsonFiles(event) {
+      const files = Array.from(event.target.files);
+      if (!files.length) return;
+      let loaded = 0;
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          try {
+            const data = JSON.parse(e.target.result);
+            if (file.name.includes("employees") && !file.name.includes("skills")) {
+              employees = data;
+            } else if (file.name.includes("employee_skills")) {
+              employeeSkills = data;
+            } else if (file.name.includes("skills")) {
+              skills = data;
+            }
+          } catch (err) {
+            alert("Invalid JSON in " + file.name);
+          }
+          loaded++;
+          if (loaded === files.length && employees.length && skills.length) {
+            document.getElementById("offlineBanner").style.display = "none";
+            populateShiftDropdown();
+            renderView();
+          }
         };
+        reader.readAsText(file);
+      });
+    }
 
-        // Global State
-        let employees = [];
-        let skills = [];
-        let employeeSkills = [];
-        let viewMode = "asset"; // 'asset' | 'employee'
-        let shiftFilter = "ALL";
+    function populateShiftDropdown() {
+      const activeEmps = employees.filter(e => e.active !== false);
+      const shifts = [...new Set(activeEmps.map(e => e.shift).filter(Boolean))];
+      const sel = document.getElementById("shiftFilter");
+      const current = sel.value;
+      sel.innerHTML = `<option value="ALL">All Shifts (${activeEmps.length})</option>` +
+        shifts.map(s => {
+          const cnt = activeEmps.filter(e => e.shift === s).length;
+          return `<option value="${s}">${s} (${cnt})</option>`;
+        }).join("");
+      if ([...sel.options].some(o => o.value === current)) sel.value = current;
+    }
 
-        // Asset View Selection
-        let selectedAsset = null;
-        let selectedDiscipline = "__ALL__";
+    function getFilteredEmployees() {
+      return employees.filter(e => e.active !== false && (shiftFilter === "ALL" || e.shift === shiftFilter));
+    }
 
-        // Employee Readiness View Selection
-        let selectedEmpId = null;
-        let selectedEmpAsset = "__ALL__";
+    function getScore(empId, skillId) {
+      const rec = employeeSkills.find(r => r.employee_id === empId && r.skill_id === skillId);
+      return rec ? Number(rec.level) : 0;
+    }
 
-        let activeDrawerSkillId = null;
+    function setScore(empId, skillId, level) {
+      const idx = employeeSkills.findIndex(r => r.employee_id === empId && r.skill_id === skillId);
+      const today = new Date().toISOString().slice(0, 10);
+      if (level === 0) {
+        if (idx !== -1) employeeSkills.splice(idx, 1);
+      } else if (idx !== -1) {
+        employeeSkills[idx].level = level;
+        employeeSkills[idx].updated_at = today;
+      } else {
+        employeeSkills.push({
+          employee_id: empId,
+          skill_id: skillId,
+          level: level,
+          updated_at: today
+        });
+      }
+      renderView();
+      if (activeDrawerSkillId === skillId) renderDrawerList();
 
-        function closeParentFrame() {
-            try {
-                if (window.parent && typeof window.parent.closeFrame === "function") {
-                    window.parent.closeFrame();
-                }
-            } catch (e) {}
-            if (window.parent) {
-                window.parent.postMessage({
-                    type: "CLOSE_TRAINING_MATRIX"
-                }, "*");
-            }
+      const btn = document.getElementById("ghSaveBtn");
+      if (btn) btn.textContent = "☁ Save to GitHub *";
+    }
+
+    async function pushJsonToGitHub(repoPath, jsonData, token) {
+      const apiHost = ["api", "github", "com"].join(".");
+      const apiUrl = "https://" + apiHost + "/repos/jonzcrosby/driveops/contents/" + repoPath;
+
+      const headers = {
+        "Authorization": "Bearer " + token,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      };
+
+      const getRes = await fetch(apiUrl, {
+        headers: headers
+      });
+      if (!getRes.ok) throw new Error("Failed reading " + repoPath + " (HTTP " + getRes.status + ")");
+      const fileInfo = await getRes.json();
+
+      const contentText = JSON.stringify(jsonData, null, 2);
+      const base64Content = btoa(unescape(encodeURIComponent(contentText)));
+
+      const putRes = await fetch(apiUrl, {
+        method: "PUT",
+        headers: headers,
+        body: JSON.stringify({
+          message: "Update " + repoPath + " from DRIVOPS web UI",
+          content: base64Content,
+          sha: fileInfo.sha
+        })
+      });
+      if (!putRes.ok) throw new Error("Failed saving " + repoPath + " (HTTP " + putRes.status + ")");
+    }
+
+    async function saveAllToGitHub() {
+      let token = localStorage.getItem("DRIVOPS_GH_TOKEN");
+      if (!token) {
+        token = prompt("Paste your GitHub Fine-Grained Token (Contents: Read & Write) for jonzcrosby/driveops:");
+        if (!token) return;
+        localStorage.setItem("DRIVOPS_GH_TOKEN", token.trim());
+      }
+
+      const btn = document.getElementById("ghSaveBtn");
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Saving...";
+      }
+
+      try {
+        if (typeof skills !== "undefined" && Array.isArray(skills)) {
+          await pushJsonToGitHub("data/skills.json", skills, token);
         }
-
-        async function fetchLiveJson(repoPath) {
-            const token = localStorage.getItem("DRIVOPS_GH_TOKEN");
-            if (token) {
-                const apiHost = ["api", "github", "com"].join(".");
-                const apiUrl = "https://" + apiHost + "/repos/jonzcrosby/driveops/contents/" + repoPath + "?ref=main&_=" + Date.now();
-                const res = await fetch(apiUrl, {
-                    cache: "no-store",
-                    headers: {
-                        "Authorization": "Bearer " + token,
-                        "Accept": "application/vnd.github.raw+json"
-                    }
-                });
-                if (res.ok) return await res.json();
-            }
-
-            const fallbackRes = await fetch(repoPath + "?t=" + Date.now(), {
-                cache: "no-store"
-            });
-            if (!fallbackRes.ok) throw new Error("Failed loading " + repoPath + " (HTTP " + fallbackRes.status + ")");
-            return await fallbackRes.json();
+        await pushJsonToGitHub("data/employee_skills.json", employeeSkills, token);
+        if (btn) btn.textContent = "✓ Saved to GitHub";
+      } catch (err) {
+        alert("Save error: " + err.message);
+        if (btn) btn.textContent = "☁ Save to GitHub";
+        if (err.message.indexOf("401") !== -1 || err.message.indexOf("403") !== -1) {
+          localStorage.removeItem("DRIVOPS_GH_TOKEN");
         }
-
-        async function loadGitHubData() {
-            try {
-                const [empData, skillData, empSkillData] = await Promise.all([
-                    fetchLiveJson("data/employees.json"),
-                    fetchLiveJson("data/skills.json"),
-                    fetchLiveJson("data/employee_skills.json")
-                ]);
-
-                employees = Array.isArray(empData) ? empData : (empData.employees || []);
-                skills = Array.isArray(skillData) ? skillData : (skillData.skills || []);
-                employeeSkills = Array.isArray(empSkillData) ? empSkillData : (empSkillData.employee_skills || []);
-
-                const statusEl = document.getElementById("dataStatus");
-                if (statusEl) {
-                    statusEl.textContent = "Loaded " + employees.length + " employees, " + skills.length + " skills, " + employeeSkills.length + " ratings";
-                }
-                renderView();
-            } catch (err) {
-                console.error(err);
-                const statusEl = document.getElementById("dataStatus");
-                if (statusEl) statusEl.textContent = "Error loading matrix data: " + err.message;
-            }
-        }
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+    async function fetchLiveJson(repoPath) {
+      const token = localStorage.getItem("DRIVOPS_GH_TOKEN");
+      if (token) {
+        const apiHost = ["api", "github", "com"].join(".");
+        const apiUrl = "https://" + apiHost + "/repos/jonzcrosby/driveops/contents/" + repoPath + "?ref=main&_=" +
+          Date.now();
+        const res = await fetch(apiUrl, {
+          cache: "no-store",
+          headers: {
+            "Authorization": "Bearer " + token,
+            "Accept": "application/vnd.github.raw+json"
+          }
+        });
+        if (res.ok) return await res.json();
+      }
 
 
-        function handleLocalJsonFiles(event) {
-            const files = Array.from(event.target.files);
-            if (!files.length) return;
-            let loaded = 0;
-            files.forEach(file => {
-                const reader = new FileReader();
-                reader.onload = e => {
-                    try {
-                        const data = JSON.parse(e.target.result);
-                        if (file.name.includes("employees") && !file.name.includes("skills")) {
-                            employees = data;
-                        } else if (file.name.includes("employee_skills")) {
-                            employeeSkills = data;
-                        } else if (file.name.includes("skills")) {
-                            skills = data;
-                        }
-                    } catch (err) {
-                        alert("Invalid JSON in " + file.name);
-                    }
-                    loaded++;
-                    if (loaded === files.length && employees.length && skills.length) {
-                        document.getElementById("offlineBanner").style.display = "none";
-                        populateShiftDropdown();
-                        renderView();
-                    }
-                };
-                reader.readAsText(file);
-            });
-        }
-
-        function populateShiftDropdown() {
-            const activeEmps = employees.filter(e => e.active !== false);
-            const shifts = [...new Set(activeEmps.map(e => e.shift).filter(Boolean))];
-            const sel = document.getElementById("shiftFilter");
-            const current = sel.value;
-            sel.innerHTML = `<option value="ALL">All Shifts (${activeEmps.length})</option>` +
-                shifts.map(s => {
-                    const cnt = activeEmps.filter(e => e.shift === s).length;
-                    return `<option value="${s}">${s} (${cnt})</option>`;
-                }).join("");
-            if ([...sel.options].some(o => o.value === current)) sel.value = current;
-        }
-
-        function getFilteredEmployees() {
-            return employees.filter(e => e.active !== false && (shiftFilter === "ALL" || e.shift === shiftFilter));
-        }
-
-        function getScore(empId, skillId) {
-            const rec = employeeSkills.find(r => r.employee_id === empId && r.skill_id === skillId);
-            return rec ? Number(rec.level) : 0;
-        }
-
-        function setScore(empId, skillId, level) {
-            const idx = employeeSkills.findIndex(r => r.employee_id === empId && r.skill_id === skillId);
-            const today = new Date().toISOString().slice(0, 10);
-            if (level === 0) {
-                if (idx !== -1) employeeSkills.splice(idx, 1);
-            } else if (idx !== -1) {
-                employeeSkills[idx].level = level;
-                employeeSkills[idx].updated_at = today;
-            } else {
-                employeeSkills.push({
-                    employee_id: empId,
-                    skill_id: skillId,
-                    level: level,
-                    updated_at: today
-                });
-            }
-            renderView();
-            if (activeDrawerSkillId === skillId) renderDrawerList();
-
-            const btn = document.getElementById("ghSaveBtn");
-            if (btn) btn.textContent = "☁ Save to GitHub *";
-        }
-
-        async function pushJsonToGitHub(repoPath, jsonData, token) {
-            const apiHost = ["api", "github", "com"].join(".");
-            const apiUrl = "https://" + apiHost + "/repos/jonzcrosby/driveops/contents/" + repoPath;
-
-            const headers = {
-                "Authorization": "Bearer " + token,
-                "Accept": "application/vnd.github+json",
-                "Content-Type": "application/json"
-            };
-
-            const getRes = await fetch(apiUrl, {
-                headers: headers
-            });
-            if (!getRes.ok) throw new Error("Failed reading " + repoPath + " (HTTP " + getRes.status + ")");
-            const fileInfo = await getRes.json();
-
-            const contentText = JSON.stringify(jsonData, null, 2);
-            const base64Content = btoa(unescape(encodeURIComponent(contentText)));
-
-            const putRes = await fetch(apiUrl, {
-                method: "PUT",
-                headers: headers,
-                body: JSON.stringify({
-                    message: "Update " + repoPath + " from DRIVOPS web UI",
-                    content: base64Content,
-                    sha: fileInfo.sha
-                })
-            });
-            if (!putRes.ok) throw new Error("Failed saving " + repoPath + " (HTTP " + putRes.status + ")");
-        }
-
-        async function saveAllToGitHub() {
-            let token = localStorage.getItem("DRIVOPS_GH_TOKEN");
-            if (!token) {
-                token = prompt("Paste your GitHub Fine-Grained Token (Contents: Read & Write) for jonzcrosby/driveops:");
-                if (!token) return;
-                localStorage.setItem("DRIVOPS_GH_TOKEN", token.trim());
-            }
-
-            const btn = document.getElementById("ghSaveBtn");
-            if (btn) {
-                btn.disabled = true;
-                btn.textContent = "Saving...";
-            }
-
-            try {
-                if (typeof skills !== "undefined" && Array.isArray(skills)) {
-                    await pushJsonToGitHub("data/skills.json", skills, token);
-                }
-                await pushJsonToGitHub("data/employee_skills.json", employeeSkills, token);
-                if (btn) btn.textContent = "✓ Saved to GitHub";
-            } catch (err) {
-                alert("Save error: " + err.message);
-                if (btn) btn.textContent = "☁ Save to GitHub";
-                if (err.message.indexOf("401") !== -1 || err.message.indexOf("403") !== -1) {
-                    localStorage.removeItem("DRIVOPS_GH_TOKEN");
-                }
-            } finally {
-                if (btn) btn.disabled = false;
-            }
-        }
-        async function fetchLiveJson(repoPath) {
-            const token = localStorage.getItem("DRIVOPS_GH_TOKEN");
-            if (token) {
-                const apiHost = ["api", "github", "com"].join(".");
-                const apiUrl = "https://" + apiHost + "/repos/jonzcrosby/driveops/contents/" + repoPath + "?ref=main&_=" + Date.now();
-                const res = await fetch(apiUrl, {
-                    cache: "no-store",
-                    headers: {
-                        "Authorization": "Bearer " + token,
-                        "Accept": "application/vnd.github.raw+json"
-                    }
-                });
-                if (res.ok) return await res.json();
-            }
+      // Fallback for kiosk screens without a token
+      const fallbackRes = await fetch(repoPath + "?t=" + Date.now(), {
+        cache: "no-store"
+      });
+      if (!fallbackRes.ok) throw new Error("Failed loading " + repoPath + " (HTTP " + fallbackRes.status + ")");
+      return await fallbackRes.json();
+    }
 
 
-            // Fallback for kiosk screens without a token
-            const fallbackRes = await fetch(repoPath + "?t=" + Date.now(), {
-                cache: "no-store"
-            });
-            if (!fallbackRes.ok) throw new Error("Failed loading " + repoPath + " (HTTP " + fallbackRes.status + ")");
-            return await fallbackRes.json();
-        }
+    function triggerJsonDownload(filename, dataObj) {
+      const jsonStr = JSON.stringify(dataObj, null, 2);
+      const blob = new Blob([jsonStr], {
+        type: "application/json"
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function() {
+        URL.revokeObjectURL(url);
+      }, 1000);
+    }
 
+    function downloadBackupJsons() {
+      const filesToSave = [];
+      if (typeof employees !== "undefined" && Array.isArray(employees)) {
+        filesToSave.push({
+          name: "employees.json",
+          data: employees
+        });
+      }
+      if (typeof skills !== "undefined" && Array.isArray(skills)) {
+        filesToSave.push({
+          name: "skills.json",
+          data: skills
+        });
+      }
+      if (typeof employeeSkills !== "undefined" && Array.isArray(employeeSkills)) {
+        filesToSave.push({
+          name: "employee_skills.json",
+          data: employeeSkills
+        });
+      }
 
-        function triggerJsonDownload(filename, dataObj) {
-            const jsonStr = JSON.stringify(dataObj, null, 2);
-            const blob = new Blob([jsonStr], {
-                type: "application/json"
-            });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = filename;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            setTimeout(function() {
-                URL.revokeObjectURL(url);
-            }, 1000);
-        }
+      if (filesToSave.length === 0) {
+        alert("No training data loaded yet to download.");
+        return;
+      }
 
-        function downloadBackupJsons() {
-            const filesToSave = [];
-            if (typeof employees !== "undefined" && Array.isArray(employees)) {
-                filesToSave.push({
-                    name: "employees.json",
-                    data: employees
-                });
-            }
-            if (typeof skills !== "undefined" && Array.isArray(skills)) {
-                filesToSave.push({
-                    name: "skills.json",
-                    data: skills
-                });
-            }
-            if (typeof employeeSkills !== "undefined" && Array.isArray(employeeSkills)) {
-                filesToSave.push({
-                    name: "employee_skills.json",
-                    data: employeeSkills
-                });
-            }
+      // Stagger each download slightly so Edge allows all 3 files without blocking
+      filesToSave.forEach(function(file, index) {
+        setTimeout(function() {
+          triggerJsonDownload(file.name, file.data);
+        }, index * 350);
+      });
+    }
 
-            if (filesToSave.length === 0) {
-                alert("No training data loaded yet to download.");
-                return;
-            }
+    function setViewMode(mode) {
+      viewMode = mode;
+      document.getElementById("btnViewAsset").classList.toggle("active", mode === "asset");
+      document.getElementById("btnViewEmp").classList.toggle("active", mode === "employee");
+      configureSortOptions();
+      renderView();
+    }
 
-            // Stagger each download slightly so Edge allows all 3 files without blocking
-            filesToSave.forEach(function(file, index) {
-                setTimeout(function() {
-                    triggerJsonDownload(file.name, file.data);
-                }, index * 350);
-            });
-        }
+    function configureSortOptions() {
+      const s2 = document.getElementById("col2Sort");
+      const s3 = document.getElementById("col3Sort");
+      const s4 = document.getElementById("col4Sort");
 
-        function setViewMode(mode) {
-            viewMode = mode;
-            document.getElementById("btnViewAsset").classList.toggle("active", mode === "asset");
-            document.getElementById("btnViewEmp").classList.toggle("active", mode === "employee");
-            configureSortOptions();
-            renderView();
-        }
+      if (viewMode === "asset") {
+        document.getElementById("col1Header").textContent = "1. ROOT METRIC";
+        document.getElementById("col2Title").textContent = "2. BY ASSET / EQUIPMENT";
+        document.getElementById("col3Title").textContent = "3. BY DISCIPLINE";
 
-        function configureSortOptions() {
-            const s2 = document.getElementById("col2Sort");
-            const s3 = document.getElementById("col3Sort");
-            const s4 = document.getElementById("col4Sort");
-
-            if (viewMode === "asset") {
-                document.getElementById("col1Header").textContent = "1. ROOT METRIC";
-                document.getElementById("col2Title").textContent = "2. BY ASSET / EQUIPMENT";
-                document.getElementById("col3Title").textContent = "3. BY DISCIPLINE";
-
-                s2.innerHTML = `
+        s2.innerHTML = `
           <option value="az">A &rarr; Z</option>
           <option value="za">Z &rarr; A</option>
           <option value="gaps">Most Gaps</option>
           <option value="pct_desc">% OK (High)</option>
           <option value="count_desc">Skill Count</option>
         `;
-                s3.innerHTML = `
+        s3.innerHTML = `
           <option value="standard">Standard</option>
           <option value="az">A &rarr; Z</option>
           <option value="gaps">Most Gaps</option>
           <option value="pct_desc">% OK (High)</option>
           <option value="count_desc">Skill Count</option>
         `;
-                s4.innerHTML = `
+        s4.innerHTML = `
           <option value="id">Skill ID</option>
           <option value="gaps">Gaps First</option>
           <option value="ok">OK First</option>
@@ -1223,92 +1241,92 @@
           <option value="avg_asc">Avg Score (Low)</option>
           <option value="az">Task A &rarr; Z</option>
         `;
-            } else {
-                document.getElementById("col1Header").textContent = "1. ROSTER SUMMARY";
-                document.getElementById("col2Title").textContent = "2. BY TECHNICIAN";
-                document.getElementById("col3Title").textContent = "3. BY ASSET / EQUIPMENT";
+      } else {
+        document.getElementById("col1Header").textContent = "1. ROSTER SUMMARY";
+        document.getElementById("col2Title").textContent = "2. BY TECHNICIAN";
+        document.getElementById("col3Title").textContent = "3. BY ASSET / EQUIPMENT";
 
-                s2.innerHTML = `
+        s2.innerHTML = `
           <option value="az">Name A &rarr; Z</option>
           <option value="qual_desc">Most Qualified (Lvl 2+)</option>
           <option value="avg_desc">Highest Avg Score</option>
         `;
-                s3.innerHTML = `
+        s3.innerHTML = `
           <option value="az">Asset A &rarr; Z</option>
           <option value="qual_desc">Highest Qualified</option>
           <option value="needs_train">Needs Training</option>
         `;
-                s4.innerHTML = `
+        s4.innerHTML = `
           <option value="id">Skill ID</option>
           <option value="score_desc">Rating (3 &rarr; 0)</option>
           <option value="score_asc">Rating (0 &rarr; 3)</option>
           <option value="az">Task A &rarr; Z</option>
         `;
-            }
-        }
+      }
+    }
 
-        function onShiftFilterChange() {
-            shiftFilter = document.getElementById("shiftFilter").value;
-            renderView();
-        }
+    function onShiftFilterChange() {
+      shiftFilter = document.getElementById("shiftFilter").value;
+      renderView();
+    }
 
-        function resetTree() {
-            selectedAsset = null;
-            selectedDiscipline = "__ALL__";
-            selectedEmpId = null;
-            selectedEmpAsset = "__ALL__";
-            renderView();
-        }
+    function resetTree() {
+      selectedAsset = null;
+      selectedDiscipline = "__ALL__";
+      selectedEmpId = null;
+      selectedEmpAsset = "__ALL__";
+      renderView();
+    }
 
-        function renderView() {
-            if (!skills.length) return;
-            if (!document.getElementById("col2Sort").options.length) configureSortOptions();
+    function renderView() {
+      if (!skills.length) return;
+      if (!document.getElementById("col2Sort").options.length) configureSortOptions();
 
-            if (viewMode === "asset") {
-                renderAssetTree();
-            } else {
-                renderEmployeeReadiness();
-            }
-        }
+      if (viewMode === "asset") {
+        renderAssetTree();
+      } else {
+        renderEmployeeReadiness();
+      }
+    }
 
-        // ==========================================
-        // MODE 1: ASSET -> DISCIPLINE -> COMPETENCIES
-        // ==========================================
-        function renderAssetTree() {
-            const filteredEmps = getFilteredEmployees();
-            const empIds = new Set(filteredEmps.map(e => e.employee_id));
-            const activeSkills = skills.filter(s => s.active !== false);
+    // ==========================================
+    // MODE 1: ASSET -> DISCIPLINE -> COMPETENCIES
+    // ==========================================
+    function renderAssetTree() {
+      const filteredEmps = getFilteredEmployees();
+      const empIds = new Set(filteredEmps.map(e => e.employee_id));
+      const activeSkills = skills.filter(s => s.active !== false);
 
-            // Compute live metrics per skill
-            const enriched = activeSkills.map(s => {
-                let qual = 0;
-                let sum = 0;
-                filteredEmps.forEach(e => {
-                    const lvl = getScore(e.employee_id, s.skill_id);
-                    if (lvl >= 2) qual++;
-                    sum += lvl;
-                });
-                const avg = filteredEmps.length ? (sum / filteredEmps.length) : 0;
-                const ok = qual >= s.target_min_qualified;
-                return {
-                    ...s,
-                    qual,
-                    avg,
-                    ok
-                };
-            });
+      // Compute live metrics per skill
+      const enriched = activeSkills.map(s => {
+        let qual = 0;
+        let sum = 0;
+        filteredEmps.forEach(e => {
+          const lvl = getScore(e.employee_id, s.skill_id);
+          if (lvl >= 2) qual++;
+          sum += lvl;
+        });
+        const avg = filteredEmps.length ? (sum / filteredEmps.length) : 0;
+        const ok = qual >= s.target_min_qualified;
+        return {
+          ...s,
+          qual,
+          avg,
+          ok
+        };
+      });
 
-            const totalCount = enriched.length;
-            const okTotal = enriched.filter(s => s.ok).length;
-            const gapTotal = totalCount - okTotal;
-            const overallPct = totalCount ? Math.round((okTotal / totalCount) * 100) : 0;
-            const uniqueAssets = [...new Set(enriched.map(s => s.asset))];
+      const totalCount = enriched.length;
+      const okTotal = enriched.filter(s => s.ok).length;
+      const gapTotal = totalCount - okTotal;
+      const overallPct = totalCount ? Math.round((okTotal / totalCount) * 100) : 0;
+      const uniqueAssets = [...new Set(enriched.map(s => s.asset))];
 
-            document.getElementById("sync-status").textContent =
-                `${totalCount} competencies • ${uniqueAssets.length} assets • ${gapTotal} gaps`;
+      document.getElementById("sync-status").textContent =
+        `${totalCount} competencies • ${uniqueAssets.length} assets • ${gapTotal} gaps`;
 
-            // Col 1: Root Metric
-            document.getElementById("col1Body").innerHTML = `
+      // Col 1: Root Metric
+      document.getElementById("col1Body").innerHTML = `
         <div class="node-card active" onclick="resetTree()">
           <div class="node-top">
             <span>All Competencies</span>
@@ -1324,39 +1342,39 @@
         </div>
       `;
 
-            // Group by Asset
-            const assetGroups = uniqueAssets.map(assetName => {
-                const items = enriched.filter(s => s.asset === assetName);
-                const okCnt = items.filter(i => i.ok).length;
-                const gaps = items.length - okCnt;
-                const pct = items.length ? Math.round((okCnt / items.length) * 100) : 0;
-                return {
-                    asset: assetName,
-                    items,
-                    okCnt,
-                    gaps,
-                    pct
-                };
-            });
+      // Group by Asset
+      const assetGroups = uniqueAssets.map(assetName => {
+        const items = enriched.filter(s => s.asset === assetName);
+        const okCnt = items.filter(i => i.ok).length;
+        const gaps = items.length - okCnt;
+        const pct = items.length ? Math.round((okCnt / items.length) * 100) : 0;
+        return {
+          asset: assetName,
+          items,
+          okCnt,
+          gaps,
+          pct
+        };
+      });
 
-            const sort2 = document.getElementById("col2Sort").value;
-            assetGroups.sort((a, b) => {
-                if (sort2 === "za") return b.asset.localeCompare(a.asset);
-                if (sort2 === "gaps") return b.gaps - a.gaps || a.asset.localeCompare(b.asset);
-                if (sort2 === "pct_desc") return b.pct - a.pct || a.asset.localeCompare(b.asset);
-                if (sort2 === "count_desc") return b.items.length - a.items.length || a.asset.localeCompare(b.asset);
-                return a.asset.localeCompare(b.asset);
-            });
+      const sort2 = document.getElementById("col2Sort").value;
+      assetGroups.sort((a, b) => {
+        if (sort2 === "za") return b.asset.localeCompare(a.asset);
+        if (sort2 === "gaps") return b.gaps - a.gaps || a.asset.localeCompare(b.asset);
+        if (sort2 === "pct_desc") return b.pct - a.pct || a.asset.localeCompare(b.asset);
+        if (sort2 === "count_desc") return b.items.length - a.items.length || a.asset.localeCompare(b.asset);
+        return a.asset.localeCompare(b.asset);
+      });
 
-            if (!selectedAsset || !assetGroups.some(g => g.asset === selectedAsset)) {
-                selectedAsset = assetGroups[0]?.asset || null;
-                selectedDiscipline = "__ALL__";
-            }
+      if (!selectedAsset || !assetGroups.some(g => g.asset === selectedAsset)) {
+        selectedAsset = assetGroups[0]?.asset || null;
+        selectedDiscipline = "__ALL__";
+      }
 
-            document.getElementById("col2Body").innerHTML = assetGroups.map(g => {
-                const isActive = g.asset === selectedAsset ? "active" : "";
-                const barColor = g.pct === 100 ? "#10b981" : g.pct > 0 ? "#f59e0b" : "#ef4444";
-                return `
+      document.getElementById("col2Body").innerHTML = assetGroups.map(g => {
+        const isActive = g.asset === selectedAsset ? "active" : "";
+        const barColor = g.pct === 100 ? "#10b981" : g.pct > 0 ? "#f59e0b" : "#ef4444";
+        return `
           <div class="node-card ${isActive}" onclick="selectAsset('${g.asset.replace(/'/g, "\'")}')">
             <div class="node-top">
               <span>${g.asset}</span>
@@ -1367,45 +1385,45 @@
             </div>
           </div>
         `;
-            }).join("");
+      }).join("");
 
-            // Col 3: Disciplines for selected Asset + "All Disciplines"
-            const currentAssetItems = enriched.filter(s => s.asset === selectedAsset);
-            const discNames = [...new Set(currentAssetItems.map(s => s.discipline))];
-            const discGroups = discNames.map(dName => {
-                const items = currentAssetItems.filter(s => s.discipline === dName);
-                const okCnt = items.filter(i => i.ok).length;
-                const gaps = items.length - okCnt;
-                const pct = items.length ? Math.round((okCnt / items.length) * 100) : 0;
-                return {
-                    discipline: dName,
-                    items,
-                    okCnt,
-                    gaps,
-                    pct
-                };
-            });
+      // Col 3: Disciplines for selected Asset + "All Disciplines"
+      const currentAssetItems = enriched.filter(s => s.asset === selectedAsset);
+      const discNames = [...new Set(currentAssetItems.map(s => s.discipline))];
+      const discGroups = discNames.map(dName => {
+        const items = currentAssetItems.filter(s => s.discipline === dName);
+        const okCnt = items.filter(i => i.ok).length;
+        const gaps = items.length - okCnt;
+        const pct = items.length ? Math.round((okCnt / items.length) * 100) : 0;
+        return {
+          discipline: dName,
+          items,
+          okCnt,
+          gaps,
+          pct
+        };
+      });
 
-            const sort3 = document.getElementById("col3Sort").value;
-            discGroups.sort((a, b) => {
-                if (sort3 === "az") return a.discipline.localeCompare(b.discipline);
-                if (sort3 === "gaps") return b.gaps - a.gaps;
-                if (sort3 === "pct_desc") return b.pct - a.pct;
-                if (sort3 === "count_desc") return b.items.length - a.items.length;
-                const ia = DISCIPLINE_ORDER.indexOf(a.discipline);
-                const ib = DISCIPLINE_ORDER.indexOf(b.discipline);
-                return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-            });
+      const sort3 = document.getElementById("col3Sort").value;
+      discGroups.sort((a, b) => {
+        if (sort3 === "az") return a.discipline.localeCompare(b.discipline);
+        if (sort3 === "gaps") return b.gaps - a.gaps;
+        if (sort3 === "pct_desc") return b.pct - a.pct;
+        if (sort3 === "count_desc") return b.items.length - a.items.length;
+        const ia = DISCIPLINE_ORDER.indexOf(a.discipline);
+        const ib = DISCIPLINE_ORDER.indexOf(b.discipline);
+        return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+      });
 
-            if (selectedDiscipline !== "__ALL__" && !discGroups.some(d => d.discipline === selectedDiscipline)) {
-                selectedDiscipline = "__ALL__";
-            }
+      if (selectedDiscipline !== "__ALL__" && !discGroups.some(d => d.discipline === selectedDiscipline)) {
+        selectedDiscipline = "__ALL__";
+      }
 
-            const allOkCnt = currentAssetItems.filter(i => i.ok).length;
-            const allPct = currentAssetItems.length ? Math.round((allOkCnt / currentAssetItems.length) * 100) : 0;
-            const allDot = allOkCnt === currentAssetItems.length ? "#10b981" : allOkCnt > 0 ? "#f59e0b" : "#ef4444";
+      const allOkCnt = currentAssetItems.filter(i => i.ok).length;
+      const allPct = currentAssetItems.length ? Math.round((allOkCnt / currentAssetItems.length) * 100) : 0;
+      const allDot = allOkCnt === currentAssetItems.length ? "#10b981" : allOkCnt > 0 ? "#f59e0b" : "#ef4444";
 
-            const allCardHtml = `
+      const allCardHtml = `
         <div class="node-card ${selectedDiscipline === "__ALL__" ? "active" : ""}" onclick="selectDiscipline('__ALL__')">
           <div class="node-top" style="margin-bottom:4px;">
             <span>All Disciplines</span>
@@ -1418,10 +1436,10 @@
         </div>
       `;
 
-            const discCardsHtml = discGroups.map(d => {
-                const isActive = d.discipline === selectedDiscipline ? "active" : "";
-                const dotColor = DISCIPLINE_COLORS[d.discipline] || "#f59e0b";
-                return `
+      const discCardsHtml = discGroups.map(d => {
+        const isActive = d.discipline === selectedDiscipline ? "active" : "";
+        const dotColor = DISCIPLINE_COLORS[d.discipline] || "#f59e0b";
+        return `
           <div class="node-card ${isActive}" onclick="selectDiscipline('${d.discipline.replace(/'/g, "\'")}')">
             <div class="node-top" style="margin-bottom:4px;">
               <span>${d.discipline}</span>
@@ -1433,28 +1451,29 @@
             </div>
           </div>
         `;
-            }).join("");
+      }).join("");
 
-            document.getElementById("col3Body").innerHTML = allCardHtml + discCardsHtml;
+      document.getElementById("col3Body").innerHTML = allCardHtml + discCardsHtml;
 
-            // Col 4: Competencies
-            let visibleTasks = selectedDiscipline === "__ALL__" ? [...currentAssetItems] :
-                currentAssetItems.filter(s => s.discipline === selectedDiscipline);
+      // Col 4: Competencies
+      let visibleTasks = selectedDiscipline === "__ALL__" ? [...currentAssetItems] :
+        currentAssetItems.filter(s => s.discipline === selectedDiscipline);
 
-            const sort4 = document.getElementById("col4Sort").value;
-            visibleTasks.sort((a, b) => {
-                if (sort4 === "gaps") return (a.ok === b.ok ? 0 : a.ok ? 1 : -1) || a.skill_id.localeCompare(b.skill_id);
-                if (sort4 === "ok") return (a.ok === b.ok ? 0 : a.ok ? -1 : 1) || a.skill_id.localeCompare(b.skill_id);
-                if (sort4 === "avg_desc") return b.avg - a.avg;
-                if (sort4 === "avg_asc") return a.avg - b.avg;
-                if (sort4 === "az") return a.task.localeCompare(b.task);
-                return a.skill_id.localeCompare(b.skill_id);
-            });
+      const sort4 = document.getElementById("col4Sort").value;
+      visibleTasks.sort((a, b) => {
+        if (sort4 === "gaps") return (a.ok === b.ok ? 0 : a.ok ? 1 : -1) || a.skill_id.localeCompare(b.skill_id);
+        if (sort4 === "ok") return (a.ok === b.ok ? 0 : a.ok ? -1 : 1) || a.skill_id.localeCompare(b.skill_id);
+        if (sort4 === "avg_desc") return b.avg - a.avg;
+        if (sort4 === "avg_asc") return a.avg - b.avg;
+        if (sort4 === "az") return a.task.localeCompare(b.task);
+        return a.skill_id.localeCompare(b.skill_id);
+      });
 
-            const discLabel = selectedDiscipline === "__ALL__" ? "ALL DISCIPLINES" : selectedDiscipline.toUpperCase();
-            document.getElementById("col4Title").textContent = `4. ${selectedAsset.toUpperCase()} — ${discLabel} (${visibleTasks.length})`;
+      const discLabel = selectedDiscipline === "__ALL__" ? "ALL DISCIPLINES" : selectedDiscipline.toUpperCase();
+      document.getElementById("col4Title").textContent =
+        `4. ${selectedAsset.toUpperCase()} — ${discLabel} (${visibleTasks.length})`;
 
-            document.getElementById("col4Body").innerHTML = visibleTasks.map(t => `
+      document.getElementById("col4Body").innerHTML = visibleTasks.map(t => `
         <div class="task-card">
           <div class="task-title">
             <span>${t.skill_id} &mdash; ${t.task}</span>
@@ -1473,73 +1492,74 @@
           </div>
         </div>
       `).join("");
-        }
+    }
 
-        function selectAsset(asset) {
-            selectedAsset = asset;
-            selectedDiscipline = "__ALL__";
-            renderView();
-        }
+    function selectAsset(asset) {
+      selectedAsset = asset;
+      selectedDiscipline = "__ALL__";
+      renderView();
+    }
 
-        function selectDiscipline(disc) {
-            selectedDiscipline = disc;
-            renderView();
-        }
+    function selectDiscipline(disc) {
+      selectedDiscipline = disc;
+      renderView();
+    }
 
-        // ==========================================
-        // MODE 2: EMPLOYEE READINESS VIEW
-        // ==========================================
-        function renderEmployeeReadiness() {
-            const filteredEmps = getFilteredEmployees();
-            const activeSkills = skills.filter(s => s.active !== false);
+    // ==========================================
+    // MODE 2: EMPLOYEE READINESS VIEW
+    // ==========================================
+    function renderEmployeeReadiness() {
+      const filteredEmps = getFilteredEmployees();
+      const activeSkills = skills.filter(s => s.active !== false);
 
-            if (!filteredEmps.length) {
-                document.getElementById("col1Body").innerHTML = `<div class="node-card">No active technicians in this shift.</div>`;
-                document.getElementById("col2Body").innerHTML = "";
-                document.getElementById("col3Body").innerHTML = "";
-                document.getElementById("col4Body").innerHTML = "";
-                return;
-            }
+      if (!filteredEmps.length) {
+        document.getElementById("col1Body").innerHTML =
+          `<div class="node-card">No active technicians in this shift.</div>`;
+        document.getElementById("col2Body").innerHTML = "";
+        document.getElementById("col3Body").innerHTML = "";
+        document.getElementById("col4Body").innerHTML = "";
+        return;
+      }
 
-            // Enrich employees
-            const empStats = filteredEmps.map(e => {
-                let qualCount = 0;
-                let totalPts = 0;
-                activeSkills.forEach(s => {
-                    const lvl = getScore(e.employee_id, s.skill_id);
-                    if (lvl >= 2) qualCount++;
-                    totalPts += lvl;
-                });
-                const pct = activeSkills.length ? Math.round((qualCount / activeSkills.length) * 100) : 0;
-                const avg = activeSkills.length ? (totalPts / activeSkills.length) : 0;
-                return {
-                    ...e,
-                    qualCount,
-                    pct,
-                    avg
-                };
-            });
+      // Enrich employees
+      const empStats = filteredEmps.map(e => {
+        let qualCount = 0;
+        let totalPts = 0;
+        activeSkills.forEach(s => {
+          const lvl = getScore(e.employee_id, s.skill_id);
+          if (lvl >= 2) qualCount++;
+          totalPts += lvl;
+        });
+        const pct = activeSkills.length ? Math.round((qualCount / activeSkills.length) * 100) : 0;
+        const avg = activeSkills.length ? (totalPts / activeSkills.length) : 0;
+        return {
+          ...e,
+          qualCount,
+          pct,
+          avg
+        };
+      });
 
-            const sort2 = document.getElementById("col2Sort").value;
-            empStats.sort((a, b) => {
-                if (sort2 === "qual_desc") return b.qualCount - a.qualCount || a.name.localeCompare(b.name);
-                if (sort2 === "avg_desc") return b.avg - a.avg || a.name.localeCompare(b.name);
-                return a.name.localeCompare(b.name);
-            });
+      const sort2 = document.getElementById("col2Sort").value;
+      empStats.sort((a, b) => {
+        if (sort2 === "qual_desc") return b.qualCount - a.qualCount || a.name.localeCompare(b.name);
+        if (sort2 === "avg_desc") return b.avg - a.avg || a.name.localeCompare(b.name);
+        return a.name.localeCompare(b.name);
+      });
 
-            if (!selectedEmpId || !empStats.some(e => e.employee_id === selectedEmpId)) {
-                selectedEmpId = empStats[0].employee_id;
-                selectedEmpAsset = "__ALL__";
-            }
+      if (!selectedEmpId || !empStats.some(e => e.employee_id === selectedEmpId)) {
+        selectedEmpId = empStats[0].employee_id;
+        selectedEmpAsset = "__ALL__";
+      }
 
-            const avgQualPct = Math.round(empStats.reduce((s, e) => s + e.pct, 0) / empStats.length);
-            const rosterAvg = (empStats.reduce((s, e) => s + e.avg, 0) / empStats.length).toFixed(2);
+      const avgQualPct = Math.round(empStats.reduce((s, e) => s + e.pct, 0) / empStats.length);
+      const rosterAvg = (empStats.reduce((s, e) => s + e.avg, 0) / empStats.length).toFixed(2);
 
-            document.getElementById("sync-status").textContent =
-                `${empStats.length} active technicians • ${activeSkills.length} tracked competencies • Roster Avg: ${rosterAvg} / 3.0`;
+      document.getElementById("sync-status").textContent =
+        `${empStats.length} active technicians • ${activeSkills.length} tracked competencies • Roster Avg: ${rosterAvg} / 3.0`;
 
-            // Col 1: Roster Summary
-            document.getElementById("col1Body").innerHTML = `
+      // Col 1: Roster Summary
+      document.getElementById("col1Body").innerHTML = `
         <div class="node-card active" onclick="resetTree()">
           <div class="node-top">
             <span>Active Technicians</span>
@@ -1555,10 +1575,10 @@
         </div>
       `;
 
-            // Col 2: Technicians
-            document.getElementById("col2Body").innerHTML = empStats.map(e => {
-                const isActive = e.employee_id === selectedEmpId ? "active" : "";
-                return `
+      // Col 2: Technicians
+      document.getElementById("col2Body").innerHTML = empStats.map(e => {
+        const isActive = e.employee_id === selectedEmpId ? "active" : "";
+        return `
           <div class="node-card ${isActive}" onclick="selectEmployee('${e.employee_id}')">
             <div class="node-top" style="margin-bottom:4px;">
               <span>${e.name}</span>
@@ -1573,40 +1593,40 @@
             </div>
           </div>
         `;
-            }).join("");
+      }).join("");
 
-            // Col 3: Assets for selected Technician
-            const activeEmp = empStats.find(e => e.employee_id === selectedEmpId);
-            const uniqueAssets = [...new Set(activeSkills.map(s => s.asset))];
+      // Col 3: Assets for selected Technician
+      const activeEmp = empStats.find(e => e.employee_id === selectedEmpId);
+      const uniqueAssets = [...new Set(activeSkills.map(s => s.asset))];
 
-            const empAssetGroups = uniqueAssets.map(assetName => {
-                const items = activeSkills.filter(s => s.asset === assetName);
-                let qual = 0;
-                let pts = 0;
-                items.forEach(s => {
-                    const lvl = getScore(activeEmp.employee_id, s.skill_id);
-                    if (lvl >= 2) qual++;
-                    pts += lvl;
-                });
-                const pct = items.length ? Math.round((qual / items.length) * 100) : 0;
-                const avg = items.length ? (pts / items.length) : 0;
-                return {
-                    asset: assetName,
-                    items,
-                    qual,
-                    pct,
-                    avg
-                };
-            });
+      const empAssetGroups = uniqueAssets.map(assetName => {
+        const items = activeSkills.filter(s => s.asset === assetName);
+        let qual = 0;
+        let pts = 0;
+        items.forEach(s => {
+          const lvl = getScore(activeEmp.employee_id, s.skill_id);
+          if (lvl >= 2) qual++;
+          pts += lvl;
+        });
+        const pct = items.length ? Math.round((qual / items.length) * 100) : 0;
+        const avg = items.length ? (pts / items.length) : 0;
+        return {
+          asset: assetName,
+          items,
+          qual,
+          pct,
+          avg
+        };
+      });
 
-            const sort3 = document.getElementById("col3Sort").value;
-            empAssetGroups.sort((a, b) => {
-                if (sort3 === "qual_desc") return b.pct - a.pct || a.asset.localeCompare(b.asset);
-                if (sort3 === "needs_train") return a.pct - b.pct || a.asset.localeCompare(b.asset);
-                return a.asset.localeCompare(b.asset);
-            });
+      const sort3 = document.getElementById("col3Sort").value;
+      empAssetGroups.sort((a, b) => {
+        if (sort3 === "qual_desc") return b.pct - a.pct || a.asset.localeCompare(b.asset);
+        if (sort3 === "needs_train") return a.pct - b.pct || a.asset.localeCompare(b.asset);
+        return a.asset.localeCompare(b.asset);
+      });
 
-            const allAssetsCard = `
+      const allAssetsCard = `
         <div class="node-card ${selectedEmpAsset === "__ALL__" ? "active" : ""}" onclick="selectEmpAsset('__ALL__')">
           <div class="node-top" style="margin-bottom:4px;">
             <span>All Assets</span>
@@ -1618,10 +1638,10 @@
         </div>
       `;
 
-            const assetCardsHtml = empAssetGroups.map(g => {
-                const isActive = g.asset === selectedEmpAsset ? "active" : "";
-                const dotColor = g.pct === 100 ? "#10b981" : g.pct > 0 ? "#f59e0b" : "#ef4444";
-                return `
+      const assetCardsHtml = empAssetGroups.map(g => {
+        const isActive = g.asset === selectedEmpAsset ? "active" : "";
+        const dotColor = g.pct === 100 ? "#10b981" : g.pct > 0 ? "#f59e0b" : "#ef4444";
+        return `
           <div class="node-card ${isActive}" onclick="selectEmpAsset('${g.asset.replace(/'/g, "\'")}')">
             <div class="node-top" style="margin-bottom:4px;">
               <span>${g.asset}</span>
@@ -1633,33 +1653,34 @@
             </div>
           </div>
         `;
-            }).join("");
+      }).join("");
 
-            document.getElementById("col3Body").innerHTML = allAssetsCard + assetCardsHtml;
+      document.getElementById("col3Body").innerHTML = allAssetsCard + assetCardsHtml;
 
-            // Col 4: Inline 0-3 Rating Cards for Technician
-            let empTasks = selectedEmpAsset === "__ALL__" ? [...activeSkills] :
-                activeSkills.filter(s => s.asset === selectedEmpAsset);
+      // Col 4: Inline 0-3 Rating Cards for Technician
+      let empTasks = selectedEmpAsset === "__ALL__" ? [...activeSkills] :
+        activeSkills.filter(s => s.asset === selectedEmpAsset);
 
-            empTasks = empTasks.map(s => ({
-                ...s,
-                empLevel: getScore(activeEmp.employee_id, s.skill_id)
-            }));
+      empTasks = empTasks.map(s => ({
+        ...s,
+        empLevel: getScore(activeEmp.employee_id, s.skill_id)
+      }));
 
-            const sort4 = document.getElementById("col4Sort").value;
-            empTasks.sort((a, b) => {
-                if (sort4 === "score_desc") return b.empLevel - a.empLevel || a.skill_id.localeCompare(b.skill_id);
-                if (sort4 === "score_asc") return a.empLevel - b.empLevel || a.skill_id.localeCompare(b.skill_id);
-                if (sort4 === "az") return a.task.localeCompare(b.task);
-                return a.skill_id.localeCompare(b.skill_id);
-            });
+      const sort4 = document.getElementById("col4Sort").value;
+      empTasks.sort((a, b) => {
+        if (sort4 === "score_desc") return b.empLevel - a.empLevel || a.skill_id.localeCompare(b.skill_id);
+        if (sort4 === "score_asc") return a.empLevel - b.empLevel || a.skill_id.localeCompare(b.skill_id);
+        if (sort4 === "az") return a.task.localeCompare(b.task);
+        return a.skill_id.localeCompare(b.skill_id);
+      });
 
-            const assetLabel = selectedEmpAsset === "__ALL__" ? "ALL ASSETS" : selectedEmpAsset.toUpperCase();
-            document.getElementById("col4Title").textContent = `4. ${activeEmp.name.toUpperCase()} — ${assetLabel} (${empTasks.length})`;
+      const assetLabel = selectedEmpAsset === "__ALL__" ? "ALL ASSETS" : selectedEmpAsset.toUpperCase();
+      document.getElementById("col4Title").textContent =
+        `4. ${activeEmp.name.toUpperCase()} — ${assetLabel} (${empTasks.length})`;
 
-            document.getElementById("col4Body").innerHTML = empTasks.map(t => {
-                const lvl = t.empLevel;
-                return `
+      document.getElementById("col4Body").innerHTML = empTasks.map(t => {
+        const lvl = t.empLevel;
+        return `
           <div class="task-card">
             <div class="task-title">
               <span>${t.skill_id} &mdash; ${t.task}</span>
@@ -1678,41 +1699,42 @@
             </div>
           </div>
         `;
-            }).join("");
-        }
+      }).join("");
+    }
 
-        function selectEmployee(empId) {
-            selectedEmpId = empId;
-            selectedEmpAsset = "__ALL__";
-            renderView();
-        }
+    function selectEmployee(empId) {
+      selectedEmpId = empId;
+      selectedEmpAsset = "__ALL__";
+      renderView();
+    }
 
-        function selectEmpAsset(asset) {
-            selectedEmpAsset = asset;
-            renderView();
-        }
+    function selectEmpAsset(asset) {
+      selectedEmpAsset = asset;
+      renderView();
+    }
 
-        // ==========================================
-        // SLIDE-OVER DRAWER (EDIT SCORES BY SKILL)
-        // ==========================================
-        function openScoreDrawer(skillId) {
-            activeDrawerSkillId = skillId;
-            const skill = skills.find(s => s.skill_id === skillId);
-            if (!skill) return;
+    // ==========================================
+    // SLIDE-OVER DRAWER (EDIT SCORES BY SKILL)
+    // ==========================================
+    function openScoreDrawer(skillId) {
+      activeDrawerSkillId = skillId;
+      const skill = skills.find(s => s.skill_id === skillId);
+      if (!skill) return;
 
-            document.getElementById("drawerSkillId").textContent = `${skill.skill_id} • ${skill.asset}`;
-            document.getElementById("drawerSkillTitle").textContent = skill.task;
-            document.getElementById("drawerSkillMeta").textContent = `${skill.discipline} • Target Min Qualified (Lvl 2+): ${skill.target_min_qualified}`;
+      document.getElementById("drawerSkillId").textContent = `${skill.skill_id} • ${skill.asset}`;
+      document.getElementById("drawerSkillTitle").textContent = skill.task;
+      document.getElementById("drawerSkillMeta").textContent =
+        `${skill.discipline} • Target Min Qualified (Lvl 2+): ${skill.target_min_qualified}`;
 
-            renderDrawerList();
-            document.getElementById("scoreDrawerOverlay").style.display = "flex";
-        }
+      renderDrawerList();
+      document.getElementById("scoreDrawerOverlay").style.display = "flex";
+    }
 
-        function renderDrawerList() {
-            const filteredEmps = getFilteredEmployees();
-            document.getElementById("drawerEmpList").innerHTML = filteredEmps.map(emp => {
-                const lvl = getScore(emp.employee_id, activeDrawerSkillId);
-                return `
+    function renderDrawerList() {
+      const filteredEmps = getFilteredEmployees();
+      document.getElementById("drawerEmpList").innerHTML = filteredEmps.map(emp => {
+        const lvl = getScore(emp.employee_id, activeDrawerSkillId);
+        return `
           <div class="emp-score-row">
             <div>
               <div style="font-size:0.84rem; font-weight:700; color:#fff;">${emp.name}</div>
@@ -1725,265 +1747,266 @@
             </div>
           </div>
         `;
-            }).join("");
+      }).join("");
+    }
+
+    function closeScoreDrawer() {
+      document.getElementById("scoreDrawerOverlay").style.display = "none";
+      activeDrawerSkillId = null;
+    }
+
+    // ==========================================
+    // ADD NEW SKILL MODAL
+    // ==========================================
+    function openAddSkillModal() {
+      const uniqueAssets = [...new Set(skills.map(s => s.asset))].sort();
+      document.getElementById("assetSuggestions").innerHTML = uniqueAssets.map(a => `<option value="${a}">`).join("");
+      document.getElementById("addSkillOverlay").style.display = "flex";
+    }
+
+    function closeAddSkillModal() {
+      document.getElementById("addSkillOverlay").style.display = "none";
+    }
+
+    function saveNewSkill() {
+      const asset = document.getElementById("newSkillAsset").value.trim();
+      const discipline = document.getElementById("newSkillDiscipline").value;
+      const task = document.getElementById("newSkillTask").value.trim();
+      const target = parseInt(document.getElementById("newSkillTarget").value, 10) || 2;
+
+      if (!asset || !task) {
+        alert("Please enter both an Asset / Equipment ID and a Task description.");
+        return;
+      }
+
+      const nextNum = skills.length + 1;
+      const skillId = `SKL-${String(nextNum).padStart(3, "0")}`;
+
+      skills.push({
+        skill_id: skillId,
+        asset: asset,
+        discipline: discipline,
+        task: task,
+        target_min_qualified: target,
+        active: true
+      });
+
+      document.getElementById("newSkillTask").value = "";
+      closeAddSkillModal();
+      selectedAsset = asset;
+      selectedDiscipline = "__ALL__";
+      renderView();
+    }
+
+    // ==========================================
+    // MULTI-TAB EXCEL (.XLSX) REPORT EXPORT
+    // ==========================================
+    function exportExcelReport() {
+      if (typeof XLSX === "undefined") {
+        alert("Excel export library is still loading. Please try again in a moment.");
+        return;
+      }
+
+      const activeEmps = getFilteredEmployees();
+      const activeSkills = skills.filter(s => s.active !== false);
+      const uniqueAssets = [...new Set(activeSkills.map(s => s.asset))].sort();
+
+      const wb = XLSX.utils.book_new();
+
+      // TAB 1: Asset-by-Employee Matrix (Cross-Tab Grid)
+      const tab1Header = [
+        "Asset / Equipment ID",
+        "Total Competencies",
+        "Target Min (Lvl 2+)",
+        ...activeEmps.map(e => `${e.name} (${e.shift || "N/A"})`),
+        "Qualified Techs (Lvl 2+)",
+        "Avg Asset Score (0-3)",
+        "Coverage Status"
+      ];
+
+      const tab1Rows = [tab1Header];
+
+      uniqueAssets.forEach(asset => {
+        const assetTasks = activeSkills.filter(s => s.asset === asset);
+        const maxTarget = Math.max(...assetTasks.map(t => t.target_min_qualified || 1));
+
+        let qualTechsCount = 0;
+        let empAvgSum = 0;
+
+        const empCells = activeEmps.map(emp => {
+          let sum = 0;
+          assetTasks.forEach(t => {
+            sum += getScore(emp.employee_id, t.skill_id);
+          });
+          const avg = assetTasks.length ? Number((sum / assetTasks.length).toFixed(2)) : 0;
+          if (avg >= 2.0) qualTechsCount++;
+          empAvgSum += avg;
+          return avg;
+        });
+
+        const overallAssetAvg = activeEmps.length ? Number((empAvgSum / activeEmps.length).toFixed(2)) : 0;
+        const status = qualTechsCount >= maxTarget ? "OK" : "GAP";
+
+        tab1Rows.push([
+          asset,
+          assetTasks.length,
+          maxTarget,
+          ...empCells,
+          qualTechsCount,
+          overallAssetAvg,
+          status
+        ]);
+      });
+
+      const ws1 = XLSX.utils.aoa_to_sheet(tab1Rows);
+      ws1["!cols"] = [{
+          wch: 36
+        },
+        {
+          wch: 18
+        },
+        {
+          wch: 18
+        },
+        ...activeEmps.map(() => ({
+          wch: 18
+        })),
+        {
+          wch: 20
+        },
+        {
+          wch: 20
+        },
+        {
+          wch: 15
         }
+      ];
+      XLSX.utils.book_append_sheet(wb, ws1, "Asset-by-Employee Matrix");
 
-        function closeScoreDrawer() {
-            document.getElementById("scoreDrawerOverlay").style.display = "none";
-            activeDrawerSkillId = null;
+      // TAB 2: Full Competency Detail (All 274+ Competencies)
+      const tab2Header = [
+        "Skill ID",
+        "Asset / Equipment ID",
+        "Discipline Sub-Category",
+        "Specific Task / Competency",
+        "Target Min (Lvl 2+)",
+        ...activeEmps.map(e => e.name),
+        "Qualified Techs (Lvl 2+)",
+        "Coverage Status",
+        "Avg Skill Score"
+      ];
+
+      const tab2Rows = [tab2Header];
+
+      activeSkills.forEach(s => {
+        let qual = 0;
+        let sum = 0;
+        const scores = activeEmps.map(emp => {
+          const lvl = getScore(emp.employee_id, s.skill_id);
+          if (lvl >= 2) qual++;
+          sum += lvl;
+          return lvl;
+        });
+        const avg = activeEmps.length ? Number((sum / activeEmps.length).toFixed(2)) : 0;
+        const status = qual >= s.target_min_qualified ? "OK" : "GAP";
+
+        tab2Rows.push([
+          s.skill_id,
+          s.asset,
+          s.discipline,
+          s.task,
+          s.target_min_qualified,
+          ...scores,
+          qual,
+          status,
+          avg
+        ]);
+      });
+
+      const ws2 = XLSX.utils.aoa_to_sheet(tab2Rows);
+      ws2["!cols"] = [{
+          wch: 10
+        },
+        {
+          wch: 30
+        },
+        {
+          wch: 26
+        },
+        {
+          wch: 52
+        },
+        {
+          wch: 18
+        },
+        ...activeEmps.map(() => ({
+          wch: 16
+        })),
+        {
+          wch: 20
+        },
+        {
+          wch: 15
+        },
+        {
+          wch: 15
         }
+      ];
+      XLSX.utils.book_append_sheet(wb, ws2, "Full Competency Detail");
 
-        // ==========================================
-        // ADD NEW SKILL MODAL
-        // ==========================================
-        function openAddSkillModal() {
-            const uniqueAssets = [...new Set(skills.map(s => s.asset))].sort();
-            document.getElementById("assetSuggestions").innerHTML = uniqueAssets.map(a => `<option value="${a}">`).join("");
-            document.getElementById("addSkillOverlay").style.display = "flex";
-        }
+      const dateStr = new Date().toISOString().slice(0, 10);
+      XLSX.writeFile(wb, `DRIVOPS_Training_Matrix_${dateStr}.xlsx`);
+    }
+    // ==========================================
+    // PRINTABLE VISUAL DASHBOARD / PDF REPORT
+    // ==========================================
+    function openVisualDashboardReport() {
+      const activeEmps = getFilteredEmployees();
+      const activeSkills = skills.filter(s => s.active !== false);
+      const assets = [...new Set(activeSkills.map(s => s.asset))].sort();
 
-        function closeAddSkillModal() {
-            document.getElementById("addSkillOverlay").style.display = "none";
-        }
+      let latestDate = new Date().toISOString().slice(0, 10);
+      if (typeof employeeSkills !== "undefined" && Array.isArray(employeeSkills)) {
+        const dates = employeeSkills.map(r => r.updated_at).filter(Boolean).sort();
+        if (dates.length) latestDate = dates[dates.length - 1];
+      }
 
-        function saveNewSkill() {
-            const asset = document.getElementById("newSkillAsset").value.trim();
-            const discipline = document.getElementById("newSkillDiscipline").value;
-            const task = document.getElementById("newSkillTask").value.trim();
-            const target = parseInt(document.getElementById("newSkillTarget").value, 10) || 2;
+      const matrixPayload = {
+        latestDate,
+        assets,
+        employees: activeEmps.map(e => ({
+          employee_id: e.employee_id,
+          name: e.name,
+          shift: e.shift || "N/A"
+        })),
+        skills: activeSkills.map(s => ({
+          skill_id: s.skill_id,
+          asset: s.asset,
+          task: s.task,
+          target: s.target_min_qualified ?? 2
+        })),
+        scores: {}
+      };
 
-            if (!asset || !task) {
-                alert("Please enter both an Asset / Equipment ID and a Task description.");
-                return;
-            }
+      activeEmps.forEach(emp => {
+        activeSkills.forEach(skl => {
+          matrixPayload.scores[`${emp.employee_id}_${skl.skill_id}`] = getScore(emp.employee_id, skl.skill_id);
+        });
+      });
 
-            const nextNum = skills.length + 1;
-            const skillId = `SKL-${String(nextNum).padStart(3, "0")}`;
+      const reportWin = window.open("", "_blank");
+      if (!reportWin) {
+        alert("Popup blocked! Please allow popups for this site to view the visual report.");
+        return;
+      }
+      const sOpen = "<" + "script>";
+      const sClose = "<" + "/script>";
+      const chartUrl = "https://" + "cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js";
+      const datalabelsUrl = "https://" +
+        "cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js";
+      const safePayload = JSON.stringify(matrixPayload).replace(/</g, "\\u003c");
 
-            skills.push({
-                skill_id: skillId,
-                asset: asset,
-                discipline: discipline,
-                task: task,
-                target_min_qualified: target,
-                active: true
-            });
-
-            document.getElementById("newSkillTask").value = "";
-            closeAddSkillModal();
-            selectedAsset = asset;
-            selectedDiscipline = "__ALL__";
-            renderView();
-        }
-
-        // ==========================================
-        // MULTI-TAB EXCEL (.XLSX) REPORT EXPORT
-        // ==========================================
-        function exportExcelReport() {
-            if (typeof XLSX === "undefined") {
-                alert("Excel export library is still loading. Please try again in a moment.");
-                return;
-            }
-
-            const activeEmps = getFilteredEmployees();
-            const activeSkills = skills.filter(s => s.active !== false);
-            const uniqueAssets = [...new Set(activeSkills.map(s => s.asset))].sort();
-
-            const wb = XLSX.utils.book_new();
-
-            // TAB 1: Asset-by-Employee Matrix (Cross-Tab Grid)
-            const tab1Header = [
-                "Asset / Equipment ID",
-                "Total Competencies",
-                "Target Min (Lvl 2+)",
-                ...activeEmps.map(e => `${e.name} (${e.shift || "N/A"})`),
-                "Qualified Techs (Lvl 2+)",
-                "Avg Asset Score (0-3)",
-                "Coverage Status"
-            ];
-
-            const tab1Rows = [tab1Header];
-
-            uniqueAssets.forEach(asset => {
-                const assetTasks = activeSkills.filter(s => s.asset === asset);
-                const maxTarget = Math.max(...assetTasks.map(t => t.target_min_qualified || 1));
-
-                let qualTechsCount = 0;
-                let empAvgSum = 0;
-
-                const empCells = activeEmps.map(emp => {
-                    let sum = 0;
-                    assetTasks.forEach(t => {
-                        sum += getScore(emp.employee_id, t.skill_id);
-                    });
-                    const avg = assetTasks.length ? Number((sum / assetTasks.length).toFixed(2)) : 0;
-                    if (avg >= 2.0) qualTechsCount++;
-                    empAvgSum += avg;
-                    return avg;
-                });
-
-                const overallAssetAvg = activeEmps.length ? Number((empAvgSum / activeEmps.length).toFixed(2)) : 0;
-                const status = qualTechsCount >= maxTarget ? "OK" : "GAP";
-
-                tab1Rows.push([
-                    asset,
-                    assetTasks.length,
-                    maxTarget,
-                    ...empCells,
-                    qualTechsCount,
-                    overallAssetAvg,
-                    status
-                ]);
-            });
-
-            const ws1 = XLSX.utils.aoa_to_sheet(tab1Rows);
-            ws1["!cols"] = [{
-                    wch: 36
-                },
-                {
-                    wch: 18
-                },
-                {
-                    wch: 18
-                },
-                ...activeEmps.map(() => ({
-                    wch: 18
-                })),
-                {
-                    wch: 20
-                },
-                {
-                    wch: 20
-                },
-                {
-                    wch: 15
-                }
-            ];
-            XLSX.utils.book_append_sheet(wb, ws1, "Asset-by-Employee Matrix");
-
-            // TAB 2: Full Competency Detail (All 274+ Competencies)
-            const tab2Header = [
-                "Skill ID",
-                "Asset / Equipment ID",
-                "Discipline Sub-Category",
-                "Specific Task / Competency",
-                "Target Min (Lvl 2+)",
-                ...activeEmps.map(e => e.name),
-                "Qualified Techs (Lvl 2+)",
-                "Coverage Status",
-                "Avg Skill Score"
-            ];
-
-            const tab2Rows = [tab2Header];
-
-            activeSkills.forEach(s => {
-                let qual = 0;
-                let sum = 0;
-                const scores = activeEmps.map(emp => {
-                    const lvl = getScore(emp.employee_id, s.skill_id);
-                    if (lvl >= 2) qual++;
-                    sum += lvl;
-                    return lvl;
-                });
-                const avg = activeEmps.length ? Number((sum / activeEmps.length).toFixed(2)) : 0;
-                const status = qual >= s.target_min_qualified ? "OK" : "GAP";
-
-                tab2Rows.push([
-                    s.skill_id,
-                    s.asset,
-                    s.discipline,
-                    s.task,
-                    s.target_min_qualified,
-                    ...scores,
-                    qual,
-                    status,
-                    avg
-                ]);
-            });
-
-            const ws2 = XLSX.utils.aoa_to_sheet(tab2Rows);
-            ws2["!cols"] = [{
-                    wch: 10
-                },
-                {
-                    wch: 30
-                },
-                {
-                    wch: 26
-                },
-                {
-                    wch: 52
-                },
-                {
-                    wch: 18
-                },
-                ...activeEmps.map(() => ({
-                    wch: 16
-                })),
-                {
-                    wch: 20
-                },
-                {
-                    wch: 15
-                },
-                {
-                    wch: 15
-                }
-            ];
-            XLSX.utils.book_append_sheet(wb, ws2, "Full Competency Detail");
-
-            const dateStr = new Date().toISOString().slice(0, 10);
-            XLSX.writeFile(wb, `DRIVOPS_Training_Matrix_${dateStr}.xlsx`);
-        }
-        // ==========================================
-        // PRINTABLE VISUAL DASHBOARD / PDF REPORT
-        // ==========================================
-        function openVisualDashboardReport() {
-            const activeEmps = getFilteredEmployees();
-            const activeSkills = skills.filter(s => s.active !== false);
-            const assets = [...new Set(activeSkills.map(s => s.asset))].sort();
-
-            let latestDate = new Date().toISOString().slice(0, 10);
-            if (typeof employeeSkills !== "undefined" && Array.isArray(employeeSkills)) {
-                const dates = employeeSkills.map(r => r.updated_at).filter(Boolean).sort();
-                if (dates.length) latestDate = dates[dates.length - 1];
-            }
-
-            const matrixPayload = {
-                latestDate,
-                assets,
-                employees: activeEmps.map(e => ({
-                    employee_id: e.employee_id,
-                    name: e.name,
-                    shift: e.shift || "N/A"
-                })),
-                skills: activeSkills.map(s => ({
-                    skill_id: s.skill_id,
-                    asset: s.asset,
-                    task: s.task,
-                    target: s.target_min_qualified ?? 2
-                })),
-                scores: {}
-            };
-
-            activeEmps.forEach(emp => {
-                activeSkills.forEach(skl => {
-                    matrixPayload.scores[`${emp.employee_id}_${skl.skill_id}`] = getScore(emp.employee_id, skl.skill_id);
-                });
-            });
-
-            const reportWin = window.open("", "_blank");
-            if (!reportWin) {
-                alert("Popup blocked! Please allow popups for this site to view the visual report.");
-                return;
-            }
-            const sOpen = "<" + "script>";
-            const sClose = "<" + "/script>";
-            const chartUrl = "https://" + "cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js";
-            const datalabelsUrl = "https://" + "cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js";
-            const safePayload = JSON.stringify(matrixPayload).replace(/</g, "\\u003c");
-
-            const docHead = `<!DOCTYPE html>
+      const docHead = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -2095,7 +2118,7 @@
   </style>
 </head>`;
 
-            const docBody = `
+      const docBody = `
 <body>
   <div class="toolbar">
     <div>
@@ -2252,178 +2275,181 @@
     render();
 ${sClose}
 `;
-            reportWin.document.open();
-            reportWin.document.write(docHead + docBody);
-            reportWin.document.close();
-        }
+      reportWin.document.open();
+      reportWin.document.write(docHead + docBody);
+      reportWin.document.close();
+    }
 
 
 
 
 
-        // Boot
-        configureSortOptions();
-        loadGitHubData();
-    </script>
-    <div id="importEmailBackdrop">
-        <div class="import-modal">
-            <h2>&#128229; Import Survey Ratings from Email</h2>
-            <p>Copy the <strong>JSON_Backup</strong> block from a technician's survey email and paste it below. Matching tasks will update in the matrix immediately—then click <strong>Save to GitHub</strong> to commit.</p>
-            <textarea id="emailJsonInput" placeholder='{"employee":"Ezekiel Davies","employeeId":"...","ratings":{"3-Phase Power":3,...}}'></textarea>
-            <div class="import-status" id="importEmailStatus"></div>
-            <div class="import-actions">
-                <button type="button" class="imp-btn" onclick="closeEmailImport()">Cancel</button>
-                <button type="button" class="imp-btn imp-btn-primary" onclick="applyEmailImport()">Apply Ratings</button>
-            </div>
-        </div>
+    // Boot
+    configureSortOptions();
+    loadGitHubData();
+  </script>
+  <div id="importEmailBackdrop">
+    <div class="import-modal">
+      <h2>&#128229; Import Survey Ratings from Email</h2>
+      <p>Copy the <strong>JSON_Backup</strong> block from a technician's survey email and paste it below. Matching tasks
+        will update in the matrix immediately—then click <strong>Save to GitHub</strong> to commit.</p>
+      <textarea id="emailJsonInput"
+        placeholder='{"employee":"Ezekiel Davies","employeeId":"...","ratings":{"3-Phase Power":3,...}}'></textarea>
+      <div class="import-status" id="importEmailStatus"></div>
+      <div class="import-actions">
+        <button type="button" class="imp-btn" onclick="closeEmailImport()">Cancel</button>
+        <button type="button" class="imp-btn imp-btn-primary" onclick="applyEmailImport()">Apply Ratings</button>
+      </div>
     </div>
-    <script>
-        function openEmailImport() {
-            document.getElementById("emailJsonInput").value = "";
-            document.getElementById("importEmailStatus").textContent = "";
-            document.getElementById("importEmailBackdrop").classList.add("open");
-            setTimeout(function() {
-                document.getElementById("emailJsonInput").focus();
-            }, 50);
+  </div>
+  <script>
+    function openEmailImport() {
+      document.getElementById("emailJsonInput").value = "";
+      document.getElementById("importEmailStatus").textContent = "";
+      document.getElementById("importEmailBackdrop").classList.add("open");
+      setTimeout(function() {
+        document.getElementById("emailJsonInput").focus();
+      }, 50);
+    }
+
+    function closeEmailImport() {
+      document.getElementById("importEmailBackdrop").classList.remove("open");
+    }
+
+    async function applyEmailImport() {
+      var raw = document.getElementById("emailJsonInput").value.trim();
+      var statusEl = document.getElementById("importEmailStatus");
+
+      if (!raw) {
+        statusEl.style.color = "#EF4444";
+        statusEl.textContent = "Please paste the JSON_Backup text from the email first.";
+        return;
+      }
+
+      // Extract JSON object even if extra email lines were copied around it
+      var firstBrace = raw.indexOf("{");
+      var lastBrace = raw.lastIndexOf("}");
+      if (firstBrace === -1 || lastBrace === -1 || lastBrace <= firstBrace) {
+        statusEl.style.color = "#EF4444";
+        statusEl.textContent = "Could not find a valid JSON object ({ ... }).";
+        return;
+      }
+
+      var parsed;
+      try {
+        parsed = JSON.parse(raw.slice(firstBrace, lastBrace + 1));
+      } catch (err) {
+        statusEl.style.color = "#EF4444";
+        statusEl.textContent = "Invalid JSON format: " + err.message;
+        return;
+      }
+
+      if (!parsed.ratings || typeof parsed.ratings !== "object") {
+        statusEl.style.color = "#EF4444";
+        statusEl.textContent = "Missing 'ratings' object in pasted JSON.";
+        return;
+      }
+
+      try {
+        // Resolve employees, skills, and employeeSkills arrays from page state or JSON files
+        var empList = (typeof employees !== "undefined" && Array.isArray(employees)) ?
+          employees :
+          await fetch("data/employees.json?t=" + Date.now()).then(function(r) {
+            return r.json();
+          });
+        if (!Array.isArray(empList) && empList.employees) empList = empList.employees;
+
+        var skillList = (typeof skills !== "undefined" && Array.isArray(skills)) ?
+          skills :
+          await fetch("data/skills.json?t=" + Date.now()).then(function(r) {
+            return r.json();
+          });
+        if (!Array.isArray(skillList) && skillList.skills) skillList = skillList.skills;
+
+        var empSkillList = (typeof employeeSkills !== "undefined" && Array.isArray(employeeSkills)) ?
+          employeeSkills :
+          await fetch("data/employee_skills.json?t=" + Date.now()).then(function(r) {
+            return r.json();
+          });
+        if (!Array.isArray(empSkillList) && empSkillList.employee_skills) empSkillList = empSkillList.employee_skills;
+
+        // Match employee by ID first, then by name
+        var targetEmp = empList.find(function(e) {
+          var idVal = String(e.employee_id || e.id || "");
+          var nameVal = String(e.name || ((e.first_name || "") + " " + (e.last_name || "")).trim());
+          if (parsed.employeeId && idVal === String(parsed.employeeId)) return true;
+          return parsed.employee && nameVal.toLowerCase().trim() === String(parsed.employee).toLowerCase().trim();
+        });
+
+        if (!targetEmp) {
+          statusEl.style.color = "#EF4444";
+          statusEl.textContent = "Could not match employee '" + (parsed.employee || "Unknown") +
+            "' in data/employees.json.";
+          return;
         }
 
-        function closeEmailImport() {
-            document.getElementById("importEmailBackdrop").classList.remove("open");
-        }
+        var empId = targetEmp.employee_id !== undefined ? targetEmp.employee_id : targetEmp.id;
 
-        async function applyEmailImport() {
-            var raw = document.getElementById("emailJsonInput").value.trim();
-            var statusEl = document.getElementById("importEmailStatus");
+        // Build lookup from task name -> skill record
+        var skillByName = {};
+        skillList.forEach(function(s) {
+          var key = String(s.task || s.skill || s.name || s.competency || "").toLowerCase().trim();
+          if (key) skillByName[key] = s;
+        });
 
-            if (!raw) {
-                statusEl.style.color = "#EF4444";
-                statusEl.textContent = "Please paste the JSON_Backup text from the email first.";
-                return;
-            }
+        var updatedCount = 0;
+        var unmatchedTasks = [];
+        var today = new Date().toISOString().slice(0, 10);
 
-            // Extract JSON object even if extra email lines were copied around it
-            var firstBrace = raw.indexOf("{");
-            var lastBrace = raw.lastIndexOf("}");
-            if (firstBrace === -1 || lastBrace === -1 || lastBrace <= firstBrace) {
-                statusEl.style.color = "#EF4444";
-                statusEl.textContent = "Could not find a valid JSON object ({ ... }).";
-                return;
-            }
+        Object.keys(parsed.ratings).forEach(function(taskTitle) {
+          var level = Number(parsed.ratings[taskTitle]);
+          if (!(level >= 1 && level <= 3)) return;
 
-            var parsed;
-            try {
-                parsed = JSON.parse(raw.slice(firstBrace, lastBrace + 1));
-            } catch (err) {
-                statusEl.style.color = "#EF4444";
-                statusEl.textContent = "Invalid JSON format: " + err.message;
-                return;
-            }
+          var skillObj = skillByName[taskTitle.toLowerCase().trim()];
+          if (!skillObj) {
+            unmatchedTasks.push(taskTitle);
+            return;
+          }
 
-            if (!parsed.ratings || typeof parsed.ratings !== "object") {
-                statusEl.style.color = "#EF4444";
-                statusEl.textContent = "Missing 'ratings' object in pasted JSON.";
-                return;
-            }
+          var skillId = skillObj.skill_id !== undefined ? skillObj.skill_id : skillObj.id;
+          var existingRec = empSkillList.find(function(es) {
+            var eid = String(es.employee_id !== undefined ? es.employee_id : es.employeeId);
+            var sid = String(es.skill_id !== undefined ? es.skill_id : es.skillId);
+            return eid === String(empId) && sid === String(skillId);
+          });
 
-            try {
-                // Resolve employees, skills, and employeeSkills arrays from page state or JSON files
-                var empList = (typeof employees !== "undefined" && Array.isArray(employees)) ?
-                    employees :
-                    await fetch("data/employees.json?t=" + Date.now()).then(function(r) {
-                        return r.json();
-                    });
-                if (!Array.isArray(empList) && empList.employees) empList = empList.employees;
+          if (existingRec) {
+            if (existingRec.level !== undefined) existingRec.level = level;
+            else existingRec.rating = level;
+            existingRec.updated_at = today;
+          } else {
+            empSkillList.push({
+              employee_id: empId,
+              skill_id: skillId,
+              level: level,
+              updated_at: today
+            });
+          }
+          updatedCount++;
+        });
 
-                var skillList = (typeof skills !== "undefined" && Array.isArray(skills)) ?
-                    skills :
-                    await fetch("data/skills.json?t=" + Date.now()).then(function(r) {
-                        return r.json();
-                    });
-                if (!Array.isArray(skillList) && skillList.skills) skillList = skillList.skills;
+        // Re-render whichever matrix view function exists on training-matrix.html
+        if (typeof render === "function") render();
+        else if (typeof renderMatrix === "function") renderMatrix();
+        else if (typeof renderTree === "function") renderTree();
 
-                var empSkillList = (typeof employeeSkills !== "undefined" && Array.isArray(employeeSkills)) ?
-                    employeeSkills :
-                    await fetch("data/employee_skills.json?t=" + Date.now()).then(function(r) {
-                        return r.json();
-                    });
-                if (!Array.isArray(empSkillList) && empSkillList.employee_skills) empSkillList = empSkillList.employee_skills;
+        statusEl.style.color = "#10B981";
+        statusEl.textContent = "Applied " + updatedCount + " ratings for " + (parsed.employee || empId) +
+          (unmatchedTasks.length ? " (" + unmatchedTasks.length + " non-catalog tasks skipped)." : ".") +
+          " Click Save to GitHub to commit.";
 
-                // Match employee by ID first, then by name
-                var targetEmp = empList.find(function(e) {
-                    var idVal = String(e.employee_id || e.id || "");
-                    var nameVal = String(e.name || ((e.first_name || "") + " " + (e.last_name || "")).trim());
-                    if (parsed.employeeId && idVal === String(parsed.employeeId)) return true;
-                    return parsed.employee && nameVal.toLowerCase().trim() === String(parsed.employee).toLowerCase().trim();
-                });
-
-                if (!targetEmp) {
-                    statusEl.style.color = "#EF4444";
-                    statusEl.textContent = "Could not match employee '" + (parsed.employee || "Unknown") + "' in data/employees.json.";
-                    return;
-                }
-
-                var empId = targetEmp.employee_id !== undefined ? targetEmp.employee_id : targetEmp.id;
-
-                // Build lookup from task name -> skill record
-                var skillByName = {};
-                skillList.forEach(function(s) {
-                    var key = String(s.task || s.skill || s.name || s.competency || "").toLowerCase().trim();
-                    if (key) skillByName[key] = s;
-                });
-
-                var updatedCount = 0;
-                var unmatchedTasks = [];
-                var today = new Date().toISOString().slice(0, 10);
-
-                Object.keys(parsed.ratings).forEach(function(taskTitle) {
-                    var level = Number(parsed.ratings[taskTitle]);
-                    if (!(level >= 1 && level <= 3)) return;
-
-                    var skillObj = skillByName[taskTitle.toLowerCase().trim()];
-                    if (!skillObj) {
-                        unmatchedTasks.push(taskTitle);
-                        return;
-                    }
-
-                    var skillId = skillObj.skill_id !== undefined ? skillObj.skill_id : skillObj.id;
-                    var existingRec = empSkillList.find(function(es) {
-                        var eid = String(es.employee_id !== undefined ? es.employee_id : es.employeeId);
-                        var sid = String(es.skill_id !== undefined ? es.skill_id : es.skillId);
-                        return eid === String(empId) && sid === String(skillId);
-                    });
-
-                    if (existingRec) {
-                        if (existingRec.level !== undefined) existingRec.level = level;
-                        else existingRec.rating = level;
-                        existingRec.updated_at = today;
-                    } else {
-                        empSkillList.push({
-                            employee_id: empId,
-                            skill_id: skillId,
-                            level: level,
-                            updated_at: today
-                        });
-                    }
-                    updatedCount++;
-                });
-
-                // Re-render whichever matrix view function exists on training-matrix.html
-                if (typeof render === "function") render();
-                else if (typeof renderMatrix === "function") renderMatrix();
-                else if (typeof renderTree === "function") renderTree();
-
-                statusEl.style.color = "#10B981";
-                statusEl.textContent = "Applied " + updatedCount + " ratings for " + (parsed.employee || empId) +
-                    (unmatchedTasks.length ? " (" + unmatchedTasks.length + " non-catalog tasks skipped)." : ".") +
-                    " Click Save to GitHub to commit.";
-
-                setTimeout(closeEmailImport, 1600);
-            } catch (err) {
-                statusEl.style.color = "#EF4444";
-                statusEl.textContent = "Import failed: " + err.message;
-            }
-        }
-    </script>
+        setTimeout(closeEmailImport, 1600);
+      } catch (err) {
+        statusEl.style.color = "#EF4444";
+        statusEl.textContent = "Import failed: " + err.message;
+      }
+    }
+  </script>
 
 </body>
 
