@@ -1,48 +1,6 @@
 {
   "workOrders": [
     {
-      "id": 135881782,
-      "sequentialId": 72756,
-      "assetId": 8127515,
-      "createdAt": "2026-12-29T06:05:15.821Z",
-      "creatorId": 885309,
-      "customerId": null,
-      "description": "Pump lost its prime. Suction hose loose and cracked",
-      "externalId": null,
-      "locationId": 2720039,
-      "maintenancePlanId": null,
-      "organizationId": 307550,
-      "partStatus": "NO_PARTS",
-      "priority": "HIGH",
-      "status": "OPEN",
-      "title": "H-line coalescent pump not working",
-      "type": "REACTIVE",
-      "updatedAt": "2026-12-29T06:05:35.508Z",
-      "workOrderSummary": null,
-      "asset": {
-        "id": 8127515,
-        "name": "(HA) LINE,GORMAN RUPP COOLANT PUMP",
-        "description": "GORMAN RUPP COOLANT PUMP (HA)",
-        "locationId": 2720039,
-        "parentId": 8127743,
-        "creatorId": 1337,
-        "createdAt": "2025-01-17T17:55:03.328Z",
-        "updatedAt": "2026-07-06T15:04:37.737Z",
-        "serialNumber": "767197K",
-        "criticalityId": 1504295
-      },
-      "location": {
-        "id": 2720039,
-        "name": "E109 - Utility",
-        "address": null,
-        "description": "Utility",
-        "parentId": 2720029,
-        "externalId": null,
-        "createdAt": "2025-01-13T18:26:13.241Z",
-        "updatedAt": "2025-02-21T15:19:10.331Z"
-      }
-    },
-    {
       "id": 135870843,
       "sequentialId": 72753,
       "assetId": 8127360,
