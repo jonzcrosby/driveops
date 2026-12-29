@@ -1842,9 +1842,11 @@ function populateShiftDropdown() {
             const dateStr = new Date().toISOString().slice(0, 10);
             XLSX.writeFile(wb, `DRIVOPS_Training_Matrix_${dateStr}.xlsx`);
         }
-        // ==========================================
+
+
+        // =====================================================================================================
         // PRINTABLE VISUAL DASHBOARD / PDF REPORT
-        // ==========================================
+        // ====================================================================================================
         function openVisualDashboardReport() {
             const activeEmps = getFilteredEmployees();
             const activeSkills = skills.filter(s => s.active !== false);
@@ -1893,6 +1895,7 @@ function populateShiftDropdown() {
   <title>Dept E104 — Visual Training Matrix</title>
   <script src="${chartUrl}">${sClose}
   <script src="${datalabelsUrl}">${sClose}
+  <style id="dynamicPageStyle"></style>
   <style>
     :root {
       --navy-dark: #1b263b;
@@ -1910,8 +1913,9 @@ function populateShiftDropdown() {
     .toolbar {
       max-width: 1440px; margin: 0 auto 14px auto; background: #fff; padding: 10px 16px;
       border-radius: 6px; display: flex; justify-content: space-between; align-items: center;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      gap: 12px; flex-wrap: wrap; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
     }
+    .toolbar-info { font-size: 12px; color: #475569; font-weight: 600; }
     select, button { padding: 7px 12px; border-radius: 5px; border: 1px solid var(--border); font-size: 13px; }
     button.primary { background: var(--navy-dark); color: #fff; border: none; font-weight: 600; cursor: pointer; }
     .report-sheet { max-width: 1440px; margin: 0 auto; background: #fff; padding: 20px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
@@ -1936,8 +1940,8 @@ function populateShiftDropdown() {
     table.matrix th, table.matrix td { border: 1px solid #bfc7d1; text-align: center; padding: 2px; }
     .th-member { background: var(--navy-dark); color: #fff; font-size: 11px; min-width: 135px; }
     .th-role { background: var(--navy-dark); color: #fff; font-size: 11px; min-width: 85px; }
-    .th-skill { background: var(--bg-light); height: 135px; vertical-align: bottom; padding: 6px 2px !important; min-width: 42px; max-width: 42px; }
-    .vertical-text { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: 122px; margin: 0 auto; font-weight: 600; font-size: 9.5px; }
+    .th-skill { background: var(--bg-light); height: 155px; vertical-align: bottom; padding: 6px 2px !important; min-width: 42px; max-width: 42px; }
+    .vertical-text { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: 142px; margin: 0 auto; font-weight: 600; font-size: 9.5px; }
     .sub-hdr { background: #e2e8f0; font-size: 8.5px; font-weight: 700; color: #334155; }
     .td-name { text-align: left !important; padding: 4px 8px !important; font-weight: 600; white-space: nowrap; }
     .td-shift { color: #475569; white-space: nowrap; padding: 4px 6px !important; }
@@ -1948,11 +1952,7 @@ function populateShiftDropdown() {
     .bg-2 { background: var(--lvl-2); color: #111; }
     .bg-3 { background: var(--lvl-3); color: #111; }
     .bg-4 { background: var(--lvl-4); color: #fff; }
-                   @media print {
-      @page {
-        size: letter landscape;
-        margin: 0.25in;
-      }
+    @media print {
       body {
         background: #fff !important;
         padding: 0 !important;
@@ -1974,29 +1974,12 @@ function populateShiftDropdown() {
       .table-wrap {
         overflow: visible !important;
       }
-      .th-member { min-width: 115px !important; }
-      .th-role { min-width: 65px !important; }
-      .th-skill { min-width: 24px !important; max-width: 24px !important; height: 125px !important; }
+      .th-member { min-width: 130px !important; }
+      .th-role { min-width: 72px !important; }
+      .th-skill { min-width: 24px !important; max-width: 24px !important; height: 195px !important; }
+      .vertical-text { max-height: 182px !important; font-size: 9px !important; }
       .cell-cur { width: 24px !important; }
-      .print-chunk {
-        page-break-inside: avoid;
-        break-inside: avoid;
-        margin-bottom: 10px;
-      }
-      .print-chunk + .print-chunk {
-        page-break-before: always;
-        break-before: page;
-      }
-      .print-chunk-label {
-        display: block !important;
-        font-size: 10px;
-        font-weight: 700;
-        color: #334155;
-        margin: 4px 0;
-        text-align: right;
-      }
     }
-    .print-chunk-label { display: none; }
   </style>
 </head>`;
             const docBody = `
@@ -2006,7 +1989,8 @@ function populateShiftDropdown() {
       <label for="assetFilter"><strong>Filter Asset for Print:</strong></label>
       <select id="assetFilter"></select>
     </div>
-    <button class="primary" onclick="window.print()">Download / Print PDF</button>
+    <span class="toolbar-info" id="plotterSizeLabel">Single-Page Plotter PDF</span>
+    <button class="primary" onclick="window.print()">Download / Print Single-Page PDF</button>
   </div>
   <div class="report-sheet">
     <div class="header-banner">
@@ -2054,8 +2038,7 @@ function populateShiftDropdown() {
         <div class="section-divider">Skills, Tasks, Steps, or Process Descriptions (Cur = Employee Level | Tar = Target Min Qualified)</div>
       </div>
     </div>
-        <div class="table-wrap" id="matrixTablesContainer"></div>
-
+    <div class="table-wrap" id="matrixTablesContainer"></div>
   </div>
   ${sOpen}
     const DATA = ${safePayload};
@@ -2069,11 +2052,25 @@ function populateShiftDropdown() {
       DATA.assets.map(a => '<option value="' + a + '">' + a + '</option>').join("");
     assetSel.addEventListener("change", render);
 
+    function updatePlotterPageSize(skillCount) {
+      // 3.0in for Name+Shift + ~0.27in per competency column; minimum ANSI E width (44in) x 34in height
+      const neededWidth = Math.ceil((3.0 + skillCount * 0.27) * 10) / 10;
+      const pageWidthIn = Math.max(44, neededWidth);
+      const pageHeightIn = 34;
+      const sizeName = pageWidthIn === 44 ? 'ANSI E Plotter (44" × 34")' : 'Custom Roll Plotter (' + pageWidthIn + '" × 34")';
+
+      document.getElementById("plotterSizeLabel").textContent = "1-Page Layout: " + sizeName;
+      document.getElementById("dynamicPageStyle").textContent =
+        "@media print { @page { size: " + pageWidthIn + "in " + pageHeightIn + "in; margin: 0.35in; } }";
+    }
+
     function render() {
       const selectedAsset = assetSel.value;
       const visibleSkills = selectedAsset === "ALL"
         ? DATA.skills
         : DATA.skills.filter(s => s.asset === selectedAsset);
+
+      updatePlotterPageSize(visibleSkills.length);
 
       document.getElementById("lastUpdate").textContent = DATA.latestDate;
       document.getElementById("reportSubtitle").textContent =
@@ -2116,44 +2113,30 @@ function populateShiftDropdown() {
         });
       }
 
-                 const CHUNK_SIZE = 36;
-      const chunks = [];
-      for (let i = 0; i < visibleSkills.length; i += CHUNK_SIZE) {
-        chunks.push(visibleSkills.slice(i, i + CHUNK_SIZE));
-      }
+      let tableHtml = '<table class="matrix"><thead><tr><th class="th-member" rowspan="2">Team Member</th><th class="th-role" rowspan="2">Shift</th>';
+      visibleSkills.forEach(s => {
+        const label = s.task.replace(s.asset + " - ", "");
+        tableHtml += '<th class="th-skill" colspan="2" title="' + s.skill_id + ': ' + s.task + '"><div class="vertical-text">' + label + '</div></th>';
+      });
+      tableHtml += '</tr><tr>' + visibleSkills.map(() => '<th class="sub-hdr">Cur</th><th class="sub-hdr tar-col">Tar</th>').join("") + '</tr></thead><tbody>';
 
-      let allTablesHtml = "";
-      chunks.forEach((skillChunk, pageIdx) => {
-        const startNum = pageIdx * CHUNK_SIZE + 1;
-        const endNum = startNum + skillChunk.length - 1;
-        allTablesHtml += '<div class="print-chunk">';
-        if (chunks.length > 1) {
-          allTablesHtml += '<div class="print-chunk-label">Page ' + (pageIdx + 1) + ' of ' + chunks.length +
-            ' (Competencies ' + startNum + '&ndash;' + endNum + ' of ' + visibleSkills.length + ')</div>';
-        }
-        allTablesHtml += '<table class="matrix"><thead><tr><th class="th-member" rowspan="2">Team Member</th><th class="th-role" rowspan="2">Shift</th>';
-        skillChunk.forEach(s => {
-          const label = s.task.replace(s.asset + " - ", "");
-          allTablesHtml += '<th class="th-skill" colspan="2" title="' + s.skill_id + ': ' + s.task + '"><div class="vertical-text">' + label + '</div></th>';
+      DATA.employees.forEach(emp => {
+        tableHtml += '<tr><td class="td-name">' + emp.name + '</td><td class="td-shift">' + emp.shift + '</td>';
+        visibleSkills.forEach(s => {
+          const raw = DATA.scores[emp.employee_id + "_" + s.skill_id];
+          const cur = (!raw || raw === 0 || raw === "X") ? "X" : String(raw);
+          tableHtml += '<td class="cell-cur bg-' + cur + '">' + cur + '</td><td class="cell-tar tar-col">' + s.target + '</td>';
         });
-        allTablesHtml += '</tr><tr>' + skillChunk.map(() => '<th class="sub-hdr">Cur</th><th class="sub-hdr tar-col">Tar</th>').join("") + '</tr></thead><tbody>';
+        tableHtml += '</tr>';
+      });
+      tableHtml += '</tbody></table>';
 
-             DATA.employees.forEach(emp => {
-       allTablesHtml += '<tr><td class="td-name">' + emp.name + '</td><td class="td-shift">' + emp.shift + '</td>';
-       skillChunk.forEach(s => {
-         const raw = DATA.scores[emp.employee_id + "_" + s.skill_id];
-         const cur = (!raw || raw === 0 || raw === "X") ? "X" : String(raw);
-         allTablesHtml += '<td class="cell-cur bg-' + cur + '">' + cur + '</td><td class="cell-tar tar-col">' + s.target + '</td>';
-       });
-       allTablesHtml += '</tr>';
-     });
-     allTablesHtml += '</tbody></table></div>';
-   });
-
-         document.getElementById("matrixTablesContainer").innerHTML = allTablesHtml;
+      document.getElementById("matrixTablesContainer").innerHTML = tableHtml;
     }
+
     render();
-        window.addEventListener("beforeprint", function () {
+
+    window.addEventListener("beforeprint", function () {
       document.querySelectorAll(".th-skill").forEach(function (th) {
         th.setAttribute("colspan", "1");
       });
@@ -2164,13 +2147,14 @@ function populateShiftDropdown() {
         th.setAttribute("colspan", "2");
       });
     });
-
 ${sClose}
 `;
             reportWin.document.open();
             reportWin.document.write(docHead + docBody);
             reportWin.document.close();
         }
+
+      
         // Boot
         configureSortOptions();
         loadGitHubData();
