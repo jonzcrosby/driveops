@@ -403,15 +403,19 @@
       .legend strong {
         color: #1f2328 !important;
       }
-      #taskContainer > div {
-        background: #fff !important;
-        border: 1px solid #d0d7de !important;
-        border-radius: 6px !important;
-        margin-bottom: 10px !important;
+        
+        #taskContainer,
+      #taskContainer > div,
+      #taskContainer section {
+        display: block !important;
+        break-before: auto !important;
+        page-break-before: auto !important;
         break-inside: auto !important;
         page-break-inside: auto !important;
       }
-      #taskContainer h2, #taskContainer h3,
+
+        
+       #taskContainer h2, #taskContainer h3,
       #taskContainer [class*="header"],
       #taskContainer [class*="title"] {
         background: #f8fafc !important;
@@ -419,9 +423,10 @@
         border-bottom: 1px solid #e2e8f0 !important;
         padding: 6px 12px !important;
         font-size: 12px !important;
-        break-after: avoid !important;
-        page-break-after: avoid !important;
+        break-after: auto !important;
+        page-break-after: auto !important;
       }
+        
       #taskContainer [class*="row"],
       #taskContainer [class*="task"],
       #taskContainer [class*="item"] {
@@ -466,27 +471,8 @@
         height: 90px !important;
       }
 
-            #taskContainer,
-      #taskContainer > div,
-      #taskContainer section {
-        display: block !important;
-        break-before: auto !important;
-        page-break-before: auto !important;
-        break-inside: auto !important;
-        page-break-inside: auto !important;
-      }
-
-      #taskContainer h2, #taskContainer h3,
-      #taskContainer [class*="header"],
-      #taskContainer [class*="title"] {
-        background: #f8fafc !important;
-        color: #d97706 !important;
-        border-bottom: 1px solid #e2e8f0 !important;
-        padding: 6px 12px !important;
-        font-size: 12px !important;
-        break-after: auto !important;
-        page-break-after: auto !important;
-      }
+         
+     
   
     }
 
