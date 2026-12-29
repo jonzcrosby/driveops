@@ -1259,10 +1259,10 @@
     .bg-2 { background: var(--lvl-2); color: #111; }
     .bg-3 { background: var(--lvl-3); color: #111; }
     .bg-4 { background: var(--lvl-4); color: #fff; }
-               @media print {
+                   @media print {
       @page {
-        size: letter portrait;
-        margin: 0.3in;
+        size: letter landscape;
+        margin: 0.25in;
       }
       body {
         background: #fff !important;
@@ -1282,32 +1282,21 @@
         padding: 0 !important;
         box-shadow: none !important;
       }
-      .analytics-row {
-        grid-template-columns: 240px 1fr !important;
-        gap: 10px !important;
-        margin-bottom: 10px !important;
-      }
-      .chart-card {
-        height: 150px !important;
-      }
-      .kpi-grid {
-        gap: 6px !important;
-      }
-      .kpi-desc {
-        font-size: 9.5px !important;
-        padding: 5px 4px !important;
-      }
       .table-wrap {
         overflow: visible !important;
       }
       .th-member { min-width: 115px !important; }
       .th-role { min-width: 65px !important; }
-      .th-skill { min-width: 24px !important; max-width: 24px !important; height: 120px !important; }
+      .th-skill { min-width: 24px !important; max-width: 24px !important; height: 125px !important; }
       .cell-cur { width: 24px !important; }
       .print-chunk {
         page-break-inside: avoid;
         break-inside: avoid;
-        margin-bottom: 16px;
+        margin-bottom: 10px;
+      }
+      .print-chunk + .print-chunk {
+        page-break-before: always;
+        break-before: page;
       }
       .print-chunk-label {
         display: block !important;
@@ -1317,20 +1306,8 @@
         margin: 4px 0;
         text-align: right;
       }
-      .print-chunk:nth-child(2) {
-        page-break-before: always;
-        break-before: page;
-      }
-      .print-chunk table.matrix {
-        page-break-inside: avoid !important;
-        break-inside: avoid !important;
-      }
-
-      
     }
     .print-chunk-label { display: none; }
-
-
   </style>
 </head>`;
 
@@ -1451,7 +1428,7 @@
         });
       }
 
-                 const CHUNK_SIZE = 22;
+                 const CHUNK_SIZE = 36;
       const chunks = [];
       for (let i = 0; i < visibleSkills.length; i += CHUNK_SIZE) {
         chunks.push(visibleSkills.slice(i, i + CHUNK_SIZE));
