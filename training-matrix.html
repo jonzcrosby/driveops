@@ -2068,9 +2068,9 @@
     .bg-2 { background: var(--lvl-2); color: #111; }
     .bg-3 { background: var(--lvl-3); color: #111; }
     .bg-4 { background: var(--lvl-4); color: #fff; }
-            @media print {
+               @media print {
       @page {
-        size: letter landscape;
+        size: letter portrait;
         margin: 0.3in;
       }
       body {
@@ -2082,28 +2082,42 @@
       .toolbar {
         display: none !important;
       }
+      .tar-col {
+        display: none !important;
+      }
       .report-sheet {
         max-width: none !important;
         width: 100% !important;
         padding: 0 !important;
         box-shadow: none !important;
       }
+      .analytics-row {
+        grid-template-columns: 240px 1fr !important;
+        gap: 10px !important;
+        margin-bottom: 10px !important;
+      }
+      .chart-card {
+        height: 150px !important;
+      }
+      .kpi-grid {
+        gap: 6px !important;
+      }
+      .kpi-desc {
+        font-size: 9.5px !important;
+        padding: 5px 4px !important;
+      }
       .table-wrap {
         overflow: visible !important;
       }
+      .th-member { min-width: 115px !important; }
+      .th-role { min-width: 65px !important; }
+      .th-skill { min-width: 24px !important; max-width: 24px !important; height: 120px !important; }
+      .cell-cur { width: 24px !important; }
       .print-chunk {
         page-break-inside: avoid;
         break-inside: avoid;
-        margin-bottom: 14px;
+        margin-bottom: 16px;
       }
-      .print-chunk + .print-chunk {
-        page-break-before: always;
-        break-before: page;
-      }
-            .tar-col {
-        display: none !important;
-      }
-
       .print-chunk-label {
         display: block !important;
         font-size: 10px;
@@ -2114,6 +2128,7 @@
       }
     }
     .print-chunk-label { display: none; }
+
 
   </style>
 </head>`;
@@ -2235,7 +2250,7 @@
         });
       }
 
-                 const CHUNK_SIZE = 34;
+                 const CHUNK_SIZE = 22;
       const chunks = [];
       for (let i = 0; i < visibleSkills.length; i += CHUNK_SIZE) {
         chunks.push(visibleSkills.slice(i, i + CHUNK_SIZE));
