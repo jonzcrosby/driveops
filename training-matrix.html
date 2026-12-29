@@ -2036,10 +2036,10 @@ return await fallbackRes.json();
     .bg-2 { background: var(--lvl-2); color: #111; }
     .bg-3 { background: var(--lvl-3); color: #111; }
     .bg-4 { background: var(--lvl-4); color: #fff; }
-        @media print {
+            @media print {
       @page {
         size: letter landscape;
-        margin: 0.25in;
+        margin: 0.3in;
       }
       body {
         background: #fff !important;
@@ -2059,19 +2059,25 @@ return await fallbackRes.json();
       .table-wrap {
         overflow: visible !important;
       }
-      table.matrix {
-        width: 100% !important;
-        table-layout: fixed;
+      .print-chunk {
+        page-break-inside: avoid;
+        break-inside: avoid;
+        margin-bottom: 14px;
       }
-      .th-member { min-width: 95px !important; width: 95px !important; font-size: 9px !important; }
-      .th-role { min-width: 52px !important; width: 52px !important; font-size: 9px !important; }
-      .th-skill { min-width: 0 !important; max-width: none !important; height: 105px !important; padding: 3px 1px !important; }
-      .vertical-text { max-height: 96px !important; font-size: 7px !important; }
-      .sub-hdr { font-size: 6px !important; }
-      .td-name { font-size: 8px !important; padding: 2px 4px !important; }
-      .td-shift { font-size: 7.5px !important; padding: 2px 3px !important; }
-      .cell-cur, .cell-tar { width: auto !important; font-size: 7.5px !important; padding: 1px !important; }
+      .print-chunk + .print-chunk {
+        page-break-before: always;
+        break-before: page;
+      }
+      .print-chunk-label {
+        display: block !important;
+        font-size: 10px;
+        font-weight: 700;
+        color: #334155;
+        margin: 4px 0;
+        text-align: right;
+      }
     }
+    .print-chunk-label { display: none; }
 
   </style>
 </head>`;
@@ -2131,9 +2137,8 @@ return await fallbackRes.json();
         <div class="section-divider">Skills, Tasks, Steps, or Process Descriptions (Cur = Employee Level | Tar = Target Min Qualified)</div>
       </div>
     </div>
-    <div class="table-wrap">
-      <table class="matrix" id="matrixTable"></table>
-    </div>
+        <div class="table-wrap" id="matrixTablesContainer"></div>
+
   </div>
   ${sOpen}
     const DATA = ${safePayload};
@@ -2194,25 +2199,44 @@ return await fallbackRes.json();
         });
       }
 
-            let html = '<thead><tr><th class="th-member" rowspan="2">Team Member</th><th class="th-role" rowspan="2">Shift</th>';
-      visibleSkills.forEach(s => {
-        const label = s.task.replace(s.asset + " - ", "");
-        html += '<th class="th-skill" colspan="2" title="' + s.skill_id + ': ' + s.task + '"><div class="vertical-text">' + label + '</div></th>';
-      });
-      html += '</tr><tr>' + visibleSkills.map(() => '<th class="sub-hdr">Cur</th><th class="sub-hdr">Tar</th>').join("") + '</tr></thead><tbody>';
+            const CHUNK_SIZE = 22;
+      const chunks = [];
+      for (let i = 0; i < visibleSkills.length; i += CHUNK_SIZE) {
+        chunks.push(visibleSkills.slice(i, i + CHUNK_SIZE));
+      }
 
-      DATA.employees.forEach(emp => {
-        html += '<tr><td class="td-name">' + emp.name + '</td><td class="td-shift">' + emp.shift + '</td>';
-        visibleSkills.forEach(s => {
-          const raw = DATA.scores[emp.employee_id + "_" + s.skill_id];
-          const cur = (!raw || raw === 0 || raw === "X") ? "X" : String(raw);
-          html += '<td class="cell-cur bg-' + cur + '">' + cur + '</td><td class="cell-tar">' + s.target + '</td>';
+      let allTablesHtml = "";
+      chunks.forEach((skillChunk, pageIdx) => {
+        const startNum = pageIdx * CHUNK_SIZE + 1;
+        const endNum = startNum + skillChunk.length - 1;
+        allTablesHtml += '<div class="print-chunk">';
+        if (chunks.length > 1) {
+          allTablesHtml += '<div class="print-chunk-label">Page ' + (pageIdx + 1) + ' of ' + chunks.length +
+            ' (Competencies ' + startNum + '&ndash;' + endNum + ' of ' + visibleSkills.length + ')</div>';
+        }
+        allTablesHtml += '<table class="matrix"><thead><tr><th class="th-member" rowspan="2">Team Member</th><th class="th-role" rowspan="2">Shift</th>';
+        skillChunk.forEach(s => {
+          const label = s.task.replace(s.asset + " - ", "");
+          allTablesHtml += '<th class="th-skill" colspan="2" title="' + s.skill_id + ': ' + s.task + '"><div class="vertical-text">' + label + '</div></th>';
         });
-        html += '</tr>';
+        allTablesHtml += '</tr><tr>' + skillChunk.map(() => '<th class="sub-hdr">Cur</th><th class="sub-hdr">Tar</th>').join("") + '</tr></thead><tbody>';
+
+        DATA.employees.forEach(emp => {
+          allTablesHtml += '<tr><td class="td-name">' + emp.name + '</td><td class="td-shift">' + emp.shift + '</td>';
+          skillChunk.forEach(s => {
+            const raw = DATA.scores[emp.employee_id + "_" + s.skill_id];
+            const cur = (!raw || raw === 0 || raw === "X") ? "X" : String(raw);
+            allTablesHtml += '<td class="cell-cur bg-' + cur + '">' + cur + '</td><td class="cell-tar">' + s.target + '</td>';
+          });
+          allTablesHtml += '</tr>';
+        });
+        allTablesHtml += '</tbody></table></div>';
       });
-      document.getElementById("matrixTable").innerHTML = html + '</tbody>';
-}
-render();
+
+      document.getElementById("matrixTablesContainer").innerHTML = allTablesHtml;
+    }
+    render();
+
 ${sClose}
 
 `;
