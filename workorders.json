@@ -875,7 +875,7 @@
       "createdAt": "2026-12-28T13:02:00.255Z",
       "creatorId": 971788,
       "customerId": null,
-      "description": "Machine went into emergency alarm on 3rd shift and cannot get the alarm to clear.",
+      "description": "Machine went into emergency alarm on 3rd shift and cannot get the alarm to clear. Machine is alarmed out for overtravel. Can't clear the alarm. Changeover lights no longer work as well. Can't switch control from the left to the right side. No hydraulic pressure either.",
       "dueDate": "2026-12-30T17:00:00.000Z",
       "externalId": null,
       "lastMessageSentAt": "2026-12-29T11:16:33.303Z",
@@ -888,7 +888,7 @@
       "status": "OPEN",
       "title": "L11 Alarmed Out",
       "type": "REACTIVE",
-      "updatedAt": "2026-12-28T13:02:00.255Z",
+      "updatedAt": "2026-12-29T13:53:49.257Z",
       "workOrderSummary": null,
       "asset": {
         "id": 8127442,
