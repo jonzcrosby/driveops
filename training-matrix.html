@@ -628,93 +628,102 @@
             color: #11161D;
             border-color: #F59E0B;
         }
+
         /* Two-Tier Survey-Style Header Cards */
         .header-card {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      background: #161B24;
-      border: 1px solid #262F3F;
-      border-radius: 8px;
-      padding: 12px 18px;
-      margin-bottom: 16px;
-    }
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: #161B24;
+            border: 1px solid #262F3F;
+            border-radius: 8px;
+            padding: 12px 18px;
+            margin-bottom: 16px;
+        }
 
-    .controls-card {
-      width: 100%;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-      background: #161B24;
-      border: 1px solid #262F3F;
-      border-radius: 8px;
-      padding: 14px 18px;
-      margin-bottom: 16px;
-    }
+        .controls-card {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+            background: #161B24;
+            border: 1px solid #262F3F;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 16px;
+        }
 
 
-    .controls-left, .controls-right {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
+        .controls-left,
+        .controls-right {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
 
-    /* Unified Dark Industrial Buttons */
-    .btn-dark {
-      background: #1B222C;
-      color: #E5E7EB;
-      border: 1px solid #374151;
-      padding: 6px 11px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: background 0.15s, border-color 0.15s;
-    }
-    .btn-dark:hover {
-      background: #252E3D;
-      border-color: #4B5563;
-      color: #FFF;
-    }
-    .btn-amber {
-      background: #F59E0B;
-      color: #0B0D10;
-      border: 1px solid #F59E0B;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .btn-amber:hover { background: #FBBF24; }
-    .btn-save {
-      background: #064E3B;
-      color: #6EE7B7;
-      border: 1px solid #059669;
-    }
-    .btn-save:hover {
-      background: #065F46;
-      color: #FFF;
-    }
-.btn-dark.active {
-  background: #F59E0B;
-  color: #0B0D10;
-  border-color: #F59E0B;
-  font-weight: 800;
-}
+        /* Unified Dark Industrial Buttons */
+        .btn-dark {
+            background: #1B222C;
+            color: #E5E7EB;
+            border: 1px solid #374151;
+            padding: 6px 11px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: background 0.15s, border-color 0.15s;
+        }
 
+        .btn-dark:hover {
+            background: #252E3D;
+            border-color: #4B5563;
+            color: #FFF;
+        }
+
+        .btn-amber {
+            background: #F59E0B;
+            color: #0B0D10;
+            border: 1px solid #F59E0B;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-amber:hover {
+            background: #FBBF24;
+        }
+
+        .btn-save {
+            background: #064E3B;
+            color: #6EE7B7;
+            border: 1px solid #059669;
+        }
+
+        .btn-save:hover {
+            background: #065F46;
+            color: #FFF;
+        }
+
+        .btn-dark.active {
+            background: #F59E0B;
+            color: #0B0D10;
+            border-color: #F59E0B;
+            font-weight: 800;
+        }
     </style>
 </head>
 
@@ -722,42 +731,42 @@
 
     <!-- Compact Toolbar -->
     <div class="toolbar">
-          <!-- Tier 1: Title & Close Card (Matches Survey Header) -->
-  <div class="header-card">
-    <div class="header-title-group">
-      <span class="brand-badge">DRIVOPS</span>
-      <span style="font-size:15px; font-weight:800; color:#FFF;">Dept E104 &mdash; Maintenance &amp; Operations Training Matrix</span>
-      <span style="background:#1B222C; border:1px solid #374151; color:#F59E0B; font-size:11px; font-weight:800; padding:2px 7px; border-radius:4px;">v2.3</span>
-      <span id="sync-status" style="font-size:12px; color:#9CA3AF;">Loading competencies...</span>
+        <!-- Tier 1: Title & Close Card (Matches Survey Header) -->
+        <div class="header-card">
+            <div class="header-title-group">
+                <span class="brand-badge">DRIVOPS</span>
+                <span style="font-size:15px; font-weight:800; color:#FFF;">Dept E104 &mdash; Maintenance &amp; Operations Training Matrix</span>
+                <span style="background:#1B222C; border:1px solid #374151; color:#F59E0B; font-size:11px; font-weight:800; padding:2px 7px; border-radius:4px;">v2.3</span>
+                <span id="sync-status" style="font-size:12px; color:#9CA3AF;">Loading competencies...</span>
 
-    </div>
-    <button type="button" class="btn-dark" onclick="window.parent.postMessage({ type: 'CLOSE_TRAINING_MATRIX' }, '*')">&#10005; Close</button>
-  </div>
+            </div>
+            <button type="button" class="btn-dark" onclick="window.parent.postMessage({ type: 'CLOSE_TRAINING_MATRIX' }, '*')">&#10005; Close</button>
+        </div>
 
-  <!-- Tier 2: Controls & Actions Card -->
-  <div class="controls-card">
-    <div class="controls-left">
-      <button type="button" id="btnViewAsset" class="btn-dark active" onclick="setViewMode('asset')">Asset Tree</button>
-<button type="button" id="btnViewEmp" class="btn-dark" onclick="setViewMode('employee')">Employee Readiness</button>
+        <!-- Tier 2: Controls & Actions Card -->
+        <div class="controls-card">
+            <div class="controls-left">
+                <button type="button" id="btnViewAsset" class="btn-dark active" onclick="setViewMode('asset')">Asset Tree</button>
+                <button type="button" id="btnViewEmp" class="btn-dark" onclick="setViewMode('employee')">Employee Readiness</button>
 
-      <select id="shiftFilter" class="btn-dark" onchange="renderView()">
-        <option value="ALL">All Shifts (14)</option>
-      </select>
-      <button type="button" class="btn-dark" onclick="resetTree()">&#8634; Reset Tree</button>
-      <button type="button" class="btn-dark" onclick="loadGitHubData()">&#8635; Reload</button>
-    </div>
+                <select id="shiftFilter" class="btn-dark" onchange="renderView()">
+                    <option value="ALL">All Shifts (14)</option>
+                </select>
+                <button type="button" class="btn-dark" onclick="resetTree()">&#8634; Reset Tree</button>
+                <button type="button" class="btn-dark" onclick="loadGitHubData()">&#8635; Reload</button>
+            </div>
 
-    <div class="controls-right">
-      <button type="button" id="ghSaveBtn" class="btn-dark btn-save" onclick="saveAllToGitHub()">&#9729; Save to GitHub</button>
-      <button type="button" class="btn-dark" onclick="downloadBackupJsons()">&#8681; Download Backup JSONs</button>
-      <button type="button" class="btn-dark" onclick="openImportModal()">&#128229; Import Email JSON</button>
-      <button type="button" class="btn-amber" onclick="exportExcelReport()">&#8681; Export Excel Report (.xlsx)</button>
-      <button type="button" class="btn-amber" onclick="openVisualDashboardReport()">Visual Dashboard / PDF</button>
-    </div>
-  </div>
+            <div class="controls-right">
+                <button type="button" id="ghSaveBtn" class="btn-dark btn-save" onclick="saveAllToGitHub()">&#9729; Save to GitHub</button>
+                <button type="button" class="btn-dark" onclick="downloadBackupJsons()">&#8681; Download Backup JSONs</button>
+                <button type="button" class="btn-dark" onclick="openImportModal()">&#128229; Import Email JSON</button>
+                <button type="button" class="btn-amber" onclick="exportExcelReport()">&#8681; Export Excel Report (.xlsx)</button>
+                <button type="button" class="btn-amber" onclick="openVisualDashboardReport()">Visual Dashboard / PDF</button>
+            </div>
+        </div>
 
 
-        
+
     </div>
 
     <!-- Local File Fallback Banner (shown only if fetch is blocked on file://) -->
@@ -1113,14 +1122,14 @@
                 if (res.ok) return await res.json();
             }
 
-           
-       // Fallback for kiosk screens without a token
-const fallbackRes = await fetch(repoPath + "?t=" + Date.now(), {
-  cache: "no-store"
-});
-if (!fallbackRes.ok) throw new Error("Failed loading " + repoPath + " (HTTP " + fallbackRes.status + ")");
-return await fallbackRes.json();
-}
+
+            // Fallback for kiosk screens without a token
+            const fallbackRes = await fetch(repoPath + "?t=" + Date.now(), {
+                cache: "no-store"
+            });
+            if (!fallbackRes.ok) throw new Error("Failed loading " + repoPath + " (HTTP " + fallbackRes.status + ")");
+            return await fallbackRes.json();
+        }
 
 
         function triggerJsonDownload(filename, dataObj) {
