@@ -2269,20 +2269,27 @@
      allTablesHtml += '</tbody></table></div>';
    });
 
-
          document.getElementById("matrixTablesContainer").innerHTML = allTablesHtml;
     }
     render();
+        window.addEventListener("beforeprint", function () {
+      document.querySelectorAll(".th-skill").forEach(function (th) {
+        th.setAttribute("colspan", "1");
+      });
+    });
+
+    window.addEventListener("afterprint", function () {
+      document.querySelectorAll(".th-skill").forEach(function (th) {
+        th.setAttribute("colspan", "2");
+      });
+    });
+
 ${sClose}
 `;
       reportWin.document.open();
       reportWin.document.write(docHead + docBody);
       reportWin.document.close();
     }
-
-
-
-
 
     // Boot
     configureSortOptions();
