@@ -621,33 +621,71 @@
             border-color: #f59e0b
         }
 
-        .header-card {
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            background: #161b24;
-            border: 1px solid #262f3f;
-            border-radius: 8px;
-            padding: 12px 18px;
-            margin-bottom: 16px
-        }
+            /* Exact Match to Feedback Form Header & Controls */
+    .header-card {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: #161B24;
+      border: 1px solid #262F3F;
+      border-radius: 8px;
+      padding: 12px 18px;
+      margin-bottom: 16px;
+    }
 
-        .controls-card {
-            width: 100%;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            align-items: center;
-            justify-content: space-between;
-            background: #161b24;
-            border: 1px solid #262f3f;
-            border-radius: 8px;
-            padding: 14px 18px;
-            margin-bottom: 16px
-        }
+    .header-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      background: #F59E0B;
+      color: #11161D;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 4px;
+      letter-spacing: 0.08em;
+      font-size: 13px;
+      display: inline-block;
+    }
+
+    .header-close-btn {
+      background: transparent;
+      border: 1px solid #262F3F;
+      color: #9CA3AF;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .header-close-btn:hover {
+      border-color: #F59E0B;
+      color: #F3F4F6;
+    }
+
+    .controls-card {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: #161B24;
+      border: 1px solid #262F3F;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+
 
         .controls-left,
         .controls-right {
