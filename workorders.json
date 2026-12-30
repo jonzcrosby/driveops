@@ -2944,6 +2944,62 @@
       }
     },
     {
+      "id": 132811071,
+      "sequentialId": 72547,
+      "assetId": 9712110,
+      "createdAt": "2026-12-07T21:54:27.059Z",
+      "creatorId": 777702,
+      "customerId": null,
+      "description": "Recurring work order for Harshaw Faults and Issues across all shifts.",
+      "dueDate": "2026-12-28T17:00:00.000Z",
+      "externalId": null,
+      "lastMessageSentAt": "2026-12-21T02:16:09.642Z",
+      "locationId": 2720036,
+      "maintenancePlanId": null,
+      "nextId": 133780057,
+      "organizationId": 307550,
+      "partStatus": "ISSUED",
+      "previousId": 131682437,
+      "priority": "MEDIUM",
+      "recurrenceInfo": {
+        "type": "WEEKLY",
+        "interval": 1,
+        "days": [
+          "SUNDAY"
+        ]
+      },
+      "startDate": "2026-12-07T10:00:00.000Z",
+      "startedAt": "2026-12-07T21:54:40.447Z",
+      "status": "IN_PROGRESS",
+      "timeToCompleteSec": 713513,
+      "title": "Harshaw All Shifts Faults and Issues",
+      "type": "PREVENTIVE",
+      "updatedAt": "2026-12-30T22:53:14.965Z",
+      "workOrderSummary": null,
+      "asset": {
+        "id": 9712110,
+        "name": "HARSHAW 1321",
+        "description": "Harshaw Parts Washer",
+        "locationId": 2720036,
+        "parentId": null,
+        "creatorId": 777702,
+        "createdAt": "2025-03-27T17:50:02.919Z",
+        "updatedAt": "2026-05-07T13:10:29.258Z",
+        "serialNumber": null,
+        "criticalityId": 1504295
+      },
+      "location": {
+        "id": 2720036,
+        "name": "E106 - Parts Washing",
+        "address": null,
+        "description": "Parts Washing",
+        "parentId": 2720029,
+        "externalId": null,
+        "createdAt": "2025-01-13T18:26:13.241Z",
+        "updatedAt": "2025-02-21T15:19:09.908Z"
+      }
+    },
+    {
       "id": 132789978,
       "sequentialId": 72545,
       "assetId": 17004062,
