@@ -263510,10 +263510,10 @@
     {
       "id": 8542308,
       "name": "S108-0301 - TSUGAMI, BACK SPINDLE MOTOR CABLES (POWER CN1, CN2, 0H)",
-      "description": "TSUGAMI, BACK SPINDLE MOTOR CABLES (POWER CN1, CN2, 0H)",
-      "unitCost": 122500,
+      "description": "TSUGAMI, BACK SPINDLE MOTOR CABLES (POWER CN1, CN2, 0H)\n3214-E1130-0304",
+      "unitCost": 134900,
       "createdAt": "2025-02-20T20:52:21.993Z",
-      "updatedAt": "2026-11-16T13:45:26.482Z",
+      "updatedAt": "2026-12-30T10:29:12.392Z",
       "assetIds": [
         8127280,
         8127281
@@ -263524,25 +263524,25 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 0,
+          "availableQuantity": 2,
           "minimumQuantity": 0,
-          "reservedQuantity": 0,
+          "reservedQuantity": 1,
           "area": "15-2-3",
           "committedQuantities": {
             "kitted": 0,
             "reserved": 0,
             "staged": 0
           },
-          "assignedQuantity": 0,
+          "assignedQuantity": 1,
           "maximumQuantity": null
         }
       ],
       "barcode": "22S8EU6ZF1BP",
-      "availableQuantity": 0,
-      "inStockQuantity": 0,
+      "availableQuantity": 2,
+      "inStockQuantity": 2,
       "minimumQuantity": 0,
-      "orderedQuantity": 5,
-      "reservedQuantity": 0,
+      "orderedQuantity": 3,
+      "reservedQuantity": 1,
       "area": "15-2-3",
       "maximumQuantity": null,
       "committedQuantities": {
@@ -263550,7 +263550,7 @@
         "reserved": 0,
         "staged": 0
       },
-      "assignedQuantity": 0,
+      "assignedQuantity": 1,
       "leadTime": null,
       "externalId": null
     },
