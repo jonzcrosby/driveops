@@ -1,6 +1,49 @@
 {
   "workOrders": [
     {
+      "id": 136053146,
+      "sequentialId": 72787,
+      "assetId": 8127752,
+      "createdAt": "2026-12-30T11:30:24.840Z",
+      "creatorId": 736103,
+      "customerId": null,
+      "description": "Button on lever for the horn is stuck and causing the truck to hesitate.",
+      "externalId": null,
+      "locationId": 2720052,
+      "maintenancePlanId": null,
+      "organizationId": 307550,
+      "partStatus": "NO_PARTS",
+      "priority": "MEDIUM",
+      "requesterId": 916455,
+      "status": "OPEN",
+      "title": "Truck #9.",
+      "type": "REACTIVE",
+      "updatedAt": "2026-12-30T11:30:24.840Z",
+      "workOrderSummary": null,
+      "asset": {
+        "id": 8127752,
+        "name": "RAYMOND #9 4000 LB REACH TRUCK",
+        "description": "RAYMOND 4000 LB REACH TRUCK #9",
+        "locationId": 2720052,
+        "parentId": null,
+        "creatorId": 1337,
+        "createdAt": "2025-01-17T17:55:03.328Z",
+        "updatedAt": "2025-11-17T19:05:20.877Z",
+        "serialNumber": "020-93-35086",
+        "criticalityId": null
+      },
+      "location": {
+        "id": 2720052,
+        "name": "E159 - Warehouse",
+        "address": null,
+        "description": "Warehouse",
+        "parentId": 2720029,
+        "externalId": null,
+        "createdAt": "2025-01-13T18:26:13.241Z",
+        "updatedAt": "2025-02-21T15:19:13.208Z"
+      }
+    },
+    {
       "id": 136044892,
       "sequentialId": 72786,
       "assetId": 9803125,
