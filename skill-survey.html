@@ -340,10 +340,20 @@
       display: none;
     }
 
+       .print-paper-header {
+      display: none;
+    }
+
     @media print {
       @page {
         size: letter portrait;
         margin: 0.4in 0.45in;
+      }
+      *, *::before, *::after {
+        box-shadow: none !important;
+        text-shadow: none !important;
+        filter: none !important;
+        background-image: none !important;
       }
       html, body {
         background: #fff !important;
@@ -403,42 +413,56 @@
       .legend strong {
         color: #1f2328 !important;
       }
-
-        #taskContainer,
+      #taskContainer,
       #taskContainer > div,
       #taskContainer section {
         display: block !important;
+        background: #fff !important;
         break-before: auto !important;
         page-break-before: auto !important;
         break-inside: auto !important;
         page-break-inside: auto !important;
       }
-
-       #taskContainer h2, #taskContainer h3,
+      #taskContainer > div {
+        border: 1px solid #d0d7de !important;
+        border-radius: 6px !important;
+        margin-bottom: 10px !important;
+      }
+      #taskContainer h2, #taskContainer h3,
       #taskContainer [class*="header"],
       #taskContainer [class*="title"] {
         background: #f8fafc !important;
         color: #d97706 !important;
+        border: none !important;
         border-bottom: 1px solid #e2e8f0 !important;
         padding: 6px 12px !important;
         font-size: 12px !important;
         break-after: auto !important;
         page-break-after: auto !important;
       }
-
       #taskContainer [class*="row"],
       #taskContainer [class*="task"],
       #taskContainer [class*="item"] {
         background: #fff !important;
         color: #1f2328 !important;
+        border: none !important;
         border-bottom: 1px solid #e5e7eb !important;
         padding: 4px 12px !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
+      #taskContainer [class*="row"] span,
+      #taskContainer [class*="task"] span,
+      #taskContainer [class*="item"] span,
+      #taskContainer [class*="row"] div,
+      #taskContainer [class*="task"] div {
+        background: transparent !important;
+        border: none !important;
+      }
       #taskContainer [class*="asset"],
       #taskContainer [class*="tag"],
-      #taskContainer span:first-child {
+      #taskContainer [class*="row"] span:first-child,
+      #taskContainer [class*="task"] span:first-child {
         color: #d97706 !important;
       }
       #taskContainer button {
@@ -469,14 +493,8 @@
         border-radius: 4px !important;
         height: 90px !important;
       }
-
-             * {
-        box-shadow: none !important;
-        text-shadow: none !important;
-      }
-
-
     }
+
         </style>
     </head>
     <body>
