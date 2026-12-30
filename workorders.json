@@ -1,49 +1,6 @@
 {
   "workOrders": [
     {
-      "id": 136012667,
-      "sequentialId": 72768,
-      "assetId": 8127782,
-      "createdAt": "2026-12-29T23:31:15.223Z",
-      "creatorId": 842785,
-      "customerId": null,
-      "description": "No read after dryer at sensor",
-      "externalId": null,
-      "locationId": 2720051,
-      "maintenancePlanId": null,
-      "organizationId": 307550,
-      "partStatus": "NO_PARTS",
-      "priority": "HIGH",
-      "requesterId": 898987,
-      "status": "OPEN",
-      "title": "asrs",
-      "type": "REACTIVE",
-      "updatedAt": "2026-12-29T23:31:15.223Z",
-      "workOrderSummary": null,
-      "asset": {
-        "id": 8127782,
-        "name": "VERSA CONVEYOR SYSTEM, FROM HARSHAW TO DUMP STATION",
-        "description": "VERSA CONVEYOR SYSTEM, BY AS/RS & HARSHAW CONVEYOR SYSTEM FROM HARSHAW TO PALLETIZER",
-        "locationId": 2720051,
-        "parentId": 8127783,
-        "creatorId": 1337,
-        "createdAt": "2025-01-17T17:55:03.328Z",
-        "updatedAt": "2026-12-17T21:44:22.791Z",
-        "serialNumber": null,
-        "criticalityId": 1504295
-      },
-      "location": {
-        "id": 2720051,
-        "name": "E158 - Packaging/Deburr",
-        "address": null,
-        "description": "Packaging/Deburr",
-        "parentId": 2720029,
-        "externalId": null,
-        "createdAt": "2025-01-13T18:26:13.241Z",
-        "updatedAt": "2025-02-21T15:19:13.093Z"
-      }
-    },
-    {
       "id": 135985478,
       "sequentialId": 72767,
       "assetId": 10010467,
@@ -174,10 +131,12 @@
         ]
       },
       "startDate": "2026-12-27T17:00:00.000Z",
-      "status": "OPEN",
+      "startedAt": "2026-12-30T01:03:06.924Z",
+      "status": "IN_PROGRESS",
+      "timeToCompleteSec": 18573,
       "title": "Group lead things",
       "type": "PREVENTIVE",
-      "updatedAt": "2026-12-29T19:53:33.518Z",
+      "updatedAt": "2026-12-30T01:03:06.924Z",
       "workOrderSummary": null,
       "asset": {
         "id": 8128198,
@@ -308,7 +267,7 @@
       "status": "OPEN",
       "title": "M25 St.16 insertion tool cylinder stuttering",
       "type": "REACTIVE",
-      "updatedAt": "2026-12-29T20:01:42.099Z",
+      "updatedAt": "2026-12-30T00:18:27.188Z",
       "workOrderSummary": null,
       "asset": {
         "id": 8128306,
@@ -385,7 +344,7 @@
       "customerId": null,
       "description": "Jaws will not open on this set tried manually  and nothing happened",
       "externalId": null,
-      "lastMessageSentAt": "2026-12-29T19:38:10.252Z",
+      "lastMessageSentAt": "2026-12-30T01:05:21.344Z",
       "locationId": 2720046,
       "maintenancePlanId": null,
       "organizationId": 307550,
@@ -397,7 +356,7 @@
       "timeToCompleteSec": 8155,
       "title": "R1 jaws",
       "type": "REACTIVE",
-      "updatedAt": "2026-12-29T19:59:26.535Z",
+      "updatedAt": "2026-12-30T01:06:02.791Z",
       "workOrderSummary": null,
       "asset": {
         "id": 8903370,
