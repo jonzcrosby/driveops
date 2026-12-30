@@ -2284,6 +2284,52 @@
       "externalId": null
     },
     {
+      "id": 21596253,
+      "name": "*ALLEN BRADLEY BREAKOUT BLOCK FOR HYDROMATS",
+      "description": "*732 Armor Block Ethernet/IP, Ethernet/IP, Self-Configuring, 16 Self-Configuring, Dual-Port, Quick Connect, 5-PIN Aux, DC Micro (M12), Without CIP SYNC Input, Without Diagnostics, Dual Port.",
+      "unitCost": 50000,
+      "createdAt": "2026-12-30T13:10:28.042Z",
+      "updatedAt": "2026-12-30T13:10:28.301Z",
+      "assetIds": [],
+      "partTypes": [
+        "Essential"
+      ],
+      "locationId": 2813828,
+      "locations": [
+        {
+          "locationId": 2813828,
+          "name": "02 - MAINTENANCE CRIB",
+          "availableQuantity": 2,
+          "minimumQuantity": 1,
+          "reservedQuantity": 0,
+          "area": "1-1-2",
+          "committedQuantities": {
+            "kitted": 0,
+            "reserved": 0,
+            "staged": 0
+          },
+          "assignedQuantity": 0,
+          "maximumQuantity": null
+        }
+      ],
+      "barcode": "2JNH6X3Q7XSJ4",
+      "availableQuantity": 2,
+      "inStockQuantity": 2,
+      "minimumQuantity": 1,
+      "orderedQuantity": 0,
+      "reservedQuantity": 0,
+      "area": "1-1-2",
+      "maximumQuantity": null,
+      "committedQuantities": {
+        "kitted": 0,
+        "reserved": 0,
+        "staged": 0
+      },
+      "assignedQuantity": 0,
+      "leadTime": null,
+      "externalId": null
+    },
+    {
       "id": 18955288,
       "name": "*BALDOR GENERAL PURPOSE MOTOR (PRAB FEED CONVEYOR) [EM3558T]",
       "description": "* NEW BALDOR SUPER-E PREMIUM EFFICIENT MOTOR, 2 HP, \n1725 RPM, 145T FRAME, 3 PH., TEFC, CATALOG #EM3558T.",
