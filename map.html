@@ -19,7 +19,7 @@
     body {
       display: flex;
       flex-direction: column;
-      padding: 14px 20px;
+      padding: 12px 18px;
     }
 
     /* Top Header & Controls */
@@ -29,7 +29,7 @@
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       flex-shrink: 0;
     }
     .title-row {
@@ -48,13 +48,13 @@
       padding: 2px 8px;
       border-radius: 5px;
     }
-    .sub { font-size: 12px; color: #9CA3AF; margin-top: 3px; }
+    .sub { font-size: 12px; color: #9CA3AF; margin-top: 2px; }
     .btn-group { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     button {
       background: #F59E0B;
       color: #0B0D10;
       border: none;
-      padding: 8px 13px;
+      padding: 7px 12px;
       border-radius: 6px;
       font-weight: 800;
       font-size: 12px;
@@ -81,17 +81,17 @@
     /* Legend */
     .legend {
       display: flex;
-      gap: 18px;
+      gap: 20px;
       align-items: center;
       font-size: 12px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       flex-wrap: wrap;
       flex-shrink: 0;
     }
-    .leg-item { display: flex; align-items: center; gap: 6px; color: #D1D5DB; }
+    .leg-item { display: flex; align-items: center; gap: 7px; color: #D1D5DB; font-weight: 600; }
     .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
     .dot-down { background: #EF4444; box-shadow: 0 0 8px #EF4444; }
-    .dot-wo { background: #F59E0B; }
+    .dot-wo { background: #F59E0B; box-shadow: 0 0 6px rgba(245, 158, 11, 0.7); }
     .dot-ok { background: #10B981; }
 
     /* Full-Width Pan/Zoom Map Viewport */
@@ -99,8 +99,8 @@
       flex: 1;
       min-height: 0;
       width: 100%;
-      background: #0D1117;
-      border: 2px solid #2B3342;
+      background: #0B0F15;
+      border: 2px solid #262F3F;
       border-radius: 8px;
       overflow: hidden;
       position: relative;
@@ -113,58 +113,94 @@
       position: absolute;
       top: 0;
       left: 0;
+      width: 1600px;
+      height: 900px;
       transform-origin: 0 0;
       will-change: transform;
     }
-    .map-stage img {
+
+    .floor-svg {
       display: block;
-      max-width: none;
-      background: #FFFFFF;
-      border-radius: 4px;
+      width: 1600px;
+      height: 900px;
       pointer-events: none;
     }
 
-    /* Larger Circular Status Pins */
+    .cad-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      width: 1600px;
+      height: 900px;
+      object-fit: fill;
+      opacity: 0.22;
+      filter: invert(1);
+      pointer-events: none;
+    }
+    .cad-overlay.visible {
+      display: block;
+    }
+
+    /* High-Visibility TV Machine Blocks */
     .pin {
       position: absolute;
       transform: translate(-50%, -50%);
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
+      min-width: 42px;
+      height: 25px;
+      padding: 0 5px;
+      border-radius: 5px;
       cursor: pointer;
-      border: 2.5px solid #11161D;
-      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 3px 8px rgba(0, 0, 0, 0.7);
-      transition: transform 0.12s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
+      transition: transform 0.12s, box-shadow 0.12s;
       z-index: 10;
     }
     .pin:hover, .pin.selected {
-      transform: translate(-50%, -50%) scale(1.32);
+      transform: translate(-50%, -50%) scale(1.28);
       z-index: 25;
       border-color: #FFF;
     }
     .pin.status-down {
-      background: #EF4444;
-      animation: pulse-red 1.6s infinite;
+      background: #DC2626;
+      color: #FFF;
+      border-color: #FCA5A5;
+      animation: pulse-red 1.5s infinite;
+      z-index: 15;
     }
-    .pin.status-wo { background: #F59E0B; }
-    .pin.status-ok { background: #10B981; }
+    .pin.status-wo {
+      background: #F59E0B;
+      color: #0B0D10;
+      border-color: #FEF3C7;
+      z-index: 12;
+    }
+    .pin.status-ok {
+      background: #059669;
+      color: #ECFDF5;
+      border-color: #6EE7B7;
+    }
     @keyframes pulse-red {
-      0% { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 0 0 0 rgba(239, 68, 68, 0.9); }
-      70% { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 0 0 12px rgba(239, 68, 68, 0); }
-      100% { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 0 0 0 rgba(239, 68, 68, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.95), 0 4px 12px rgba(0, 0, 0, 0.8); }
+      70% { box-shadow: 0 0 0 14px rgba(239, 68, 68, 0), 0 4px 12px rgba(0, 0, 0, 0.8); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0), 0 4px 12px rgba(0, 0, 0, 0.8); }
     }
 
-    /* Compact, Movable & Collapsible Down / Critical Panel */
+    /* Movable & Collapsible Down / Critical Panel */
     .down-panel {
       position: absolute;
       top: 12px;
       right: 12px;
-      width: 150px;
+      width: 175px;
       max-height: calc(100% - 24px);
-      background: rgba(22, 27, 36, 0.95);
+      background: rgba(22, 27, 36, 0.96);
       border: 1px solid #374151;
       border-radius: 8px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75);
       display: flex;
       flex-direction: column;
       z-index: 20;
@@ -181,7 +217,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -194,7 +230,7 @@
     .down-header-left {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       min-width: 0;
     }
     .down-header-right {
@@ -206,9 +242,9 @@
     .down-count-badge {
       background: #7F1D1D;
       color: #FCA5A5;
-      padding: 1px 6px;
+      padding: 1px 7px;
       border-radius: 999px;
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 800;
     }
     .down-toggle-btn {
@@ -227,29 +263,29 @@
       color: #FFF;
     }
     .down-list {
-      padding: 6px;
+      padding: 7px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
     .down-item {
       width: 100%;
       text-align: left;
       background: #11161D;
-      border: 1px solid rgba(239, 68, 68, 0.45);
+      border: 1px solid rgba(239, 68, 68, 0.55);
       color: #F3F4F6;
-      padding: 6px 8px;
+      padding: 7px 9px;
       border-radius: 5px;
-      font-size: 11.5px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 800;
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       cursor: pointer;
     }
     .down-item:hover {
-      background: rgba(127, 29, 29, 0.35);
+      background: rgba(127, 29, 29, 0.4);
       border-color: #EF4444;
     }
     .down-empty {
@@ -296,7 +332,7 @@
       border: 1px solid #374151;
       border-radius: 10px;
       width: 100%;
-      max-width: 460px;
+      max-width: 500px;
       max-height: 85vh;
       display: flex;
       flex-direction: column;
@@ -349,6 +385,17 @@
     .pill-down { background: #7F1D1D; color: #FCA5A5; }
     .pill-wo { background: #78350F; color: #FDE68A; }
     .pill-ok { background: #064E3B; color: #6EE7B7; }
+    .dept-tag {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #1F2937;
+      color: #D1D5DB;
+      border: 1px solid #374151;
+    }
     .wo-item {
       border-top: 1px solid #2B3342;
       padding-top: 8px;
@@ -358,6 +405,17 @@
     .wo-item:first-child { border-top: none; padding-top: 0; margin-top: 0; }
     .wo-item a, .mx-link { color: #F59E0B; font-weight: 700; text-decoration: none; font-size: 12px; }
     .wo-item a:hover, .mx-link:hover { text-decoration: underline; }
+    .wo-badge {
+      display: inline-block;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 10px;
+      font-weight: 800;
+      margin-right: 4px;
+    }
+    .wo-high { background: #7F1D1D; color: #FCA5A5; }
+    .wo-pm { background: #1E3A8A; color: #93C5FD; }
+    .wo-std { background: #374151; color: #E5E7EB; }
   </style>
 </head>
 <body>
@@ -365,16 +423,18 @@
   <div class="top">
     <div>
       <div class="title-row">
-        <h2>Plant Floor Map &mdash; Live Machine Status</h2>
+        <h2>Otsego Plant Floor Map &mdash; Live Machine Status</h2>
         <span class="zoom-badge" id="zoomBadge">100%</span>
       </div>
-      <div class="sub" id="statusMsg">Loading MaintainX assets &amp; open work orders...</div>
+      <div class="sub" id="statusMsg">Loading MaintainX assets, locations &amp; open work orders...</div>
     </div>
     <div class="btn-group">
       <button type="button" class="sec" onclick="stepZoom(1 / 1.25)" title="Zoom Out">&minus;</button>
       <button type="button" class="sec" onclick="fitToScreen()">Fit</button>
       <button type="button" class="sec" onclick="stepZoom(1.25)" title="Zoom In">+</button>
       <button type="button" class="sec" onclick="reset100()">100%</button>
+      <button type="button" class="sec active" id="pmToggleBtn" onclick="toggleIncludePMs()">🔧 Include PMs: ON</button>
+      <button type="button" class="sec" id="cadToggleBtn" onclick="toggleCadOverlay()">🗺 CAD Guide: OFF</button>
       <button type="button" class="sec" id="mapModeBtn" onclick="toggleMapper()">📍 Pin Mapper: OFF</button>
       <button type="button" onclick="loadMapData()">↻ Refresh</button>
       <button type="button" class="sec" onclick="window.parent.postMessage({ type: 'CLOSE_TRAINING_MATRIX' }, '*')">✕ Close</button>
@@ -382,14 +442,104 @@
   </div>
 
   <div class="legend">
-    <div class="leg-item"><span class="dot dot-down"></span> Machine Down / High Priority</div>
-    <div class="leg-item"><span class="dot dot-wo"></span> Open Work Order</div>
+    <div class="leg-item"><span class="dot dot-down"></span> High-Priority Reactive / Down</div>
+    <div class="leg-item"><span class="dot dot-wo"></span> Open Work Order / Scheduled PM</div>
     <div class="leg-item"><span class="dot dot-ok"></span> Running / No Open WOs</div>
   </div>
 
   <div class="map-viewport" id="mapViewport">
     <div class="map-stage" id="mapStage">
-      <img id="floorImg" src="plant-layout.png" alt="Plant Floor Layout" />
+      <!-- Crisp Dark Industrial Plant Schematic (1600x900) -->
+      <svg class="floor-svg" viewBox="0 0 1600 900" xmlns="http://w3.org">
+        <defs>
+          <pattern id="floorGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#151C26" stroke-width="1" />
+          </pattern>
+        </defs>
+
+        <!-- Background Grid -->
+        <rect width="1600" height="900" fill="#0D1219" />
+        <rect width="1600" height="900" fill="url(#floorGrid)" />
+
+        <!-- ZONE 1: TOP-LEFT — MAINTENANCE, TOOL ROOM & ROD RECEIVING -->
+        <g>
+          <rect x="45" y="20" width="785" height="190" rx="8" fill="#161B24" stroke="#3B465E" stroke-width="2.5" />
+          <rect x="330" y="8" width="180" height="32" rx="4" fill="#1A212E" stroke="#3B465E" stroke-width="2" />
+          <text x="70" y="48" fill="#94A3B8" font-size="14" font-weight="800" letter-spacing="1.2">MAINTENANCE (E104) &bull; TOOL ROOM (E103) &bull; ROD RECEIVING (E101)</text>
+          <rect x="70" y="128" width="220" height="58" rx="4" fill="#11161D" stroke="#262F3F" stroke-width="1.5" />
+          <text x="180" y="161" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">E101 ROD STORAGE / E105 SAWS</text>
+          <rect x="315" y="128" width="185" height="58" rx="4" fill="#11161D" stroke="#262F3F" stroke-width="1.5" />
+          <text x="407" y="161" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">E106 PARTS WASHING</text>
+          <rect x="525" y="45" width="175" height="140" rx="4" fill="#11161D" stroke="#262F3F" stroke-width="1.5" />
+          <text x="612" y="119" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">E104 MAINT SHOP &amp; CRIB</text>
+        </g>
+
+        <!-- ZONE 2: TOP-RIGHT — SHIPPING, PACKAGING & WAREHOUSE -->
+        <g>
+          <rect x="845" y="20" width="710" height="335" rx="8" fill="#161B24" stroke="#3B465E" stroke-width="2.5" />
+          <text x="875" y="50" fill="#94A3B8" font-size="14" font-weight="800" letter-spacing="1.2">PACKAGING / DEBURR (E158) &bull; WAREHOUSE (E159)</text>
+          <rect x="875" y="75" width="205" height="145" rx="4" fill="#11161D" stroke="#262F3F" stroke-width="1.5" />
+          <text x="977" y="152" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">E158 PACKAGING / AS/RS</text>
+          <g stroke="#262F3F" stroke-width="1.5" fill="#11161D">
+            <rect x="1155" y="75" width="22" height="150" rx="2" />
+            <rect x="1200" y="75" width="22" height="150" rx="2" />
+            <rect x="1245" y="75" width="22" height="150" rx="2" />
+            <rect x="1290" y="75" width="22" height="150" rx="2" />
+            <rect x="1335" y="75" width="22" height="150" rx="2" />
+            <rect x="1380" y="75" width="22" height="150" rx="2" />
+            <rect x="1425" y="75" width="22" height="150" rx="2" />
+            <rect x="1470" y="75" width="22" height="150" rx="2" />
+          </g>
+        </g>
+
+        <!-- ZONE 3: CENTER-LEFT — MAIN MACHINING FLOOR -->
+        <g>
+          <rect x="45" y="225" width="785" height="545" rx="8" fill="#161B24" stroke="#3B465E" stroke-width="2.5" />
+          <text x="70" y="253" fill="#F59E0B" font-size="14" font-weight="800" letter-spacing="1.2">MAIN MACHINING &mdash; E121&ndash;E124 AUTOMATICS &bull; E128 HYDROMATS &bull; E125&ndash;E127 ROTARY</text>
+
+          <!-- Bay 1: Automatics / Davenports / NoCam / Acme / Swiss -->
+          <rect x="65" y="270" width="185" height="480" rx="6" fill="#11161D" stroke="#262F3F" stroke-width="1.5" />
+          <text x="157" y="741" text-anchor="middle" fill="#64748B" font-size="10.5" font-weight="800">E121&ndash;E124 AUTOMATICS</text>
+
+          <!-- Bay 2: Hydromat Bank -->
+          <rect x="265" y="270" width="145" height="480" rx="6" fill="#11161D" stroke="#262F3F" stroke-width="1.5" />
+          <text x="337" y="741" text-anchor="middle" fill="#64748B" font-size="10.5" font-weight="800">E128 HYDROMATS</text>
+
+          <!-- Bay 3: Riello & Kingsbury Rotary -->
+          <rect x="425" y="270" width="145" height="480" rx="6" fill="#11161D" stroke="#262F3F" stroke-width="1.5" />
+          <text x="497" y="741" text-anchor="middle" fill="#64748B" font-size="10.5" font-weight="800">E125&ndash;E127 ROTARY</text>
+
+          <!-- Bay 4: Short Run CNC Lathes & Tool Room -->
+          <rect x="585" y="270" width="225" height="280" rx="6" fill="#11161D" stroke="#262F3F" stroke-width="1.5" />
+          <text x="697" y="541" text-anchor="middle" fill="#64748B" font-size="10.5" font-weight="800">E135 SHORT RUN CNC</text>
+
+          <rect x="585" y="564" width="225" height="186" rx="6" fill="#11161D" stroke="#262F3F" stroke-width="1.5" />
+          <text x="697" y="660" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">E102 / E103 TOOL ROOM</text>
+        </g>
+
+        <!-- ZONE 4: CENTER-RIGHT — ASSEMBLY AUTOMATICS & MANUAL ASSEMBLY -->
+        <g>
+          <rect x="845" y="370" width="710" height="400" rx="8" fill="#161B24" stroke="#3B465E" stroke-width="2.5" />
+          <text x="875" y="398" fill="#F59E0B" font-size="14" font-weight="800" letter-spacing="1.2">ASSEMBLY AUTOMATICS (E130) &amp; MANUAL ASSEMBLY / VIBRASEAL (E129)</text>
+
+          <rect x="875" y="418" width="655" height="150" rx="6" fill="#11161D" stroke="#262F3F" stroke-width="1.5" />
+          <text x="1202" y="558" text-anchor="middle" fill="#64748B" font-size="10.5" font-weight="800">E130 ASSEMBLY AUTOMATICS (M23 &ndash; M29)</text>
+
+          <rect x="875" y="585" width="655" height="162" rx="6" fill="#11161D" stroke="#262F3F" stroke-width="1.5" />
+          <text x="1202" y="736" text-anchor="middle" fill="#64748B" font-size="10.5" font-weight="800">E129 VIBRASEAL &amp; ASSEMBLY CELLS (M14 &ndash; M19)</text>
+        </g>
+
+        <!-- ZONE 5: BOTTOM FULL-WIDTH — OFFICES, QUALITY & LAB -->
+        <g>
+          <rect x="45" y="785" width="1510" height="100" rx="8" fill="#131820" stroke="#334155" stroke-width="2" />
+          <text x="800" y="840" text-anchor="middle" fill="#64748B" font-size="13" font-weight="800" letter-spacing="2">E107 QUALITY CONTROL &bull; E746 DESIGN ENG / LAB &bull; E145 MFG ADMIN &bull; MAIN ENTRANCE</text>
+        </g>
+      </svg>
+
+      <!-- Optional Toggleable CAD Reference Overlay -->
+      <img id="cadOverlay" class="cad-overlay" src="plant-layout.png" alt="CAD Reference" />
+
+      <!-- Live Machine Status Blocks -->
       <div id="pinsLayer"></div>
     </div>
 
@@ -398,7 +548,7 @@
       <div class="down-panel-header" id="downPanelHeader" title="Drag to move">
         <div class="down-header-left">
           <span class="dot dot-down" style="width:9px; height:9px; flex-shrink:0;"></span>
-          <span>Down</span>
+          <span>Critical</span>
         </div>
         <div class="down-header-right">
           <span class="down-count-badge" id="downCountBadge">0</span>
@@ -411,7 +561,7 @@
     </aside>
 
     <div class="mapper-toast" id="mapperToast">
-      <span id="mapperOutputText">Click any machine on the drawing to capture its x% and y% coordinates.</span>
+      <span id="mapperOutputText">Click any zone on the floor map to capture its x% and y% coordinates.</span>
       <button type="button" id="copyPinBtn" style="display:none; padding:4px 10px;">Copy All (0)</button>
       <button type="button" class="sec" id="clearPinBtn" style="display:none; padding:4px 10px;">Clear</button>
     </div>
@@ -423,6 +573,7 @@
       <div class="modal-header">
         <div>
           <div style="font-size:17px; font-weight:800; color:#FFF;" id="modalTitle">Machine Name</div>
+          <div style="font-size:11.5px; color:#9CA3AF; margin-top:2px;" id="modalSub"></div>
           <div id="modalPillWrap"></div>
         </div>
         <button type="button" class="sec" onclick="closeInspector()" style="padding:5px 10px;">✕</button>
@@ -436,55 +587,117 @@
   </div>
 
   <script>
-    // 1. DEFINE YOUR MACHINE PINS HERE (match assetName to your MaintainX Asset Name)
+    // 1. OTSEGO PRODUCTION MACHINES WITH EXACT MAINTAINX ASSET IDs (parent + child WO rollup)
     var MACHINE_PINS = [
-      { label: "H16", assetName: "H16", x: 22.3, y: 72.4 },
-      { label: "H17", assetName: "H17", x: 22.3, y: 77.8 },
-      { label: "A34", assetName: "A34", x: 12.8, y: 67.0 },
-      { label: "H01", assetName: "H01", x: 21.4, y: 13.4 },
-      { label: "H02", assetName: "H02", x: 21.6, y: 16.2 },
-      { label: "H03", assetName: "H03", x: 21.8, y: 18.8 },
-      { label: "H04", assetName: "H04", x: 21.8, y: 22.3 },
-      { label: "R03", assetName: "R03", x: 31.7, y: 85.6 },
-      { label: "R02", assetName: "R02", x: 31.9, y: 77.2 },
-      { label: "R01", assetName: "R01", x: 31.7, y: 66.9 },
-      { label: "H13", assetName: "H13", x: 22.5, y: 55.4 },
-      { label: "H12", assetName: "H12", x: 22.6, y: 51.5 },
-      { label: "H11", assetName: "H11", x: 22.5, y: 47.3 },
-      { label: "H10", assetName: "H10", x: 22.6, y: 43.4 },
-          { label: "H09", assetName: "H09", x: 22.5, y: 40.0 },
-      { label: "H08", assetName: "H08", x: 21.7, y: 36.1 },
-      { label: "H07", assetName: "H07", x: 21.7, y: 32.5 },
-      { label: "M25", assetName: "M25", x: 70.6, y: 45.1 },
-      { label: "M19", assetName: "M19", x: 52.8, y: 48.6 },
-      { label: "M12", assetName: "M12", x: 67.0, y: 49.2 },
-      { label: "M24", assetName: "M24", x: 84.0, y: 44.4 },
-      { label: "M29", assetName: "M29", x: 86.1, y: 48.9 },
-      { label: "R09", assetName: "R09", x: 30.9, y: 54.4 },
-      { label: "R08", assetName: "R08", x: 30.6, y: 44.2 },
-      { label: "H09", assetName: "H09", x: 22.5, y: 40.0 },
-      { label: "H08", assetName: "H08", x: 21.7, y: 36.1 },
-      { label: "H07", assetName: "H07", x: 21.7, y: 32.5 },
-      { label: "M25", assetName: "M25", x: 70.6, y: 45.1 },
-      { label: "M19", assetName: "M19", x: 52.8, y: 48.6 },
-      { label: "M12", assetName: "M12", x: 67.0, y: 49.2 },
-      { label: "M24", assetName: "M24", x: 84.0, y: 44.4 },
-      { label: "M29", assetName: "M29", x: 86.1, y: 48.9 },
-      { label: "R09", assetName: "R09", x: 30.9, y: 54.4 },
-      { label: "R08", assetName: "R08", x: 30.6, y: 44.2 },
-      { label: "M23", assetName: "M23", x: 74.7, y: 46.4 },
-      { label: "A27", assetName: "A27", x: 12.3, y: 42.5 },
-      { label: "A26", assetName: "A26", x: 13.8, y: 40.0 },
-      { label: "K05", assetName: "K05", x: 34.0, y: 13.8 },
-      { label: "R10", assetName: "R10", x: 32.4, y: 28.1 },
-      { label: "K17", assetName: "K17", x: 31.5, y: 17.9 },
-      { label: "H05", assetName: "H05", x: 21.6, y: 26.0 },
+      // BAY 1 (3 Columns): E121 - E124 AUTOMATICS / DAVENPORTS / NOCAM / ACME / SWISS
+      { label: "A01", assetId: 8127278, assetName: "A01 [ DAVENPORT ]", x: 6.1, y: 32.5 },
+      { label: "A02", assetId: 8127279, assetName: "A02 [ DAVENPORT ]", x: 6.1, y: 36.8 },
+      { label: "A03", assetId: 8127247, assetName: "A03 [ DAVENPORT ]", x: 6.1, y: 41.1 },
+      { label: "A04", assetId: 8127255, assetName: "A04 [ DAVENPORT ]", x: 6.1, y: 45.4 },
+      { label: "A05", assetId: 8127249, assetName: "A05 [ DAVENPORT ]", x: 6.1, y: 49.7 },
+      { label: "A06", assetId: 8127248, assetName: "A06 [ DAVENPORT ]", x: 6.1, y: 54.0 },
+      { label: "A08", assetId: 8127246, assetName: "A08 [ DAVENPORT ]", x: 6.1, y: 58.3 },
+      { label: "A09", assetId: 8127277, assetName: "A09 [ DAVENPORT ]", x: 6.1, y: 62.6 },
+      { label: "A10", assetId: 8127244, assetName: "A10 [ DAVENPORT ]", x: 6.1, y: 66.9 },
+      { label: "A11", assetId: 8127285, assetName: "A11 [ DAVENPORT ]", x: 6.1, y: 71.2 },
+      { label: "A12", assetId: 8127273, assetName: "A12 [ NOCAM ]", x: 6.1, y: 75.5 },
 
+      { label: "A13", assetId: 8128339, assetName: "A13 1inch RA-6 ACME", x: 9.8, y: 32.5 },
+      { label: "A14", assetId: 8128320, assetName: "A14 1-1/4\" RA-6 NOCAM", x: 9.8, y: 36.8 },
+      { label: "A15", assetId: 8128254, assetName: "A15 [ BUFFOLI ]", x: 9.8, y: 41.1 },
+      { label: "A17", assetId: 8127260, assetName: "A17 1-1/4\" RB-8 ACME", x: 9.8, y: 45.4 },
+      { label: "A18", assetId: 8127282, assetName: "A18 1-5/8\" RB-8 ACME", x: 9.8, y: 49.7 },
+      { label: "A19", assetId: 8127272, assetName: "A19 [ NOCAM ]", x: 9.8, y: 54.0 },
+      { label: "A21", assetId: 8127283, assetName: "A21 1-5/8\" RBN-8 ACME", x: 9.8, y: 58.3 },
+      { label: "A22", assetId: 8127267, assetName: "A22 1-1/4\" RA-6 NOCAM", x: 9.8, y: 62.6 },
+      { label: "A24", assetId: 8127257, assetName: "A24 1-1/4\" RA-6 NOCAM", x: 9.8, y: 66.9 },
+      { label: "A25", assetId: 8127241, assetName: "A25 [ NOCAM ]", x: 9.8, y: 71.2 },
+      { label: "A26", assetId: 8127259, assetName: "A26 1-1/4\" RA-6 ACME", x: 9.8, y: 75.5 },
+
+      { label: "A27", assetId: 8127258, assetName: "A27 1-1/4\" RA-6 NOCAM", x: 13.5, y: 32.5 },
+      { label: "A28", assetId: 8127269, assetName: "A28 1-1/4\" RA-6 NOCAM", x: 13.5, y: 36.8 },
+      { label: "A31", assetId: 8127261, assetName: "A31 1inch RA-6 NOCAM", x: 13.5, y: 41.1 },
+      { label: "A32", assetId: 8127268, assetName: "A32 1inch RAN-6 NOCAM", x: 13.5, y: 45.4 },
+      { label: "A33", assetId: 8127256, assetName: "A33 1inch RAN-6 ACME", x: 13.5, y: 49.7 },
+      { label: "A34", assetId: 8128346, assetName: "A34 1inch RA-6 ACME", x: 13.5, y: 54.0 },
+      { label: "A35", assetId: 8127266, assetName: "A35 1\" RA-6 ACME", x: 13.5, y: 58.3 },
+      { label: "A50", assetId: 8127280, assetName: "A50 [ TSUGAMI ]", x: 13.5, y: 62.6 },
+      { label: "A51", assetId: 8127281, assetName: "A51 TSUGAMI", x: 13.5, y: 66.9 },
+      { label: "A52", assetId: 8127284, assetName: "A52 TSUGAMI", x: 13.5, y: 71.2 },
+      { label: "A53", assetId: 8128205, assetName: "A53 TSUGAMI", x: 13.5, y: 75.5 },
+      { label: "A54", assetId: 13491343, assetName: "A54 Tsugami Swiss", x: 13.5, y: 79.8 },
+
+      // BAY 2: E128 HYDROMATS (Location 2720047)
+      { label: "H01", assetId: 8128017, assetName: "H01 [ HYDROMAT ]", x: 19.0, y: 32.5 },
+      { label: "H02", assetId: 8128013, assetName: "H02 [ HYDROMAT ]", x: 19.0, y: 37.3 },
+      { label: "H2",  assetId: 8128014, assetName: "H2 HYDROMAT HW25", x: 19.0, y: 42.1 },
+      { label: "H3",  assetId: 8128024, assetName: "H3 HYDROMAT HW25", x: 19.0, y: 46.9 },
+      { label: "H04", assetId: 18466557, assetName: "H04 [ HYDROMAT ]", x: 19.0, y: 51.7 },
+      { label: "H05", assetId: 8128029, assetName: "H05 [ HYDROMAT ]", x: 19.0, y: 56.5 },
+      { label: "H06", assetId: 8128019, assetName: "H06 [ HYDROMAT ]", x: 19.0, y: 61.3 },
+      { label: "H07", assetId: 8128022, assetName: "H07 [ HYDROMAT ]", x: 19.0, y: 66.1 },
+      { label: "H08", assetId: 8128023, assetName: "H08 [ HYDROMAT ]", x: 19.0, y: 70.9 },
+
+      { label: "H09", assetId: 8128015, assetName: "H09 [ HYDROMAT ]", x: 23.1, y: 32.5 },
+      { label: "H10", assetId: 8128021, assetName: "H10 [ HYDROMAT ]", x: 23.1, y: 37.3 },
+      { label: "H11", assetId: 8128034, assetName: "H11 [ HYDROMAT ]", x: 23.1, y: 42.1 },
+      { label: "H12", assetId: 8128035, assetName: "H12 HYDROMAT HB32/45-16", x: 23.1, y: 46.9 },
+      { label: "H13", assetId: 8128382, assetName: "H13 HYDROMAT HW25", x: 23.1, y: 51.7 },
+      { label: "H14", assetId: 8128325, assetName: "H14 BUFFOLI PTC COLLET", x: 23.1, y: 56.5 },
+      { label: "H16", assetId: 17724946, assetName: "H16 HYDROMAT", x: 23.1, y: 61.3 },
+      { label: "H17", assetId: 15601918, assetName: "H17 [ HYDROMAT ]", x: 23.1, y: 66.1 },
+
+      // BAY 3: E125 NOVA • E126 KINGSBURY • E127 RIELLO (Locations 2720044 - 2720046)
+      { label: "K05", assetId: 8127302, assetName: "K05 KINGSBURY K5", x: 29.0, y: 32.5 },
+      { label: "K10", assetId: 8127301, assetName: "K10 KINGSBURY", x: 29.0, y: 37.8 },
+      { label: "K13", assetId: 8127299, assetName: "K13 KINGSBURY K13", x: 29.0, y: 43.1 },
+      { label: "K17", assetId: 8127338, assetName: "K17 NOVA ROTARY", x: 29.0, y: 48.4 },
+      { label: "K18", assetId: 8127300, assetName: "K18 KINGSBURY K18", x: 29.0, y: 53.7 },
+      { label: "R12", assetId: 8128294, assetName: "R12 BUFFOLI ROTARY", x: 29.0, y: 60.5 },
+
+      { label: "R1",  assetId: 8903370, assetName: "R1 RIELLO 1142", x: 33.1, y: 32.5 },
+      { label: "R2",  assetId: 8127315, assetName: "R2 RIELLO 1143", x: 33.1, y: 38.7 },
+      { label: "R03", assetId: 8127286, assetName: "R03 [ RIELLO ]", x: 33.1, y: 44.9 },
+      { label: "R8",  assetId: 8127339, assetName: "R8 RIELLO 1167", x: 33.1, y: 51.1 },
+      { label: "R9",  assetId: 8127360, assetName: "R9 RIELLO 1168", x: 33.1, y: 57.3 },
+      { label: "R10", assetId: 8127375, assetName: "R10 RIELLO 1169", x: 33.1, y: 63.5 },
+
+      // BAY 4: E135 SHORT RUN CNC LATHES (Location 2720049)
+      { label: "L7",  assetId: 8127500, assetName: "L7 FANUC ROBODRILL", x: 40.2, y: 33.5 },
+      { label: "L08", assetId: 8127457, assetName: "L08 NAKAMURA-TOME L8", x: 40.2, y: 40.0 },
+      { label: "L9",  assetId: 8127438, assetName: "L9 NAKAMURA-TOME", x: 40.2, y: 46.5 },
+      { label: "L11", assetId: 8127442, assetName: "L11 NAKAMURA-TOME L11", x: 40.2, y: 53.0 },
+      { label: "L13", assetId: 8128251, assetName: "L13 DOOSAN CNC LATHE", x: 47.0, y: 33.5 },
+      { label: "L16", assetId: 18477895, assetName: "L16 LYNX", x: 47.0, y: 40.0 },
+      { label: "L17", assetId: 8128250, assetName: "L17 DOOSAN CNC LATHE", x: 47.0, y: 46.5 },
+      { label: "L18", assetId: 8128252, assetName: "L18 DOOSAN CNC LATHE", x: 47.0, y: 53.0 },
+
+      // ZONE 4 UPPER: E130 ASSEMBLY AUTOMATICS (Location 3006800)
+      { label: "M23", assetId: 8128343, assetName: "M23 AUTOMATED COMPOSITE", x: 58.0, y: 52.0 },
+      { label: "M24", assetId: 8128336, assetName: "M24 AUTOMATED BRASS", x: 63.8, y: 52.0 },
+      { label: "M25", assetId: 8128306, assetName: "M25 PTC AUTOMATED", x: 69.6, y: 52.0 },
+      { label: "M26", assetId: 8128405, assetName: "M26 AUTOMATED SIZE 4", x: 75.4, y: 52.0 },
+      { label: "M27", assetId: 8127637, assetName: "M27 PTC ASSEMBLY", x: 81.2, y: 52.0 },
+      { label: "M28", assetId: 8127575, assetName: "M28 DT INDUSTRIES", x: 87.0, y: 52.0 },
+      { label: "M29", assetId: 8127566, assetName: "M29 DT INDUSTRIES", x: 92.5, y: 52.0 },
+
+      // ZONE 4 LOWER: E129 ASSEMBLY MANUAL / VIBRASEAL (Location 2720048)
+      { label: "M14", assetId: 8127636, assetName: "M14 vibraseal 14167", x: 59.0, y: 71.0 },
+      { label: "M16", assetId: 8127643, assetName: "M16 VIBRA SEAL", x: 66.0, y: 71.0 },
+      { label: "M17", assetId: 8127642, assetName: "M17 VIBRA SEAL", x: 73.0, y: 71.0 },
+      { label: "M18", assetId: 8127564, assetName: "M18 VIBRA SEAL", x: 80.0, y: 71.0 },
+      { label: "M19", assetId: 8127565, assetName: "M19 VIBRA SEAL", x: 87.0, y: 71.0 }
     ];
+
+    var STAGE_W = 1600;
+    var STAGE_H = 900;
 
     var allAssets = [];
     var allWOs = [];
+    var locationMap = {};
+    var includePMs = true;
     var mapperMode = false;
+    var cadVisible = false;
     var selectedIdx = null;
     var newPinsList = [];
 
@@ -498,20 +711,18 @@
     var startMouseY = 0;
     var startPanX = 0;
     var startPanY = 0;
-    var MIN_SCALE = 0.05;
-    var MAX_SCALE = 4.5;
+    var MIN_SCALE = 0.25;
+    var MAX_SCALE = 4.0;
 
     var viewport = document.getElementById("mapViewport");
     var stage = document.getElementById("mapStage");
-    var floorImg = document.getElementById("floorImg");
     var zoomBadge = document.getElementById("zoomBadge");
     var downPanel = document.getElementById("downPanel");
 
     window.addEventListener("DOMContentLoaded", function () {
+      fitToScreen();
       loadMapData();
-      if (floorImg.complete) fitToScreen();
     });
-    floorImg.addEventListener("load", fitToScreen);
     window.addEventListener("resize", fitToScreen);
     window.addEventListener("keydown", function (e) {
       if (e.key === "Escape") closeInspector();
@@ -568,14 +779,12 @@
     function fitToScreen() {
       var vw = viewport.clientWidth;
       var vh = viewport.clientHeight;
-      var iw = floorImg.naturalWidth || 1600;
-      var ih = floorImg.naturalHeight || 1000;
-      if (!vw || !vh || !iw || !ih) return;
+      if (!vw || !vh) return;
 
-      var pad = 20;
-      scale = Math.min((vw - pad) / iw, (vh - pad) / ih);
-      panX = (vw - iw * scale) / 2;
-      panY = (vh - ih * scale) / 2;
+      var pad = 12;
+      scale = Math.min((vw - pad) / STAGE_W, (vh - pad) / STAGE_H);
+      panX = (vw - STAGE_W * scale) / 2;
+      panY = (vh - STAGE_H * scale) / 2;
       applyTransform();
     }
 
@@ -602,6 +811,22 @@
     function reset100() {
       var rect = viewport.getBoundingClientRect();
       zoomAtPoint(1, rect.left + rect.width / 2, rect.top + rect.height / 2);
+    }
+
+    function toggleIncludePMs() {
+      includePMs = !includePMs;
+      var btn = document.getElementById("pmToggleBtn");
+      btn.textContent = includePMs ? "🔧 Include PMs: ON" : "🔧 Include PMs: OFF";
+      btn.classList.toggle("active", includePMs);
+      renderPins();
+    }
+
+    function toggleCadOverlay() {
+      cadVisible = !cadVisible;
+      var btn = document.getElementById("cadToggleBtn");
+      btn.textContent = cadVisible ? "🗺 CAD Guide: ON" : "🗺 CAD Guide: OFF";
+      btn.classList.toggle("active", cadVisible);
+      document.getElementById("cadOverlay").classList.toggle("visible", cadVisible);
     }
 
     // Mouse Wheel Zoom
@@ -643,7 +868,7 @@
       if (e.target.closest("#mapperToast") || e.target.closest("#downPanel")) return;
 
       if (!dragMoved && mapperMode) {
-        var rect = floorImg.getBoundingClientRect();
+        var rect = stage.getBoundingClientRect();
         if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
           var x = (((e.clientX - rect.left) / rect.width) * 100).toFixed(1);
           var y = (((e.clientY - rect.top) / rect.height) * 100).toFixed(1);
@@ -681,7 +906,7 @@
     document.getElementById("clearPinBtn").addEventListener("click", function (e) {
       e.stopPropagation();
       newPinsList = [];
-      document.getElementById("mapperOutputText").textContent = "Click any machine on the drawing to capture its x% and y% coordinates.";
+      document.getElementById("mapperOutputText").textContent = "Click any zone on the floor map to capture its x% and y% coordinates.";
       document.getElementById("copyPinBtn").style.display = "none";
       this.style.display = "none";
     });
@@ -695,51 +920,100 @@
       document.getElementById("mapperToast").classList.toggle("visible", mapperMode);
     }
 
-    async function loadMapData() {
+        async function loadMapData() {
       var statusMsg = document.getElementById("statusMsg");
       var bust = "?t=" + Date.now();
       try {
         var res = await Promise.all([
           fetch("assets.json" + bust),
-          fetch("workorders.json" + bust)
+          fetch("workorders.json" + bust),
+          fetch("locations.json" + bust).catch(function () { return null; })
         ]);
         var astData = await res[0].json();
         var woData = await res[1].json();
         allAssets = astData.assets || astData.data || (Array.isArray(astData) ? astData : []);
         allWOs = woData.workOrders || woData.data || (Array.isArray(woData) ? woData : []);
 
+        locationMap = {};
+        if (res[2] && res[2].ok) {
+          var locData = await res[2].json();
+          var locList = locData.locations || locData.data || (Array.isArray(locData) ? locData : []);
+          locList.forEach(function (loc) {
+            locationMap[String(loc.id)] = loc.name;
+          });
+        }
+
         renderPins();
         var downCount = document.querySelectorAll(".pin.status-down").length;
-        statusMsg.textContent = "Showing " + MACHINE_PINS.length + " mapped machines (" + downCount + " down/critical) \u2022 Last synced: " + new Date().toLocaleTimeString();
+        statusMsg.textContent = "Otsego Plant \u2022 Showing " + MACHINE_PINS.length + " machines (" + downCount + " reactive breakdowns) \u2022 Last synced: " + new Date().toLocaleTimeString();
       } catch (err) {
         statusMsg.textContent = "Error loading MaintainX JSON: " + err.message;
       }
     }
 
     function findAssetMatch(pin) {
+      if (pin.assetId) {
+        var byId = allAssets.find(function (a) { return String(a.id) === String(pin.assetId); });
+        if (byId) return byId;
+      }
       var target = (pin.assetName || pin.label || "").toLowerCase();
       return allAssets.find(function (a) {
         return (a.name || "").toLowerCase().indexOf(target) !== -1;
       });
     }
 
+    function isPMWorkOrder(w) {
+      var workType = String(w.type || w.workType || "").toUpperCase();
+      if (workType === "PREVENTIVE" || workType === "PM" || workType === "SCHEDULED" || workType === "CYCLE_COUNT") {
+        return true;
+      }
+      var title = String(w.title || "");
+      if (/\bpm\b/i.test(title)) {
+        return true;
+      }
+      return false;
+    }
+
     function getPinState(pin) {
       var asset = findAssetMatch(pin);
       var target = (pin.assetName || pin.label || "").toLowerCase();
+
+      // Roll up both the parent machine ID and any child sub-unit IDs
+      var familyIds = new Set();
+      if (asset) {
+        familyIds.add(String(asset.id));
+        allAssets.forEach(function (child) {
+          if (child.parentId && String(child.parentId) === String(asset.id)) {
+            familyIds.add(String(child.id));
+          }
+        });
+      }
+
       var matchingWOs = allWOs.filter(function (w) {
+        var statusUpper = String(w.status || "").toUpperCase();
+        if (statusUpper === "DONE" || statusUpper === "CLOSED" || statusUpper === "CANCELED") return false;
+
+        if (!includePMs && isPMWorkOrder(w)) return false;
+
         var wAssetId = String(w.assetId || (w.asset && w.asset.id) || "");
-        var wAssetName = ((w.asset && w.asset.name) || w.title || "").toLowerCase();
-        if (asset && wAssetId === String(asset.id)) return true;
+        if (wAssetId && familyIds.has(wAssetId)) return true;
+
+        var wAssetName = ((w.asset && w.asset.name) || "").toLowerCase();
         return target && wAssetName.indexOf(target) !== -1;
       });
 
       var isOffline = asset && String(asset.status || "").toUpperCase() === "OFFLINE";
-      var hasHighWO = matchingWOs.some(function (w) {
-        return String(w.priority || "").toUpperCase() === "HIGH";
+
+      // RED ONLY for OFFLINE assets or HIGH-priority REACTIVE breakdowns (never PM work orders)
+      var hasReactiveBreakdown = matchingWOs.some(function (w) {
+        if (isPMWorkOrder(w)) return false;
+        var prio = String(w.priority || "").toUpperCase();
+        var woType = String(w.type || w.workType || "").toUpperCase();
+        return prio === "HIGH" && (woType === "REACTIVE" || woType === "BREAKDOWN" || woType === "");
       });
 
       var state = "ok";
-      if (isOffline || hasHighWO) state = "down";
+      if (isOffline || hasReactiveBreakdown) state = "down";
       else if (matchingWOs.length > 0) state = "wo";
 
       return { asset: asset, wos: matchingWOs, state: state };
@@ -748,14 +1022,12 @@
     function focusAndInspectPin(idx) {
       var pin = MACHINE_PINS[idx];
       if (!pin) return;
-      var iw = floorImg.naturalWidth || 1600;
-      var ih = floorImg.naturalHeight || 1000;
       var vw = viewport.clientWidth;
       var vh = viewport.clientHeight;
 
-      scale = Math.max(scale, 0.8);
-      panX = (vw / 2) - ((pin.x / 100) * iw * scale);
-      panY = (vh / 2) - ((pin.y / 100) * ih * scale);
+      scale = Math.max(scale, 1.25);
+      panX = (vw / 2) - ((pin.x / 100) * STAGE_W * scale);
+      panY = (vh / 2) - ((pin.y / 100) * STAGE_H * scale);
       applyTransform();
       inspectPin(idx);
     }
@@ -770,21 +1042,25 @@
           downItems.push({ idx: idx, label: pin.label });
         }
         var selClass = (selectedIdx === idx) ? " selected" : "";
-        var tooltip = pin.label + (info.wos.length > 0 ? " (" + info.wos.length + " open WO)" : "");
+        var fullName = (info.asset && info.asset.name) ? info.asset.name : pin.label;
+        var deptName = (info.asset && info.asset.locationId && locationMap[String(info.asset.locationId)])
+          ? " [" + locationMap[String(info.asset.locationId)] + "]"
+          : "";
+        var tooltip = fullName + deptName + (info.wos.length > 0 ? " (" + info.wos.length + " open WO)" : "");
         return '<div class="pin status-' + info.state + selClass + '" ' +
                'title="' + tooltip.replace(/"/g, "&quot;") + '" ' +
                'style="left:' + pin.x + '%; top:' + pin.y + '%;" ' +
-               'onclick="event.stopPropagation(); inspectPin(' + idx + ')"></div>';
+               'onclick="event.stopPropagation(); inspectPin(' + idx + ')">' + pin.label + '</div>';
       }).join("");
 
-            downItems.sort(function (a, b) {
+      downItems.sort(function (a, b) {
         return a.label.localeCompare(b.label, undefined, { numeric: true, sensitivity: "base" });
       });
 
       document.getElementById("downCountBadge").textContent = downItems.length;
       var downListEl = document.getElementById("downList");
       if (downItems.length === 0) {
-        downListEl.innerHTML = '<div class="down-empty">No Red machines</div>';
+        downListEl.innerHTML = '<div class="down-empty">No Reactive Breakdowns</div>';
       } else {
         downListEl.innerHTML = downItems.map(function (item) {
           return '<button type="button" class="down-item" onclick="focusAndInspectPin(' + item.idx + ')">' +
@@ -793,7 +1069,6 @@
                  '</button>';
         }).join("");
       }
-
     }
 
     function closeInspector() {
@@ -809,14 +1084,22 @@
       var info = getPinState(pin);
 
       document.getElementById("modalTitle").textContent = pin.label;
+      document.getElementById("modalSub").textContent = info.asset ? info.asset.name : pin.assetName;
 
-      document.getElementById("modalPillWrap").innerHTML = info.state === "down"
-        ? '<span class="status-pill pill-down">DOWN / CRITICAL</span>'
+      var deptName = (info.asset && info.asset.locationId && locationMap[String(info.asset.locationId)])
+        ? locationMap[String(info.asset.locationId)]
+        : "";
+      var deptHtml = deptName ? '<span class="dept-tag">' + deptName + '</span>' : '';
+
+      var pillHtml = info.state === "down"
+        ? '<span class="status-pill pill-down">REACTIVE BREAKDOWN</span>'
         : info.state === "wo"
           ? '<span class="status-pill pill-wo">OPEN WORK ORDERS (' + info.wos.length + ')</span>'
           : '<span class="status-pill pill-ok">RUNNING / CLEAR</span>';
 
-      var mxBase = "https://app.getmaintainx.com/";
+      document.getElementById("modalPillWrap").innerHTML = pillHtml + deptHtml;
+
+      var mxBase = "https://getmaintainx.com";
       document.getElementById("modalAssetLink").innerHTML = info.asset
         ? '<a class="mx-link" href="' + mxBase + 'assets/' + encodeURIComponent(info.asset.id) + '" target="_blank" rel="noopener">Open Asset in MaintainX ↗</a>'
         : '<span style="font-size:11px; color:#9CA3AF;">Tip: Match assetName to exact MaintainX asset name.</span>';
@@ -824,9 +1107,20 @@
       var wosHtml = info.wos.length === 0
         ? '<div style="font-size:12px; color:#9CA3AF;">No open work orders.</div>'
         : info.wos.map(function (w) {
+            var woNum = w.sequentialId || w.id;
+            var isPM = isPMWorkOrder(w);
+            var woType = String(w.type || "REACTIVE").toUpperCase();
+            var prio = String(w.priority || "NONE").toUpperCase();
+            var badgeClass = (!isPM && prio === "HIGH") ? "wo-high" : (isPM ? "wo-pm" : "wo-std");
+            var badgeText = isPM ? "PM" : prio;
+            var descHtml = w.description
+              ? '<div style="color:#D1D5DB; font-size:11.5px; margin-top:4px; line-height:1.35;">' + w.description + '</div>'
+              : '';
             return '<div class="wo-item">' +
-              '<a href="' + mxBase + 'workorders/' + encodeURIComponent(w.id) + '" target="_blank" rel="noopener">#' + w.id + ' &mdash; ' + (w.title || "Work Order") + ' ↗</a>' +
-              '<div style="color:#9CA3AF; font-size:11px; margin-top:2px;">Status: ' + w.status + ' &bull; Priority: ' + (w.priority || "NONE") + '</div>' +
+              '<div><span class="wo-badge ' + badgeClass + '">' + badgeText + '</span>' +
+              '<a href="' + mxBase + 'workorders/' + encodeURIComponent(w.id) + '" target="_blank" rel="noopener">#' + woNum + ' &mdash; ' + (w.title || "Work Order") + ' ↗</a></div>' +
+              '<div style="color:#9CA3AF; font-size:11px; margin-top:2px;">Status: ' + w.status + ' &bull; Type: ' + woType + '</div>' +
+              descHtml +
             '</div>';
           }).join("");
 
@@ -842,3 +1136,4 @@
 
 </body>
 </html>
+
