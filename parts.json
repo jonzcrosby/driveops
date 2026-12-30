@@ -3477,7 +3477,7 @@
       "description": "DT INDUSTRIES, SERVO PULLEY.",
       "unitCost": 33912,
       "createdAt": "2025-02-20T20:51:51.311Z",
-      "updatedAt": "2026-09-09T17:08:50.562Z",
+      "updatedAt": "2026-12-30T08:44:57.693Z",
       "assetIds": [
         8128343,
         8128306
@@ -3490,7 +3490,7 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 12,
+          "availableQuantity": 13,
           "minimumQuantity": 2,
           "reservedQuantity": 0,
           "area": "8-236",
@@ -3504,8 +3504,8 @@
         }
       ],
       "barcode": "ZK9YL22BFFEY",
-      "availableQuantity": 12,
-      "inStockQuantity": 12,
+      "availableQuantity": 13,
+      "inStockQuantity": 13,
       "minimumQuantity": 2,
       "orderedQuantity": 0,
       "reservedQuantity": 0,
@@ -83694,7 +83694,7 @@
       "description": "TIMING BELT (M25)",
       "unitCost": 1160,
       "createdAt": "2025-02-20T20:50:21.912Z",
-      "updatedAt": "2026-04-25T16:41:35.670Z",
+      "updatedAt": "2026-12-30T08:45:36.800Z",
       "assetIds": [],
       "partTypes": [],
       "locationId": 2813828,
@@ -83702,7 +83702,7 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 0,
+          "availableQuantity": 3,
           "minimumQuantity": 1,
           "reservedQuantity": 0,
           "area": "8-236",
@@ -83716,8 +83716,8 @@
         }
       ],
       "barcode": "4ST4EQ3LCY53",
-      "availableQuantity": 0,
-      "inStockQuantity": 0,
+      "availableQuantity": 3,
+      "inStockQuantity": 3,
       "minimumQuantity": 1,
       "orderedQuantity": 0,
       "reservedQuantity": 0,

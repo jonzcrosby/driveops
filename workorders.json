@@ -10030,36 +10030,6 @@
       "location": null
     },
     {
-      "id": 106217285,
-      "sequentialId": 70211,
-      "assetId": null,
-      "createdAt": "2026-06-23T12:36:16.463Z",
-      "creatorId": 956202,
-      "customerId": null,
-      "description": "TPM Crane pre-use inspections",
-      "dueDate": "2026-06-23T16:00:00.000Z",
-      "externalId": null,
-      "locationId": null,
-      "maintenancePlanId": null,
-      "organizationId": 307550,
-      "partStatus": "NO_PARTS",
-      "previousId": 105534816,
-      "priority": "MEDIUM",
-      "recurrenceInfo": {
-        "type": "DAILY"
-      },
-      "startDate": "2026-06-24T00:36:16.454Z",
-      "startedAt": "2026-10-14T10:37:35.891Z",
-      "status": "IN_PROGRESS",
-      "timeToCompleteSec": 9712880,
-      "title": "Crane pre-use inspections",
-      "type": "PREVENTIVE",
-      "updatedAt": "2026-10-14T10:37:35.891Z",
-      "workOrderSummary": null,
-      "asset": null,
-      "location": null
-    },
-    {
       "id": 105712514,
       "sequentialId": 70177,
       "assetId": 8127450,
