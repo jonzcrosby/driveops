@@ -1781,7 +1781,7 @@
       "description": "*Uses (X4) Bearings. #RBC BEARINGS 1640DS.",
       "unitCost": 59074,
       "createdAt": "2026-04-30T13:27:43.662Z",
-      "updatedAt": "2026-07-27T14:24:53.455Z",
+      "updatedAt": "2026-12-30T08:50:28.404Z",
       "assetIds": [
         8127637
       ],
@@ -1791,7 +1791,7 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": 4,
+          "availableQuantity": 1,
           "minimumQuantity": 1,
           "reservedQuantity": 0,
           "area": "8-236",
@@ -1805,8 +1805,8 @@
         }
       ],
       "barcode": "DOVT2QM6ST7I",
-      "availableQuantity": 4,
-      "inStockQuantity": 4,
+      "availableQuantity": 1,
+      "inStockQuantity": 1,
       "minimumQuantity": 1,
       "orderedQuantity": 0,
       "reservedQuantity": 0,
