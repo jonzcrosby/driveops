@@ -52,7 +52,7 @@
       "customerId": null,
       "description": "14 has too much grease on the chains and it is getting all over the parts and causing IRs if we could get some off it off them asap that would be great. Thank you",
       "externalId": null,
-      "lastMessageSentAt": "2026-12-30T10:23:57.133Z",
+      "lastMessageSentAt": "2026-12-30T11:20:31.286Z",
       "locationId": 2720048,
       "maintenancePlanId": null,
       "organizationId": 307550,
@@ -63,7 +63,7 @@
       "timeToCompleteSec": 15,
       "title": "M14 has too much grease",
       "type": "REACTIVE",
-      "updatedAt": "2026-12-30T10:25:50.916Z",
+      "updatedAt": "2026-12-30T11:21:00.740Z",
       "workOrderSummary": null,
       "asset": {
         "id": 8127636,
@@ -2268,7 +2268,7 @@
       "status": "OPEN",
       "title": "Install mirror",
       "type": "REACTIVE",
-      "updatedAt": "2026-12-30T10:20:33.072Z",
+      "updatedAt": "2026-12-30T10:55:16.146Z",
       "workOrderSummary": null,
       "asset": {
         "id": 8128325,
