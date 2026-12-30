@@ -4687,10 +4687,12 @@
       "partStatus": "ASSIGNED",
       "priority": "HIGH",
       "requesterId": 898971,
+      "startedAt": "2026-12-30T17:41:35.341Z",
       "status": "OPEN",
+      "timeToCompleteSec": 3707073,
       "title": "A50 cover",
       "type": "REACTIVE",
-      "updatedAt": "2026-12-30T12:20:14.797Z",
+      "updatedAt": "2026-12-30T17:41:40.050Z",
       "workOrderSummary": null,
       "asset": {
         "id": 8127280,

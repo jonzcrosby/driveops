@@ -89617,7 +89617,7 @@
       "description": "PARKER, MOTOR SM SERIES SERVO",
       "unitCost": 172500,
       "createdAt": "2025-02-20T20:50:24.901Z",
-      "updatedAt": "2026-04-25T17:25:42.519Z",
+      "updatedAt": "2026-12-30T17:41:16.681Z",
       "assetIds": [
         8127637
       ],
@@ -89627,7 +89627,7 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": -2,
+          "availableQuantity": 0,
           "minimumQuantity": 1,
           "reservedQuantity": 0,
           "area": "22-7-3",
@@ -89641,8 +89641,8 @@
         }
       ],
       "barcode": "1P3QW82NWACE9",
-      "availableQuantity": -2,
-      "inStockQuantity": -2,
+      "availableQuantity": 0,
+      "inStockQuantity": 0,
       "minimumQuantity": 1,
       "orderedQuantity": 0,
       "reservedQuantity": 0,
@@ -98177,7 +98177,7 @@
       "description": "16 OUTPUT RELAY",
       "unitCost": 22500,
       "createdAt": "2025-02-20T20:50:33.759Z",
-      "updatedAt": "2026-07-21T18:48:51.497Z",
+      "updatedAt": "2026-12-30T17:36:00.450Z",
       "assetIds": [
         8127636
       ],
@@ -98187,8 +98187,8 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": -1,
-          "minimumQuantity": 0,
+          "availableQuantity": 0,
+          "minimumQuantity": 1,
           "reservedQuantity": 0,
           "area": "11-128",
           "committedQuantities": {
@@ -98201,9 +98201,9 @@
         }
       ],
       "barcode": "1UX23ZS2RKKE5",
-      "availableQuantity": -1,
-      "inStockQuantity": -1,
-      "minimumQuantity": 0,
+      "availableQuantity": 0,
+      "inStockQuantity": 0,
+      "minimumQuantity": 1,
       "orderedQuantity": 0,
       "reservedQuantity": 0,
       "area": "11-128",
@@ -140344,7 +140344,7 @@
       "description": "FANUC, MODULE SERVO AMP ALPHA-19A. 2 AXIS ALPHA SERVO DRIVE MDL SVU 2-80/80.",
       "unitCost": 284125,
       "createdAt": "2025-02-20T20:51:09.132Z",
-      "updatedAt": "2026-08-04T11:24:00.869Z",
+      "updatedAt": "2026-12-30T17:37:25.690Z",
       "assetIds": [
         8127339,
         8127360
@@ -140355,8 +140355,8 @@
         {
           "locationId": 2813828,
           "name": "02 - MAINTENANCE CRIB",
-          "availableQuantity": -1,
-          "minimumQuantity": 0,
+          "availableQuantity": 0,
+          "minimumQuantity": 1,
           "reservedQuantity": 0,
           "area": "21-6-2",
           "committedQuantities": {
@@ -140369,9 +140369,9 @@
         }
       ],
       "barcode": "3PM9WTSV1O8RM",
-      "availableQuantity": -1,
-      "inStockQuantity": -1,
-      "minimumQuantity": 0,
+      "availableQuantity": 0,
+      "inStockQuantity": 0,
+      "minimumQuantity": 1,
       "orderedQuantity": 1,
       "reservedQuantity": 0,
       "area": "21-6-2",
