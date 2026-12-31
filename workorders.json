@@ -1,52 +1,6 @@
 {
   "workOrders": [
     {
-      "id": 136193110,
-      "sequentialId": 72793,
-      "assetId": 8127782,
-      "createdAt": "2026-12-31T02:12:30.271Z",
-      "creatorId": 842785,
-      "customerId": null,
-      "description": "panel box for diverter land shut off please address",
-      "externalId": null,
-      "lastMessageSentAt": "2026-12-31T02:16:07.350Z",
-      "locationId": 2720051,
-      "maintenancePlanId": null,
-      "organizationId": 307550,
-      "partStatus": "NO_PARTS",
-      "priority": "HIGH",
-      "requesterId": 898987,
-      "startedAt": "2026-12-31T02:12:35.200Z",
-      "status": "IN_PROGRESS",
-      "timeToCompleteSec": 4,
-      "title": "Versa conveyors",
-      "type": "REACTIVE",
-      "updatedAt": "2026-12-31T02:12:35.200Z",
-      "workOrderSummary": null,
-      "asset": {
-        "id": 8127782,
-        "name": "VERSA CONVEYOR SYSTEM, FROM HARSHAW TO DUMP STATION",
-        "description": "VERSA CONVEYOR SYSTEM, BY AS/RS & HARSHAW CONVEYOR SYSTEM FROM HARSHAW TO PALLETIZER",
-        "locationId": 2720051,
-        "parentId": 8127783,
-        "creatorId": 1337,
-        "createdAt": "2025-01-17T17:55:03.328Z",
-        "updatedAt": "2026-12-17T21:44:22.791Z",
-        "serialNumber": null,
-        "criticalityId": 1504295
-      },
-      "location": {
-        "id": 2720051,
-        "name": "E158 - Packaging/Deburr",
-        "address": null,
-        "description": "Packaging/Deburr",
-        "parentId": 2720029,
-        "externalId": null,
-        "createdAt": "2025-01-13T18:26:13.241Z",
-        "updatedAt": "2025-02-21T15:19:13.093Z"
-      }
-    },
-    {
       "id": 136184480,
       "sequentialId": 72792,
       "assetId": 8127637,
@@ -67,7 +21,7 @@
       "timeToCompleteSec": 728,
       "title": "M27 Sta 21",
       "type": "REACTIVE",
-      "updatedAt": "2026-12-31T00:21:30.759Z",
+      "updatedAt": "2026-12-31T02:51:59.617Z",
       "workOrderSummary": null,
       "asset": {
         "id": 8127637,
@@ -438,113 +392,6 @@
       "location": null
     },
     {
-      "id": 135985478,
-      "sequentialId": 72767,
-      "assetId": 10010467,
-      "createdAt": "2026-12-29T19:54:10.556Z",
-      "creatorId": 842785,
-      "customerId": null,
-      "description": "meetings",
-      "dueDate": "2027-01-03T17:00:00.000Z",
-      "externalId": null,
-      "lastMessageSentAt": "2026-12-30T19:45:43.317Z",
-      "locationId": 2720034,
-      "maintenancePlanId": null,
-      "organizationId": 307550,
-      "partStatus": "NO_PARTS",
-      "previousId": 134902022,
-      "priority": "NONE",
-      "recurrenceInfo": {
-        "type": "WEEKLY",
-        "interval": 1,
-        "days": [
-          "SUNDAY"
-        ]
-      },
-      "startDate": "2026-12-27T05:00:00.000Z",
-      "startedAt": "2026-12-29T19:54:20.497Z",
-      "status": "IN_PROGRESS",
-      "timeToCompleteSec": 9,
-      "title": "2nd shift meeting",
-      "type": "PREVENTIVE",
-      "updatedAt": "2026-12-29T19:54:20.497Z",
-      "workOrderSummary": null,
-      "asset": {
-        "id": 10010467,
-        "name": "Maintenance Shop",
-        "description": "FSC Otsego Maintenance repair and Rebuild Shop",
-        "locationId": 2720034,
-        "parentId": null,
-        "creatorId": 777702,
-        "createdAt": "2025-04-21T12:51:36.520Z",
-        "updatedAt": "2026-07-06T16:53:17.543Z",
-        "serialNumber": null,
-        "criticalityId": 1504295
-      },
-      "location": {
-        "id": 2720034,
-        "name": "E104 - Maintenance",
-        "address": null,
-        "description": "Maintenance",
-        "parentId": 2720029,
-        "externalId": null,
-        "createdAt": "2025-01-13T18:26:13.241Z",
-        "updatedAt": "2025-02-21T15:19:09.675Z"
-      }
-    },
-    {
-      "id": 135985443,
-      "sequentialId": 72766,
-      "assetId": 10010467,
-      "createdAt": "2026-12-29T19:54:00.991Z",
-      "creatorId": 842785,
-      "customerId": null,
-      "description": "5s area and desk, shop cleanliness.",
-      "dueDate": "2027-01-04T17:00:00.000Z",
-      "externalId": null,
-      "locationId": 2720034,
-      "maintenancePlanId": null,
-      "organizationId": 307550,
-      "partStatus": "NO_PARTS",
-      "previousId": 134902008,
-      "priority": "NONE",
-      "recurrenceInfo": {
-        "type": "WEEKLY",
-        "interval": 1,
-        "days": [
-          "MONDAY"
-        ]
-      },
-      "startDate": "2026-12-28T05:00:00.000Z",
-      "status": "OPEN",
-      "title": "Mintenance 5S 2nd shift",
-      "type": "PREVENTIVE",
-      "updatedAt": "2026-12-29T19:54:00.991Z",
-      "workOrderSummary": null,
-      "asset": {
-        "id": 10010467,
-        "name": "Maintenance Shop",
-        "description": "FSC Otsego Maintenance repair and Rebuild Shop",
-        "locationId": 2720034,
-        "parentId": null,
-        "creatorId": 777702,
-        "createdAt": "2025-04-21T12:51:36.520Z",
-        "updatedAt": "2026-07-06T16:53:17.543Z",
-        "serialNumber": null,
-        "criticalityId": 1504295
-      },
-      "location": {
-        "id": 2720034,
-        "name": "E104 - Maintenance",
-        "address": null,
-        "description": "Maintenance",
-        "parentId": 2720029,
-        "externalId": null,
-        "createdAt": "2025-01-13T18:26:13.241Z",
-        "updatedAt": "2025-02-21T15:19:09.675Z"
-      }
-    },
-    {
       "id": 135985421,
       "sequentialId": 72765,
       "assetId": 8128198,
@@ -608,7 +455,7 @@
       "description": null,
       "dueDate": "2027-01-05T04:00:00.000Z",
       "externalId": null,
-      "lastMessageSentAt": "2026-12-30T19:59:08.467Z",
+      "lastMessageSentAt": "2026-12-31T02:31:59.188Z",
       "locationId": 2720030,
       "maintenancePlanId": null,
       "organizationId": 307550,
@@ -3035,62 +2882,6 @@
         "externalId": null,
         "createdAt": "2025-12-08T16:43:47.606Z",
         "updatedAt": "2025-12-08T16:43:47.606Z"
-      }
-    },
-    {
-      "id": 132811071,
-      "sequentialId": 72547,
-      "assetId": 9712110,
-      "createdAt": "2026-12-07T21:54:27.059Z",
-      "creatorId": 777702,
-      "customerId": null,
-      "description": "Recurring work order for Harshaw Faults and Issues across all shifts.",
-      "dueDate": "2026-12-28T17:00:00.000Z",
-      "externalId": null,
-      "lastMessageSentAt": "2026-12-21T02:16:09.642Z",
-      "locationId": 2720036,
-      "maintenancePlanId": null,
-      "nextId": 133780057,
-      "organizationId": 307550,
-      "partStatus": "ISSUED",
-      "previousId": 131682437,
-      "priority": "MEDIUM",
-      "recurrenceInfo": {
-        "type": "WEEKLY",
-        "interval": 1,
-        "days": [
-          "SUNDAY"
-        ]
-      },
-      "startDate": "2026-12-07T10:00:00.000Z",
-      "startedAt": "2026-12-07T21:54:40.447Z",
-      "status": "IN_PROGRESS",
-      "timeToCompleteSec": 713513,
-      "title": "Harshaw All Shifts Faults and Issues",
-      "type": "PREVENTIVE",
-      "updatedAt": "2026-12-30T22:53:14.965Z",
-      "workOrderSummary": null,
-      "asset": {
-        "id": 9712110,
-        "name": "HARSHAW 1321",
-        "description": "Harshaw Parts Washer",
-        "locationId": 2720036,
-        "parentId": null,
-        "creatorId": 777702,
-        "createdAt": "2025-03-27T17:50:02.919Z",
-        "updatedAt": "2026-05-07T13:10:29.258Z",
-        "serialNumber": null,
-        "criticalityId": 1504295
-      },
-      "location": {
-        "id": 2720036,
-        "name": "E106 - Parts Washing",
-        "address": null,
-        "description": "Parts Washing",
-        "parentId": 2720029,
-        "externalId": null,
-        "createdAt": "2025-01-13T18:26:13.241Z",
-        "updatedAt": "2025-02-21T15:19:09.908Z"
       }
     },
     {
@@ -14724,10 +14515,12 @@
       "partStatus": "NO_PARTS",
       "priority": "LOW",
       "requesterId": 1014694,
-      "status": "OPEN",
+      "startedAt": "2026-12-31T03:20:22.094Z",
+      "status": "IN_PROGRESS",
+      "timeToCompleteSec": 33322345,
       "title": "Zoller - air line drop",
       "type": "REACTIVE",
-      "updatedAt": "2026-09-23T21:45:43.904Z",
+      "updatedAt": "2026-12-31T03:20:22.094Z",
       "workOrderSummary": null,
       "asset": {
         "id": 8127464,
