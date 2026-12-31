@@ -166,6 +166,11 @@
       z-index: 25;
       border-color: #FFF;
     }
+        .map-viewport.mapper-active .pin {
+      cursor: move;
+      border-style: dashed;
+    }
+
     .pin.status-down {
       background: #DC2626;
       color: #FFF;
@@ -693,6 +698,48 @@
     var cadVisible = false;
     var selectedIdx = null;
     var newPinsList = [];
+    var draggingPinIdx = null;
+    var pinDragMoved = false;
+
+    function startPinDrag(e, idx) {
+      if (!mapperMode || e.button !== 0) return;
+      e.stopPropagation();
+      e.preventDefault();
+      draggingPinIdx = idx;
+      pinDragMoved = false;
+    }
+
+    window.addEventListener("mousemove", function (e) {
+      if (draggingPinIdx === null) return;
+      pinDragMoved = true;
+      var rect = stage.getBoundingClientRect();
+      var x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+      var y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+      var pin = MACHINE_PINS[draggingPinIdx];
+      pin.x = Number(x.toFixed(1));
+      pin.y = Number(y.toFixed(1));
+
+      var pinEls = document.querySelectorAll("#pinsLayer .pin");
+      if (pinEls[draggingPinIdx]) {
+        pinEls[draggingPinIdx].style.left = pin.x + "%";
+        pinEls[draggingPinIdx].style.top = pin.y + "%";
+      }
+      document.getElementById("mapperOutputText").textContent =
+        "Moving " + pin.label + " \u2192 x: " + pin.x + "%, y: " + pin.y + "%";
+    });
+
+    window.addEventListener("mouseup", function () {
+      if (draggingPinIdx === null) return;
+      var movedPin = MACHINE_PINS[draggingPinIdx];
+      draggingPinIdx = null;
+      if (!pinDragMoved) return;
+
+      var copyBtn = document.getElementById("copyPinBtn");
+      copyBtn.style.display = "inline-block";
+      copyBtn.textContent = "Copy All Pins (" + MACHINE_PINS.length + ")";
+      document.getElementById("mapperOutputText").textContent =
+        "Moved " + movedPin.label + " to (" + movedPin.x + "%, " + movedPin.y + "%). Click Copy All Pins when done.";
+    });
 
     var scaleX = 1;
     var scaleY = 1;
@@ -933,16 +980,22 @@
       }
     });
 
-    document.getElementById("copyPinBtn").addEventListener("click", function (e) {
+        document.getElementById("copyPinBtn").addEventListener("click", function (e) {
       e.stopPropagation();
-      if (!newPinsList.length) return;
       var btn = this;
-      navigator.clipboard.writeText(newPinsList.join("\n"));
-      btn.textContent = "Copied " + newPinsList.length + "!";
+      var lines = MACHINE_PINS.map(function (p) {
+        var idPart = p.assetId ? "assetId: " + p.assetId + ", " : "";
+        return '      { label: ' + JSON.stringify(p.label) + ', ' + idPart +
+               'assetName: ' + JSON.stringify(p.assetName) + ', x: ' + p.x + ', y: ' + p.y + ' },';
+      });
+      var output = "    var MACHINE_PINS = [\n" + lines.join("\n") + "\n    ];";
+      navigator.clipboard.writeText(output);
+      btn.textContent = "Copied Full Array!";
       setTimeout(function () {
-        btn.textContent = "Copy All (" + newPinsList.length + ")";
+        btn.textContent = "Copy All Pins (" + MACHINE_PINS.length + ")";
       }, 1500);
     });
+
 
     document.getElementById("clearPinBtn").addEventListener("click", function (e) {
       e.stopPropagation();
@@ -1082,10 +1135,12 @@
           ? " [" + locationMap[String(info.asset.locationId)] + "]"
           : "";
         var tooltip = fullName + deptName + (info.wos.length > 0 ? " (" + info.wos.length + " open WO)" : "");
-        return '<div class="pin status-' + info.state + selClass + '" ' +
+                return '<div class="pin status-' + info.state + selClass + '" ' +
                'title="' + tooltip.replace(/"/g, "&quot;") + '" ' +
                'style="left:' + pin.x + '%; top:' + pin.y + '%;" ' +
-               'onclick="event.stopPropagation(); inspectPin(' + idx + ')">' + pin.label + '</div>';
+               'onmousedown="startPinDrag(event, ' + idx + ')" ' +
+               'onclick="event.stopPropagation(); if (!mapperMode) inspectPin(' + idx + ')">' + pin.label + '</div>';
+
       }).join("");
 
       downItems.sort(function (a, b) {
