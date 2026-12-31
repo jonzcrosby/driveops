@@ -565,12 +565,13 @@
       </div>
     </aside>
 
-    <div class="mapper-toast" id="mapperToast">
-      <span id="mapperOutputText">Drag any existing pin to move it, or click empty floor space to add a new pin.</span>
-      <button type="button" class="gh-btn" id="saveGhBtn" style="padding:4px 10px;">☁ Save to GitHub</button>
-      <button type="button" id="copyPinBtn" style="padding:4px 10px;">Copy All Pins</button>
-      <button type="button" class="sec" id="resetGhTokenBtn" style="padding:4px 8px;" title="Clear saved GitHub token">🔑 Token</button>
+        <div class="mapper-toast" id="mapperToast">
+      <span id="mapperOutputText">Drag any pin to move it, or click empty floor space to add a new pin.</span>
+      <button type="button" id="saveGithubBtn" onclick="savePinsToGitHub()" style="padding:4px 10px;">☁ Save to GitHub</button>
+      <button type="button" class="sec" onclick="copyAllPins()" style="padding:4px 10px;">Copy All</button>
+      <button type="button" class="sec" onclick="resetGitHubToken()" style="padding:4px 8px;" title="Clear saved GitHub token">🔑</button>
     </div>
+
   </div>
 
   <!-- Machine Inspector Popup Modal -->
