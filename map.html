@@ -1129,6 +1129,35 @@
       return /\bpm\b/i.test(String(w.title || ""));
     }
 
+        var MAINT_DOWNTIME_REASONS = [
+      "BREAKDOWN",
+      "EHS",
+      "PARTS ON ORDER",
+      "PREVENTATIVE MAINTENANCE",
+      "PREVENTIVE MAINTENANCE",
+      "REBUILD",
+      "VENDOR SUPPORT"
+    ];
+
+    function isMaintenanceDowntime(asset) {
+      if (!asset) return false;
+      var rawReason = "";
+      if (typeof asset.downtimeReason === "string") {
+        rawReason = asset.downtimeReason;
+      } else if (asset.downtimeReason && typeof asset.downtimeReason === "object") {
+        rawReason = asset.downtimeReason.name || asset.downtimeReason.label || "";
+      }
+      if (!rawReason) {
+        rawReason = asset.downtimeReasonName || asset.statusReason || asset.offlineReason || "";
+      }
+      var upper = String(rawReason).toUpperCase().trim();
+      if (!upper) return false;
+
+      return MAINT_DOWNTIME_REASONS.some(function (allowed) {
+        return upper.indexOf(allowed) !== -1;
+      });
+    }
+
     function getPinState(pin) {
       var asset = findAssetMatch(pin);
       var target = (pin.assetName || pin.label || "").toLowerCase();
@@ -1156,19 +1185,15 @@
       });
 
       var isOffline = asset && String(asset.status || "").toUpperCase() === "OFFLINE";
-      var hasReactiveBreakdown = matchingWOs.some(function (w) {
-        if (isPMWorkOrder(w)) return false;
-        var prio = String(w.priority || "").toUpperCase();
-        var woType = String(w.type || w.workType || "").toUpperCase();
-        return prio === "HIGH" && (woType === "REACTIVE" || woType === "BREAKDOWN" || woType === "");
-      });
+      var hasMaintDowntime = isOffline && isMaintenanceDowntime(asset);
 
       var state = "ok";
-      if (isOffline || hasReactiveBreakdown) state = "down";
+      if (hasMaintDowntime) state = "down";
       else if (matchingWOs.length > 0) state = "wo";
 
-      return { asset: asset, wos: matchingWOs, state: state };
+      return { asset: asset, wos: matchingWOs, state: state, isOffline: isOffline };
     }
+
 
     function focusAndInspectPin(idx) {
       var pin = MACHINE_PINS[idx];
