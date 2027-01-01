@@ -1,14 +1,84 @@
 {
   "assetCustomStatuses": [
     {
-      "id": "Global ID of the custom asset status.",
-      "label": "Decommissioned",
+      "id": 13390,
+      "label": "BREAKDOWN",
       "baseAssetStatus": "OFFLINE",
       "downtimeType": null,
-      "createdAt": "2022-01-01T12:34:56.123Z",
-      "updatedAt": "2022-01-01T12:34:56.123Z"
+      "createdAt": "2025-02-20T21:10:15.310Z",
+      "updatedAt": "2026-03-23T15:44:12.988Z"
+    },
+    {
+      "id": 13868,
+      "label": "EHS (ENVIROMENTAL, HEALTH or SAFETY.)",
+      "baseAssetStatus": "OFFLINE",
+      "downtimeType": null,
+      "createdAt": "2025-03-05T18:03:47.768Z",
+      "updatedAt": "2026-03-23T15:47:17.249Z"
+    },
+    {
+      "id": 13841,
+      "label": "PARTS ON ORDER",
+      "baseAssetStatus": "OFFLINE",
+      "downtimeType": null,
+      "createdAt": "2025-03-05T15:12:45.979Z",
+      "updatedAt": "2026-03-23T15:43:57.671Z"
+    },
+    {
+      "id": 13842,
+      "label": "PREVENTATIVE MAINTENANCE",
+      "baseAssetStatus": "OFFLINE",
+      "downtimeType": null,
+      "createdAt": "2025-03-05T15:13:30.881Z",
+      "updatedAt": "2026-03-23T15:44:59.104Z"
+    },
+    {
+      "id": 27934,
+      "label": "REBUILD",
+      "baseAssetStatus": "IGNORE",
+      "downtimeType": null,
+      "createdAt": "2026-01-28T12:58:51.185Z",
+      "updatedAt": "2026-03-23T15:47:46.141Z"
+    },
+    {
+      "id": 14371,
+      "label": "REDUCED FUNCTION",
+      "baseAssetStatus": "ONLINE",
+      "downtimeType": null,
+      "createdAt": "2025-03-14T19:37:50.848Z",
+      "updatedAt": "2026-03-23T15:47:35.222Z"
+    },
+    {
+      "id": 14370,
+      "label": "SETUP CHECK",
+      "baseAssetStatus": "OFFLINE",
+      "downtimeType": null,
+      "createdAt": "2025-03-14T19:37:14.270Z",
+      "updatedAt": "2026-03-23T15:45:14.056Z"
+    },
+    {
+      "id": 34640,
+      "label": "TOOLING",
+      "baseAssetStatus": "OFFLINE",
+      "downtimeType": null,
+      "createdAt": "2026-03-23T15:46:37.963Z",
+      "updatedAt": "2026-03-23T15:46:37.963Z"
+    },
+    {
+      "id": 13840,
+      "label": "VENDOR SUPPORT",
+      "baseAssetStatus": "OFFLINE",
+      "downtimeType": null,
+      "createdAt": "2025-03-05T15:12:31.225Z",
+      "updatedAt": "2026-03-23T15:45:35.120Z"
+    },
+    {
+      "id": 34639,
+      "label": "WAITING ON MATERIAL",
+      "baseAssetStatus": "OFFLINE",
+      "downtimeType": null,
+      "createdAt": "2026-03-23T15:46:07.071Z",
+      "updatedAt": "2026-03-23T15:46:07.071Z"
     }
-  ],
-  "nextCursor": "string",
-  "nextPageUrl": "string"
+  ]
 }
