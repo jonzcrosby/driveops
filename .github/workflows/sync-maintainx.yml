@@ -60,7 +60,7 @@ jobs:
                       break
               return items
 
-          wos = fetch_all("workorders", "workOrders", [
+                    wos = fetch_all("workorders", "workOrders", [
               ("statuses", "OPEN"),
               ("statuses", "IN_PROGRESS"),
               ("statuses", "ON_HOLD"),
@@ -72,10 +72,14 @@ jobs:
           locations = fetch_all("locations", "locations", [("limit", "200")])
           parts = fetch_all("parts", "parts", [("expand", "asset_ids"), ("limit", "200")])
           asset_statuses = fetch_all("assetstatuses", "assetStatuses", [("limit", "200")], optional=True)
+          custom_statuses = fetch_all("assetcustomstatuses", "assetCustomStatuses", [("limit", "200")], optional=True)
 
-          print(f"Fetched {len(wos)} open work orders, {len(assets)} assets, {len(locations)} locations, {len(asset_statuses or [])} asset statuses.")
+          print(f"Fetched {len(wos)} WOs, {len(assets)} assets, {len(asset_statuses or [])} statuses, {len(custom_statuses or [])} custom statuses.")
+          if custom_statuses:
+              print("Custom Statuses:", json.dumps(custom_statuses))
           if asset_statuses:
-              print("Sample asset status record:", json.dumps(asset_statuses[0]))
+              print("Sample Active Offline Status:", json.dumps([s for s in asset_statuses if not s.get("endedAt")][:3]))
+
 
           with open("workorders.json", "w", encoding="utf-8") as f:
               json.dump({"workOrders": wos}, f, indent=2)
