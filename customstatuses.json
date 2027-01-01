@@ -1,0 +1,14 @@
+{
+  "assetCustomStatuses": [
+    {
+      "id": "Global ID of the custom asset status.",
+      "label": "Decommissioned",
+      "baseAssetStatus": "OFFLINE",
+      "downtimeType": null,
+      "createdAt": "2022-01-01T12:34:56.123Z",
+      "updatedAt": "2022-01-01T12:34:56.123Z"
+    }
+  ],
+  "nextCursor": "string",
+  "nextPageUrl": "string"
+}
