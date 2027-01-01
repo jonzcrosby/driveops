@@ -1129,7 +1129,8 @@
       return /\bpm\b/i.test(String(w.title || ""));
     }
 
-        var MAINT_DOWNTIME_REASONS = [
+          var assetStatusMap = {};
+    var MAINT_DOWNTIME_REASONS = [
       "BREAKDOWN",
       "EHS",
       "PARTS ON ORDER",
@@ -1139,57 +1140,70 @@
       "VENDOR SUPPORT"
     ];
 
-    function matchesMaintReasonText(val) {
-      if (!val) return false;
-      var text = "";
-      if (typeof val === "string") {
-        text = val;
-      } else if (typeof val === "object") {
-        text = JSON.stringify(val);
+    async function loadMapData() {
+      var statusMsg = document.getElementById("statusMsg");
+      var bust = "?t=" + Date.now();
+      try {
+        var res = await Promise.all([
+          fetch("assets.json" + bust),
+          fetch("workorders.json" + bust),
+          fetch("locations.json" + bust).catch(function () { return null; }),
+          fetch("assetstatuses.json" + bust).catch(function () { return null; })
+        ]);
+        var astData = await res[0].json();
+        var woData = await res[1].json();
+        allAssets = astData.assets || astData.data || (Array.isArray(astData) ? astData : []);
+        allWOs = woData.workOrders || woData.data || (Array.isArray(woData) ? woData : []);
+
+        locationMap = {};
+        if (res[2] && res[2].ok) {
+          var locData = await res[2].json();
+          var locList = locData.locations || locData.data || (Array.isArray(locData) ? locData : []);
+          locList.forEach(function (loc) {
+            locationMap[String(loc.id)] = loc.name;
+          });
+        }
+
+        assetStatusMap = {};
+        if (res[3] && res[3].ok) {
+          var stData = await res[3].json();
+          var stList = stData.assetStatuses || stData.statuses || stData.data || (Array.isArray(stData) ? stData : []);
+          stList.forEach(function (st) {
+            var aid = String(st.assetId || (st.asset && st.asset.id) || "");
+            if (!aid) return;
+            var prev = assetStatusMap[aid];
+            if (!prev || new Date(st.createdAt || st.updatedAt || 0) >= new Date(prev.createdAt || prev.updatedAt || 0)) {
+              assetStatusMap[aid] = st;
+            }
+          });
+        }
+
+        renderPins();
+        var downCount = document.querySelectorAll(".pin.status-down").length;
+        statusMsg.textContent = "Otsego Plant \u2022 Showing " + MACHINE_PINS.length + " machines (" + downCount + " maintenance offline) \u2022 Last synced: " + new Date().toLocaleTimeString();
+      } catch (err) {
+        statusMsg.textContent = "Error loading MaintainX JSON: " + err.message;
       }
-      var upper = text.toUpperCase();
+    }
+
+    function isMaintenanceDowntimeStatus(stObj) {
+      if (!stObj) return false;
+      var statusStr = String(stObj.status || stObj.state || "").toUpperCase();
+      if (statusStr.indexOf("OFFLINE") === -1) return false;
+
+      var rawReason = "";
+      if (typeof stObj.downtimeReason === "string") rawReason = stObj.downtimeReason;
+      else if (stObj.downtimeReason && typeof stObj.downtimeReason === "object") {
+        rawReason = stObj.downtimeReason.name || stObj.downtimeReason.label || "";
+      }
+      if (!rawReason) {
+        rawReason = stObj.reason || stObj.statusReason || stObj.downtimeReasonName || "";
+      }
+
+      var upper = String(rawReason).toUpperCase().trim();
       return MAINT_DOWNTIME_REASONS.some(function (allowed) {
         return upper.indexOf(allowed) !== -1;
       });
-    }
-
-    function isMaintenanceDowntime(asset, matchingWOs) {
-      if (!asset) return false;
-
-      // 1. Check dedicated downtime/status fields on the asset object
-      var assetCandidates = [
-        asset.status,
-        asset.downtimeReason,
-        asset.downtimeReasonName,
-        asset.downtimeCategory,
-        asset.statusReason,
-        asset.offlineReason,
-        asset.reason,
-        asset.extraFields,
-        asset.customFields
-      ];
-      for (var i = 0; i < assetCandidates.length; i++) {
-        if (matchesMaintReasonText(assetCandidates[i])) return true;
-      }
-
-      // 2. Check open work orders for MaintainX's Asset Status / Downtime Reason field
-      if (matchingWOs && matchingWOs.length) {
-        for (var j = 0; j < matchingWOs.length; j++) {
-          var w = matchingWOs[j];
-          var woCandidates = [
-            w.assetStatus,
-            w.downtimeReason,
-            w.downtimeReasonName,
-            w.statusReason,
-            w.offlineReason
-          ];
-          for (var k = 0; k < woCandidates.length; k++) {
-            if (matchesMaintReasonText(woCandidates[k])) return true;
-          }
-        }
-      }
-
-      return false;
     }
 
     function getPinState(pin) {
@@ -1206,9 +1220,10 @@
         });
       }
 
-      var allOpenMachineWOs = allWOs.filter(function (w) {
+      var matchingWOs = allWOs.filter(function (w) {
         var statusUpper = String(w.status || "").toUpperCase();
         if (statusUpper === "DONE" || statusUpper === "CLOSED" || statusUpper === "CANCELED") return false;
+        if (!includePMs && isPMWorkOrder(w)) return false;
 
         var wAssetId = String(w.assetId || (w.asset && w.asset.id) || "");
         if (wAssetId && familyIds.has(wAssetId)) return true;
@@ -1217,26 +1232,15 @@
         return target && wAssetName.indexOf(target) !== -1;
       });
 
-      var visibleWOs = includePMs
-        ? allOpenMachineWOs
-        : allOpenMachineWOs.filter(function (w) { return !isPMWorkOrder(w); });
-
-      var statusStr = asset ? String(asset.status || "").toUpperCase() : "";
-      var isOffline = statusStr.indexOf("OFFLINE") !== -1;
-
-      if (pin.label === "A34") {
-        console.log("A34 Asset JSON:", asset, "A34 Open WOs:", allOpenMachineWOs);
-      }
-
-      var hasMaintDowntime = isOffline && isMaintenanceDowntime(asset, allOpenMachineWOs);
+      var statusRecord = asset ? assetStatusMap[String(asset.id)] : null;
+      var isMaintDown = isMaintenanceDowntimeStatus(statusRecord);
 
       var state = "ok";
-      if (hasMaintDowntime) state = "down";
-      else if (visibleWOs.length > 0) state = "wo";
+      if (isMaintDown) state = "down";
+      else if (matchingWOs.length > 0) state = "wo";
 
-      return { asset: asset, wos: visibleWOs, state: state, isOffline: isOffline };
+      return { asset: asset, wos: matchingWOs, state: state, statusRecord: statusRecord };
     }
-
 
     
 
