@@ -1139,23 +1139,57 @@
       "VENDOR SUPPORT"
     ];
 
-    function isMaintenanceDowntime(asset) {
-      if (!asset) return false;
-      var rawReason = "";
-      if (typeof asset.downtimeReason === "string") {
-        rawReason = asset.downtimeReason;
-      } else if (asset.downtimeReason && typeof asset.downtimeReason === "object") {
-        rawReason = asset.downtimeReason.name || asset.downtimeReason.label || "";
+    function matchesMaintReasonText(val) {
+      if (!val) return false;
+      var text = "";
+      if (typeof val === "string") {
+        text = val;
+      } else if (typeof val === "object") {
+        text = JSON.stringify(val);
       }
-      if (!rawReason) {
-        rawReason = asset.downtimeReasonName || asset.statusReason || asset.offlineReason || "";
-      }
-      var upper = String(rawReason).toUpperCase().trim();
-      if (!upper) return false;
-
+      var upper = text.toUpperCase();
       return MAINT_DOWNTIME_REASONS.some(function (allowed) {
         return upper.indexOf(allowed) !== -1;
       });
+    }
+
+    function isMaintenanceDowntime(asset, matchingWOs) {
+      if (!asset) return false;
+
+      // 1. Check dedicated downtime/status fields on the asset object
+      var assetCandidates = [
+        asset.status,
+        asset.downtimeReason,
+        asset.downtimeReasonName,
+        asset.downtimeCategory,
+        asset.statusReason,
+        asset.offlineReason,
+        asset.reason,
+        asset.extraFields,
+        asset.customFields
+      ];
+      for (var i = 0; i < assetCandidates.length; i++) {
+        if (matchesMaintReasonText(assetCandidates[i])) return true;
+      }
+
+      // 2. Check open work orders for MaintainX's Asset Status / Downtime Reason field
+      if (matchingWOs && matchingWOs.length) {
+        for (var j = 0; j < matchingWOs.length; j++) {
+          var w = matchingWOs[j];
+          var woCandidates = [
+            w.assetStatus,
+            w.downtimeReason,
+            w.downtimeReasonName,
+            w.statusReason,
+            w.offlineReason
+          ];
+          for (var k = 0; k < woCandidates.length; k++) {
+            if (matchesMaintReasonText(woCandidates[k])) return true;
+          }
+        }
+      }
+
+      return false;
     }
 
     function getPinState(pin) {
@@ -1172,10 +1206,9 @@
         });
       }
 
-      var matchingWOs = allWOs.filter(function (w) {
+      var allOpenMachineWOs = allWOs.filter(function (w) {
         var statusUpper = String(w.status || "").toUpperCase();
         if (statusUpper === "DONE" || statusUpper === "CLOSED" || statusUpper === "CANCELED") return false;
-        if (!includePMs && isPMWorkOrder(w)) return false;
 
         var wAssetId = String(w.assetId || (w.asset && w.asset.id) || "");
         if (wAssetId && familyIds.has(wAssetId)) return true;
@@ -1184,15 +1217,30 @@
         return target && wAssetName.indexOf(target) !== -1;
       });
 
-      var isOffline = asset && String(asset.status || "").toUpperCase() === "OFFLINE";
-      var hasMaintDowntime = isOffline && isMaintenanceDowntime(asset);
+      var visibleWOs = includePMs
+        ? allOpenMachineWOs
+        : allOpenMachineWOs.filter(function (w) { return !isPMWorkOrder(w); });
+
+      var statusStr = asset ? String(asset.status || "").toUpperCase() : "";
+      var isOffline = statusStr.indexOf("OFFLINE") !== -1;
+
+      if (pin.label === "A34") {
+        console.log("A34 Asset JSON:", asset, "A34 Open WOs:", allOpenMachineWOs);
+      }
+
+      var hasMaintDowntime = isOffline && isMaintenanceDowntime(asset, allOpenMachineWOs);
 
       var state = "ok";
       if (hasMaintDowntime) state = "down";
-      else if (matchingWOs.length > 0) state = "wo";
+      else if (visibleWOs.length > 0) state = "wo";
 
-      return { asset: asset, wos: matchingWOs, state: state, isOffline: isOffline };
+      return { asset: asset, wos: visibleWOs, state: state, isOffline: isOffline };
     }
+
+
+    
+
+   
 
 
     function focusAndInspectPin(idx) {
