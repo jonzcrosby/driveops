@@ -60,7 +60,7 @@ jobs:
                       break
               return items
 
-                    wos = fetch_all("workorders", "workOrders", [
+          wos = fetch_all("workorders", "workOrders", [
               ("statuses", "OPEN"),
               ("statuses", "IN_PROGRESS"),
               ("statuses", "ON_HOLD"),
@@ -80,7 +80,6 @@ jobs:
           if asset_statuses:
               print("Sample Active Offline Status:", json.dumps([s for s in asset_statuses if not s.get("endedAt")][:3]))
 
-
           with open("workorders.json", "w", encoding="utf-8") as f:
               json.dump({"workOrders": wos}, f, indent=2)
           with open("assets.json", "w", encoding="utf-8") as f:
@@ -92,6 +91,9 @@ jobs:
           if asset_statuses is not None:
               with open("assetstatuses.json", "w", encoding="utf-8") as f:
                   json.dump({"assetStatuses": asset_statuses}, f, indent=2)
+          if custom_statuses is not None:
+              with open("customstatuses.json", "w", encoding="utf-8") as f:
+                  json.dump({"assetCustomStatuses": custom_statuses}, f, indent=2)
           EOF
 
       - name: Commit and push changes
@@ -101,6 +103,9 @@ jobs:
           git add workorders.json assets.json locations.json parts.json
           if [ -f assetstatuses.json ]; then
             git add assetstatuses.json
+          fi
+          if [ -f customstatuses.json ]; then
+            git add customstatuses.json
           fi
           if ! git diff --staged --quiet; then
             git commit -m "Sync MaintainX data"
