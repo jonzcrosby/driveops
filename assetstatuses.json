@@ -1,1 +1,22 @@
-
+{
+  "assetStatuses": [
+    {
+      "id": 42,
+      "customStatusId": 53,
+      "assetId": 51,
+      "status": "OFFLINE",
+      "downtimeType": "PLANNED",
+      "startedAt": "2022-01-01T12:34:56.123Z",
+      "endedAt": "2022-01-01T12:34:56.123Z",
+      "organizationId": 51,
+      "creatorId": 51,
+      "updaterId": 51,
+      "createdAt": "2022-01-01T12:34:56.123Z",
+      "updatedAt": "2022-01-01T12:34:56.123Z",
+      "deletedAt": "2022-01-01T12:34:56.123Z",
+      "description": "Overheated - needs servicing."
+    }
+  ],
+  "nextCursor": "string",
+  "nextPageUrl": "string"
+}
