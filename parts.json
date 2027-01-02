@@ -24994,10 +24994,10 @@
           "area": "24-215",
           "committedQuantities": {
             "kitted": 0,
-            "reserved": 6,
+            "reserved": 7,
             "staged": 0
           },
-          "assignedQuantity": 8,
+          "assignedQuantity": 7,
           "maximumQuantity": null
         }
       ],
@@ -25011,10 +25011,10 @@
       "maximumQuantity": null,
       "committedQuantities": {
         "kitted": 0,
-        "reserved": 6,
+        "reserved": 7,
         "staged": 0
       },
-      "assignedQuantity": 8,
+      "assignedQuantity": 7,
       "leadTime": null,
       "externalId": null
     },
@@ -61304,10 +61304,10 @@
           "area": "7-5-8",
           "committedQuantities": {
             "kitted": 0,
-            "reserved": 12,
+            "reserved": 14,
             "staged": 0
           },
-          "assignedQuantity": 14,
+          "assignedQuantity": 12,
           "maximumQuantity": null
         }
       ],
@@ -61321,10 +61321,10 @@
       "maximumQuantity": null,
       "committedQuantities": {
         "kitted": 0,
-        "reserved": 12,
+        "reserved": 14,
         "staged": 0
       },
-      "assignedQuantity": 14,
+      "assignedQuantity": 12,
       "leadTime": null,
       "externalId": null
     },
@@ -61402,10 +61402,10 @@
           "area": "7-5-8",
           "committedQuantities": {
             "kitted": 0,
-            "reserved": 12,
+            "reserved": 14,
             "staged": 0
           },
-          "assignedQuantity": 14,
+          "assignedQuantity": 12,
           "maximumQuantity": null
         }
       ],
@@ -61419,10 +61419,10 @@
       "maximumQuantity": null,
       "committedQuantities": {
         "kitted": 0,
-        "reserved": 12,
+        "reserved": 14,
         "staged": 0
       },
-      "assignedQuantity": 14,
+      "assignedQuantity": 12,
       "leadTime": null,
       "externalId": null
     },
