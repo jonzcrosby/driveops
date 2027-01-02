@@ -1016,7 +1016,7 @@
       outEl.textContent = "Fetching current map.html from GitHub...";
 
       try {
-        var apiUrl = ["https://api.github", "com/repos", owner, repo, "contents", path].join("/");
+        var apiUrl = "https://api.github.com/repos/jonzcrosby/driveops/contents/map.html";
 
         var getRes = await fetch(apiUrl + "?ref=main&_=" + Date.now(), {
           headers: {
