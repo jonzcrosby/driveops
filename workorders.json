@@ -1506,6 +1506,56 @@
       }
     },
     {
+      "id": 134472886,
+      "sequentialId": 72673,
+      "assetId": 8128343,
+      "createdAt": "2026-12-17T13:20:29.056Z",
+      "creatorId": 777702,
+      "customerId": null,
+      "description": "Main Chassis\nCam Followers \u2013 Grease once a week\nSpeed Shaft Pillow Blocks \u2013 Grease once a week\nCheck and fill machine oiler (main canister by air shut off)\nCheck alignment of all O-ring stations and check condition, alignment and tightness of the linkage\nClean all jaw fixtures",
+      "dueDate": "2027-02-01T17:00:00.000Z",
+      "externalId": null,
+      "locationId": 3006800,
+      "maintenancePlanId": null,
+      "organizationId": 307550,
+      "partStatus": "NO_PARTS",
+      "previousId": 127952082,
+      "priority": "NONE",
+      "recurrenceInfo": {
+        "type": "MONTHLY",
+        "interval": 1,
+        "day": 1
+      },
+      "startDate": "2027-01-02T05:00:00.000Z",
+      "status": "OPEN",
+      "title": "M23 Main Chassis PM",
+      "type": "PREVENTIVE",
+      "updatedAt": "2026-12-17T13:20:29.056Z",
+      "workOrderSummary": null,
+      "asset": {
+        "id": 8128343,
+        "name": "M23 AUTOMATED COMPOSITE PTC ASSEMBLY MACHINE 14204",
+        "description": "AUTOMATED COMPOSITE PTC ASSEMBLY",
+        "locationId": 3006800,
+        "parentId": null,
+        "creatorId": 1337,
+        "createdAt": "2025-01-17T17:55:03.328Z",
+        "updatedAt": "2026-07-20T15:56:00.078Z",
+        "serialNumber": "4162",
+        "criticalityId": 1504295
+      },
+      "location": {
+        "id": 3006800,
+        "name": "E130- Assembly automatics",
+        "address": null,
+        "description": "Assembly automatics",
+        "parentId": 2720029,
+        "externalId": null,
+        "createdAt": "2025-04-01T19:41:10.134Z",
+        "updatedAt": "2025-04-01T19:41:10.134Z"
+      }
+    },
+    {
       "id": 134472844,
       "sequentialId": 72672,
       "assetId": 8127642,
@@ -1961,6 +2011,56 @@
         "updatedAt": "2026-05-26T14:10:30.321Z",
         "serialNumber": "74429",
         "criticalityId": null
+      },
+      "location": {
+        "id": 3006800,
+        "name": "E130- Assembly automatics",
+        "address": null,
+        "description": "Assembly automatics",
+        "parentId": 2720029,
+        "externalId": null,
+        "createdAt": "2025-04-01T19:41:10.134Z",
+        "updatedAt": "2025-04-01T19:41:10.134Z"
+      }
+    },
+    {
+      "id": 134465662,
+      "sequentialId": 72654,
+      "assetId": 8127637,
+      "createdAt": "2026-12-17T12:57:40.671Z",
+      "creatorId": 777702,
+      "customerId": null,
+      "description": "Reject Unload Check fixture opener seals and replace if needed.",
+      "dueDate": "2027-02-01T17:00:00.000Z",
+      "externalId": null,
+      "locationId": 3006800,
+      "maintenancePlanId": null,
+      "organizationId": 307550,
+      "partStatus": "NO_PARTS",
+      "previousId": 129385256,
+      "priority": "NONE",
+      "recurrenceInfo": {
+        "type": "MONTHLY",
+        "interval": 1,
+        "day": 1
+      },
+      "startDate": "2027-01-02T05:00:00.000Z",
+      "status": "OPEN",
+      "title": "M27 Reject Unload Fixture PM",
+      "type": "PREVENTIVE",
+      "updatedAt": "2026-12-17T12:57:40.671Z",
+      "workOrderSummary": null,
+      "asset": {
+        "id": 8127637,
+        "name": "M27 PTC ASSEMBLY MACHINE 14168",
+        "description": "DT INDUSTRIES AUTOMATED PTC ASSEMBLY MACHINE\nPARKER ASSET 0030314901\nNeed 27k cycles a day.",
+        "locationId": 3006800,
+        "parentId": null,
+        "creatorId": 1337,
+        "createdAt": "2025-01-17T17:55:03.328Z",
+        "updatedAt": "2026-07-20T15:53:50.074Z",
+        "serialNumber": "P9364",
+        "criticalityId": 1504294
       },
       "location": {
         "id": 3006800,
